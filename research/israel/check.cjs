@@ -3,7 +3,7 @@
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const assert = require('node:assert/strict');
 const read = f => fs.readFileSync(path.resolve(__dirname, '../..', f), 'utf8');
-const source = ['periods.js','data.js','sites-data.js','regions/israel/caesarea.js','regions/israel/sharon.js','regions/israel/akko.js','regions/israel/records.js','regions/israel/catalog.js','regions/israel/cards.js','regions/israel/explore.js','regions/israel/guide.js'].map(read).join('\n');
+const source = ['periods.js','data.js','sites-data.js','regions/israel/caesarea.js','regions/israel/sharon.js','regions/israel/bibliography.js','regions/israel/akko.js','regions/israel/beersheba.js','regions/israel/records.js','regions/israel/catalog.js','regions/israel/cards.js','regions/israel/explore.js','regions/israel/guide.js'].map(read).join('\n');
 function execute(lang, code, globals = {}) {
   const ctx = vm.createContext({ localStorage:{getItem:()=>lang}, window:{addEventListener(){}}, location:{hash:''}, ...globals });
   const run = s => vm.runInContext(s,ctx,{timeout:3000});
@@ -94,12 +94,12 @@ function checkMap(group, js, arch) {
     }
     run("state.q=''");
     if (arch) {
-      for(const [zone,n] of Object.entries({sharon:102,akko:7,apollonia:13,poleg:4,netanya:9,hefer:8,hadera:15,caesarea:14,east:36,waterworks:5,"kfar-saba":6,ibreika:18})){
+      for(const [zone,n] of Object.entries({sharon:102,akko:7,beersheba:7,apollonia:13,poleg:4,netanya:9,hefer:8,hadera:15,caesarea:14,east:36,waterworks:5,"kfar-saba":6,ibreika:18})){
         assert.equal(run('ARCH_SITES.filter(s=>IL.inZone(s,'+JSON.stringify(zone)+')).length'),n,zone);
         assert.equal(run('state.areaHash="#'+zone+'";visibleSites().length'),data.length,zone);
       }
       run('state.areaHash=""');
-      for(const [term,n] of Object.entries({'Апполония':13,'Шарон':102,'Акко':7,'Akko':7,'עכו':7,'Acre':7,'عكا':7,'A-8104':1,'A-7387':1,'A-295':0,'A-6829':1,'10.69704/jhaesi.116.2004.26387':1,'Netanya':9,'Нетанья':9,'נתניה':9,'Арсуф':13,'Хадера':15,'Eastern Sharon':36,'Долина Хефер':8,'עמק חפר':8,'Water for Caesarea':5,'Вода Кесарии':5,'Кфар-Йона':2,'כפר יונה':2,'A-4850':1,'2/1961':1,'HERACL':1,'Heracles':1,'A-6056':1,'A-5561':1,'Кфар-Сава':6,'Кфар Саба':6,'Kfar Saba':6,'Kefar Sava':6,'כפר סבא':6,'Тнувот':1,'בני דרור':1,'A-3425':1,'A-3503':1,'A-3513':1,'A-8747':1,'Ибрейка':18,'Kh. Ibreika':18,'אבריכה':18,'A-7497':4,'A-8255':3,'A-4093':1,'1472-2013':1,'A-2178':1,'B-255':1,'B255/2002':1,'A 8255':3,'A-5123':1,'A-4201':1,'A-8000':1,'A-8215':9,'J9':1,'T30':1,'A-8338':2})){
+      for(const [term,n] of Object.entries({'Апполония':13,'Шарон':102,'Беэр-Шева':7,'Беер Шева':7,'באר שבע':7,'Beersheba':7,'Beer Sheva':7,'بئر السبع':7,'A-8103':1,'A-6264':1,'Акко':7,'Akko':7,'עכו':7,'Acre':7,'عكا':7,'A-8104':1,'A-7387':1,'A-295':0,'A-6829':1,'10.69704/jhaesi.116.2004.26387':1,'Netanya':9,'Нетанья':9,'נתניה':9,'Арсуф':13,'Хадера':15,'Eastern Sharon':36,'Долина Хефер':8,'עמק חפר':8,'Water for Caesarea':5,'Вода Кесарии':5,'Кфар-Йона':2,'כפר יונה':2,'A-4850':1,'2/1961':1,'HERACL':1,'Heracles':1,'A-6056':1,'A-5561':1,'Кфар-Сава':6,'Кфар Саба':6,'Kfar Saba':6,'Kefar Sava':6,'כפר סבא':6,'Тнувот':1,'בני דרור':1,'A-3425':1,'A-3503':1,'A-3513':1,'A-8747':1,'Ибрейка':18,'Kh. Ibreika':18,'אבריכה':18,'A-7497':4,'A-8255':3,'A-4093':1,'1472-2013':1,'A-2178':1,'B-255':1,'B255/2002':1,'A 8255':3,'A-5123':1,'A-4201':1,'A-8000':1,'A-8215':9,'J9':1,'T30':1,'A-8338':2})){
         assert.equal(run('state.q='+JSON.stringify(term)+';visibleSites().length'),n,term);
       }
       run('state.q=""');
@@ -145,7 +145,7 @@ for(const s of sites){
   }
   if(row.access==="visit"){
     const regional=guide.IL.byId.get(s.id);
-    assert(s.region!=="west_bank" && (regional?["mound","park","apPark","display","garden","reserve"].includes(regional.accessKind):s.access?.ru),s.id);
+    assert(s.region!=="west_bank" && (regional?["telPark","mound","park","apPark","display","garden","reserve"].includes(regional.accessKind):s.access?.ru),s.id);
   }
 }
 for(const [key,labels] of Object.entries(g.labels)){
@@ -188,11 +188,38 @@ for (const lang of ['ru','en']) {
 }
 const run = execute('ru','');
 const audit=require('./audit.cjs');
-const snapshot=()=>execute('ru','')('({IL,ILRecords,ILGuide,ARCH_SITES,IL_CAESAREA,IL_SHARON,IL_AKKO})');
+const snapshot=()=>execute('ru','')('({IL,ILRecords,ILGuide,ARCH_SITES,IL_CAESAREA,IL_SHARON,IL_AKKO,IL_BEERSHEBA})');
 const catalogue=snapshot();
 report.audit=audit(catalogue);
 const {IL:atlas}=catalogue;
 const card=id=>atlas.byId.get(id);
+const bs=catalogue.IL_BEERSHEBA;
+assert.equal(bs.places.length,7);
+assert.equal(bs.papers.length,13);
+assert.equal(bs.papers.filter(k=>bs.sources[k].doi).length,12);
+assert.equal(new Set(bs.papers.map(k=>bs.sources[k].doi||bs.sources[k].url)).size,13);
+assert.equal(bs.places.flatMap(p=>p.figures).length,18);
+assert.equal(bs.sources.bsOger.figures.length,3);
+assert.equal(bs.sources.bsOger.authors.at(-1),"Filin, Anna");
+assert(!bs.sources.bsHankin.authors.some(a=>a.includes("Filin")));
+assert.equal(dest("#beersheba"),"sites.html");
+assert.deepEqual(Array.from(bs.places.filter(p=>g.entry(p).access==="visit"),p=>p.id),["tel-beer-sheva"]);
+assert.equal(atlas.heritage(sites.find(p=>p.id==="tel-beer-sheva")).id,1108);
+for(const p of bs.places){
+  assert(atlas.inZone(p,"beersheba")&&!atlas.inZone(p,"sharon")&&!atlas.inZone(p,"akko"),p.id);
+  assert.equal(sites.filter(s=>s.id===p.id&&s.region==="south").length,1);
+  assert(p.approx && p.locator.grid.length===2 && p.evidence.length>=2 && (p.photo || p.figures.length>=2),p.id);
+  assert(p.coords[0]>31.23 && p.coords[0]<31.25 && p.coords[1]>34.79 && p.coords[1]<34.85,p.id);
+  assert(p.references.length>=2 && p.references.some(([k])=>bs.sources[k].url===p.locator.url),p.id);
+  assert(!villas.some(v=>v.id===p.id));
+}
+for(const k of bs.papers){
+  const s=bs.sources[k];
+  assert(s.citation && s.workTitle && s.authors.length && s.journal && s.year && s.read.ru && s.read.en,k);
+  assert(bs.places.some(p=>p.references.some(([id])=>id===k)),k);
+}
+assert(!g.entry(card("bs-market")).type.includes("mosaic"));
+assert.deepEqual(Array.from(sites.filter(s=>atlas.matches(s,"Anna Filin")),s=>s.id),["bs-hankin"]);
 const ak=catalogue.IL_AKKO;
 assert.equal(ak.places.length,7);
 assert.equal(ak.papers.length,14);
@@ -353,7 +380,7 @@ assert.equal(periods.at(-1).id,"early-islamic");
 assert.equal(periods.at(-1).end,1000);
 assert(periods.every(p=>p.end<=1000));
 const late=/крестонос|османск|мамлюк|crusader|ottoman|mamluk|medieval|средневек|1099|1917/i;
-for(const p of [...villas,...sites,...coast.places,...run('IL_AKKO.places'),...run('IL_CAESAREA.places')]){
+for(const p of [...villas,...sites,...coast.places,...run('IL_BEERSHEBA.places'),...run('IL_AKKO.places'),...run('IL_CAESAREA.places')]){
   const {name,period,periodText,desc,detail,highlight,viewNote,evidence}=p;
   assert(!late.test(JSON.stringify({name,period,periodText,desc,detail,highlight,viewNote,evidence})),p.id);
 }
@@ -375,7 +402,7 @@ for(const [id,count] of [["hadera-press",7],["apollonia-arsuf",11],["apollonia-w
 }
 for(const term of ["I8202","A-7328","A-6253","L113","A-6826"])
   assert(run("ARCH_SITES.some(s=>IL.matches(s,"+JSON.stringify(term)+"))"),term);
-assert.equal(sites.length,156);
+assert.equal(sites.length,162);
 assert.equal(villas.length,42);
 assert(!villas.some(s=>s.id==="tel-afar-basilica"));
 assert.equal(villas.find(s=>s.id==="ibreika-villa").subtype,"probable-villa");
@@ -390,7 +417,8 @@ for(const id of ["eyal-bronze-a","eyal-bronze-d"]){
 }
 // Check the visible home totals against the actual catalogue in both languages.
 const total=sites.length, sharon=sites.filter(s=>sandbox.IL.inZone(s,"sharon")).length;
-assert(landing.includes(total+" entries · "+periods.length+" eras")&&landing.includes(total+" карточек · "+periods.length+" эпох"));
+const noun={one:"карточка",few:"карточки",many:"карточек"}[new Intl.PluralRules("ru").select(total)];
+assert(landing.includes(total+" entries · "+periods.length+" eras")&&landing.includes(total+" "+noun+" · "+periods.length+" эпох"));
 assert(landing.includes("All "+sharon+" entries")&&landing.includes("Все "+sharon+" карточки"));
 const il08=new Set(["tandam","jisrpipe","orpool","kyfire","kyolive","yanuv","ganh","ishqaf","maab","mikroad"]);
 const northern=coast.places.filter(p=>il08.has(p.references[0][0]));

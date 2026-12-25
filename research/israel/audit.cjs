@@ -4,7 +4,7 @@ const both=v=>v?.ru?.trim() && v?.en?.trim();
 const unique=(a,where)=>assert.equal(a.length,new Set(a).size,where+" duplicate");
 const sorted=a=>Array.from(a).sort();
 
-module.exports=function audit({IL,ILRecords:r,ILGuide:g,ARCH_SITES:sites,IL_CAESAREA,IL_SHARON,IL_AKKO}){
+module.exports=function audit({IL,ILRecords:r,ILGuide:g,ARCH_SITES:sites,IL_CAESAREA,IL_SHARON,IL_AKKO,IL_BEERSHEBA}){
   unique(sites.map(s=>s.id),"atlas ID");
   unique(sites.map(s=>String(s.coords)),"same map position");
   unique(IL.places.map(p=>p.id),"regional ID");
@@ -22,7 +22,7 @@ module.exports=function audit({IL,ILRecords:r,ILGuide:g,ARCH_SITES:sites,IL_CAES
     for(const l of site.links)if(l.role)assert(Object.hasOwn(r.roles,l.role),id+" source role");
   }
   const sources=Object.keys(IL.sources);
-  unique([...Object.keys(IL_CAESAREA.sources),...Object.keys(IL_SHARON.sources),...Object.keys(IL_AKKO.sources)],"source ID");
+  unique([...Object.keys(IL_CAESAREA.sources),...Object.keys(IL_SHARON.sources),...Object.keys(IL_AKKO.sources),...Object.keys(IL_BEERSHEBA.sources)],"source ID");
   unique(r.sourceRows.map(([key])=>key),"source role");
   assert.deepEqual(sorted(r.sourceRole.keys()),sorted(sources),"unclassified source or stale key");
   for(const key of sources){

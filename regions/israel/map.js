@@ -304,8 +304,9 @@ const ILMap = (() => {
           e.stopPropagation();
           const next=a.dataset.ilId;
           if(!visible().some(s=>s.id===next)){
-            if(!IL.inZone({id:next},"akko") && state.areaHash==="#akko")state.areaHash="";
-            state.q=state.areaHash==="#akko"?IL.zones.akko[state.lang]:"";
+            const key=IL.collectionKey(state.areaHash?.slice(1));
+            if(key && !IL.inZone({id:next},key))state.areaHash="";
+            state.q=key && state.areaHash?IL.zones[key][state.lang]:"";
             document.getElementById("search").value=state.q;
             state.unescoOnly=false;document.getElementById("f-unesco").checked=false;
             state.eras=new Set(PERIODS.map(p=>p.id));

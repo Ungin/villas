@@ -17,18 +17,7 @@ const IL_AKKO=(()=>{
     akGlass:{"title":{"ru":"Стекло из другого погребения Акко","en":"Glass from a different burial in Akko"},"category":"study","read":{"ru":"Аннотация. Материал из отдельного римского мавзолея для сравнения. Датировку этого комплекса нельзя переносить на L119.","en":"Abstract. A separate Roman mausoleum for comparison. Its dates cannot be applied to L119."},"url":"https://publications.iaa.org.il/atiqot/vol107/iss1/9/","access":"web","authors":["Gorin-Rosen, Yael"],"year":2022,"workTitle":"Glass Finds from the Roman-Period Mausoleum in ‘Akko","journal":"‘Atiqot","volume":"107","pages":"53-60","doi":"10.70967/2948-040x.1846"},
     akWalk:{"title":{"ru":"ККЛ · прогулка по Тель-Акко, иврит","en":"KKL · Tel Akko walk, Hebrew"},"access":"web","url":"https://www.kkl.org.il/travel/trips/2918/","category":"guide"},
   };
-  const papers=Object.keys(sources).filter(k=>sources[k].category!=="guide");
-  for(const key of papers){
-    const s=sources[key];
-    const by=s.authors.map(a=>{
-      const [last,first]=a.split(", ");
-      return last+" "+first.split(/\s+/).map(n=>n[0]+".").join("");
-    }).join(", ");
-    const issue=s.issue?"("+s.issue+")":"";
-    const pages=s.pages?", "+s.pages.replace("-","–"):"";
-    const volume=s.volume?" "+s.volume+issue:"";
-    s.citation=by+" ("+s.year+"). "+s.workTitle+". "+s.journal+volume+pages+".";
-  }
+  const papers=ILBibliography.prepare(sources);
   const places=[
     {
       id:"akko-tel",

@@ -124,7 +124,8 @@ const ILCards = (() => {
     const researchLinks=p?p.references.map(r=>reference(r,lang,p.mentions?.includes(r[0]))).join(""):"";
     const grid=loc?.grid?'<div class="il-locator">'+esc(loc.catalog||"IAA")+' · '+esc(loc.number)+'<br>ITM · '+loc.grid.join(" / ")+' (EPSG:2039)</div>':"";
     const approx=p?.approx?tr("Ориентир · ","Approximate · "):"";
-    const method=loc?.method==="mound"?tr("Ориентир по границам шурфовки. Метка показывает весь холм.","The marker is based on the pit survey extent and represents the whole mound."):
+    const method=loc?.method==="unesco"?tr("Ориентир ЮНЕСКО для всего холма. Вход указан на плане парка.","UNESCO reference for the mound. See the park plan for the entrance."):
+      loc?.method==="mound"?tr("Ориентир по границам шурфовки. Метка показывает весь холм.","The marker is based on the pit survey extent and represents the whole mound."):
       loc?.method==="point"?tr("Ориентир раскопа из отчёта IAA.","Excavation reference point from the IAA report."):
       loc?.method==="overlay"?tr("Приблизительное совмещение схем IAA, рис. 1 и 3. Возможна погрешность в десятки метров.","Approximate alignment of IAA Figs. 1 and 3. Positions may be off by tens of metres."):
       loc?.method==="plan"?tr("Ориентир по сетке плана экспедиции","Approximate position read from the excavation grid"):
@@ -142,6 +143,7 @@ const ILCards = (() => {
     let visit="";
     if(p?.section){
       const instructions={
+        telPark:tr("Национальный парк Тель-Беэр-Шева. Сверьте условия посещения и доступ к подземной части перед поездкой.","Tel Beer Sheva National Park. Check visiting conditions and access to the underground section before travelling."),
         mound:tr("ККЛ описывает прогулку по холму длиной около 2 км. Смотрите с южной стороны в сторону долины Наамана. Большая часть древних сооружений скрыта. Перед поездкой проверьте доступ.","KKL describes a walk of about 2 km. Look south towards the Na‘aman valley. Most ancient structures are hidden. Check access before visiting."),
         apPark:tr("Национальный парк Аполлония. Перед поездкой проверьте часы работы и доступ к тропам.","Apollonia National Park. Check hours and trail access before visiting."),
         restricted:tr("Закрытая территория за пределами паркового маршрута.","Restricted area outside the park route."),
@@ -158,6 +160,7 @@ const ILCards = (() => {
       visit='<div class="popup-access">'+instructions[p.accessKind]+'</div>';
       if(p.accessKind==="apPark")visit+=reference(["appark"],lang)+
         link("https://waze.com/ul?q=Apollonia%20National%20Park",tr("Найти парк в Waze","Find the park in Waze"),"il-map",tr("По названию парка","By park name"));
+      if(p.accessKind==="telPark")visit+=reference(["bsPark"],lang)+reference(["bsPlan","",2],lang);
       if(p.accessKind==="mound")visit+=reference(["akWalk"],lang);
       if(p.accessKind==="reserve")visit+=reference(["tanpark"],lang)+reference(["tanparkhe"],lang);
       if(p.accessKind==="garden")visit+=reference(["kspark"],lang);
@@ -190,11 +193,12 @@ const ILCards = (() => {
       if(IL.inZone(site,"kfar-saba"))nearby+='<a class="il-focus" data-il-focus="kfar-saba" href="sites.html?lang='+esc(lang)+'#kfar-saba">'+tr("Кфар-Сава крупным планом","Zoom to Kfar Saba")+" →</a>";
       if(IL.inZone(site,"ibreika"))nearby+='<a class="il-focus" data-il-focus="ibreika" href="sites.html?lang='+esc(lang)+'#ibreika">'+tr("Ибрейка крупным планом","Zoom to Ibreika")+" →</a>";
     }
-    const isAkko=p?.section==="akko";
-    if(isAkko||site.id==="akko-ptolemais"){
-      nearby+='<a class="il-focus" href="akko.html?lang='+lang+(isAkko?'#'+p.id:'')+'">'+tr("Коллекция Акко","Akko collection")+" →</a>";
+    const key=IL.collectionKey(p?.section), collection=key||(site.id==="akko-ptolemais"?"akko":"");
+    if(collection){
+      const name=IL.zones[collection][lang];
+      nearby+='<a class="il-focus" href="'+collection+'.html?lang='+lang+(key?'#'+p.id:'')+'">'+tr("Коллекция "+name,name+" collection")+" →</a>";
     }
-    const paperLink=isAkko?'<a class="il-focus" href="akko.html?lang='+lang+'#ref-'+p.references[0][0]+'">'+tr("Библиография Акко · открыть источник","Akko bibliography · view entry")+" →</a>":"";
+    const paperLink=key?'<a class="il-focus" href="'+key+'.html?lang='+lang+'#ref-'+p.references[0][0]+'">'+tr("Библиография · открыть источник","Bibliography · view entry")+" →</a>":"";
     const shore=p?.shore?link(p.shore.url,tr("Стенд о гавани Себастос","Sebastos harbour panel"),"il-source",p.shore.coords.join(", ")):"";
     const bibliography=p?IL.works(p).map(key=>IL.sources[key].citation).filter(Boolean):[];
     const citations=bibliography.length?`<details class="il-near"><summary>${tr("Библиография","Bibliography")}</summary>${bibliography.map(c=>"<p>"+esc(c)+"</p>").join("")}</details>`:"";

@@ -47,7 +47,13 @@ const ILRecords=(()=>{
     ["ashkelon","local","site","town"],
     ["emmaus-nicopolis","local","site","town","sacred","mosaic"],
     ["tel-arad","local","site","town","monument"],
-    ["tel-beer-sheva","major","site","town"],
+    ["tel-beer-sheva","major","site","town","water","sacred"],
+    ["bs-beter","local","site","craft","find"],
+    ["bs-market","detail","sector","town","find"],
+    ["bs-eshel","local","structure","town","find"],
+    ["bs-station","local","structure","town"],
+    ["bs-hankin","local","structure","town"],
+    ["bs-balfour","local","site","sacred"],
     ["mezad-tamar","local","structure","monument"],
     ["mamshit","local","site","town","mosaic","sacred"],
     ["haluza","local","site","town"],
@@ -178,21 +184,23 @@ const ILRecords=(()=>{
     panel:["Текст на стенде","Interpretive sign"],
     guide:["Путеводитель","Visitor guide"],
     plan:["План парка","Park plan"],
+    world:["Реестр ЮНЕСКО","UNESCO World Heritage List"],
     register:["Предварительный список ЮНЕСКО","UNESCO Tentative List"],
     news:["Репортаж","Press coverage"],
     overview:["Обзор","Overview"],
     photo:["Иллюстрации","Images"]
   };
   const sources={
-    report:`akDig akPits akPiers akJars akQuay akLion akZemer akFloor east water rish1 lnet2 lnet lupp nhef ifsharPlan ngad lzera n1 n2 a2 a1 h1 hef caqua
+    report:`bsCopper bsYasmin bsMarket bsHouse bsBus bsLevin bsHankin bsBurials bsOger akDig akPits akPiers akJars akQuay akLion akZemer akFloor east water rish1 lnet2 lnet lupp nhef ifsharPlan ngad lzera n1 n2 a2 a1 h1 hef caqua
       polegsouth even afarfloor hvat hwall hpool tzabar burin ibreika ibwest ibeast ibpit ibnw ibdoor
       jal dror shevah qedumim ksmor kseast nyamin matan mikroad maab ishqaf ganh yanuv kyolive kyfire orpool jisrpipe`,
-    study:"akSmith akCoast akGeo akSea akGlass pool porath birds afarch afartowers ibyannai ib2021 tandam jalDating jalTools",
+    study:"bsTell bsAltar bsMetal bsSickles akSmith akCoast akGeo akSea akGlass pool porath birds afarch afartowers ibyannai ib2021 tandam jalDating jalTools",
     review:"mithras",
     archive:"akArchive nvil bmik",
     panel:"stmosa",
-    guide:"akWalk inpa cdc syn vaults appark tpolm pola nymosa gcoast kspark tanpark tanparkhe",
-    plan:"plan",
+    guide:"bsPark akWalk inpa cdc syn vaults appark tpolm pola nymosa gcoast kspark tanpark tanparkhe",
+    plan:"bsPlan plan",
+    world:"bsWorld",
     register:"unesco ceap",
     news:"nvilnews nchurch",
     overview:"lpole2 nzer gateStory",

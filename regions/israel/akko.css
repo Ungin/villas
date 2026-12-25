@@ -18,7 +18,7 @@ body.akko-page{height:auto;min-height:100%;background:#faf8f1;color:#163636}
 .ak-hero p{max-width:25em;text-wrap:pretty;font:400 clamp(18px,1.55vw,23px)/1.45 Inter,system-ui,sans-serif;color:#edfaf5}
 #collection .ak-primary{display:inline-flex;align-items:center;gap:14px;min-height:50px;border-radius:9px;padding:12px 19px;margin-top:26px;background:#ffda99;color:#103842;font-size:16px;font-weight:650;text-decoration:none}
 #collection .ak-primary:hover{background:#ffe6bc}
-.ak-primary span:last-child{font-size:22px;line-height:1}
+.ak-primary span:last-child:not(:only-child){font-size:22px;line-height:1}
 #collection .ak-credit{position:absolute;right:0;bottom:0;font-size:11px;color:white;padding:8px 13px;text-decoration:none;background:#102b32bf;border-radius:7px 0 0 0}
 .ak-switch{position:sticky;top:var(--nav-h);z-index:10;display:flex;align-items:stretch;height:var(--nav2);gap:clamp(14px,3vw,44px);padding-inline:var(--edge);border-bottom:1px solid var(--line);background:#faf8f1;box-shadow:0 3px 9px #12241b06}
 #collection .ak-switch a,#collection .ak-switch button{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#455957;font-weight:600;font-size:16px;line-height:1.1}
@@ -83,6 +83,7 @@ body.akko-page{height:auto;min-height:100%;background:#faf8f1;color:#163636}
 #collection .ak-paper h3{font:normal 27px/1.2 Georgia,serif;margin:7px 0 13px;color:var(--ink)}
 #collection .ak-paper p{margin-top:9px;font-size:15px;line-height:1.55}
 .ak-citation{color:#1c3e42}
+.ak-paper .ak-byline{font-weight:600;color:var(--ink);font-size:15px}
 .ak-doi{font-size:14px;margin:6px 0 12px}
 .ak-backlinks{margin-top:8px}
 .ak-actions{display:flex;align-items:center;flex-wrap:wrap;gap:2px 16px;margin-top:11px}
@@ -127,13 +128,34 @@ body.akko-page{height:auto;min-height:100%;background:#faf8f1;color:#163636}
   #collection .ak-paper h3{font-size:25px}
 }
 @media(max-width:370px){.ak-switch{gap:10px}#collection .ak-switch a{font-size:12.5px;gap:4px}.ak-switch small{min-width:19px;padding-inline:3px}.ak-title{font-size:22px}.ak-index{width:31px}.ak-diagram>div{font-size:20px}}
+/* Negev collection */
+.negev #collection{--ink:#512d22;--rust:#91441e;--line:#ded4c5}
+.negev .ak-hero{background:#50281c}
+.negev .ak-hero:before{background:linear-gradient(90deg,#50281c 36%,#50281cdd 43%,#50281c00 72%),linear-gradient(0deg,#3025207a,transparent 20%)}
+.negev #collection .ak-hero h1{font-size:clamp(48px,6.3vw,96px);letter-spacing:-.04em}
+.negev #collection .ak-primary{color:#4b261a}
+.negev .ak-diagram{background:#4d3026}
+.negev .ak-diagram .ak-dot{fill:#713a23;stroke:#f9c78d}
+.negev .ak-index,.negev .ak-locator{background:#efe3cf;color:#6b3118}
+.negev .ak-record[open] .ak-index,.negev .ak-record summary:hover .ak-index,.negev .ak-switch [aria-current] small{color:white;background:#8c4120}
+.negev #collection .ak-switch a[aria-current]{color:#753317;box-shadow:inset 0 -3px #994427}
+.negev #collection .ak-inside a:not(.ak-cite){color:#813b1d}
+.negev #collection .ak-history summary{color:#804421}
+.negev .ak-claim a:not(.ak-cite){font-size:14px;display:inline-block;padding:4px 0;margin-right:12px}
+.negev .ak-hero img{object-position:55% 66%}
+@media(min-width:661px) and (max-width:880px){.negev .ak-hero:before{background:linear-gradient(90deg,#50281c 36%,#50281cce 53%,transparent 93%)}}
+@media(max-width:660px){
+ .negev .ak-hero:before{background:linear-gradient(0deg,#351a10 0%,#3b1c11d9 32%,#47211363 71%,#48251514),linear-gradient(90deg,#39211395,transparent)}
+ .negev #collection .ak-hero h1{font-size:clamp(46px,13.8vw,69px)}
+ .negev .ak-intro{padding-top:104px}
+}
 @media print{
   body.akko-page,html{height:auto;background:white}
   .akko-page .site-nav,.ak-switch,.ak-hero img,.ak-credit,.ak-primary,.ak-actions,.ak-status,.ak-end,.ak-expand{display:none!important}
   #collection .ak-hero,#collection .ak-hero *{background:none!important;color:black!important;text-shadow:none}
   .ak-hero:before{display:none}
   .ak-intro{width:auto;padding:0;margin:0}
-  #collection .ak-hero h1{font-size:40pt}
+  #collection .ak-hero h1{font-size:40pt!important}
   #collection .ak-layout,#collection .ak-layout[hidden],#collection #places .ak-side{display:block;margin:14pt 0}
   .ak-side{position:static}.ak-diagram{max-width:10cm;print-color-adjust:exact}
   #collection .ak-record summary{break-after:avoid}.ak-paper,.ak-claim,.ak-side{break-inside:avoid}

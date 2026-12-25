@@ -5,7 +5,7 @@ const read = file => fs.readFileSync(file, "utf8");
 const check = process.argv[2] === "--check";
 const manifest = fs.existsSync("release.json") ? JSON.parse(read("release.json")) : {version:0};
 const prior = manifest.version;
-const israelPages = ["index.html","sites.html","timeline.html","villas.html","akko.html"];
+const israelPages = ["index.html","sites.html","timeline.html","villas.html","akko.html","beersheba.html"];
 const scoped = check ? manifest.scope==="israel" : process.argv.includes("--israel");
 const version = check ? prior : Number(process.argv[2]);
 assert(Number.isSafeInteger(version) && version > 0 && (check || version > prior),

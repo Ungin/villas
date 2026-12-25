@@ -200,8 +200,8 @@ function renderList(vis) {
   const nearby=s=>area && IL.inZone(s,area);
   const count=document.getElementById("count");
   count.textContent=t().shown(vis.length,ARCH_SITES.length);
-  if(area==="akko"){
-    count.textContent=IL.zones.akko[state.lang]+" · "+t().shown(vis.length,IL_AKKO.places.length);
+  if(IL.collectionKey(area)){
+    count.textContent=IL.zones[area][state.lang]+" · "+t().shown(vis.length,IL.zones[area].collection.places.length);
   }else if(["netanya","kfar-saba","hefer","waterworks"].includes(area)){
     const n=vis.filter(nearby).length;
     const areaName=IL.zones[area][state.lang];
@@ -315,8 +315,9 @@ function applyLang() {
     if (typeof v === "string") el.textContent = v;
   });
   document.getElementById("search").placeholder = L8.searchPh;
-  if(state.areaHash==="#akko" && [IL.zones.akko.ru,IL.zones.akko.en].includes(state.q)){
-    state.q=document.getElementById("search").value=IL.zones.akko[state.lang];
+  const city=IL.zones[IL.collectionKey(state.areaHash.slice(1))];
+  if(city && [city.ru,city.en].includes(state.q)){
+    state.q=document.getElementById("search").value=city[state.lang];
   }
 
   ILMap.bindTooltips(ARCH_SITES,markers,state.lang);
@@ -338,9 +339,10 @@ function applyLang() {
 /* ---------- events ---------- */
 document.getElementById("search").addEventListener("input", e => {
   state.q = e.target.value;
-  if(state.areaHash==="#akko" && !IL.zones.akko.aliases.some(a=>a.toLowerCase()===state.q.trim().toLowerCase())){
+  const city=IL.zones[IL.collectionKey(state.areaHash.slice(1))];
+  if(city && !city.aliases.some(a=>a.toLowerCase()===state.q.trim().toLowerCase())){
     state.areaHash="";
-    if(location.hash==="#akko")history.replaceState(null,"",location.pathname+location.search);
+    if(IL.collectionKey(IL.hash(location.hash)))history.replaceState(null,"",location.pathname+location.search);
   }
   applyFilters();
 });
@@ -369,7 +371,7 @@ document.getElementById("pf-none").onclick = () => {
 
 function resetControls() {
   state.guide=ILGuide.defaults();
-  if(state.areaHash==="#akko"){state.areaHash="";history.replaceState(null,"",location.pathname+location.search)}
+  if(IL.collectionKey(state.areaHash.slice(1))){state.areaHash="";history.replaceState(null,"",location.pathname+location.search)}
   if(location.hash==="#visit")history.replaceState(null,"",location.pathname+location.search);
   state.q = document.getElementById("search").value = "";
   state.westBank = document.getElementById("f-wb").checked = true;
@@ -409,9 +411,11 @@ if(criteria.some(k=>incoming.searchParams.has(k))){
   history.replaceState(null,"",incoming.href);
 }
 parseHash();
-if(location.hash==="#akko" || IL.byId.get(pendingSelect)?.section==="akko"){
-  state.areaHash="#akko";
-  state.q=document.getElementById("search").value=IL.zones.akko[state.lang];
+const initialCollection=IL.collectionKey(IL.hash(location.hash))||IL.collectionKey(IL.byId.get(pendingSelect)?.section);
+if(initialCollection){
+  const city=IL.zones[initialCollection];
+  state.areaHash="#"+initialCollection;
+  state.q=document.getElementById("search").value=city[state.lang];
 }
 applyLang();
 

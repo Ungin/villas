@@ -181,13 +181,14 @@ const ILExplore = (() => {
       back.setAttribute("aria-label",tr("К карте","Back to map"));
       sidebar.setAttribute("aria-label",tr("Каталог","Catalogue"));
       map.getContainer().setAttribute("aria-label",tr("Карта Израиля","Map of Israel"));
-      if(arch && !dismissed && state.areaHash==="#akko"){
+      const collection=arch && IL.collectionKey(state.areaHash?.slice(1));
+      if(collection && !dismissed){
         feature.hidden=false;
-        const key="akko"+state.lang;
+        const key=collection+state.lang, city=IL.zones[collection][state.lang];
         if(key===featureKey)return;
         featureKey=key;
-        feature.innerHTML=`<a class="atlas-feature" href="akko.html?lang=${state.lang}"><span>
-          <strong>${tr("Коллекция Акко","Akko collection")}</strong>
+        feature.innerHTML=`<a class="atlas-feature" href="${collection}.html?lang=${state.lang}"><span>
+          <strong>${tr("Коллекция "+city,city+" collection")}</strong>
           <span>${tr("Раскопки, планы и библиография","Excavations, plans and bibliography")}</span>
           <b>${tr("Открыть","Explore")} →</b></span></a><button class="il-dismiss" aria-label="${tr("Скрыть подборку","Dismiss collection")}">${icon("close")}</button>`;
         feature.querySelector("button").onclick=()=>{dismissed=true;feature.hidden=true};

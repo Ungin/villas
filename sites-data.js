@@ -641,29 +641,7 @@ const ARCH_SITES = [
     links: [{ label: "Wikipedia (EN)", url: "https://en.wikipedia.org/wiki/Tel_Arad" }],
     imageFile: "Tel_Arad.JPG"
   },
-  {
-    id: "tel-beer-sheva",
-    name: { en: "Tel Be'er Sheva", ru: "Тель-Беэр-Шева", he: "תל באר שבע" },
-    coords: [31.2447, 34.8408],
-    periods: ["iron-i", "iron-ii", "babylonian-persian"],
-    mainPeriod: "iron-ii",
-    periodText: { en: "Iron Age I – Persian period", ru: "Железный век I – персидский период" },
-    region: "south", unesco: true,
-    access: { en: "INPA National Park (UNESCO World Heritage Site)", ru: "Нац. парк INPA (объект ЮНЕСКО)" },
-    desc: {
-      en: "Tel Be'er Sheva is the finest example of a planned Israelite administrative city of the biblical Iron Age, identified with the Beer-sheba of the Hebrew Bible. The mound reveals a masterpiece of 10th–8th-century BCE planning: a ring road, a four-chambered gate, storehouses and a rock-cut underground water system. A reconstructed horned altar is a rare confirmed Israelite cult object.",
-      ru: "Тель-Беэр-Шева — лучший сохранившийся образец спланированного израильского административного города железного века, отождествляемого с библейской Беэр-Шевой. Холм раскрывает шедевр градостроительства X–VIII веков до н.э.: кольцевую улицу, четырёхкамерные ворота, склады и подземный водозабор в скале. Собранный из камней рогатый алтарь — редкий подтверждённый израильский культовый объект."
-    },
-    highlight: {
-      en: "A biblical Israelite city with a rock-cut water system and a horned altar",
-      ru: "Библейский израильский город с водозабором в скале и рогатым алтарём"
-    },
-    links: [
-      { label: "Wikipedia (EN)", url: "https://en.wikipedia.org/wiki/Tel_Be%27er_Sheva" },
-      { label: "UNESCO", url: "https://whc.unesco.org/en/list/1108/" }
-    ],
-    imageFile: "104264_tel_beer_sheva_PikiWiki_Israel.jpg"
-  },
+  // tel-beer-sheva now lives in regions/israel/beersheba.js.
   {
     id: "mezad-tamar",
     name: { en: "Mezad Tamar", ru: "Мецад-Тамар", he: "מצד תמר" },

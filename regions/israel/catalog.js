@@ -1,8 +1,8 @@
 // Maintain the original collections and address formats. A place can feature in both.
 const IL = (() => {
   const {hub} = IL_CAESAREA;
-  const places = [...IL_CAESAREA.places,...IL_SHARON.places,...IL_AKKO.places];
-  const sources = {...IL_CAESAREA.sources,...IL_SHARON.sources,...IL_AKKO.sources};
+  const places = [...IL_CAESAREA.places,...IL_SHARON.places,...IL_AKKO.places,...IL_BEERSHEBA.places];
+  const sources = {...IL_CAESAREA.sources,...IL_SHARON.sources,...IL_AKKO.sources,...IL_BEERSHEBA.sources};
   const byId = new Map(places.map(p => [p.id,p]));
   // Index works, not URLs. A shared report is a reading link, never a claim
   // that two records represent the same excavation, site or observation.
@@ -23,7 +23,8 @@ const IL = (() => {
     return matches;
   }
   const zones = {
-    akko:{ru:"Акко",en:"Akko",aliases:["Акко","Ако","Акка","Акра","Akko","Acco","Acre","Akka","عكا","עכו"]},
+    beersheba:{ru:"Беэр-Шева",en:"Beersheba",collection:IL_BEERSHEBA,aliases:["Беэр-Шева","Беер-Шева","Беэршева","Беершева","Бээр Шева","Беэр Шеву","Беер Шеву","Beersheba","Beer Sheba","Beer Sheva","Beersheva","Be’er Sheva","Be'er Sheva","Be’er Sheva‘","Be'er Sheva'","באר שבע","بئر السبع"]},
+    akko:{collection:IL_AKKO,ru:"Акко",en:"Akko",aliases:["Акко","Ако","Акка","Акра","Akko","Acco","Acre","Akka","عكا","עכו"]},
     sharon:{ru:"Шарон · побережье и равнина",en:"Sharon · coast and plain",aliases:["Шарон","Sharon","שרון","השרון"]},
     apollonia:{ru:"Аполлония — Арсуф",en:"Apollonia–Arsuf",aliases:byId.get("apollonia-arsuf").aliases},
     poleg:{ru:"Шфаим, Полег и Эвен-Йехуда",en:"Shefayim, Poleg and Even Yehuda",aliases:["Полег","Poleg","פולג"]},
@@ -36,11 +37,12 @@ const IL = (() => {
     hadera:{ru:"Хадера",en:"Hadera",aliases:["Хадера","Hadera","חדרה"]},
     caesarea:{ru:"Кесария",en:"Caesarea",aliases:byId.get(hub).aliases}
   };
+  const collectionKey=key=>zones[key]?.collection?key:"";
   const section = p=>p?.section || (p?"caesarea":null);
   function inZone(site,key){
     if(!key)return true;
     const p=byId.get(site.id);
-    if(key==="sharon")return !!p && p.section!=="akko";
+    if(key==="sharon")return !!p && !collectionKey(p.section);
     // Include both existing aqueducts in the regional water collection without duplicating pins.
     if(key==="waterworks" && (site.id==="caesarea-high-aqueduct" || site.id==="caesarea-lower-aqueduct"))return true;
     // The early Bronze Age areas on the same pipeline belong to a separate site.
@@ -86,7 +88,7 @@ const IL = (() => {
           p.sector,...Object.values(p.detail||{}),...(p.figures||[]).flatMap(f=>[f.ru,f.en]));
         for(const key of works(p)){
           const doi=sources[key].doi||sources[key].citation?.match(/\b10\.\d{4,9}\/\S+/)?.[0];
-          if(sources[key].authors)body.push(...sources[key].authors);
+          if(sources[key].authors)body.push(...sources[key].authors.map(a=>a.split(", ").reverse().join(" ")));
           if(doi)body.push(doi.replace(/\.$/,""));
         }
       }
@@ -111,7 +113,7 @@ const IL = (() => {
       // No invented scenic ratings on the villas map.
       if(!row && !arch && !p.villa)continue;
       if(!row){
-        row={id:p.id,region:"coast",links:[]};
+        row={id:p.id,region:p.region||"coast",links:[]};
         if(!arch)Object.assign(row,{type:"villa",subtype:p.subtype || "probable-villa",view:null,
           viewNote:{ru:"Панорама с места раскопок не оценена.",en:"The view from the excavation has not been rated."}});
         collection.push(row);
@@ -121,7 +123,7 @@ const IL = (() => {
       if(p.tentative)row.unescoTentative=p.tentative;
       if(p.id===hub || p.id==="caesarea-promontory-palace")row.unescoTentative=1480;
       if(arch) Object.assign(row,{periods:p.periods,mainPeriod:p.periods[0],highlight:p.highlight,
-        periodText:p.periodText,unesco:!!heritage(row)});
+        periodText:p.periodText,unesco:p.unesco||!!heritage(row)});
       else row.period=p.periodText;
     }
   }
@@ -146,5 +148,5 @@ const IL = (() => {
     const root=p.parent||p.overview||p.id;
     return places.filter(q=>q.sector && (q.id===root||q.parent===root||q.overview===root));
   }
-  return {sectors,zones,section,inZone,hubZoom,hub,byId,places,sources,works,citedTogether,group,matches,heritage,counterpart,hash,displayed};
+  return {sectors,zones,collectionKey,section,inZone,hubZoom,hub,byId,places,sources,works,citedTogether,group,matches,heritage,counterpart,hash,displayed};
 })();

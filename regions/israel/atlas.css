@@ -83,13 +83,23 @@ body:has(#atlas-options[open]){overflow:hidden}
 @media(max-width:760px){.start button{min-height:46px}.start a:last-child{min-height:36px}.seascape{pointer-events:none}}
 @media(max-width:365px){.start{gap:4px 9px}.start button{gap:6px}.start a:first-child{padding-inline:10px}#atlas-options footer{padding-inline:10px}#atlas-options #show-results{font-size:14px;padding-inline:10px}}
 
-/* The collection is an explicit destination. It never replaces the atlas controls. */
-.atlas-page .akko-entry{position:relative;display:flex;align-items:center;gap:15px;width:min(100%,372px);margin-top:20px;padding:10px 15px;border-radius:13px;background:linear-gradient(115deg,#163947,#135460);color:#fff;box-shadow:0 4px 12px #183f471a;isolation:isolate;overflow:hidden}
-.akko-entry:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 126% 140%,transparent 0 9px,#92dbd518 10px,transparent 11px 16px);z-index:-1}
-.akko-entry svg{width:64px;flex:none;color:#f8cc8d}
-.akko-entry strong{display:block;font:normal 25px/1.15 Georgia,serif}
-.akko-entry small{display:block;font-size:12px;color:#d0e8e6;margin-top:5px}
-.akko-entry>span:last-child{margin-left:auto;flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#ffdb9c;color:#173e47;font-size:23px;line-height:1;transition:transform .2s}
-.akko-entry:hover>span:last-child{transform:translateX(3px)}
-@media(max-width:760px){.atlas-page .akko-entry{margin-top:9px;gap:11px;padding:10px 13px}.akko-entry strong{font-size:clamp(19px,5.7vw,24px)}.akko-entry svg{width:51px}.akko-entry small{font-size:11px}.akko-entry>span:last-child{width:32px;height:32px}}
-@media(max-width:350px){.atlas-page .akko-entry{gap:7px;padding:9px}.akko-entry svg{width:41px}}
+/* The two collections sit below the map controls. */
+.city-entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(644px,89vw);margin-top:20px}
+.atlas-page .city-entries a{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:13px;color:white;box-shadow:0 4px 12px #183f471a;isolation:isolate;overflow:hidden}
+.akko-entry{background:linear-gradient(115deg,#163947,#135460)}
+.beersheba-entry{background:linear-gradient(115deg,#612c1e,#944325)}
+.city-entries a:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 126% 140%,transparent 0 9px,#ffe7bb18 10px,transparent 11px 16px);z-index:-1}
+.city-entries svg{width:54px;flex:none;color:#ffda99}
+.city-entries strong{display:block;font:normal clamp(20px,2vw,24px)/1.15 Georgia,serif}
+.city-entries small{display:block;font-size:12px;color:#e5efeb;margin-top:5px}
+.beersheba-entry small{color:#ffe5c2}
+.city-entries a>span:last-child{margin-left:auto;flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#ffdb9c;color:#173e47;font-size:22px;line-height:1;transition:transform .2s}
+.city-entries a:hover>span:last-child{transform:translateX(3px)}
+@media(max-width:760px){
+ .city-entries{width:100%;margin-top:10px;gap:9px}
+ .atlas-page .city-entries a{gap:10px;padding:10px 12px}
+ .city-entries svg{width:45px}.city-entries strong{font-size:21px}.city-entries small{font-size:11px}
+ .city-entries a>span:last-child{height:30px;width:30px}
+}
+@media(max-width:625px){.city-entries{grid-template-columns:1fr;max-width:400px}}
+@media(max-width:350px){.atlas-page .city-entries a{gap:7px;padding:9px}.city-entries svg{width:41px}}

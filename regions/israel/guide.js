@@ -11,7 +11,7 @@ const ILGuide=(()=>{
       craft:["Ремёсла и винодельни","Crafts & winepresses"],water:["Вода и дороги","Water & roads"],find:["Находки и стоянки","Finds & camps"]}
   };
   const check=set("khirbet-qeiyafa tel-bet-shemesh");
-  const visitKinds=new Set(["mound","park","apPark","display","garden","reserve"]);
+  const visitKinds=new Set(["telPark","mound","park","apPark","display","garden","reserve"]);
   const checkKinds=new Set(["trail","interior"]);
   function access(site,p){
     if(p?.accessKind==="sea")return "sea";

@@ -1,6 +1,7 @@
 // The bibliography and the field index share the same permanent anchor IDs.
-const AkkoCollection=(()=>{
-  const {sources,places,papers}=IL_AKKO;
+const AtlasCollection=(()=>{
+  const south=document.body.dataset.collection==="beersheba";
+  const {sources,places,papers}=south?IL_BEERSHEBA:IL_AKKO;
   const el=id=>document.getElementById(id);
   const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
   const ref=key=>"ref-"+key;
@@ -23,8 +24,9 @@ const AkkoCollection=(()=>{
   function ris(){
     return papers.map(key=>{
       const s=sources[key];
-      const fields=[["TY",s.category==="archive"?"RPRT":"JOUR"],["TI",s.workTitle],
-        ...s.authors.map(a=>["AU",a]),["PY",s.year],[s.category==="archive"?"PB":"JO",s.journal],
+      const book=s.category==="book";
+      const fields=[["TY",book?"BOOK":s.category==="archive"?"RPRT":"JOUR"],["TI",s.workTitle],
+        ...s.authors.map(a=>[book?"ED":"AU",a]),["PY",s.year],[book||s.category==="archive"?"PB":"JO",s.journal],["SN",s.isbn],
         ["VL",s.volume],["IS",s.issue],["SP",s.pages?.split("-")[0]],["EP",s.pages?.split("-")[1]],
         ["DO",s.doi],["UR",s.url],["LA","English"]];
       return fields.filter(([,v])=>v).map(([tag,v])=>tag+"  - "+v).join("\r\n")+"\r\nER  - \r\n";
@@ -32,10 +34,12 @@ const AkkoCollection=(()=>{
   }
   function diagram(){
     // Isotropic projection, north up. The leader endpoints alone are offset for touch.
-    const offsets=[[0,-33],[30,-34],[30,20],[-9,27],[24,-8],[14,-26],[-23,23]];
+    const offsets=south?[[0,-30],[-31,-6],[34,20],[-33,1],[30,-24],[40,21],[-31,0]]:[[0,-33],[30,-34],[30,20],[-9,27],[24,-8],[14,-26],[-23,23]];
     const marks=places.map((p,i)=>{
       const [e,n]=p.locator.grid,[dx,dy]=offsets[i];
-      const x=45+(e-206980)*.132,y=46+(759220-n)*.132;
+      const overview=south && i===0;
+      const x=overview?225+(e-180177.5)*.025:south?68+(e-180177.5)*.119:45+(e-206980)*.132;
+      const y=overview?84+(572750-n)*.025:south?29+(572750-n)*.119:46+(759220-n)*.132;
       return `<a href="#${p.id}" aria-label="${num(i)} · ${esc(p.name[lang])}">
         <title>${esc(p.name[lang])}</title>
         <g transform="translate(${x.toFixed(2)} ${y.toFixed(2)})">
@@ -46,23 +50,40 @@ const AkkoCollection=(()=>{
           <text x="${dx}" y="${dy+4.5}" text-anchor="middle" fill="white" font-weight="600" font-size="13">${num(i)}</text>
         </g></a>`;
     }).join("");
+    const negev=`<g fill="#f9e4c9" font-size="12" text-anchor="middle">
+        <path d="M197 0v244" stroke="#bd9969" stroke-dasharray="3 5"/>
+        <path d="M15 38V14m-5 10 5-10 5 10" fill="none" stroke="#fff4d5"/>
+        <text x="15" y="52">N</text>
+        <path d="M115 214v7h59.5v-7" fill="none" stroke="#fff4d5"/>
+        <text x="145" y="208">500 ${tr("м","m")}</text>
+        <text x="280" y="18">${tr("Долина","Valley")}</text>
+        <rect x="221" y="80" width="21.2" height="47" rx="3" stroke="#f8d197" fill="#f8d19733"/>
+        <text x="240" y="145">${tr("Город","City")}</text>
+        <text x="338" y="110">${tr("Тель","Tell")}</text>
+        <path d="M260 214v7h50v-7" fill="none" stroke="#fff4d5"/>
+        <text x="285" y="208">2 ${tr("км","km")}</text>
+      </g>`;
     return `<div class="ak-diagram"><div>${tr("Схема раскопок","Excavation locations")} <span>ITM</span></div>
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 224" role="group" aria-label="${tr("Выберите номер карточки","Select an entry number")}">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 ${south?244:224}" role="group" aria-label="${tr("Выберите номер карточки","Select an entry number")}">
         <defs><pattern id="ak-grid" width="33" height="33" patternUnits="userSpaceOnUse"><path d="M0 33V0H33" stroke="#82b9b1" stroke-opacity=".26" fill="none"/></pattern></defs>
-        <rect width="372" height="224" fill="url(#ak-grid)"/>
-        <g fill="#d7e9e5" font-size="12">
+        <rect width="372" height="100%" fill="url(#ak-grid)"/>
+        ${south?negev:`<g fill="#d7e9e5" font-size="12">
           <path d="M22 46V15m-6 14 6-14 6 14" stroke="currentColor" fill="none" stroke-width="1.5"/>
           <text x="18" y="61">N</text>
           <path d="M138 194v7h66v-7" fill="none" stroke="currentColor" stroke-width="2"/>
           <text x="171" y="188" text-anchor="middle">500 ${tr("м","m")}</text>
           <text x="72" y="150">${tr("Гавань","Harbour")}</text>
           <text x="240" y="161">${tr("Холм","Tell")}</text>
-        </g>${marks}
+        </g>`}${marks}
       </svg>
-      <small>${tr("Выберите номер. Точки — ориентиры раскопок.","Select a number. Dots mark approximate locations.")}</small></div>`;
+      <small>${south?tr("Слева — раскопы в городе. Справа — город и тель. Выберите номер.","Left, the city digs. Right, the city and the tell. Select a number."):tr("Выберите номер. Точки — ориентиры раскопок.","Select a number. Dots mark approximate locations.")}</small></div>`;
   }
-  const paperTag=k=>`<a class="ak-cite" href="#${ref(k)}">${sequence(k)} · ${esc(sources[k].authors[0].split(",")[0])} ${sources[k].year}</a>`;
-  function harbour(){
+  const paperTag=k=>!papers.includes(k)?ext(sources[k].url,sources[k].title[lang]):`<a class="ak-cite" href="#${ref(k)}">${sequence(k)} · ${esc(sources[k].authors[0].split(",")[0])} ${sources[k].year}</a>`;
+  function story(){
+    if(south)return `<details class="ak-history"><summary>${tr("Как узнать виллу по плану?","Can a plan identify a villa?")}</summary>
+      <p>${tr("На улице Ханкин нашли дворы, комнаты и погреб. Авторы оставили открытым вопрос о назначении двух зданий. Сравните план участка B с аэрофотографией усадьбы в Гиват-Огере. Какие находки помогают отличить жилище от общественного здания?","Courtyards, rooms and a cellar came to light on Hankin Street. The use of the two buildings is still uncertain. Compare Area B with the aerial view of Giv‘at Oger. Which finds help distinguish a dwelling from a public building?")}</p>
+      <a class="ak-cite" href="#bs-hankin">${tr("06 · Улица Ханкин","06 · Hankin Street")}</a> ${paperTag("bsOger")}</details>`;
+
     return `<details class="ak-history"><summary>${tr("Как менялась гавань","How the harbour moved")}</summary>
       <p>${tr("По реконструкции исследователей, до начала персидского периода суда могли стоять в устье Наамана к югу от холма. Позже стоянка сместилась к западному склону. Керны и геофизические профили уточняют вероятное место на юго-западе.","Researchers place an anchorage at the mouth of the Na‘aman south of the mound until the early Persian period. It later shifted west. Sediment cores and geophysics point to the southwestern flank.")}</p>
       ${paperTag("akCoast")} ${paperTag("akGeo")}
@@ -70,7 +91,7 @@ const AkkoCollection=(()=>{
       ${paperTag("akQuay")} ${paperTag("akDig")}</details>`;
   }
   function record(p,i){
-    const visit=p.accessKind==="mound"?tr("Тропа","Trail"):p.accessKind==="sea"?tr("Под водой","Underwater"):tr("По плану","On plan");
+    const visit=p.accessKind==="telPark"?tr("Национальный парк","National park"):p.accessKind==="mound"?tr("Тропа","Trail"):p.accessKind==="sea"?tr("Под водой","Underwater"):tr("По плану","Plans only");
     const items=p.evidence.map(note=>{
       const title={reported:tr("По источнику","Reported"),interpretation:tr("Интерпретация","Interpretation"),uncertain:tr("Что неизвестно","Uncertainty")};
       return `<div class="ak-claim"><b>${title[note.kind]}</b><p>${esc(note[lang])}</p>${note.sources.map(paperTag).join(" ")}</div>`;
@@ -84,22 +105,24 @@ const AkkoCollection=(()=>{
         <p class="ak-lead">${esc(p.desc[lang])}</p><p>${esc(p.detail[lang])}</p>
         <div class="ak-locator"><strong>${esc(p.locator.number)}</strong><span>ITM · ${p.locator.grid.join(" / ")}</span>
           <a href="${esc(local("sites.html#site="+p.id))}">${tr("На карте","View on map")} →</a></div>
-        <h3>${tr("Иллюстрации из отчёта IAA","Figures from the IAA report")}</h3><div class="ak-figures">${figures}</div>
+        <h3>${p.accessKind==="telPark"?tr("План и координаты","Plan and coordinates"):tr("Иллюстрации из отчёта IAA","Figures from the IAA report")}</h3><div class="ak-figures">${p.accessKind==="telPark"?ext(sources.bsPlan.url+"#page=2",tr("Маршрут и план · PDF","Visitor route and plan · PDF"))+paperTag("bsWorld"):figures}</div>
         ${items}
         ${mentioned.length?`<div class="ak-claim"><b>${tr("Для сравнения","For comparison")}</b> ${mentioned.map(paperTag).join(" ")}</div>`:""}
       </div></details>`;
   }
   function bibliography(){
-    const kinds={report:tr("Итоговый отчёт","Final report"),preliminary:tr("Предварительный отчёт","Preliminary report"),archive:tr("Архив","Archive"),study:tr("Исследование","Study")};
+    const kinds={book:tr("Сборник отчётов","Edited volume"),report:tr("Итоговый отчёт","Final report"),preliminary:tr("Предварительный отчёт","Preliminary report"),archive:tr("Архив","Archive"),study:tr("Исследование","Study")};
     return papers.map(k=>{
       const s=sources[k], links=places.flatMap((p,i)=>p.references.some(([key])=>key===k)
         ?[`<a class="ak-cite" href="#${p.id}">${num(i)} · ${esc(p.name[lang].split(" · ")[0])}</a>`]:[]);
       const doi=s.doi?"https://doi.org/"+s.doi:"";
       return `<article class="ak-paper" id="${ref(k)}" tabindex="-1">
         <div class="ak-where">${sequence(k)} · ${kinds[s.category]}</div><h3>${esc(s.title[lang])}</h3>
-        <p class="ak-citation">${esc(s.citation)}</p>
+        <p class="ak-byline">${esc(s.authors.map(a=>a.split(", ").reverse().join(" ")).join(" · "))}</p>
+        <p class="ak-citation">${esc(s.imprint)}</p>
         ${doi?`<div class="ak-doi">${ext(doi,"DOI "+s.doi)}</div>`:""}
         <p>${esc(s.read[lang])}</p>
+        ${s.figures?`<div class="ak-figures">${s.figures.map(f=>ext(f.url,tr("Рис. ","Fig. ")+f.n+" · "+f[lang])).join("")}</div>`:""}
         <div class="ak-backlinks">${links.join(" ")}</div>
         <div class="ak-actions">${ext(s.url,tr("Открыть источник","Open source"))}
           <button type="button" data-cite="${k}">${tr("Копировать ссылку и описание","Copy citation and link")}</button></div>
@@ -123,17 +146,18 @@ const AkkoCollection=(()=>{
     const opened=[...document.querySelectorAll(".ak-record[open]")].map(d=>d.id);
     lang=VRNav.getLang();
     document.documentElement.lang=lang;
-    document.title=tr("Акко · Археологический атлас Израиля","Akko · Archaeological atlas of Israel");
+    const city=south?tr("Беэр-Шева","Beersheba"):tr("Акко","Akko");
+    document.title=city+tr(" · Археологический атлас Израиля"," · Archaeological atlas of Israel");
     for(const [node,ru] of copy)node.textContent=lang==="ru"?ru:node.dataset.en;
     for(const [node,url] of linkCopy)node.href=local(url);
     const print=el("ak-print");
     print.title=tr("Печатать коллекцию с библиографией","Print collection and bibliography");
     print.setAttribute("aria-label",print.title);
-    el("ak-trail").href=sources.akWalk.url;
+    el("ak-trail").href=(south?sources.bsPark:sources.akWalk).url;
     el("n-sites").textContent=places.length;
     el("n-papers").textContent=papers.length;
     el("ak-plan").innerHTML=diagram();
-    el("ak-cards").innerHTML=harbour()+places.map(record).join("");
+    el("ak-cards").innerHTML=story()+places.map(record).join("");
     el("ak-biblio").innerHTML=bibliography();
     if(historyOpen)document.querySelector(".ak-history").open=true;
     for(const id of opened)el(id).open=true;

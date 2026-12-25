@@ -74,7 +74,7 @@ async function load(page,params,width){
      assert(all(".site-card").length<42);
    }
    click("#reset-atlas");click("#sidebar-close");
-   assert.equal(all(".site-card").length,arch?156:42);
+   assert.equal(all(".site-card").length,arch?162:42);
    await new Promise(r=>setTimeout(r,50));unchanged("reset and close");
    map.off("movestart zoomstart",track);
    one(".il-home").click();
@@ -88,12 +88,67 @@ async function load(page,params,width){
    one("#filter-toggle").click();
    assert(one("#sidebar").classList.contains("open")&&!one("#options").hidden);
    assert.equal(one('[data-filter=type] [data-value=mosaic]').getAttribute("aria-pressed"),"true");
-   one("#reset-atlas").click();assert.equal(all(".site-card").length,156);
+   one("#reset-atlas").click();assert.equal(all(".site-card").length,162);
    console.log("Atlas selection on the map, reset OK");
  }else if(page==="sites.html" && params.endsWith("#visit")){
    assert.equal(all(".site-card").length,54);assert.equal(one("[data-visit]").getAttribute("aria-pressed"),"true");
-   one("#reset-atlas").click();assert.equal(w.location.hash,"");assert.equal(all(".site-card").length,156);
+   one("#reset-atlas").click();assert.equal(w.location.hash,"");assert.equal(all(".site-card").length,162);
    console.log("Trip preset + reset OK");
+ }else if(page==="beersheba.html"){
+   assert.equal(all(".ak-record").length,7);
+   assert.equal(all(".ak-paper").length,13);
+   assert.equal(all(".ak-doi a").length,12);
+   assert.equal(all("#ak-plan svg a").length,7);
+   assert.equal(all('.ak-figures a[href*="/Images/"]').length,21);
+   assert(one(".ak-hero a.ak-primary").href.endsWith("#beersheba"));
+   for(const a of all('.ak-cite, #ak-plan svg a'))assert(d.getElementById(a.getAttribute("href").slice(1)));
+   const papers=decodeURIComponent(one("#ak-ris").href.split(",").slice(1).join(","));
+   assert.equal((papers.match(/^TY  - /gm)||[]).length,13);
+   assert.equal((papers.match(/^ER  -/gm)||[]).length,13);
+   assert.match(papers,/AU  - Filin, Anna/);
+   assert.match(papers,/ED  - Herzog, Ze/);
+   const jump=async hash=>{w.location.hash=hash;await new Promise(r=>setTimeout(r,40))};
+   if(params.endsWith("#ref-bsOger"))assert(!one("#bibliography").hidden);
+   else assert(!one("#places").hidden);
+   await jump("#bs-hankin");
+   assert(one("#bs-hankin").open && one("#bibliography").hidden);
+   await jump(one('#bs-hankin a[href="#ref-bsOger"]').hash);
+   assert(!one("#bibliography").hidden && one("#ref-bsOger .ak-byline").textContent.includes("Anna Filin"));
+   w.VRNav.setLang(ru?"en":"ru");
+   assert.equal(one(".ak-hero h1").textContent,ru?"Beersheba":"Беэр-Шева");
+   assert.equal(w.location.hash,"#ref-bsOger");
+   await jump(one("#ref-bsOger .ak-cite").hash);
+   assert(one("#bs-hankin").open && !one("#places").hidden);
+   w.dispatchEvent(new w.Event("beforeprint"));assert.equal(all(".ak-record[open]").length,7);
+   w.dispatchEvent(new w.Event("afterprint"));assert.equal(all(".ak-record[open]").length,1);
+   console.log("Beersheba collection, bibliography, print and RIS OK",width,params);
+ }else if(page==="sites.html"&&params.endsWith("#site=bs-hankin")){
+   assert.equal(all(".site-card").length,7);
+   assert(one(".il-focus[href$='#bs-hankin']"));
+   assert(one(".il-focus[href$='#ref-bsHankin']"));
+   assert(!one(".il-map"));
+   one(".leaflet-popup-close-button").click();
+   assert.equal(w.location.hash,"#beersheba");
+   console.log("Beersheba individual record and return OK",width);
+ }else if(page==="sites.html"&&params.endsWith("#beersheba")){
+   assert.equal(all(".site-card").length,7);
+   assert(one('#map-feature a[href*="beersheba.html"]'));
+   w.VRNav.setLang(ru?"en":"ru");
+   assert.equal(all(".site-card").length,7);
+   const center=run("map.getCenter().toString()"), zoom=run("map.getZoom()");
+   one("#filter-toggle").click();
+   one("[data-filter=access] [data-value=visit]").click();
+   assert.equal(all(".site-card").length,1);
+   assert.equal(one(".site-card").dataset.id,"tel-beer-sheva");
+   assert.equal(run("map.getCenter().toString()"),center);assert.equal(run("map.getZoom()"),zoom);
+   one(".site-card").click();
+   assert(one('.il-focus[href$="#tel-beer-sheva"]'));
+   assert(one('.popup-body a[href*="tel-beer-sheva-national-park"]'));
+   one(".leaflet-popup-close-button").click();
+   one("#reset-atlas").click();
+   assert.equal(all(".site-card").length,162);
+   assert.equal(w.location.hash,"");
+   console.log("Beersheba map, stable filters, language, park link and reset OK",width);
  }else if(page==="akko.html"){
    assert.equal(all(".ak-record").length,7);
    assert.equal(all(".ak-paper").length,14);
@@ -156,13 +211,13 @@ async function load(page,params,width){
    assert(!one(".il-map"));
    one(".leaflet-popup-close-button").click();
    one("#reset-atlas").click();
-   assert.equal(all(".site-card").length,156);
+   assert.equal(all(".site-card").length,162);
    assert.equal(w.location.hash,"");
    console.log("Akko map, filters, cross-links and reset OK",width);
  }else if(page==="sites.html"){
-  assert.equal(all('.site-card').length,156);
+  assert.equal(all('.site-card').length,162);
   assert.equal(all('.pf-row').length,14);
-  assert.equal(one('.pf-row[data-id="byzantine"] .pf-count').textContent,'103');
+  assert.equal(one('.pf-row[data-id="byzantine"] .pf-count').textContent,'108');
   if(['#sharon','#hefer','#waterworks','#kfar-saba','#ibreika','#netanya'].includes(w.location.hash)){
    assert.equal(run('state.areaHash'),w.location.hash);
    assert(run('map.getZoom()')>=10);
@@ -179,7 +234,7 @@ async function load(page,params,width){
      assert(!one('img[src*="cartocdn"]'));
    }
    const action=(group,value)=>one('[data-filter="'+group+'"] [data-value="'+value+'"]').click();
-   assert.equal(run("markerLayer.getLayers().length")+all(".il-bundle span").reduce((sum,n)=>sum+Number(n.textContent),0),156);
+   assert.equal(run("markerLayer.getLayers().length")+all(".il-bundle span").reduce((sum,n)=>sum+Number(n.textContent),0),162);
    const z=run("map.getZoom()");run("const cluster=Object.values(map._layers).find(l=>l.options?.icon?.options.className==='il-bundle');cluster.fire('click')");
    assert(run("map.getZoom()")>z);one(".il-home").click();
    one("#trip-toggle").click();assert.equal(count(),54);
@@ -195,14 +250,14 @@ async function load(page,params,width){
    action("level","local");assert(one('.site-card[data-id="netanya-mosaic"]'));
    const q=one('#search');q.value='נתניה';q.dispatchEvent(new w.Event("input"));assert.equal(count(),1);
    action("access","sea");assert.equal(count(),0);
-   one("#reset-atlas").click();assert.equal(count(),156);assert(one("#options").hidden);
+   one("#reset-atlas").click();assert.equal(count(),162);assert(one("#options").hidden);
    one("#refine").click();action('access','sea');assert.equal(count(),3);
    one('#f-unesco').click();assert.equal(count(),0);
-   one('#reset-atlas').click();assert.equal(count(),156);
+   one('#reset-atlas').click();assert.equal(count(),162);
    one("#order").value="alpha";one('#order').dispatchEvent(new w.Event("change"));
    assert(run('state.guide.order==="alpha"'));
    one(".il-home").click();
-   one(".atlas-feature").click();assert.equal(w.location.hash,"#netanya");assert.equal(count(),156);
+   one(".atlas-feature").click();assert.equal(w.location.hash,"#netanya");assert.equal(count(),162);
    assert.equal(one(".site-card").dataset.id,"netanya-mosaic");
    one(".atlas-feature").click();assert.equal(w.location.hash,"#site=netanya-mosaic");
    let url; w.navigator.clipboard={writeText:async x=>{url=x}};
@@ -220,7 +275,7 @@ async function load(page,params,width){
    await new Promise(r=>setTimeout(r,370));assert.equal(count(),9);assert(run("map.getZoom()")>z);
    q.dispatchEvent(new w.KeyboardEvent("keydown",{key:"Enter"}));
    assert(!one("#sidebar").classList.contains("open"));
-   console.log("Filters, 156 markers, search, zoom, 9 stops, share, return and clear OK",width);
+   console.log("Filters, 162 markers, search, zoom, 9 stops, share, return and clear OK",width);
   }else if(params.endsWith('#sharon')){
    assert.equal(one('#search').value,'');
    one('#sidebar-toggle').click();
@@ -235,10 +290,10 @@ async function load(page,params,width){
    one('.leaflet-popup-close-button').click();
    assert.equal(w.location.hash,'#sharon');
    q.value=ru?'Ибрейка':'Ibreika';q.dispatchEvent(new w.Event("input"));assert.equal(all('.site-card').length,18);
-   q.value='';q.dispatchEvent(new w.Event("input"));assert.equal(all('.site-card').length,156);
+   q.value='';q.dispatchEvent(new w.Event("input"));assert.equal(all('.site-card').length,162);
    one('#pf-none').click();assert.equal(all('.site-card').length,0);
-   one('.pf-row[data-id="byzantine"]').click();assert.equal(all('.site-card').length,103);
-   one('#pf-all').click();assert.equal(all('.site-card').length,156);
+   one('.pf-row[data-id="byzantine"]').click();assert.equal(all('.site-card').length,108);
+   one('#pf-all').click();assert.equal(all('.site-card').length,162);
    console.log('Sharon zoom, search, era counts and reset OK',one('#count').textContent);
   }else if(params.endsWith('#hefer')){
    assert(one("#count").textContent.includes("· 8 "));
@@ -303,7 +358,7 @@ async function load(page,params,width){
    await checkFilterView();
   }else if(params.endsWith('#ibreika')){
 
-   assert.equal(all('.site-card').length,156);
+   assert.equal(all('.site-card').length,162);
    assert(one('[data-id="eyal-bronze-a"]'));
    let q=one('#search');
    function search(s){q.value=s;q.dispatchEvent(new w.Event("input"));return all('.site-card').length;}
@@ -320,7 +375,7 @@ async function load(page,params,width){
    assert.equal(one('a.il-focus').dataset.ilFocus,'ibreika');
    one('a.il-focus').click();
    assert.equal(w.location.hash,'#ibreika');
-   assert.equal(all('.site-card').length,156);
+   assert.equal(all('.site-card').length,162);
    one('[data-id="ibreika-pebbles"]').click();
    one('[data-il-panel="research"]').click();
    assert.equal(all('.il-plan circle').length,3);
@@ -332,7 +387,7 @@ async function load(page,params,width){
    console.log('Ibreika',width,ru?'ru':'en','permit search, all excavations, sketch and return OK');
   }else if(params.endsWith('#netanya')){
 
-   assert.equal(all('.site-card').length,156);
+   assert.equal(all('.site-card').length,162);
    const q=one('#search');q.value='A-4093';q.dispatchEvent(new w.Event("input"));
    assert.equal(all('.site-card').length,1);
    one('[data-id="kiryat-nordau"]').click();
@@ -340,7 +395,7 @@ async function load(page,params,width){
    one('.il-jump[data-il-id="netanya-mosaic"]').click();
    assert.equal(w.location.hash,'#site=netanya-mosaic');
    assert.equal(q.value,'');
-   assert.equal(all('.site-card').length,156);
+   assert.equal(all('.site-card').length,162);
    one('[data-il-panel="research"]').click();
    assert(one('.il-detail').textContent.includes('1472-2013'));
    assert(one('a[href*="s=9002"]'));
@@ -377,7 +432,7 @@ async function load(page,params,width){
    assert(!one('.il-map'));
    console.log('Tel Afar direct OK');
   }else{
-   assert.equal(all('.site-card').length,156);
+   assert.equal(all('.site-card').length,162);
    assert.equal(all('.il-plan circle').length,2);
    console.log('Direct link',one('.popup-title').textContent,one('#count').textContent);
   }
@@ -403,6 +458,7 @@ async function load(page,params,width){
      assert.equal(parseInt(a.querySelector("small").textContent,10),run("ARCH_SITES.filter(s=>IL.inZone(s,"+JSON.stringify(key)+")).length"));
    }
    assert(all(".chapter")[1].href.endsWith("#kfar-saba"));
+   assert(one(".beersheba-entry").href.includes("beersheba.html?lang="));
    assert(one(".akko-entry").href.includes("akko.html?lang="));
    assert.equal(one("#atlas-filter").textContent.trim(),ru?"Фильтры":"Filters");
    one("#atlas-filter").click();assert(one("#atlas-options").open);
@@ -417,7 +473,7 @@ async function load(page,params,width){
    one("#home-era").value="byzantine";one("#home-era").dispatchEvent(new w.Event("change"));
    assert(one("#show-results").href.includes("era=byzantine"));
    choose("level","detail");assert(!one("#show-results").hasAttribute("href"));
-   one("#clear-options").click();assert(one("#show-results").textContent.endsWith("· 156"));
+   one("#clear-options").click();assert(one("#show-results").textContent.endsWith("· 162"));
    one("#dismiss-filters").click();assert(!one("#atlas-options").open);
    assert(one('.chapter').href.endsWith("#netanya"));
    assert(one('.nav-tabs [data-nav=villas]').href.includes("villas.html"));
@@ -432,7 +488,7 @@ async function load(page,params,width){
 }
 (async()=>{
  for(let [lang,width] of [['ru',384],['en',1280]]){
-  for(const [page,hash] of [['akko.html','#ref-akQuay'],['sites.html','#site=akko-quay'],['sites.html','#akko'],['sites.html','#sharon'],['sites.html','#hefer'],['sites.html','#waterworks'],['sites.html','#kfar-saba'],['sites.html','#ibreika'],['sites.html','#netanya'],['sites.html','#site=eyal-bronze-a'],['sites.html','#site=jaljuliya-acheulian'],['sites.html','#site=tel-afar-basilica'],['villas.html','#ibreika-villa'],['index.html',''],['sites.html',''],['sites.html','#visit'],['sites.html','&access=visit&level=local&type=mosaic'],['sites.html','#site=bet-eliezer-pool'],['timeline.html','']])await load(page,'?lang='+lang+'&vr='+release+hash,width);
+  for(const [page,hash] of [['beersheba.html',''],['beersheba.html','#ref-bsOger'],['sites.html','#site=bs-hankin'],['sites.html','#beersheba'],['akko.html','#ref-akQuay'],['sites.html','#site=akko-quay'],['sites.html','#akko'],['sites.html','#sharon'],['sites.html','#hefer'],['sites.html','#waterworks'],['sites.html','#kfar-saba'],['sites.html','#ibreika'],['sites.html','#netanya'],['sites.html','#site=eyal-bronze-a'],['sites.html','#site=jaljuliya-acheulian'],['sites.html','#site=tel-afar-basilica'],['villas.html','#ibreika-villa'],['index.html',''],['sites.html',''],['sites.html','#visit'],['sites.html','&access=visit&level=local&type=mosaic'],['sites.html','#site=bet-eliezer-pool'],['timeline.html','']])await load(page,'?lang='+lang+'&vr='+release+hash,width);
  }
  console.log('All UI flows passed')
 })().catch(e=>{console.error(e);process.exit(1)});
