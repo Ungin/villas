@@ -103,3 +103,24 @@ body:has(#atlas-options[open]){overflow:hidden}
 }
 @media(max-width:625px){.city-entries{grid-template-columns:1fr;max-width:400px}}
 @media(max-width:350px){.atlas-page .city-entries a{gap:7px;padding:9px}.city-entries svg{width:41px}}
+
+/* The map and city links remain usable if the filter index fails. */
+#atlas-warning{max-width:35em;margin:8px 0 0;color:#75371d;font-size:14px}
+#atlas-warning button{min-height:44px;border:0;padding:6px;background:none;color:inherit;cursor:pointer;font:inherit;text-decoration:underline}
+#atlas-filter:disabled{background:#eeeadf;color:#595b53;border-color:#9e9c94;cursor:default}
+.atlas-page main :is(button,select):focus-visible{outline:3px solid #bc632e;outline-offset:2px}
+.atlas-page .section-title a{display:flex;align-items:center;gap:5px;color:var(--jade);min-height:44px;line-height:1.4}
+.atlas-page .section-title a span{text-decoration:underline;text-underline-offset:4px}
+#atlas-options #show-results[aria-disabled=true]{cursor:default}
+@media(max-width:560px){
+ .section-title{flex-wrap:wrap;gap:0 12px}
+ .atlas-page .section-title a{font-size:14px}
+ .chapter strong{display:block}
+ .chapter small{display:block;margin-top:4px}
+ .start a:last-child{min-height:44px}
+ #atlas-options fieldset button{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+ .chapter,.city-entries a>span:last-child{transition:none}
+ .city-entries a:hover>span:last-child{transform:none}
+}

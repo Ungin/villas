@@ -155,27 +155,55 @@ const ILMap = (() => {
   function bindTooltips(data,markers,lang){
     for(const site of data){
       const marker=markers[site.id];
+      marker.options.title=site.name[lang];
+      marker.getElement()?.setAttribute("aria-label",site.name[lang]);
+      if(marker.getElement()?.hasAttribute("title"))marker.getElement().title=site.name[lang];
       marker.unbindTooltip();
       marker.bindTooltip(site.name[lang],{permanent:true,direction:"right",offset:[labelGap,0],
         className:preferLeft.has(site.id)?"map-label prefer-left":"map-label",interactive:false});
     }
   }
 
-  function install({map,data,markers,layer,state,arch,visible,refresh,declutter,select,reset,renderList}){
+  function install({map,data,markers,layer,state,arch,visible,refresh,declutter,select,reset,renderList,before,changed,opened,closed,content}){
     const small=window.matchMedia("(max-width:880px)");
-    const viewport=map.getContainer();
-    const dock=map.createPane("israelCards",viewport);
-    dock.classList.add("il-pane");
+    const viewport=map?.getContainer()||document.getElementById("map");
+    const dock=map?.createPane("israelCards",viewport);
+    dock?.classList.add("il-pane");
     const byId=new Map(data.map(s=>[s.id,s]));
-    let research=false,flight=0;
-    const explore=ILExplore.setup({map,data,state,arch,visible,select,reset,focus});
-    const bundles=arch && L.layerGroup().addTo(map);
+    let research=false;
+    if(map)for(const site of data){
+      const marker=markers[site.id];
+      marker.on("add",()=>{
+        const el=marker.getElement();
+        if(!el)return;
+        el.setAttribute("aria-label",site.name[state.lang]);
+        if(!arch)return; // Leaflet handles the keyboard on regular icon markers.
+        el.setAttribute("tabindex","0");
+        el.setAttribute("role","button");
+        el.onkeydown=e=>{
+          if(e.key!=="Enter" && e.key!==" ")return;
+          e.preventDefault();e.stopPropagation();
+          select(site.id,{pan:false});
+        };
+      });
+    }
+    function close(){
+      if(map)map.closePopup();
+      else if(state.selectedId){viewport.replaceChildren();closed(state.selectedId)}
+    }
+    const explore=ILExplore.setup({map,data,state,arch,visible,select,reset,focus,closePopup:close});
+    const bundles=arch && map && L.layerGroup().addTo(map);
+    let cachedPins;
+    function cancel(){explore.cancelFind?.();map?.stop?.()}
     function pins(vis){
       const z=map.getZoom();
       // Zoom in to the excavation plans using the catalogue's parent/sector rules.
       const rows=bundles && z<16?vis:IL.displayed(vis,z,state.selectedId);
       if(!bundles)return rows;
+      const key=[z,state.lang,state.selectedId,...rows.map(s=>s.id)].join("|");
+      if(cachedPins?.key===key)return cachedPins.singles;
       bundles.clearLayers();
+      cachedPins=null;
       if(z>=19)return rows;
       const singles=rows.filter(s=>s.id===state.selectedId);
       const rest=rows.filter(s=>s.id!==state.selectedId);
@@ -194,12 +222,14 @@ const ILMap = (() => {
         bundles.addLayer(pin);
         pin.getElement().setAttribute("aria-label",title);
       }
+      cachedPins={key,singles};
       return singles;
     }
     function sync(){
       const place=byId.get(state.selectedId);
       viewport.classList.toggle("il-reading",!!place);
-      if(!place || !small.matches)return;
+      if(!place){viewport.classList.remove("il-expanded");folded=null}
+      if(!map || !place || !small.matches || viewport.classList.contains("il-expanded"))return;
       const point=map.latLngToContainerPoint(place.coords);
       const h=viewport.clientHeight-dock.offsetHeight,w=viewport.clientWidth;
       const dx=point.x<28 || point.x>w-28?point.x-w/2:0;
@@ -221,6 +251,10 @@ const ILMap = (() => {
     }
     function redraw(vis=visible()){
       explore.render(vis);
+      if(!map){
+        if(state.selectedId&&!vis.some(s=>s.id===state.selectedId))close();
+        return;
+      }
       const keep=new Set(pins(vis).map(s=>s.id));
       for(const site of data){
         const marker=markers[site.id],shown=layer.hasLayer(marker);
@@ -242,50 +276,74 @@ const ILMap = (() => {
     }
     // Area links change the viewport only. Keep all other places and counts available.
     function focus(key="caesarea",closeUp=false){
-      ++flight;
-      map.closePopup();
-      if(arch)state.areaHash="#"+key;
+      close();
+      state.areaHash="#"+key;
       document.getElementById("sidebar").classList.remove("open");
       const vis=visible();
       const points=vis.filter(s=>IL.inZone(s,key)).map(s=>s.coords);
       explore.render(vis);
       renderList(vis);
       document.getElementById("site-list").scrollTop=0;
-      if(key==="caesarea")map.setView([32.5038,34.8954],15);
-      else if(key==="apollonia" && closeUp)map.setView([32.1931,34.8071],16);
+      if(map && key==="caesarea")map.setView([32.5038,34.8954],15);
+      else if(map && key==="apollonia" && closeUp)map.setView([32.1931,34.8071],16);
       else if(points.length)explore.frame(points);
       redraw();
-      history.replaceState(null,"","#"+key);
+      changed?.();
+    }
+    function plain(id){
+      const box=document.createElement("section");
+      box.className="il-card il-plain";
+      box.innerHTML=content(byId.get(id));
+      const back=document.createElement("button");
+      back.type="button";back.className="il-close";
+      back.textContent=state.lang==="ru"?"← К списку":"← Results";
+      back.onclick=close;
+      box.prepend(back);viewport.replaceChildren(box);
     }
     function open(id,pan){
       const place=byId.get(id),m=markers[id];
       if(!place||!visible().some(s=>s.id===id))return;
-      const token=++flight;
-      const show=()=>{
-        if(token!==flight||!visible().some(s=>s.id===id))return;
-        ++flight;
-        if(!layer.hasLayer(m))layer.addLayer(m);
-        m.openPopup();
-      };
-      const target=IL.byId.get(id);
-      if(target){
-        // Resolve group membership synchronously before opening a child popup.
-        map.closePopup();
-        if(pan){
-          const zoom=target.parent||target.overview||target.mark?Math.max(map.getZoom(),(target.minZoom||16)+1)
-            : IL.hubZoom.has(id)?14:Math.max(map.getZoom(),14);
-          map.setView(place.coords,zoom,{animate:false});
-        }
-        redraw();show();return;
+      before?.(id);
+
+      if(!map){
+        close();plain(id);opened(id);return;
       }
-      if(!pan){show();return}
-      map.flyTo(place.coords,Math.max(map.getZoom(),arch?12:13),{duration:0.65});
-      map.once("moveend",show);
-      setTimeout(()=>{map.off("moveend",show);show()},820);
+      const target=IL.byId.get(id);
+      // A deterministic move avoids late flyTo callbacks overriding Back or the next record.
+      close();
+      if(pan){
+        const zoom=target?.parent||target?.overview||target?.mark?Math.max(map.getZoom(),(target.minZoom||16)+1)
+          : IL.hubZoom.has(id)?14:Math.max(map.getZoom(),target?14:arch?12:13);
+        map.setView(place.coords,zoom,{animate:false});
+      }
+      redraw();
+      if(!layer.hasLayer(m))layer.addLayer(m);
+      m.openPopup();
+    }
+    let folded;
+    function expand(on){
+      const pane=viewport.querySelector(".il-scroll:not([hidden])");
+      const top=pane?.scrollTop;
+      // If the taller reader clamped a scroll near the end, recover the old
+      // position on collapse unless the reader has scrolled in the meantime.
+      if(on && pane)folded={pane,top};
+      viewport.classList.toggle("il-expanded",!!on && small.matches);
+      viewport.querySelector("[data-expand-card]")?.setAttribute("aria-pressed",String(viewport.classList.contains("il-expanded")));
+      if(on && pane)folded.expandedTop=pane.scrollTop;
+      if(!on){
+        if(pane && folded?.pane===pane && top===folded.expandedTop)pane.scrollTop=folded.top;
+        folded=null;
+        sync();
+      }
     }
     function attach(id){
-      const el=markers[id]?.getPopup().getElement();
+      const el=map?markers[id]?.getPopup().getElement():viewport.querySelector(".il-card");
       if(!el)return;
+      const full=el.querySelector("[data-expand-card]");
+      if(full){
+        full.setAttribute("aria-pressed",String(viewport.classList.contains("il-expanded")));
+        full.onclick=()=>expand(!viewport.classList.contains("il-expanded"));
+      }
       function panel(){
         el.querySelectorAll("[data-il-panel]").forEach(b=>b.setAttribute("aria-pressed",String(research===(b.dataset.ilPanel==="research"))));
         el.querySelectorAll("[data-il-content]").forEach(body=>{
@@ -303,10 +361,13 @@ const ILMap = (() => {
           e.preventDefault();
           e.stopPropagation();
           const next=a.dataset.ilId;
+          before?.(next);
           if(!visible().some(s=>s.id===next)){
-            const key=IL.collectionKey(state.areaHash?.slice(1));
-            if(key && !IL.inZone({id:next},key))state.areaHash="";
-            state.q=key && state.areaHash?IL.zones[key][state.lang]:"";
+            if(state.area && !IL.inZone({id:next},state.area)){
+              state.area="";state.areaHash="";
+            }
+            state.q="";
+            state.westBank=true;
             document.getElementById("search").value=state.q;
             state.unescoOnly=false;document.getElementById("f-unesco").checked=false;
             state.eras=new Set(PERIODS.map(p=>p.id));
@@ -318,8 +379,25 @@ const ILMap = (() => {
       }
       explore.attach(el,byId.get(id));
       panel();sync();
+      const heading=el.querySelector(".popup-title");
+      if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
     }
-    small.addEventListener("change",configure);
+    function translate(id){
+      const top=viewport.querySelector(".il-scroll:not([hidden])")?.scrollTop;
+      if(map)markers[id].getPopup().setContent(()=>content(byId.get(id)));
+      else plain(id);
+      attach(id);
+      const pane=viewport.querySelector(".il-scroll:not([hidden])");
+      if(pane && top!=null)pane.scrollTop=top;
+    }
+    const api={redraw,focus,open,attach,sync,frame:explore.frame,isResearch:()=>research,
+      setResearch:v=>{research=v},expand,close,cancel,drawer:explore.drawer,showAll:explore.showAll,translate};
+    if(!map){
+      document.body.classList.add("il-list-mode");
+      document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+      return api;
+    }
+    small.addEventListener("change",()=>{expand(false);configure()});
     map.on("resize",()=>{sync();declutter()});
     document.fonts?.ready.then(declutter);
     map.on("zoomend",()=>redraw());
@@ -332,12 +410,10 @@ const ILMap = (() => {
     }
     map.on("popupclose",schedule);
     map.on("popupopen",()=>{
-      ++flight;
       if(bundles)schedule();
     });
-    map.on("dragstart",()=>{++flight});
     configure();
-    return {redraw,focus,open,attach,sync,frame:explore.frame,isResearch:()=>research};
+    return api;
   }
   return {basemaps,labelGap,bindTooltips,labels,install};
 })();

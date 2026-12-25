@@ -1,84 +1,114 @@
-// VILLAE ROMANAE — timeline page. Renders PERIODS (periods.js) as a vertical
-// chronology and links each era to its sites on the map (sites-data.js).
+// The epoch texts and the validated reading selection do not require a live map.
 "use strict";
 
 const TL_I18N = {
   ru: {
     title: "Археология Израиля по эпохам",
-    intro: "В каждой эпохе собраны знаковые места. Карта покажет все памятники со следами этого периода.",
-    note: "Шкала намеренно не линейная: каменный век длился сотни тысяч лет, а поздние эпохи — века. Будь масштаб честным, всё, кроме палеолита, схлопнулось бы в точку.",
-    cultures: "Культуры и державы",
-    sites: "Знаковые объекты",
+    intro: "От палеолита по 1000 год н. э. включительно. Для каждой эпохи выбраны примеры, а карта показывает все карточки со следами этого времени.",
+    note: "У одного памятника могут быть слои нескольких эпох. Длина раздела на шкале не отражает длительность периода.",
+    sites: "Выбор редакции",
+    choose: "Перейти к эпохе", jump: "Перейти", back: "К началу",
     onMap: "Показать на карте",
+    sharon: "Равнина Шарона",
+    explore: "Все карточки Шарона",
+    unavailable: "Не удалось загрузить полную шкалу. Повторите загрузку или откройте карту.",
+    retry: "Повторить", map: "Карта Израиля"
   },
   en: {
     title: "Archaeology of Israel by period",
-    intro: "Each period features selected sites. The map includes all places with evidence of that period.",
-    note: "The scale is deliberately non-linear: the Stone Age lasted hundreds of thousands of years while later eras span centuries. An honest scale would collapse everything but the Paleolithic into a dot.",
-    cultures: "Cultures & powers",
-    sites: "Notable sites",
+    intro: "From the Paleolithic through 1000 CE. Explore selected examples below or open the map for every entry with evidence from a period.",
+    note: "Places with several occupation layers may appear in multiple periods. The timeline is not to scale.",
+    sites: "Editor’s picks",
+    choose: "Choose a period", jump: "Go", back: "Back to top",
     onMap: "Show on map",
+    sharon: "The Sharon plain",
+    explore: "All Sharon entries",
+    unavailable: "The full timeline could not be loaded. Try again or open the map.",
+    retry: "Retry", map: "Map of Israel"
   }
 };
 
 const MAX_SITES = 8;
-
 const esc = s => String(s)
   .replace(/&/g, "&amp;").replace(/</g, "&lt;")
   .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const tlLang = () => {
+  if (window.VRNav) return VRNav.getLang();
+  try { return localStorage.getItem("vr_lang")==="en" ? "en" : "ru"; }
+  catch { return "ru"; }
+};
 
-const tlLang = () => (window.VRNav ? VRNav.getLang() : localStorage.getItem("vr_lang") || "ru");
+function timelineReady(index,periods,version) {
+  return index && (!version || index.version === Number(version))
+    && Array.isArray(periods) && periods.length>0 && periods.at(-1).end===1000
+    && Array.isArray(index.eras) && index.eras.length===periods.length
+    && index.eras.every((entry,i)=>
+      entry?.id===periods[i]?.id && Number.isInteger(entry.total)
+      && entry.total>0 && entry.total<=index.size
+      && Array.isArray(entry.shown) && entry.shown.length>0
+      && entry.shown.length<=Math.min(MAX_SITES,entry.total)
+      && entry.shown.every(s=>s?.id && s.name?.ru && s.name.en));
+}
 
 function renderTimeline() {
-  const lg = tlLang();
-  const L = TL_I18N[lg];
-  document.documentElement.lang = lg;
+  const lg=tlLang(), L=TL_I18N[lg];
+  const el=id=>document.getElementById(id);
+  const version=document.documentElement.dataset?.release;
+  const map="sites.html?lang="+lg+(version?"&amp;vr="+version:"");
+  document.documentElement.lang=lg;
+  document.title=L.title+" · Villae Romanae";
+  el("tl-title").textContent=L.title;
+  const stream=el("tl-stream"), warning=el("tl-warning"), jump=el("tl-jump");
+  stream.innerHTML="";
+  const data=typeof IL_TIMELINE_INDEX==="undefined"?null:IL_TIMELINE_INDEX;
+  if(!timelineReady(data,typeof PERIODS==="undefined"?null:PERIODS,version)){
+    warning.hidden=false;
+    el("tl-failure").innerHTML=L.unavailable+' <a href="'+map+'">'+L.map+'</a>';
+    el("tl-retry").textContent=L.retry;
+    el("tl-retry").onclick=()=>location.reload();
+    stream.hidden=jump.hidden=el("tl-horizon").hidden=true;
+    return;
+  }
+  warning.hidden=true;
+  stream.hidden=jump.hidden=el("tl-horizon").hidden=false;
+  el("tl-intro").textContent=L.intro;
+  el("tl-note").textContent=L.note;
+  el("tl-caption").textContent=L.choose;
+  const chooser=el("tl-choose"), selected=chooser.value;
+  chooser.innerHTML=PERIODS.map(p=>'<option value="'+p.id+'">'+esc(p.name[lg])+'</option>').join("");
+  if(selected)chooser.value=selected;
+  const go=el("tl-go");
+  go.textContent=L.jump;
+  go.onclick=()=>{
+    const id="p-"+chooser.value;
+    location.hash=id;
+    el(id).focus({preventScroll:true});
+    el(id).scrollIntoView({block:"start"});
+  };
 
-  document.getElementById("tl-title").textContent = L.title;
-  document.getElementById("tl-intro").textContent = `${PERIODS[0].dateText[lg].split(" – ")[0]} — ${PERIODS[PERIODS.length-1].end}. ${L.intro}`;
-  document.getElementById("tl-note").textContent = L.note;
-
-  const stream = document.getElementById("tl-stream");
-  stream.innerHTML = "";
-
-  for (const p of PERIODS) {
-    const sites = ARCH_SITES.filter(s => s.mainPeriod === p.id);
-    const shown = sites.slice(0, MAX_SITES);
-    const total = ARCH_SITES.filter(s => s.periods.includes(p.id)).length;
-
-    const chips = (p.cultures[lg] || [])
-      .map(c => `<span class="tl-chip">${esc(c)}</span>`).join("");
-
-    const siteLinks = shown
-      .map(s => `<a class="tl-site-link" href="sites.html#site=${s.id}">${esc(s.name[lg])}</a>`)
-      .join("");
-
-    const sitesRow = sites.length
-      ? `<div class="tl-sites"><span class="tl-sites-label">${L.sites}:</span> ${siteLinks}</div>`
-      : "";
-
-    const art = document.createElement("article");
-    art.className = "tl-period";
-    art.id = "p-" + p.id;
-    art.style.setProperty("--c", p.color);
-    art.innerHTML = `
+  for(const [i,p] of PERIODS.entries()){
+    const {shown,total}=data.eras[i];
+    const chips=p.cultures[lg].map(c=>'<span class="tl-chip">'+esc(c)+'</span>').join("");
+    const links=shown.map(s=>'<a class="tl-site-link" href="'+map+'#site='+s.id+'">'+esc(s.name[lg])+'</a>').join("");
+    const art=document.createElement("article");
+    art.className="tl-period";
+    art.id="p-"+p.id;
+    art.tabIndex=-1;
+    art.style.setProperty("--c",p.color);
+    art.innerHTML=`
       <div class="tl-card">
         <div class="tl-dates">${esc(p.dateText[lg])}</div>
-        <h2 class="tl-name">${esc(p.name[lg])}${p.name.he ? `<span class="tl-he" dir="rtl">${esc(p.name.he)}</span>` : ""}</h2>
+        <h2 class="tl-name">${esc(p.name[lg])}${p.name.he?'<span class="tl-he" lang="he" dir="rtl">'+esc(p.name.he)+'</span>':""}</h2>
         <div class="tl-cultures">${chips}</div>
         <p class="tl-blurb">${esc(p.blurb[lg])}</p>
-        ${sitesRow}
-        <a class="tl-map-btn" href="sites.html#period=${p.id}">${L.onMap} · ${total} →</a>
+        <div class="tl-sites"><span class="tl-sites-label">${L.sites}</span>${links}</div>
+        <div class="tl-actions"><a class="tl-map-btn" href="${map}#period=${p.id}">${L.onMap} · ${total} →</a>
+          <a class="tl-return" href="#tl-title">${L.back} ↑</a></div>
       </div>`;
     stream.appendChild(art);
   }
-
-  const ru = lg === "ru";
-  document.getElementById("tl-horizon").innerHTML =
-    '<h2>'+(ru?"Побережье Шарона":"The Sharon coast")+'</h2>'+
-    '<p>'+(ru?"Верхняя граница атласа — 1000 год н. э. включительно. У многослойных памятников показаны ранние этапы.":"The atlas covers layers through 1000 CE, including the early phases of sites occupied later.")+'</p>'+
-    '<a class="tl-map-btn" href="sites.html#sharon">'+(ru?"Открыть карту Шарона":"Explore Sharon")+' →</a>';
+  el("tl-horizon").innerHTML='<h2>'+L.sharon+'</h2>'+
+    '<a class="tl-map-btn" href="'+map+'&amp;area=sharon#sharon">'+L.explore+' →</a>';
 }
-
 renderTimeline();
-window.addEventListener("vr:langchange", renderTimeline);
+window.addEventListener("vr:langchange",renderTimeline);

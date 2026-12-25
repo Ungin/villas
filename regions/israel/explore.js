@@ -67,7 +67,7 @@ const ILExplore = (() => {
     }
   }
 
-  function setup({map,data,state,arch,visible,select,reset,focus}){
+  function setup({map,data,state,arch,visible,select,reset,focus,closePopup}){
     const get=id=>document.getElementById(id);
     const feature=get("map-feature"),slot=get("feature-slot"),sidebar=get("sidebar");
     const mobile=matchMedia("(max-width:880px)");
@@ -77,7 +77,7 @@ const ILExplore = (() => {
     let dismissed=false,timer,featureKey;
 
     function frame(points,maxZoom=16){
-      if(!points.length)return;
+      if(!map||!points.length)return;
       const bottom=mobile.matches && !feature.hidden?Math.min(feature.offsetHeight+40,map.getSize().y*.36):30;
       const top=mobile.matches?78:54;
       map.fitBounds(L.latLngBounds(points).pad(.05),{paddingTopLeft:[34,top],paddingBottomRight:[34,bottom],maxZoom,animate:false});
@@ -85,26 +85,28 @@ const ILExplore = (() => {
     function showAll(){
       dismissed=false;expand(false);
       clearTimeout(timer);
-      map.closePopup();
+      closePopup();
       state.areaHash="";
-      history.replaceState(null,"",location.pathname+location.search);
+      if(arch)state.area="";
       reset();
       sidebar.classList.remove("open");
       frame(data.map(s=>s.coords));
     }
-    const home=L.DomUtil.create("button","il-home");
+    const home=document.createElement("button");home.className="il-home";
     home.type="button";
     home.innerHTML=icon("home");
     home.onclick=showAll;
-    const control=L.control({position:"topleft"});
-    control.onAdd=()=>{L.DomEvent.disableClickPropagation(home);return home};
-    control.addTo(map);
+    if(map){
+      const control=L.control({position:"topleft"});
+      control.onAdd=()=>{L.DomEvent.disableClickPropagation(home);return home};
+      control.addTo(map);
+    }
 
     function menu(){
       const opened=sidebar.classList.contains("open");
       toggle.setAttribute("aria-expanded",String(opened));
       filtersButton.setAttribute("aria-expanded",String(opened&&!options.hidden));
-      sidebar.inert=mobile.matches&&!opened;
+      sidebar.inert=!!map&&mobile.matches&&!opened;
     }
     function position(){
       (mobile.matches?get("app"):slot).append(feature);
@@ -121,7 +123,7 @@ const ILExplore = (() => {
     refine.onclick=()=>expand(options.hidden);
     function openDrawer(filters){
       clearTimeout(timer);
-      map.closePopup();
+      closePopup();
       sidebar.classList.add("open");
       expand(filters);
       sidebar.scrollTop=0;
@@ -144,8 +146,8 @@ const ILExplore = (() => {
       clearTimeout(timer);
       const results=visible();
       if(!results.length)return;
-      if(submit)close();
       if(results.length===1 && submit){select(results[0].id);return}
+      if(submit)close();
       if(state.q.trim())frame(results.map(s=>s.coords),16);
     }
     search.addEventListener("input",()=>{
@@ -158,8 +160,8 @@ const ILExplore = (() => {
     // Filters change the pins in place. A delayed search must not move the map
     // after the user has chosen a filter or adjusted the view.
     const cancelFind=()=>clearTimeout(timer);
-    map.on("popupopen dragstart zoomstart",cancelFind);
-    for(const el of [refine,options,...document.querySelectorAll("[data-visit]")])
+    map?.on("popupopen dragstart zoomstart",cancelFind);
+    for(const el of [refine,options,get("active-filters"),...document.querySelectorAll("#suggest-topic,[data-visit]")])
       el.addEventListener("click",cancelFind,true);
     options.addEventListener("change",cancelFind);
     get("reset-atlas").onclick=()=>{
@@ -172,7 +174,7 @@ const ILExplore = (() => {
       const inCity=arch && (state.areaHash==="#netanya" || (vis.length>1 && list.length===vis.length));
       const filters=!state.westBank || state.unescoOnly ||
         (arch?ILGuide.active(state.guide)||state.eras.size!==PERIODS.length:state.minView>0||Object.values(state.shapes).includes(false));
-      const active=!!state.q.trim()||filters;
+      const active=!!state.q.trim()||filters||!!(arch && state.guide.order!=="editor");
       get("reset-atlas").hidden=!active;
       refine.classList.toggle("has-filters",filters);
       filtersButton.classList.toggle("has-filters",active);
@@ -180,8 +182,8 @@ const ILExplore = (() => {
       home.setAttribute("aria-label",home.title);
       back.setAttribute("aria-label",tr("К карте","Back to map"));
       sidebar.setAttribute("aria-label",tr("Каталог","Catalogue"));
-      map.getContainer().setAttribute("aria-label",tr("Карта Израиля","Map of Israel"));
-      const collection=arch && IL.collectionKey(state.areaHash?.slice(1));
+      map?.getContainer().setAttribute("aria-label",tr("Карта Израиля","Map of Israel"));
+      const collection=arch && IL.collectionKey(state.area);
       if(collection && !dismissed){
         feature.hidden=false;
         const key=collection+state.lang, city=IL.zones[collection][state.lang];
@@ -194,7 +196,7 @@ const ILExplore = (() => {
         feature.querySelector("button").onclick=()=>{dismissed=true;feature.hidden=true};
         return;
       }
-      feature.hidden=dismissed || (inCity?list.length<2:active||!!state.areaHash);
+      feature.hidden=!map || dismissed || (inCity?list.length<2:active||!!state.areaHash);
       if(feature.hidden)return;
       const key=[state.lang,inCity,list.join(",")].join("|");
       if(key===featureKey)return;
@@ -253,7 +255,12 @@ const ILExplore = (() => {
         else select(loop[(i+loop.length+n-1)%loop.length]);
       });
     }
-    return {frame,render,attach};
+    function drawer(open,filters){
+      clearTimeout(timer);
+      sidebar.classList.toggle("open",open);
+      expand(filters);
+    }
+    return {frame,render,attach,drawer,showAll,cancelFind};
   }
   return {setup,icon,ids,stories,link,groups};
 })();

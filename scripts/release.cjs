@@ -12,13 +12,6 @@ assert(Number.isSafeInteger(version) && version > 0 && (check || version > prior
        "Use --check or supply a release integer higher than " + prior);
 const pages = scoped ? israelPages : fs.readdirSync(".").filter(p=>p.endsWith(".html") && read(p).includes('src="nav.js'));
 assert(israelPages.every(p=>pages.includes(p)));
-// Reject broken records before changing any release markers or the manifest.
-if(!check) {
-  const result=require("node:child_process").execFileSync(process.execPath,
-    ["research/israel/check.cjs","--json"],{encoding:"utf8",stdio:["ignore","pipe","inherit"]});
-  const {audit,rendered}=JSON.parse(result);
-  console.log("Catalogue verified",rendered,"card renderings,",audit.sharedPairs,"cross-reference pairs");
-}
 const results = new Map();
 for (const file of pages) {
   const src = read(file);
@@ -37,7 +30,29 @@ for (const file of pages) {
   if(check)assert(html===src,file+" needs release stamping");
   results.set(file,html);
 }
+// Project the same catalogue into both indexes. A failed preflight must
+// leave the old indexes and release markers together.
+const {execFileSync} = require("node:child_process");
+const generate = ["scripts/israel-indexes.cjs","--version",String(version)];
+if(check)execFileSync(process.execPath,[...generate,"--check"],{stdio:"inherit"});
 if (!check) {
+  const previous=["home","timeline"].map(name=>{
+    const file="regions/israel/"+name+"-index.js";
+    return [file,fs.existsSync(file)?read(file):null];
+  });
+  try {
+    execFileSync(process.execPath,generate,{stdio:"inherit"});
+    const result=execFileSync(process.execPath,["research/israel/check.cjs","--json"],
+      {encoding:"utf8",stdio:["ignore","pipe","inherit"]});
+    const {audit,rendered}=JSON.parse(result);
+    console.log("Catalogue verified",rendered,"card renderings,",audit.sharedPairs,"cross-reference pairs");
+  } catch (error) {
+    for(const [file,src] of previous) {
+      if(src===null)fs.rmSync(file,{force:true});
+      else fs.writeFileSync(file,src);
+    }
+    throw error;
+  }
   for (const [file,html] of results) fs.writeFileSync(file,html);
   fs.writeFileSync("release.json", JSON.stringify(scoped ? {version,scope:"israel"} : {version})+"\n");
 }

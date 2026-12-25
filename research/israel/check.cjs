@@ -3,9 +3,9 @@
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const assert = require('node:assert/strict');
 const read = f => fs.readFileSync(path.resolve(__dirname, '../..', f), 'utf8');
-const source = ['periods.js','data.js','sites-data.js','regions/israel/caesarea.js','regions/israel/sharon.js','regions/israel/bibliography.js','regions/israel/akko.js','regions/israel/beersheba.js','regions/israel/records.js','regions/israel/catalog.js','regions/israel/cards.js','regions/israel/explore.js','regions/israel/guide.js'].map(read).join('\n');
+const source = ['periods.js','data.js','sites-data.js','regions/israel/caesarea.js','regions/israel/sharon.js','regions/israel/bibliography.js','regions/israel/akko.js','regions/israel/beersheba.js','regions/israel/records.js','regions/israel/catalog.js','regions/israel/cards.js','regions/israel/explore.js','regions/israel/guide.js','regions/israel/browse.js'].map(read).join('\n');
 function execute(lang, code, globals = {}) {
-  const ctx = vm.createContext({ localStorage:{getItem:()=>lang}, window:{addEventListener(){}}, location:{hash:''}, ...globals });
+  const ctx = vm.createContext({ URL,URLSearchParams,VRNav:{getLang:()=>lang},localStorage:{getItem:()=>lang}, window:{VRNav:{getLang:()=>lang},addEventListener(){}}, location:{hash:''}, ...globals });
   const run = s => vm.runInContext(s,ctx,{timeout:3000});
   run(source); run(code);
   return run;
@@ -42,7 +42,7 @@ function checkMap(group, js, arch) {
     unesco:data.filter(s=>s.unesco||s.unescoTentative).length,search:{}
   };
   const code = src.slice(0,src.indexOf('/* ---------- map ---------- */'))+
-    (arch?part(src,'function parseHash()', '/* ---------- init'):part(src,'function shapeOf(', 'function makeMarker('))+
+    (arch?'':part(src,'function shapeOf(', 'function makeMarker('))+
     part(src,'/* ---------- popup ---------- */','/* ---------- selection')+
     part(src,'function visibleSites(', 'function applyFilters(');
   for (const lang of ['ru','en']) {
@@ -104,10 +104,10 @@ function checkMap(group, js, arch) {
       }
       run('state.q=""');
       for(const s of data) for(const hash of ['#'+s.id,'#site='+s.id]) {
-        assert.equal(run("pendingSelect=null;location.hash="+JSON.stringify(hash)+";parseHash();pendingSelect"),s.id);
+        assert.equal(run('ILBrowse.read(new URL("https://atlas.test/"+'+JSON.stringify(hash)+'),true,ARCH_SITES).id'),s.id);
       }
       for(const p of periods) {
-        const n=run('location.hash='+JSON.stringify('#period='+p.id)+';parseHash();visibleSites().length');
+        const n=run('Object.assign(state,ILBrowse.read(new URL("https://atlas.test/#period='+p.id+'"),true,ARCH_SITES).values);visibleSites().length');
         assert.equal(n,data.filter(s=>s.periods.includes(p.id)).length);
       }
     } else {
@@ -115,7 +115,7 @@ function checkMap(group, js, arch) {
     }
     if (lang==='ru') {
       run("location.hash='#%E0%A4%A'");
-      try {run(arch?'parseHash()':part(src,'const hashId =','if (hashId'))}
+      try {run('ILBrowse.read(new URL("https://atlas.test/"+location.hash),'+arch+','+(arch?'ARCH_SITES':'SITES')+')')}
       catch(e){if(e.name!=='URIError') throw e; report.regressions.push(js+' malformed hash: URIError')}
     }
   }
@@ -170,7 +170,7 @@ for (const lang of ['ru','en']) {
   const elements={}, articles=[];
   const document={documentElement:{},getElementById:id=>elements[id]??={appendChild:el=>articles.push(el)},
     createElement:()=>({style:{setProperty(){}}})};
-  const run=execute(lang,read('timeline.js'),{document});
+  const run=execute(lang,read('regions/israel/timeline-index.js')+'\n'+read('timeline.js'),{document});
   assert.equal(articles.length,periods.length);
   if(/пятнадцать тысячелетий|fifteen millennia/i.test(elements['tl-intro'].textContent)&&periods[0].start < -15000)
     report.regressions.push('timeline intro '+lang+' vs '+periods[0].start);
@@ -295,10 +295,10 @@ function filteredJump(zone,term,from,to){
     window:{matchMedia:()=>({matches:false,addEventListener(){}})}};
   const mapUI=vm.runInNewContext(read("regions/israel/map.js")+"\nILMap",context);
   const state={areaHash:"#"+zone,q:term};
-  const map={getContainer:()=>({classList:{toggle(){}}}),createPane:()=>({classList:{add(){}}}),on(){}};
+  const map={getContainer:()=>({classList:{toggle(){},remove(){}}}),createPane:()=>({classList:{add(){}}}),on(){}};
   const events=[];
   const visible=()=>sites.filter(s=>context.IL.matches(s,state.q));
-  const atlas=mapUI.install({map,data:sites,state,arch:true,markers:{[from]:{getPopup:()=>popup}},
+  const atlas=mapUI.install({map,data:sites,state,arch:true,markers:Object.fromEntries(sites.map(s=>[s.id,{on(){},getPopup:()=>popup}])),
     visible,refresh:()=>events.push("refresh"),select:id=>events.push(id)});
   assert.deepEqual(Array.from(visible(),s=>s.id),[from]);
   atlas.attach(from);

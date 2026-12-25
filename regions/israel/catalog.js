@@ -75,7 +75,7 @@ const IL = (() => {
   const index = new WeakMap();
   const group = site => inZone(site,"caesarea");
   function matches(site,query,extra) {
-    const q = normalize(query);
+    const q = normalize(query.trim().replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/i,""));
     if(!q) return true;
     if(zoneForQuery.has(q))return inZone(site,zoneForQuery.get(q));
     if(!index.has(site)){
@@ -127,8 +127,20 @@ const IL = (() => {
       else row.period=p.periodText;
     }
   }
-  if(typeof SITES!=="undefined")adapt(SITES,false);
-  if(typeof ARCH_SITES!=="undefined")adapt(ARCH_SITES,true);
+  // Stage both collections before exposing either one. Readers of the old
+  // global arrays still see their original identity after a successful load.
+  const staged=[];
+  function prepare(source,arch){
+    const rows=source.map(s=>({...s}));
+    adapt(rows,arch);
+    const ids=new Set(rows.map(s=>s.id));
+    if(ids.size!==rows.length || arch && (ids.size!==ILRecords.byId.size ||
+       rows.some(s=>!ILRecords.byId.has(s.id))))throw Error("Incomplete Israel catalogue");
+    staged.push([source,rows]);
+  }
+  if(typeof SITES!=="undefined")prepare(SITES,false);
+  if(typeof ARCH_SITES!=="undefined")prepare(ARCH_SITES,true);
+  for(const [source,rows] of staged)source.splice(0,source.length,...rows);
   // At small scales keep a named city if it passes the filters. A filtered-out
   // parent must never hide a match, including a single child reached via search.
   function displayed(vis,zoom,selected){

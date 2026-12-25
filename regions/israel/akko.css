@@ -1,10 +1,13 @@
 body.akko-page{height:auto;min-height:100%;background:#faf8f1;color:#163636}
 #collection{--edge:max(5vw,(100vw - 1180px)/2);--nav2:60px;--sea:#123e48;--line:#d3d9cf;--rust:#944a24;line-height:1.55;scroll-margin-top:var(--nav-h)}
-#collection [hidden]{display:none}
 #collection a{color:#105750;text-underline-offset:4px;text-decoration-thickness:1px}
 #collection button,#collection summary{cursor:pointer}
 #collection button{font:inherit;color:inherit;border:none;background:transparent}
-#collection :focus-visible{outline:3px solid #d28b3b;outline-offset:3px}
+#collection :focus-visible{outline:3px solid #a74d19;outline-offset:3px}
+#collection .ak-hero :focus-visible,#collection .ak-diagram :focus-visible{outline-color:#ffdc9e}
+#collection :is(.ak-paper,.ak-layout):focus-visible{outline-offset:5px}
+#collection :is(summary,a,button,textarea){scroll-margin-top:calc(var(--nav-h) + var(--nav2) + 14px)}
+#collection .ak-switch :is(a,button){scroll-margin-top:var(--nav-h)}
 #collection h1,#collection h2,#collection h3,#collection p{margin:0;letter-spacing:normal;white-space:normal}
 .ak-hero{position:relative;isolation:isolate;background:#103842;overflow:hidden}
 .ak-hero img{position:absolute;right:0;top:0;z-index:-2;width:64%;height:100%;object-fit:cover;object-position:center 52%}
@@ -35,7 +38,7 @@ body.akko-page{height:auto;min-height:100%;background:#faf8f1;color:#163636}
 .ak-diagram>div span{font:600 12px/1 Inter,sans-serif;color:#fed69b;letter-spacing:.12em}
 .ak-diagram svg{display:block;width:100%;height:auto;overflow:visible}
 #collection .ak-diagram a{cursor:pointer;text-decoration:none}
-.ak-diagram a:is(:hover,:focus-visible) .ak-dot{fill:#9a4f2a;stroke:#ffdc9e;stroke-width:2}
+.ak-diagram a:is(:hover,:focus-visible,[aria-current]) .ak-dot{fill:#9a4f2a;stroke:#ffdc9e;stroke-width:2}
 .ak-diagram small,.ak-side>small{display:block;font-size:13px;line-height:1.4;margin:11px 10px 0;color:#c5e6e2}
 .ak-visit{margin-top:26px}
 #collection h2{font:normal clamp(25px,2.1vw,32px)/1.2 Georgia,serif;color:var(--ink)}
@@ -56,7 +59,7 @@ body.akko-page{height:auto;min-height:100%;background:#faf8f1;color:#163636}
 .ak-record[open] summary{padding-bottom:15px}
 .ak-index{color:#175650;background:#e2ece3;display:grid;place-items:center;border-radius:50%;width:52px;aspect-ratio:1;flex:none;font:normal 23px Georgia,serif}
 .ak-record[open] .ak-index,.ak-record summary:hover .ak-index{background:#135552;color:white}
-.ak-label{display:grid;gap:5px}
+.ak-label{display:grid;gap:5px;min-width:0;overflow-wrap:anywhere}
 .ak-where{font:650 12px/1.45 Inter,system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--rust)}
 .ak-title{color:var(--ink);font:normal clamp(24px,2.35vw,34px)/1.16 Georgia,serif;letter-spacing:-.02em;text-wrap:pretty}
 .ak-when{font-size:14px;line-height:1.45;color:#526260}
@@ -68,7 +71,7 @@ body.akko-page{height:auto;min-height:100%;background:#faf8f1;color:#163636}
 #collection .ak-inside p{margin-bottom:12px}
 .ak-lead{font:normal 21px/1.47 Georgia,serif;color:#143f40}
 .ak-locator{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;background:#e7efe8;padding:10px 14px;border-radius:8px;margin:18px 0 24px;font-size:13px;font-variant-numeric:tabular-nums}
-.ak-locator a{margin-left:auto;font-size:14px;font-weight:650;padding:6px 0}
+.ak-locator a{display:inline-flex;align-items:center;min-height:44px;margin-left:auto;font-size:14px;font-weight:650;padding:6px 0}
 #collection .ak-inside h3{font-size:15px}
 .ak-figures{display:grid;margin:6px 0 22px}
 .ak-figures a,.ak-actions a{font-size:15px;min-height:44px;padding:10px 0;line-height:1.5}
@@ -76,7 +79,8 @@ body.akko-page{height:auto;min-height:100%;background:#faf8f1;color:#163636}
 .ak-claim{margin:18px 0 8px;padding:0 0 0 16px;border-left:2px solid #c89d68}
 .ak-claim b{font-size:14px;color:#804421;display:block;margin-bottom:4px}
 #collection .ak-claim p{font-size:15px;margin-bottom:3px}
-#collection .ak-cite{display:inline-block;background:#e6ede5;border-radius:6px;font-size:13px;font-weight:600;padding:8px 10px;margin:4px 4px 2px 0;text-decoration:none}
+#collection #ak-return{display:inline-flex;min-height:44px;align-items:center;margin-bottom:8px;font-size:15px;font-weight:600}
+#collection .ak-cite{display:inline-flex;align-items:center;vertical-align:middle;max-width:100%;overflow-wrap:anywhere;background:#e6ede5;border-radius:6px;font-size:13px;font-weight:600;padding:8px 10px;margin:4px 4px 2px 0;text-decoration:none}
 #collection .ak-cite:hover{background:#d4e6d9}
 .ak-paper{padding:25px 0 30px;overflow-wrap:anywhere}
 .ak-paper:first-child{padding-top:0}
@@ -94,8 +98,8 @@ body.akko-page{height:auto;min-height:100%;background:#faf8f1;color:#163636}
 .ak-end{display:flex;flex-wrap:wrap;align-items:baseline;gap:18px 26px;padding:26px var(--edge) 44px;border-top:1px solid var(--line);font-size:14px}
 .ak-end small{margin-left:auto;font-size:12px;color:#586665}
 @media(max-width:880px){
-  .ak-layout{grid-template-columns:1fr;gap:22px}
-  #places .ak-side{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:22px}
+  .ak-layout{grid-template-columns:minmax(0,1fr);gap:22px}
+  #places .ak-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:22px}
   .ak-visit{margin-top:0}.ak-intro{width:53%}
   .ak-hero:before{background:linear-gradient(90deg,#103842 36%,#103842cc 49%,#10384200 84%)}
   .ak-hero p{font-size:17px}.ak-end small{width:100%}
@@ -113,27 +117,36 @@ body.akko-page{height:auto;min-height:100%;background:#faf8f1;color:#163636}
   .ak-switch{gap:16px}
   #collection .ak-switch a{font-size:14px;gap:6px}
   .ak-switch small{font-size:12px;line-height:21px;min-width:21px}
-  #collection .ak-switch button{padding:0 5px;justify-content:center;min-width:34px}
+  #collection .ak-switch button{padding:0 5px;justify-content:center;min-width:44px}
   .ak-switch button span{display:none}
   .ak-layout{margin-block:22px 32px}
+  #collection .ak-cite,.negev .ak-claim a:not(.ak-cite){min-height:44px}
+  .ak-doi a{display:inline-flex;align-items:center;min-height:44px;max-width:100%}
+  #collection .ak-paper p,#collection .ak-claim p,#collection .ak-side p{font-size:16px;line-height:1.6}
+  .ak-claim{padding-left:12px}
+  .ak-where{letter-spacing:.035em}
+  .ak-figures a,.ak-actions a{font-size:16px;overflow-wrap:anywhere}
+  .ak-end{gap:4px 20px}
+  .ak-end>a{display:inline-flex;align-items:center;min-height:44px}
+  .ak-end small{margin-top:12px}
   #places .ak-side{display:contents}
   .ak-diagram{max-width:440px;width:100%;margin:auto}
   .ak-visit{grid-row:3}
   .ak-record summary{gap:11px;padding:18px 0}
   .ak-index{width:36px;font-size:18px;align-self:flex-start}
   .ak-expand{width:21px}
-  .ak-where{font-size:11px;letter-spacing:.045em}
   .ak-when{font-size:13px}
   .ak-inside{padding-left:0}.ak-lead{font-size:20px}
   #collection .ak-paper h3{font-size:25px}
 }
-@media(max-width:370px){.ak-switch{gap:10px}#collection .ak-switch a{font-size:12.5px;gap:4px}.ak-switch small{min-width:19px;padding-inline:3px}.ak-title{font-size:22px}.ak-index{width:31px}.ak-diagram>div{font-size:20px}}
+@media(max-width:370px){.ak-switch{gap:6px}#collection .ak-switch a{font-size:12.5px;gap:4px}.ak-switch small{min-width:19px;padding-inline:3px}.ak-title{font-size:22px}.ak-index{width:31px}.ak-diagram>div{font-size:20px}}
 /* Negev collection */
 .negev #collection{--ink:#512d22;--rust:#91441e;--line:#ded4c5}
 .negev .ak-hero{background:#50281c}
 .negev .ak-hero:before{background:linear-gradient(90deg,#50281c 36%,#50281cdd 43%,#50281c00 72%),linear-gradient(0deg,#3025207a,transparent 20%)}
 .negev #collection .ak-hero h1{font-size:clamp(48px,6.3vw,96px);letter-spacing:-.04em}
-.negev #collection .ak-primary{color:#4b261a}
+.negev #collection .ak-hero .ak-primary{color:#4b261a}
+.negev #collection .ak-side .ak-primary{background:#8c4120;color:white}
 .negev .ak-diagram{background:#4d3026}
 .negev .ak-diagram .ak-dot{fill:#713a23;stroke:#f9c78d}
 .negev .ak-index,.negev .ak-locator{background:#efe3cf;color:#6b3118}
@@ -141,7 +154,7 @@ body.akko-page{height:auto;min-height:100%;background:#faf8f1;color:#163636}
 .negev #collection .ak-switch a[aria-current]{color:#753317;box-shadow:inset 0 -3px #994427}
 .negev #collection .ak-inside a:not(.ak-cite){color:#813b1d}
 .negev #collection .ak-history summary{color:#804421}
-.negev .ak-claim a:not(.ak-cite){font-size:14px;display:inline-block;padding:4px 0;margin-right:12px}
+.negev .ak-claim a:not(.ak-cite){font-size:14px;display:inline-flex;align-items:center;padding:4px 0;margin-right:12px}
 .negev .ak-hero img{object-position:55% 66%}
 @media(min-width:661px) and (max-width:880px){.negev .ak-hero:before{background:linear-gradient(90deg,#50281c 36%,#50281cce 53%,transparent 93%)}}
 @media(max-width:660px){
@@ -149,14 +162,20 @@ body.akko-page{height:auto;min-height:100%;background:#faf8f1;color:#163636}
  .negev #collection .ak-hero h1{font-size:clamp(46px,13.8vw,69px)}
  .negev .ak-intro{padding-top:104px}
 }
+#collection [hidden]{display:none}
 @media print{
   body.akko-page,html{height:auto;background:white}
-  .akko-page .site-nav,.ak-switch,.ak-hero img,.ak-credit,.ak-primary,.ak-actions,.ak-status,.ak-end,.ak-expand{display:none!important}
+  .akko-page .site-nav,.ak-switch,.ak-hero img,.ak-credit,.ak-primary,.ak-actions,.ak-status,.ak-end,.ak-expand,#ak-return,.ak-locator a,.ak-side>small,.ak-history summary:after{display:none!important}
   #collection .ak-hero,#collection .ak-hero *{background:none!important;color:black!important;text-shadow:none}
   .ak-hero:before{display:none}
   .ak-intro{width:auto;padding:0;margin:0}
   #collection .ak-hero h1{font-size:40pt!important}
   #collection .ak-layout,#collection .ak-layout[hidden],#collection #places .ak-side{display:block;margin:14pt 0}
+  #collection :focus-visible{outline:none}
+  #collection .ak-cite,#collection .ak-figures a{min-height:auto;padding:3pt 0;background:none}
+  #collection .ak-doi a{min-height:auto}
+  #collection h2,#collection h3,#collection .ak-claim b{break-after:avoid}
+  #collection p{orphans:3;widows:3}
   .ak-side{position:static}.ak-diagram{max-width:10cm;print-color-adjust:exact}
   #collection .ak-record summary{break-after:avoid}.ak-paper,.ak-claim,.ak-side{break-inside:avoid}
   #bibliography{break-before:page}

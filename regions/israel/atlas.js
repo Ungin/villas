@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  // Freeze the legacy villa URLs here. The atlas uses the site catalogue and loads no villa map.
+  // Freeze the legacy villa URLs here. The atlas uses a compact filter index and loads no map.
   const oldVillas=new Set(`masada-northern-palace herodium-upper-palace dok-fortress alexandrium-sartaba apollonia-roman-villa cypros-fortress hyrcania-fortress ein-feshkha horvat-aqav caesarea-promontory-palace jerusalem-herods-palace-citadel sepphoris-dionysus-house horvat-eleq ein-yael khirbet-el-muraq tel-anafa caesarea-birds-mosaic jericho-winter-palaces banias-agrippa-palace lod-mosaic-villa jerusalem-palatial-mansion caesarea-maritima beit-shean-scythopolis sepphoris-tzippori tiberias-hamat hippos-sussita gamla beit-guvrin-maresha ashkelon akko-ptolemais tel-dor antipatris-tel-afek emmaus-nicopolis jerusalem-aelia-capitolina sebastia-samaria banias-caesarea-philippi magdala avdat mamshit shivta umm-khalid-roman-villa ibreika-villa`.split(" "));
   function destination(hash){
     let id;
@@ -23,24 +23,49 @@
   const dialog=document.getElementById("atlas-options");
   const era=document.getElementById("home-era");
   const results=document.getElementById("show-results");
-  let guide=ILGuide.defaults();
+  const opener=document.getElementById("atlas-filter");
+  const warning=document.getElementById("atlas-warning");
+  const index=typeof IL_HOME_INDEX==="undefined"?null:IL_HOME_INDEX;
+  const eraIds=new Set(Array.isArray(index?.eras)?index.eras.map(p=>p?.id):[]);
+  const valid=index?.version===Number(document.documentElement.dataset.release)
+    && typeof ILGuide!=="undefined" && Array.isArray(index.rows)
+    && index.size>0 && index.size===index.rows.length
+    && new Set(index.rows.map(s=>s?.id)).size===index.size
+    && eraIds.size>0 && eraIds.size===index.eras.length
+    && index.eras.every(p=>p?.name?.ru && p.name.en && p.id)
+    && index.rows.every(s=>s?.id && Object.hasOwn(ILGuide.labels.access,s.facets?.access)
+       && Object.hasOwn(ILGuide.labels.level,s.facets.level) && Array.isArray(s.facets.type)
+       && s.facets.type.every(type=>Object.hasOwn(ILGuide.labels.type,type))
+       && Array.isArray(s.periods) && s.periods.length && s.periods.every(id=>eraIds.has(id)));
+  opener.disabled=!valid;
+  warning.hidden=valid;
+  warning.querySelector("button").onclick=()=>location.reload();
+  let guide=valid?ILGuide.defaults():null;
   function update(){
-    const rows=except=>ARCH_SITES.filter(s=>(!era.value||s.periods.includes(era.value)) && ILGuide.accepts(s,guide,except));
-    ILGuide.counts(guide,rows);
-    const n=rows().length;
-    const ru=VRNav.getLang()==="ru";
+    const selected=era.value;
+    const lang=VRNav.getLang(), ru=lang==="ru";
+    const candidates=selected?index.rows.filter(s=>s.periods.includes(selected)):index.rows;
+    ILGuide.counts(guide,except=>candidates.filter(s=>ILGuide.accepts(s,guide,except)));
+    // As with the other filter groups, compute the alternatives without this filter.
+    const filtered=index.rows.filter(s=>ILGuide.accepts(s,guide));
+    const counts=new Map(index.eras.map(p=>[p.id,0]));
+    for(const s of filtered)for(const id of s.periods)counts.set(id,counts.get(id)+1);
+    era.options[0].textContent=(ru?"Все эпохи":"All eras")+" · "+filtered.length;
+    index.eras.forEach((p,i)=>{era.options[i+1].textContent=p.name[lang]+" · "+counts.get(p.id)});
+    const n=selected?counts.get(selected):filtered.length;
     results.textContent=n?(ru?"На карте · ":"Show on map · ")+n:(ru?"Нет совпадений":"No results");
+    results.setAttribute("aria-disabled",String(!n));
     if(!n){results.removeAttribute("href");return}
     const url=new URL("sites.html",location.href);
-    url.searchParams.set("lang",VRNav.getLang());
+    url.searchParams.set("lang",lang);
     url.searchParams.set("vr",document.documentElement.dataset.release);
     for(const key of Object.keys(ILGuide.labels)){
       if(guide[key])url.searchParams.set(key,guide[key]);
     }
-    if(era.value)url.searchParams.set("era",era.value);
+    if(selected)url.searchParams.set("era",selected);
     results.href=url.href;
   }
-  document.getElementById("atlas-filter").onclick=()=>{
+  opener.onclick=()=>{
     dialog.showModal();
     dialog.querySelector(".guide-scroll").scrollTop=0;
   };
@@ -49,7 +74,7 @@
     guide=ILGuide.defaults();era.value="";update();
   };
   era.onchange=update;
-  results.onclick=()=>dialog.close();
+  results.onclick=()=>{if(results.hasAttribute("href"))dialog.close()};
   function render(){
     const lang=VRNav.getLang();
     document.documentElement.lang=lang;
@@ -61,9 +86,10 @@
       url.searchParams.set("vr",document.documentElement.dataset.release);
       a.href=url.href;
     }
+    if(!valid)return;
     const selected=era.value;
     era.replaceChildren(new Option(lang==="ru"?"Все эпохи":"All eras",""));
-    for(const p of PERIODS)era.add(new Option(p.name[lang],p.id));
+    for(const p of index.eras)era.add(new Option(p.name[lang],p.id));
     era.value=selected;
     ILGuide.controls(lang,(key,value)=>{guide[key]=value;update()});
     update();

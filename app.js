@@ -4,7 +4,8 @@
 /* ---------- i18n ---------- */
 const I18N = {
   ru: {
-    heading: "Топ римских вилл",
+    copyResults:"Ссылка на подборку", country:"Весь Израиль", retry:"Повторить", noMap:"Карта недоступна. Поиск и карточки работают.",
+    heading: "Виллы и виды",
     subtitle: "Виллы, дворцы и города по красоте вида",
     catalog: "Поиск", toMap: "К карте", reset: "Сбросить", refine: "Фильтры",
     searchPh: "Город или вилла",
@@ -13,7 +14,7 @@ const I18N = {
     cities: "Города",
     minView: "Вид от",
     westBank: "включая Западный берег",
-    unescoOnly: "только ЮНЕСКО ★",
+    unescoOnly: "ЮНЕСКО, включая предварительный список",
     shown: (n, total) => `Показано ${n} из ${total}`,
     empty: "Ничего не нашлось. Измените запрос или сбросьте фильтры.",
     sources: "Данные: Wikipedia · Vici · HMDB · Israel Nature & Parks Authority · BibleWalks · Madain Project. Карта: Esri.",
@@ -35,7 +36,8 @@ const I18N = {
     }
   },
   en: {
-    heading: "Top Roman villas",
+    copyResults:"Copy results link", country:"All Israel", retry:"Retry", noMap:"Map unavailable. Search and records are still available.",
+    heading: "Villas & views",
     subtitle: "Villas, palaces and cities ranked by view",
     catalog: "Search", toMap: "Map", reset: "Reset", refine: "Filters",
     searchPh: "Town or villa",
@@ -44,7 +46,7 @@ const I18N = {
     cities: "Cities",
     minView: "View from",
     westBank: "include the West Bank",
-    unescoOnly: "UNESCO only ★",
+    unescoOnly: "UNESCO incl. tentative listings",
     shown: (n, total) => `Showing ${n} of ${total}`,
     empty: "No results. Try a different search or reset the filters.",
     sources: "Data: Wikipedia · Vici · HMDB · Israel Nature & Parks Authority · BibleWalks · Madain Project. Map: Esri.",
@@ -72,25 +74,33 @@ const GOLD = "#c9a227";
 
 /* ---------- state ---------- */
 const state = {
-  lang: (window.VRNav ? VRNav.getLang() : localStorage.getItem("vr_lang")) || "ru",
+  lang: window.VRNav?.getLang() || "ru",
   shapes: { circle: true, square: true, diamond: true },
   minView: 0,
   westBank: true,
   unescoOnly: false,
+  areaHash:"",
   q: "",
   selectedId: null
 };
 
 const t = () => I18N[state.lang];
 
-/* ---------- map ---------- */
-const map = L.map("map", { zoomControl: true, worldCopyJump: false });
+const searchRows=ILBrowse.search(SITES,s=>[I18N.ru.subtypes[s.subtype],I18N.en.subtypes[s.subtype]].join(" "));
+const writeList=ILBrowse.list();
 
-const renderBasemapControl = ILMap.basemaps(map,SITES,t);
+/* ---------- map ---------- */
+// An incomplete catalogue must never be reported as a smaller valid one.
+if(typeof IL==="undefined"||typeof ILGuide==="undefined"||typeof ILCards==="undefined"||
+   typeof ILRecords==="undefined"||typeof ILExplore==="undefined"||typeof ILMap==="undefined"||
+   !window.VRNav)throw new Error("Atlas dependencies missing");
+const map = window.L ? L.map("map", { zoomControl: true, worldCopyJump: false }) : null;
+
+const renderBasemapControl = map && ILMap.basemaps(map,SITES,t);
 
 /* ---------- markers ---------- */
 const markers = {}; // id -> marker
-const markerLayer = L.layerGroup().addTo(map);
+const markerLayer = map && L.layerGroup().addTo(map);
 
 // circle = villa/manor/mansion · square = palace/fortress-palace · diamond = city
 function shapeOf(site) {
@@ -102,19 +112,19 @@ function shapeOf(site) {
 function makeMarker(site) {
   const color = RATING_COLORS[site.view];
   const shape = shapeOf(site);
-  const isU = !!(site.unesco || site.unescoTentative);
-  const star = isU ? `<span class="mk-star">★</span>` : "";
-  // All markers are divIcons (incl. circles) so the UNESCO ★ can sit inside the glyph.
+
   const m = L.marker(site.coords, {
+    title:site.name[state.lang],
     icon: L.divIcon({
-      className: "mk-icon" + (isU ? " unesco" : ""),
-      html: `<div class="mk-${shape}" style="background:${color}"></div>${star}`,
+      className: "mk-icon",
+      html: `<div class="mk-${shape}" style="background:${color}"></div>`,
       iconSize: [22, 22],
       iconAnchor: [11, 11]
     })
   });
   // Bind the popup once with a content function (re-renders + re-translates on open); selection
   // follows Leaflet's own open/close events, so marker taps toggle reliably on touch (iOS).
+  m.on("click",()=>route.before(site.id));
   m.bindPopup(() => popupHtml(site), { maxWidth: 340, minWidth: 288, autoPanPadding: [25, 25] });
   m.on("popupopen", () => onPopupOpen(site.id));
   m.on("popupclose", () => onPopupClose(site.id));
@@ -125,9 +135,11 @@ function declutterLabels() {
   ILMap.labels(map,state.lang,SITES,markers,markerLayer,state.selectedId,s=>s.view??0);
 }
 
-for (const site of SITES) markers[site.id] = makeMarker(site);
+if(map)for (const site of SITES) markers[site.id] = makeMarker(site);
 const atlas = ILMap.install({map, data:SITES, markers, layer:markerLayer, state, arch:false,
-  visible:visibleSites, refresh:applyLang, declutter:declutterLabels, select, reset:resetControls, renderList});
+  visible:visibleSites, refresh:applyLang, declutter:declutterLabels, select, reset:resetControls, renderList,
+  before:id=>route.before(id),changed:()=>route.save(),opened:onPopupOpen,closed:onPopupClose,content:popupHtml});
+const route=ILBrowse.historyFor({arch:false,data:SITES,state,map,atlas,refresh:applyLang,select,visible:visibleSites});
 
 /* ---------- popup ---------- */
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -164,9 +176,10 @@ function onPopupOpen(id) {
     card.setAttribute("aria-pressed","true");
     if (window.innerWidth>880) card.scrollIntoView({block:"nearest"});
   }
-  history.replaceState(null, "", "#" + id);
+
   if (window.innerWidth <= 880) document.getElementById("sidebar").classList.remove("open");
   atlas.attach(id);
+  route.opened(id);
 }
 
 function onPopupClose(id) {
@@ -175,7 +188,7 @@ function onPopupClose(id) {
   document.querySelectorAll(`.site-card[data-id="${id}"]`).forEach(el => {el.classList.remove("selected");el.setAttribute("aria-pressed","false")});
   state.selectedId = null;
   atlas.sync();
-  history.replaceState(null, "", location.pathname + location.search);
+  route.closed();
 }
 
 // Programmatic open from a list card / deep-link. Marker taps open via Leaflet's own toggle.
@@ -185,13 +198,13 @@ function select(id, { pan = true } = {}) {
 
 /* ---------- filtering ---------- */
 function visibleSites() {
-  const q = state.q.trim().toLowerCase();
-  return SITES.filter(s => {
+
+  return searchRows(state.q).filter(s => {
     if (!state.shapes[shapeOf(s)]) return false;
     if ((s.view ?? 0) < state.minView) return false;
     if (!state.westBank && s.region === "west_bank") return false;
     if (state.unescoOnly && !(s.unesco || s.unescoTentative)) return false;
-    if (q && !IL.matches(s,q,[I18N.ru.subtypes[s.subtype], I18N.en.subtypes[s.subtype]].join(" "))) return false;
+
     return true;
   });
 }
@@ -201,52 +214,36 @@ function applyFilters() {
   atlas.redraw(vis);
   document.getElementById("count").textContent = t().shown(vis.length, SITES.length);
   renderList(vis);
+  ILBrowse.summary({state,route,atlas,arch:false,apply:applyLang});
+  route.save();
 }
 
 /* ---------- list ---------- */
 function renderList(vis) {
-  const list = document.getElementById("site-list");
-  list.innerHTML = "";
-
-  if (!vis.length) {
-    list.innerHTML = `<div class="list-empty">${t().empty}</div>`;
-    return;
-  }
-
   const sorted = [...vis].sort((a, b) =>
     (b.view ?? 0) - (a.view ?? 0) ||
     a.type.localeCompare(b.type) ||
     a.name[state.lang].localeCompare(b.name[state.lang], state.lang)
   );
 
-  const items = document.createDocumentFragment();
-  for (const site of sorted) {
-    const card = document.createElement("button");
-    card.type = "button";
-    card.setAttribute("aria-pressed",String(site.id === state.selectedId));
-    card.className = "site-card" + (site.id === state.selectedId ? " selected" : "");
-    card.dataset.id = site.id;
-
+  writeList(sorted,state.lang,state.selectedId,site=>{
     const dot = `<span class="card-dot ${shapeOf(site)}" style="background:${RATING_COLORS[site.view]}"></span>`;
 
     const meta = [
       t().subtypes[site.subtype],
       site.view==null?(state.lang==="ru"?"Вид без оценки":"View unrated"):"",
-      (site.unesco || site.unescoTentative) ? "★ " + t().unescoBadge : "",
+      ILCards.heritageLabel(site,state.lang,true),
       site.region === "west_bank" ? t().westBankBadge : ""
     ].filter(Boolean).join(" · ");
 
-    card.innerHTML = `${dot}
+    return `${dot}
       <span class="card-body">
         <span class="card-name">${esc(site.name[state.lang])}</span>
         <span class="card-meta">${esc(meta)}</span>
       </span>
-      <span class="card-stars" style="color:${RATING_COLORS[site.view]}">${"★".repeat(site.view??0)}</span>`;
+      <span class="card-stars">${site.view==null?"":site.view+" / 5"}</span>`;
 
-    card.onclick = () => select(site.id);
-    items.appendChild(card);
-  }
-  list.append(items);
+  },select,host=>ILBrowse.empty(host,t().empty,state,0));
 }
 
 /* ---------- static UI ---------- */
@@ -272,7 +269,14 @@ function renderStarFilter() {
 function applyLang() {
   const L8 = t();
   document.documentElement.lang = state.lang;
-  localStorage.setItem("vr_lang", state.lang);
+  document.title=L8.heading+" · Villae Romanae";
+  document.getElementById("search").value=state.q;
+  document.getElementById("f-wb").checked=state.westBank;
+  document.getElementById("f-unesco").checked=state.unescoOnly;
+  for(const [key,id] of [["circle","villa"],["square","palace"],["diamond","city"]])
+    document.getElementById("f-"+id).checked=state.shapes[key];
+  renderStarFilter();
+
 
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const v = L8[el.dataset.i18n];
@@ -280,19 +284,12 @@ function applyLang() {
   });
   document.getElementById("search").placeholder = L8.searchPh;
 
-  ILMap.bindTooltips(SITES,markers,state.lang);
-  renderBasemapControl();
+  if(map)ILMap.bindTooltips(SITES,markers,state.lang);
+  renderBasemapControl?.();
   applyFilters();
 
   // refresh open popup in the new language
-  if (state.selectedId) {
-    const site = SITES.find(s => s.id === state.selectedId);
-    const m = markers[state.selectedId];
-    if (site && m && m.getPopup() && m.getPopup().isOpen()) {
-      m.getPopup().setContent(() => popupHtml(site));
-      atlas.attach(site.id);
-    }
-  }
+  if(state.selectedId)atlas.translate(state.selectedId);
 }
 
 /* ---------- events ---------- */
@@ -329,26 +326,14 @@ document.getElementById("f-unesco").addEventListener("change", e => {
 });
 
 function resetControls() {
-  state.q = document.getElementById("search").value = "";
-  state.westBank = document.getElementById("f-wb").checked = true;
-  state.unescoOnly = document.getElementById("f-unesco").checked = false;
-  for (const id of ["f-villa","f-palace","f-city"]) document.getElementById(id).checked = true;
-  state.shapes = {circle:true,square:true,diamond:true};
-  state.minView = 0;
-  renderStarFilter();
-  applyFilters();
+  atlas.close();
+  state.q="";
+  state.westBank=true;
+  state.unescoOnly=false;
+  state.shapes={circle:true,square:true,diamond:true};
+  state.minView=0;
+  applyLang();
 }
 
-/* ---------- init ---------- */
-renderStarFilter();
-applyLang();
-
-// deep link: villae.example/#masada-northern-palace
-const hashId = IL.hash(location.hash);
-if (hashId === "caesarea") {
-  atlas.focus();
-} else if (hashId && SITES.some(s => s.id === hashId)) {
-  setTimeout(() => select(hashId), 400);
-} else {
-  atlas.frame(SITES.map(s=>s.coords));
-}
+document.getElementById("retry-map").onclick=()=>location.reload();
+route.start();

@@ -1,0 +1,13 @@
+{
+  "name": "villae-romanae",
+  "private": true,
+  "scripts": {
+    "test": "node scripts/check-release.cjs && node research/israel/check.cjs && node research/israel/check-browse.cjs && node research/israel/check-ui.cjs",
+    "test:matrix": "ATLAS_MATRIX=full node research/israel/check-ui.cjs",
+    "indexes": "node scripts/israel-indexes.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0",
+    "leaflet": "1.9.4"
+  }
+}

@@ -7,13 +7,14 @@
 /* ---------- i18n ---------- */
 const I18N = {
   ru: {
+    copyResults:"Ссылка на подборку", country:"Весь Израиль", retry:"Повторить", noMap:"Карта недоступна. Поиск и карточки работают.",
     visit:"Для поездки", editor:"По значимости", byVisit:"Сначала доступные", byEra:"По эпохе", byName:"По алфавиту",
     heading: "Археология Израиля",
     subtitle: "От каменного века до 1000 года н. э.",
     catalog: "Поиск", toMap: "К карте", reset: "Сбросить", refine: "Фильтры",
-    searchPh: "Город или находка",
+    searchPh: "Город, находка, A-8215 или DOI",
     westBank: "включая Западный берег",
-    unescoFilter: "только ЮНЕСКО ★",
+    unescoFilter: "ЮНЕСКО, включая предварительный список",
     erasLabel: "Эпохи",
     allEras: "Все",
     clearEras: "Снять все",
@@ -27,13 +28,14 @@ const I18N = {
     wbWarnText: "Страховка проката тут не действует, а въезд в зону A опасен."
   },
   en: {
+    copyResults:"Copy results link", country:"All Israel", retry:"Retry", noMap:"Map unavailable. Search and records are still available.",
     visit:"Places to visit", editor:"By significance", byVisit:"Easiest to visit", byEra:"By era", byName:"By name",
     heading: "Archaeology of Israel",
     subtitle: "From the Stone Age through 1000 CE",
     catalog: "Search", toMap: "Map", reset: "Reset", refine: "Filters",
-    searchPh: "Town or find",
+    searchPh: "Place, find, permit or DOI",
     westBank: "include the West Bank",
-    unescoFilter: "UNESCO only ★",
+    unescoFilter: "UNESCO incl. tentative listings",
     erasLabel: "Eras",
     allEras: "All",
     clearEras: "Clear",
@@ -52,7 +54,8 @@ const GOLD = "#c9a227";
 
 /* ---------- state ---------- */
 const state = {
-  lang: (window.VRNav ? VRNav.getLang() : localStorage.getItem("vr_lang")) || "ru",
+  lang: window.VRNav?.getLang() || "ru",
+  area:"",
   q: "",
   guide: ILGuide.defaults(),
   areaHash: "", // Return to the area link after closing a card.
@@ -61,18 +64,25 @@ const state = {
   eras: new Set(PERIODS.map(p => p.id)), // all on by default
   selectedId: null
 };
-let pendingSelect = null;
+
 
 const t = () => I18N[state.lang];
 
-/* ---------- map ---------- */
-const map = L.map("map", { zoomControl: true, worldCopyJump: false });
+const searchRows=ILBrowse.search(ARCH_SITES);
+const writeList=ILBrowse.list();
 
-const renderBasemapControl = ILMap.basemaps(map,ARCH_SITES,t);
+/* ---------- map ---------- */
+// An incomplete catalogue must never be reported as a smaller valid one.
+if(typeof IL==="undefined"||typeof ILGuide==="undefined"||typeof ILCards==="undefined"||
+   typeof ILRecords==="undefined"||typeof ILExplore==="undefined"||typeof ILMap==="undefined"||
+   !window.VRNav)throw new Error("Atlas dependencies missing");
+const map = window.L ? L.map("map", { zoomControl: true, worldCopyJump: false }) : null;
+
+const renderBasemapControl = map && ILMap.basemaps(map,ARCH_SITES,t);
 
 /* ---------- markers ---------- */
 const markers = {};
-const markerLayer = L.layerGroup().addTo(map);
+const markerLayer = map && L.layerGroup().addTo(map);
 
 function makeMarker(site) {
   const m = L.circleMarker(site.coords, {
@@ -84,6 +94,7 @@ function makeMarker(site) {
   });
   // Popup bound once (content fn re-renders on open); selection follows Leaflet's open/close
   // events so marker taps toggle reliably on touch (iOS).
+  m.on("click",()=>route.before(site.id));
   m.bindPopup(() => popupHtml(site), { maxWidth: 340, minWidth: 288, autoPanPadding: [25, 25] });
   m.on("popupopen", () => onPopupOpen(site.id));
   m.on("popupclose", () => onPopupClose(site.id));
@@ -104,9 +115,11 @@ function declutterLabels() {
   ILMap.labels(map,state.lang,ARCH_SITES,markers,markerLayer,state.selectedId,s=>ARCH_LABEL_PRIO[s.id] || 0);
 }
 
-for (const site of ARCH_SITES) markers[site.id] = makeMarker(site);
+if(map)for (const site of ARCH_SITES) markers[site.id] = makeMarker(site);
 const atlas = ILMap.install({map, data:ARCH_SITES, markers, layer:markerLayer, state, arch:true,
-  visible:visibleSites, refresh:applyLang, declutter:declutterLabels, select, reset:resetControls, renderList});
+  visible:visibleSites, refresh:applyLang, declutter:declutterLabels, select, reset:resetControls, renderList,
+  before:id=>route.before(id),changed:()=>route.save(),opened:onPopupOpen,closed:onPopupClose,content:popupHtml});
+const route=ILBrowse.historyFor({arch:true,data:ARCH_SITES,state,map,atlas,refresh:applyLang,select,visible:visibleSites});
 
 /* ---------- popup ---------- */
 const esc = s => String(s)
@@ -155,9 +168,10 @@ function onPopupOpen(id) {
     card.setAttribute("aria-pressed","true");
     if (window.innerWidth>880) card.scrollIntoView({block:"nearest"});
   }
-  history.replaceState(null, "", "#site=" + id);
+
   if (window.innerWidth <= 880) document.getElementById("sidebar").classList.remove("open");
   atlas.attach(id);
+  route.opened(id);
 }
 
 function onPopupClose(id) {
@@ -166,7 +180,7 @@ function onPopupClose(id) {
   document.querySelectorAll(`.site-card[data-id="${id}"]`).forEach(el => {el.classList.remove("selected");el.setAttribute("aria-pressed","false")});
   state.selectedId = null;
   atlas.sync();
-  history.replaceState(null, "", location.pathname + location.search + (state.areaHash || (state.guide.access==="visit"?"#visit":"")));
+  route.closed();
 }
 
 // Programmatic open from a list card / deep-link. Marker taps open via Leaflet's own toggle.
@@ -176,14 +190,7 @@ function select(id, { pan = true } = {}) {
 
 /* ---------- filtering ---------- */
 function visibleSites(except) {
-  const q = state.q.trim().toLowerCase();
-  return ARCH_SITES.filter(s => {
-    if (!s.periods.some(p => state.eras.has(p))) return false;
-    if (!state.westBank && s.region === "west_bank") return false;
-    if (state.unescoOnly && !s.unesco) return false;
-    if (q && !IL.matches(s,q)) return false;
-    return ILGuide.accepts(s,state.guide,except);
-  });
+  return ILBrowse.results(searchRows(state.q),state,except);
 }
 
 function applyFilters() {
@@ -191,29 +198,23 @@ function applyFilters() {
   atlas.redraw(vis);
   updateGuide(vis.length);
   renderList(vis);
+  ILBrowse.summary({state,route,atlas,arch:true,apply:applyLang});
+  route.save();
 }
 
 /* ---------- list ---------- */
 function renderList(vis) {
-  const list = document.getElementById("site-list");
   const area=state.areaHash.slice(1);
   const nearby=s=>area && IL.inZone(s,area);
   const count=document.getElementById("count");
   count.textContent=t().shown(vis.length,ARCH_SITES.length);
-  if(IL.collectionKey(area)){
-    count.textContent=IL.zones[area][state.lang]+" · "+t().shown(vis.length,IL.zones[area].collection.places.length);
-  }else if(["netanya","kfar-saba","hefer","waterworks"].includes(area)){
+  if(state.area){
+    const n=ARCH_SITES.filter(s=>IL.inZone(s,state.area)).length;
+    count.textContent=t().shown(vis.length,n);
+  }else if(area){
     const n=vis.filter(nearby).length;
-    const areaName=IL.zones[area][state.lang];
-    count.textContent=`${areaName} · ${n}   /   ${state.lang==="ru"?"Весь атлас":"Full atlas"} · ${vis.length}`;
+    count.textContent=IL.zones[area][state.lang].split(" · ")[0]+" · "+n+"   /   "+t().country+" · "+vis.length;
   }
-  list.innerHTML = "";
-
-  if (!vis.length) {
-    list.innerHTML = `<div class="list-empty">${t().empty}</div>`;
-    return;
-  }
-
   const city = state.guide.order==="editor" && (state.areaHash === "#netanya" || vis.every(s=>ILExplore.stories.has(s.id)));
   const rank = s => city && ILExplore.stories.has(s.id) ? ILExplore.ids.indexOf(s.id) : Infinity;
   const sorted = [...vis].sort((a, b) =>
@@ -223,41 +224,66 @@ function renderList(vis) {
     a.name[state.lang].localeCompare(b.name[state.lang], state.lang)
   );
 
-  const items = document.createDocumentFragment();
-  for (const site of sorted) {
-    const card = document.createElement("button");
-    card.type = "button";
-    card.setAttribute("aria-pressed",String(site.id === state.selectedId));
-    card.className = "site-card" + (site.id === state.selectedId ? " selected" : "");
-    card.dataset.id = site.id;
-
+  const matched=state.eras.size===1?[...state.eras][0]:"";
+  writeList(sorted,state.lang+matched,state.selectedId,site=>{
     const meta = [
-      PERIOD_BY_ID[site.mainPeriod].name[state.lang],
+      ILRecords.scopes[ILRecords.byId.get(site.id).scope][state.lang==="ru"?0:1],
+      matched && site.mainPeriod!==matched ? site.periodText[state.lang] : PERIOD_BY_ID[site.mainPeriod].name[state.lang],
       ILGuide.accessLabel(site,state.lang),
       site.region === "west_bank" ? t().westBankBadge : ""
     ].filter(Boolean).join(" · ");
 
+    const why=matched && matched!==site.mainPeriod ? '<span class="era-match">'+
+      (state.lang==="ru"?"Есть материалы эпохи":"Includes evidence from")+' · '+esc(PERIOD_BY_ID[matched].name[state.lang])+'</span>':"";
+    const heritage=ILCards.heritageLabel(site,state.lang,true);
     const teaser = site.id==="netanya-mosaic" ? site.highlight[state.lang] : ILExplore.stories.get(site.id)?.[state.lang==="ru"?0:1] || site.highlight[state.lang];
-    card.innerHTML = `<span class="card-dot" style="background:${PERIOD_COLOR(site.mainPeriod)}"></span>
+    return `<span class="card-dot" style="background:${PERIOD_COLOR(site.mainPeriod)}"></span>
       <span class="card-body">
-        <span class="card-meta">${esc(meta)}</span>
         <span class="card-name">${esc(site.name[state.lang])}</span>
+        <span class="card-meta">${esc(meta)}</span>${why}
         <span class="card-teaser">${esc(teaser)}</span>
-      </span>
-      ${site.unesco ? '<span class="card-stars" title="UNESCO" style="color:var(--gold-bright)">★</span>' : ""}`;
+        ${heritage?'<span class="il-heritage">'+esc(heritage)+'</span>':""}
+      </span>`;
+  },select,emptyResults);
+}
 
-    card.onclick = () => select(site.id);
-    items.appendChild(card);
+// A prefix is a suggestion, never evidence for a different permit.
+function emptyResults(host){
+  const prefix=state.q.trim().toUpperCase().match(/^([ABGS])[\s‐‑–—-]*(\d{1,3})$/);
+  const elsewhere=state.area && visibleSites("area").length;
+  if(prefix && !elsewhere){
+    const start=prefix[1]+"-"+prefix[2];
+    const numbers=new Set();
+    for(const row of ILBrowse.results(ARCH_SITES,state)){
+      const locator=IL.byId.get(row.id)?.locator?.number;
+      for(const number of locator?.match(/[ABGS]-\d{2,5}/g)||[]){
+        if(number.startsWith(start))numbers.add(number);
+      }
+    }
+    if(numbers.size){
+      const box=document.createElement("div");
+      box.className="list-empty";
+      box.textContent=state.lang==="ru"?"Уточните номер разрешения":"Complete the permit number";
+      for(const number of [...numbers].sort()){
+        const b=document.createElement("button");
+        b.type="button";b.dataset.permit=number;b.textContent=number;
+        b.onclick=()=>{state.q=number;applyLang();document.getElementById("search").focus()};
+        box.append(b);
+      }
+      host.replaceChildren(box);
+      return;
+    }
   }
-  list.append(items);
+  ILBrowse.empty(host,t().empty,state,elsewhere,()=>{
+    state.area="";state.areaHash="";
+    applyFilters();atlas.frame(visibleSites().map(s=>s.coords));
+  });
 }
 
 // Filter counts ignore only their own group, so the alternatives remain comparable.
 function changeGuide(key,value){
-  map.closePopup();
+  atlas.close();
   state.guide[key]=value;
-  if(location.hash==="#visit" && state.guide.access!=="visit")
-    history.replaceState(null,"",location.pathname+location.search);
   applyFilters();
 }
 function updateGuide(count){
@@ -267,23 +293,37 @@ function updateGuide(count){
   for(const b of document.querySelectorAll("[data-visit]"))
     b.setAttribute("aria-pressed",String(state.guide.access==="visit"));
   ILGuide.counts(state.guide,visibleSites);
+  const totals=new Map(PERIODS.map(p=>[p.id,0]));
+  for(const s of visibleSites("eras"))for(const id of s.periods)totals.set(id,totals.get(id)+1);
+  for(const row of document.querySelectorAll(".pf-row")){
+    const n=String(totals.get(row.dataset.id)),el=row.querySelector(".pf-count");
+    if(el.textContent!==n)el.textContent=n;
+  }
+  const suggestion=document.getElementById("suggest-topic");
+  suggestion.hidden=!/^(?:мозаик[аиу]?|mosaics?)$/iu.test(state.q.trim());
+  if(!suggestion.hidden){
+    const rows=ILBrowse.results(ARCH_SITES,{...state,guide:{...state.guide,type:"mosaic"}});
+    const b=suggestion.querySelector("button");
+    b.textContent=(state.lang==="ru"?"Выбрать тему «Мозаики»":"Use the Mosaics topic")+" · "+rows.length;
+    b.onclick=()=>{state.q="";state.guide.type="mosaic";applyLang()};
+  }
 }
 document.querySelectorAll("[data-visit]").forEach(b=>{
   b.onclick=()=>changeGuide("access",state.guide.access==="visit"?"":"visit");
 });
 document.getElementById("order").onchange=e=>{
   state.guide.order=e.target.value;
-  renderList(visibleSites());
+  applyFilters();
   document.getElementById("site-list").scrollTop=0;
 };
 
 /* ---------- period filter (also the legend) ---------- */
-const periodCounts = new Map(PERIODS.map(p=>[p.id,ARCH_SITES.filter(s=>s.periods.includes(p.id)).length]));
+
 function renderPeriodFilter() {
   const wrap = document.getElementById("period-filter");
   wrap.innerHTML = "";
   for (const p of PERIODS) {
-    const count = periodCounts.get(p.id);
+
     const on = state.eras.has(p.id);
     const row = document.createElement("button");
     row.className = "pf-row" + (on ? "" : " off");
@@ -293,7 +333,7 @@ function renderPeriodFilter() {
     row.innerHTML =
       `<span class="pf-dot" style="background:${p.color}"></span>` +
       `<span class="pf-name">${esc(p.name[state.lang])}</span>` +
-      `<span class="pf-count">${count}</span>`;
+      `<span class="pf-count"></span>`;
     row.onclick = () => {
       if (state.eras.has(p.id)) state.eras.delete(p.id);
       else state.eras.add(p.id);
@@ -309,41 +349,28 @@ function renderPeriodFilter() {
 function applyLang() {
   const L8 = t();
   document.documentElement.lang = state.lang;
+  document.title=L8.heading+" · Villae Romanae";
+  document.getElementById("search").value=state.q;
+  document.getElementById("f-wb").checked=state.westBank;
+  document.getElementById("f-unesco").checked=state.unescoOnly;
 
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const v = L8[el.dataset.i18n];
     if (typeof v === "string") el.textContent = v;
   });
   document.getElementById("search").placeholder = L8.searchPh;
-  const city=IL.zones[IL.collectionKey(state.areaHash.slice(1))];
-  if(city && [city.ru,city.en].includes(state.q)){
-    state.q=document.getElementById("search").value=city[state.lang];
-  }
-
-  ILMap.bindTooltips(ARCH_SITES,markers,state.lang);
-  renderBasemapControl();
+  if(map)ILMap.bindTooltips(ARCH_SITES,markers,state.lang);
+  renderBasemapControl?.();
   ILGuide.controls(state.lang,changeGuide);
   renderPeriodFilter();
   applyFilters();
 
-  if (state.selectedId) {
-    const site = ARCH_SITES.find(s => s.id === state.selectedId);
-    const m = markers[state.selectedId];
-    if (site && m && m.getPopup() && m.getPopup().isOpen()) {
-      m.getPopup().setContent(() => popupHtml(site));
-      atlas.attach(site.id);
-    }
-  }
+  if(state.selectedId)atlas.translate(state.selectedId);
 }
 
 /* ---------- events ---------- */
 document.getElementById("search").addEventListener("input", e => {
   state.q = e.target.value;
-  const city=IL.zones[IL.collectionKey(state.areaHash.slice(1))];
-  if(city && !city.aliases.some(a=>a.toLowerCase()===state.q.trim().toLowerCase())){
-    state.areaHash="";
-    if(IL.collectionKey(IL.hash(location.hash)))history.replaceState(null,"",location.pathname+location.search);
-  }
   applyFilters();
 });
 
@@ -370,60 +397,14 @@ document.getElementById("pf-none").onclick = () => {
 };
 
 function resetControls() {
+  atlas.close();
+  state.q="";
+  state.westBank=true;
+  state.unescoOnly=false;
   state.guide=ILGuide.defaults();
-  if(IL.collectionKey(state.areaHash.slice(1))){state.areaHash="";history.replaceState(null,"",location.pathname+location.search)}
-  if(location.hash==="#visit")history.replaceState(null,"",location.pathname+location.search);
-  state.q = document.getElementById("search").value = "";
-  state.westBank = document.getElementById("f-wb").checked = true;
-  state.unescoOnly = document.getElementById("f-unesco").checked = false;
-  state.eras = new Set(PERIODS.map(p=>p.id));
-  renderPeriodFilter();
-  applyFilters();
+  state.eras=new Set(PERIODS.map(p=>p.id));
+  applyLang();
 }
 
-window.addEventListener("vr:langchange", e => { state.lang = e.detail.lang; applyLang(); });
-
-/* ---------- hash deep-link ---------- */
-function parseHash() {
-  const h = IL.hash(location.hash);
-  if (!h) return;
-  if(h==="visit"){state.guide.access="visit";return}
-  if (h.startsWith("period=")) {
-    const id = h.slice(7);
-    if (PERIOD_BY_ID[id]) state.eras = new Set([id]);
-  } else if (h.startsWith("site=")) {
-    const id = h.slice(5);
-    if (ARCH_SITES.some(s => s.id === id)) pendingSelect = id;
-  } else if (ARCH_SITES.some(s => s.id === h)) {
-    pendingSelect = h;
-  }
-}
-
-/* ---------- init ---------- */
-// Apply a selection from the atlas once. Reset and shared place URLs must stay clean.
-const incoming=new URL(location.href);
-const criteria=["access","level","type","era"];
-if(criteria.some(k=>incoming.searchParams.has(k))){
-  const start=ILGuide.read(incoming.searchParams);
-  state.guide=start.guide;
-  if(start.era)state.eras=new Set([start.era]);
-  criteria.forEach(k=>incoming.searchParams.delete(k));
-  history.replaceState(null,"",incoming.href);
-}
-parseHash();
-const initialCollection=IL.collectionKey(IL.hash(location.hash))||IL.collectionKey(IL.byId.get(pendingSelect)?.section);
-if(initialCollection){
-  const city=IL.zones[initialCollection];
-  state.areaHash="#"+initialCollection;
-  state.q=document.getElementById("search").value=city[state.lang];
-}
-applyLang();
-
-const area = IL.hash(location.hash);
-if (Object.hasOwn(IL.zones,area)) {
-  atlas.focus(area);
-} else if (pendingSelect) {
-  setTimeout(() => select(pendingSelect), 350);
-} else {
-  atlas.frame(visibleSites().map(s=>s.coords));
-}
+document.getElementById("retry-map").onclick=()=>location.reload();
+route.start();

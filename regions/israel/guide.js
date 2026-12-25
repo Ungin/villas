@@ -22,6 +22,7 @@ const ILGuide=(()=>{
   }
   const cache=new WeakMap();
   function entry(site){
+    if(site.facets)return site.facets;
     if(!cache.has(site)){
       const p=IL.byId.get(site.id), a=access(site,p);
       const {level,type}=ILRecords.byId.get(site.id);

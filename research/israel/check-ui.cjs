@@ -5,11 +5,12 @@ const root=process.argv[2]||path.resolve(__dirname,'../..');
 const file=p=>fs.readFileSync(path.join(root,p),'utf8');
 const leaflet=fs.readFileSync(require.resolve('leaflet/dist/leaflet.js'),'utf8');
 const release=JSON.parse(file('release.json')).version;
-async function load(page,params,width){
+async function load(page,params,width,{probe=false,omit=[],storage=true,navigationOnly=false}={}){
  const source=file(page),errors=[],vc=new VirtualConsole();
  vc.on('jsdomError',e=>{console.error(page,e.message,e.detail?.stack?.slice(0,490));errors.push(e.message)});
  const dom=new JSDOM(source,{url:'https://villae-romanae.com/'+page+params,runScripts:"outside-only",pretendToBeVisual:true,virtualConsole:vc});
  const w=dom.window,d=w.document;
+ if(!storage)Object.defineProperty(w,"localStorage",{get(){throw new w.DOMException("Blocked","SecurityError")}});
  w.SVGSVGElement.prototype.createSVGRect=()=>({});
  // jsdom lacks modal presentation. Exercise the real dialog handlers and form state.
  w.HTMLDialogElement.prototype.showModal??=function(){this.open=true};
@@ -25,10 +26,14 @@ async function load(page,params,width){
  const run=(s,filename='test')=>vm.runInContext(s,ctx,{filename});
  for(let tag of d.querySelectorAll('script[src]')){
   let url=new URL(tag.src),p=url.pathname.slice(1);
-  run(url.hostname==="unpkg.com"?leaflet:file(p),p);
+  if(navigationOnly && !["nav.js","regions/israel/navigation.js"].includes(p))continue;
+  if(omit.includes(url.hostname==="unpkg.com"?"leaflet":p))continue;
+  try{run(url.hostname==="unpkg.com"?leaflet:file(p),p)}
+  catch(e){if(!probe)throw e;errors.push(e.message)}
  }
- await new Promise(r=>setTimeout(r,440));
+ await new Promise(r=>setTimeout(r,45));
  const one=q=>d.querySelector(q),all=q=>[...d.querySelectorAll(q)];
+ if(probe)return {w,d,one,all,run,errors};
  const ru=params.includes('lang=ru');
  assert(one('#about-title').textContent.endsWith(' · v'+release));
  assert(one('#nm-about').textContent.includes('v'+release));
@@ -84,7 +89,7 @@ async function load(page,params,width){
  if(page==="sites.html" && params.includes("&type=mosaic")){
    assert.equal(all(".site-card").length,9);
    assert.equal(one("#trip-toggle").getAttribute("aria-pressed"),"true");
-   assert(!w.location.search.includes("type="));
+   assert.equal(new URL(w.location.href).searchParams.get("type"),"mosaic");
    one("#filter-toggle").click();
    assert(one("#sidebar").classList.contains("open")&&!one("#options").hidden);
    assert.equal(one('[data-filter=type] [data-value=mosaic]').getAttribute("aria-pressed"),"true");
@@ -146,7 +151,8 @@ async function load(page,params,width){
    assert(one('.popup-body a[href*="tel-beer-sheva-national-park"]'));
    one(".leaflet-popup-close-button").click();
    one("#reset-atlas").click();
-   assert.equal(all(".site-card").length,162);
+   assert.equal(all(".site-card").length,7);
+   one("#all-israel").click();assert.equal(all(".site-card").length,162);
    assert.equal(w.location.hash,"");
    console.log("Beersheba map, stable filters, language, park link and reset OK",width);
  }else if(page==="akko.html"){
@@ -211,7 +217,8 @@ async function load(page,params,width){
    assert(!one(".il-map"));
    one(".leaflet-popup-close-button").click();
    one("#reset-atlas").click();
-   assert.equal(all(".site-card").length,162);
+   assert.equal(all(".site-card").length,7);
+   one("#all-israel").click();assert.equal(all(".site-card").length,162);
    assert.equal(w.location.hash,"");
    console.log("Akko map, filters, cross-links and reset OK",width);
  }else if(page==="sites.html"){
@@ -285,10 +292,10 @@ async function load(page,params,width){
    one('[data-il-panel="research"]').click();
    assert.equal(all('.il-plan circle').length,7);
    one('.il-plan svg a[data-il-id="ibreika-oil"]').dispatchEvent(new w.MouseEvent('click',{bubbles:true,cancelable:true}));
-   assert.equal(w.location.hash,'#site=ibreika-oil');
+   assert.equal(w.location.hash,'#site=ibreika-oil&q=A-8215');
    assert(one('.il-scroll[data-il-content="research"]').hidden===false);
    one('.leaflet-popup-close-button').click();
-   assert.equal(w.location.hash,'#sharon');
+   assert.equal(w.location.hash,'#sharon&q=A-8215');
    q.value=ru?'Ибрейка':'Ibreika';q.dispatchEvent(new w.Event("input"));assert.equal(all('.site-card').length,18);
    q.value='';q.dispatchEvent(new w.Event("input"));assert.equal(all('.site-card').length,162);
    one('#pf-none').click();assert.equal(all('.site-card').length,0);
@@ -317,7 +324,7 @@ async function load(page,params,width){
    assert.equal(search("כפר יונה"),2);
    one('[data-id="kfar-yona-olive"]').click();
    one('[data-il-id="kfar-yona-fire"]').click();
-   assert.equal(w.location.hash,"#site=kfar-yona-fire");
+   assert.equal(w.location.hash,"#site=kfar-yona-fire&"+new URLSearchParams({q:"כפר יונה"}));
    console.log("Emek Hefer, harbour, archive and Kfar Yona OK",width);
   }else if(params.endsWith('#waterworks')){
    assert(one("#count").textContent.includes("· 5 "));
@@ -455,7 +462,8 @@ async function load(page,params,width){
    assert.equal(all(".chapter").length,6);
    for(const a of all(".chapter")){
      const key=new URL(a.href).hash.slice(1);
-     assert.equal(parseInt(a.querySelector("small").textContent,10),run("ARCH_SITES.filter(s=>IL.inZone(s,"+JSON.stringify(key)+")).length"));
+     assert.equal(new URL(a.href).searchParams.get("area"),key);
+     assert.equal(parseInt(a.querySelector("small").textContent,10),run("IL_HOME_INDEX.areas["+JSON.stringify(key)+"]"));
    }
    assert(all(".chapter")[1].href.endsWith("#kfar-saba"));
    assert(one(".beersheba-entry").href.includes("beersheba.html?lang="));
@@ -477,7 +485,7 @@ async function load(page,params,width){
    one("#dismiss-filters").click();assert(!one("#atlas-options").open);
    assert(one('.chapter').href.endsWith("#netanya"));
    assert(one('.nav-tabs [data-nav=villas]').href.includes("villas.html"));
-   assert(one('#nav-menu [data-nav=villas]').textContent.includes(ru?'Топ римских вилл':'Top Roman villas'));
+   assert(one('#nav-menu [data-nav=villas]').textContent.includes(ru?'Виллы и виды':'Villas & views'));
    assert(one('h1').textContent.includes(ru?"Израиля":"Israel"));
    run('VRNav.setLang("'+(ru?'en':'ru')+'")');
    assert(one('h1').textContent.includes(ru?"Israel":"Израиля"));
@@ -486,8 +494,11 @@ async function load(page,params,width){
  assert.equal(errors.length,0);
  w.close();
 }
-(async()=>{
- for(let [lang,width] of [['ru',384],['en',1280]]){
+module.exports=load;
+if(require.main===module)(async()=>{
+ const matrix=[['ru',384],['en',1280]];
+ if(process.env.ATLAS_MATRIX==='full')matrix.push(['ru',1280],['en',384],['ru',880],['en',881]);
+ for(const [lang,width] of matrix){
   for(const [page,hash] of [['beersheba.html',''],['beersheba.html','#ref-bsOger'],['sites.html','#site=bs-hankin'],['sites.html','#beersheba'],['akko.html','#ref-akQuay'],['sites.html','#site=akko-quay'],['sites.html','#akko'],['sites.html','#sharon'],['sites.html','#hefer'],['sites.html','#waterworks'],['sites.html','#kfar-saba'],['sites.html','#ibreika'],['sites.html','#netanya'],['sites.html','#site=eyal-bronze-a'],['sites.html','#site=jaljuliya-acheulian'],['sites.html','#site=tel-afar-basilica'],['villas.html','#ibreika-villa'],['index.html',''],['sites.html',''],['sites.html','#visit'],['sites.html','&access=visit&level=local&type=mosaic'],['sites.html','#site=bet-eliezer-pool'],['timeline.html','']])await load(page,'?lang='+lang+'&vr='+release+hash,width);
  }
  console.log('All UI flows passed')

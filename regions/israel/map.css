@@ -242,3 +242,83 @@ body.map-page{--sidebar-w:clamp(366px,30vw,430px);--hair:#d8ded5;--soft:#e6efeb;
 #map .il-bibliography-links ul{margin:0;padding:0;list-style:none}
 #map .il-bibliography-links li{margin:0 0 13px}
 #map .il-bibliography-links small{display:block;color:#625b4a;font-size:12.5px;line-height:1.4;margin-top:4px}
+
+/* Show a recoverable error rather than a partially populated map. */
+body:not(.atlas-ready) #app,body:not(.atlas-ready).map-page>button{visibility:hidden}
+#load-status{position:absolute;inset:var(--nav-h) 0 0;background:var(--paper);color:var(--ink);padding:10vh 8vw;line-height:1.6}
+#load-status h1{font:600 clamp(22px,4vw,34px)/1.2 Georgia,serif;white-space:normal;letter-spacing:0;color:inherit;text-shadow:none}
+#load-status a,.map-retry button{color:var(--jade);font-weight:600}
+#sidebar [hidden]{display:none!important}
+#sidebar{overflow-y:auto}
+#sidebar .site-card{transition:background .12s;transform:none}
+#sidebar .site-card.selected{background:#e2efe8}
+#sidebar .card-name{font-size:16px;color:#103d3c;overflow-wrap:anywhere}
+#sidebar .card-meta{font-size:12.5px;line-height:1.4;color:#485f5d}
+#sidebar .card-stars{color:#753e19;font-size:14px;letter-spacing:0;font-weight:600}
+.il-heritage,.era-match{display:block;font-size:12px;color:#7a401d;line-height:1.45;margin-top:4px}
+.era-match{color:#15564c;font-weight:600}
+#sidebar .pf-count{font-size:12px}
+#sidebar .pf-row.off{opacity:1}
+#sidebar .pf-row.off .pf-dot{background:transparent!important;box-shadow:none;border-color:var(--d)}
+#sidebar .pf-row.off .pf-name{color:#536565;text-decoration:none}
+#sidebar .pf-row[aria-pressed=true]{background:#e3eee9;border-radius:6px}
+#sidebar .pf-row[aria-pressed=true]::after{content:"✓";color:#1c6052}
+#sidebar .star-btn{min-width:35px;min-height:38px;color:#64716c}
+#sidebar .star-btn.lit{color:#8b4417;text-shadow:none}
+#area-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;border-block:1px solid var(--hair);background:#e7f0eb;padding:2px 16px;margin-bottom:12px}
+#area-tools strong{font-size:14px;line-height:1.3}
+#area-tools button,#copy-results,.il-other,#suggest-topic button,.map-retry button,.il-close{
+  font:600 13px/1.3 Inter,system-ui,sans-serif;color:var(--jade);min-height:36px;border:0;background:none;
+  padding:5px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#area-tools button{flex:none}
+#sidebar #suggest-topic{margin:4px 16px 0}
+.result-tools{display:flex;align-items:center;justify-content:space-between;gap:0 6px;flex-wrap:wrap;margin:0 16px;padding:0 0 6px}
+.active-filters{display:flex;flex-wrap:wrap;gap:5px}
+.active-filters button{border:1px solid #aecbc0;background:#e7f2eb;color:#104940;padding:6px 9px;border-radius:8px;font-size:13px;font-weight:500;min-height:32px}
+#copy-status:not(:empty){width:100%;font-size:13px;overflow-wrap:anywhere;padding-bottom:5px}
+#copy-status input{width:100%}
+.il-other{display:block;margin:12px auto}
+.map-retry{display:none}
+@media(min-width:881px){
+  #sidebar #site-list{flex:1 1 auto}
+  #sidebar .sb-header{padding-block:16px 12px}
+  #sidebar .sb-header h1{font-size:27px}
+  #sidebar:has(#area-tools:not([hidden])) .sb-subtitle{display:none}
+  #sidebar:has(#refine[aria-expanded=true]) #options{max-height:min(36dvh,440px)}
+}
+@media(max-width:880px){
+  #sidebar .result-tools button,#area-tools button,#suggest-topic button{min-height:42px}
+  #sidebar .result-tools{padding-bottom:8px}
+  #sidebar .site-card{padding:16px}
+  #sidebar .pf-count{font-size:13px}
+  #sidebar .pf-row{min-height:44px}
+  #sidebar .atlas-tools{gap:7px}
+  #sidebar .atlas-search input{width:100%;min-width:0}
+  #sidebar .card-name{font-size:17px}
+  #sidebar .card-meta{font-size:13px}
+  #sidebar .card-teaser{font-size:14px}
+  #sidebar .atlas-summary{line-height:1.25}
+  #sidebar .atlas-summary #count{letter-spacing:0}
+  #sidebar .atlas-summary #reset-atlas{flex:none}
+  #sidebar .atlas-search input::placeholder{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){#sidebar .site-card{transition:none}}
+
+/* List and source reader work even if the Leaflet CDN is unreachable. */
+.il-list-mode .map-retry{display:block;margin:0 16px 12px;padding:8px 12px;background:#f3e7d4;border-radius:8px;font-size:14px;line-height:1.45}
+.il-list-mode .map-retry button{display:block}
+.il-list-mode #app ~ button,.il-list-mode #map-feature,.il-list-mode #map .il-tabs [data-expand-card]{display:none!important}
+.il-list-mode #map{display:grid;place-items:center;background:var(--paper)}
+.il-list-mode #map .il-plain{width:min(100%,640px);height:100%;min-height:0;display:flex;flex-direction:column}
+.il-list-mode #map .il-plain .popup-body{flex:1;min-height:0;height:auto}
+.il-list-mode #map .il-close{text-align:left;padding:12px 16px;background:#e5eee9;min-height:46px}
+.il-list-mode #app:not(:has(.il-reading)) #sidebar{width:min(100%,740px);margin:auto}
+.il-list-mode #app:not(:has(.il-reading)) #map{display:none}
+@media(max-width:880px){
+  .il-list-mode #app #sidebar{transform:none;width:100%;position:static}
+  .il-list-mode #app:has(.il-reading) #sidebar{display:none}
+  .il-list-mode #sidebar .sb-header,.il-list-mode #sidebar:has(#refine[aria-expanded=true]) .atlas-summary{padding-right:16px}
+  .il-list-mode #map{overflow:hidden}
+}
+#site-list .list-empty [data-permit]{display:block;min-height:44px;margin:6px auto;padding:5px 24px;border-radius:10px;background:#e0ece6;color:#123d38;font-weight:600}
+#map path[role=button]:focus-visible{outline:3px solid #102f32;outline-offset:4px}

@@ -1,42 +1,46 @@
-// Israel has a separate atlas home and villas view. Reuse the four header links
-// in the mobile menu. Other editions keep their own original navigation.
+// The same links and accessible names are used at every width.
 (() => {
-  const compact=matchMedia("(max-width:660px)");
-  const names={
-    atlas:["Атлас","Atlas"], sites:["Карта объектов","Site map","Карта","Map"],
-    timeline:["Эпохи","Timeline"], villas:["Топ римских вилл","Top Roman villas","Виллы","Villas"]
-  };
-  function wire(){
-    const tabs=[...document.querySelectorAll(".nav-tabs a[data-nav]")];
-    const menu=document.getElementById("nav-menu");
-    const about=document.getElementById("nm-about");
-    menu.querySelectorAll("a[data-nav]").forEach(a=>a.remove());
-    for(const tab of tabs){
-      const item=tab.cloneNode(false);
-      item.className="nm-item";
-      menu.insertBefore(item,about);
+  const compact = matchMedia("(max-width:660px)");
+  const shortMap = {ru:"Карта", en:"Map"};
+  function render() {
+    const lang = VRNav.getLang();
+    for (const tab of document.querySelectorAll(".nav-tabs a[data-nav]")) {
+      const label = tab.getAttribute("aria-label");
+      if (label) tab.textContent = compact.matches && tab.dataset.nav === "sites" ? shortMap[lang] : label;
     }
-    function render(){
-      const lang=VRNav.getLang(), idx=lang==="ru"?0:1;
-      for(const a of document.querySelectorAll(".nav-logo, a[data-nav]")){
-        const url=new URL(a.href);
-        url.searchParams.set("lang",lang);
-        url.searchParams.set("vr",document.documentElement.dataset.release);
-        a.href=url.href;
-        const name=names[a.dataset.nav];
-        if(!name)continue;
-        const current=a.dataset.nav===document.body.dataset.page;
-        a.textContent=compact.matches && tabs.includes(a)?name[idx+2]||name[idx]:name[idx];
-        a.setAttribute("aria-label",name[idx]);
-        a.classList.toggle("active",current);
-        if(current)a.setAttribute("aria-current","page");
-        else a.removeAttribute("aria-current");
-      }
-    }
-    render();
-    window.addEventListener("vr:langchange",render);
-    compact.addEventListener("change",render);
+    const skip = document.getElementById("skip-nav");
+    if (skip) skip.textContent = lang === "ru" ? "К содержанию" : "Skip to content";
   }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wire);
+  // Both map entry points remove this notice only after a complete initial render.
+  window.addEventListener("load",()=>{
+    const notice=document.getElementById("load-status");
+    if(!notice)return;
+    const [message,hint]=notice.querySelectorAll("p");
+    message.textContent="Не удалось загрузить весь каталог. / The full catalogue could not be loaded.";
+    hint.remove();
+    notice.querySelector("a").onclick=event=>{event.preventDefault();location.reload()};
+  },{once:true});
+  function wire() {
+    const content = document.querySelector("main, #app");
+    if (!content) return;
+    const skip = document.createElement("button");
+    skip.type = "button";
+    skip.id = "skip-nav";
+    skip.addEventListener("click", () => {
+      if (content.id === "app") {
+        const hidden = document.getElementById("sidebar")?.inert;
+        document.getElementById(hidden ? "sidebar-toggle" : "search")?.focus();
+      } else {
+        content.tabIndex = -1;
+        content.focus({preventScroll:true});
+        content.scrollIntoView({block:"start"});
+      }
+    });
+    document.body.prepend(skip);
+    render();
+  }
+  window.addEventListener("vr:navrender", render);
+  compact.addEventListener("change", render);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire);
   else wire();
 })();

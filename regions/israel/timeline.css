@@ -1,0 +1,51 @@
+/* Loaded on the Israel timeline only. Era colors mark the rail and borders. */
+body[data-page="timeline"]{background:var(--paper);color:var(--ink)}
+.tl-page{--text:var(--ink);--text-dim:#465e5b;--border:#d1dbd4;--bg:var(--paper);--bg-card:#fffefa;
+  max-width:940px;padding:clamp(24px,4.5vw,58px) clamp(18px,4vw,36px) 70px;overflow-wrap:anywhere}
+.tl-page [hidden]{display:none}
+.tl-page :focus-visible{outline:3px solid #aa5426;outline-offset:3px}
+.tl-title,.tl-period{scroll-margin-top:calc(var(--nav-h) + 20px)}
+.tl-title{font:normal clamp(33px,5vw,56px)/1.12 Georgia,serif;color:var(--ink);letter-spacing:-.03em;white-space:normal;text-wrap:balance;text-shadow:none}
+.tl-header{margin-bottom:20px}
+.tl-intro{margin:18px 0 8px;font-size:clamp(15px,2.4vw,18px);max-width:72ch}
+.tl-note{font-size:14px;line-height:1.5;font-style:normal}
+.tl-warning,.tl-jump{display:flex;align-items:center;gap:14px;background:#e7efea;padding:14px 18px;border-radius:12px;line-height:1.45;margin:0 0 28px;font-size:15px}
+.tl-warning{background:#f5e7d1;flex-wrap:wrap}
+.tl-warning a{color:var(--jade);font-weight:600}
+.tl-jump label{font-weight:600}
+.tl-jump select{min-width:0;flex:1;font:inherit;font-size:16px;background:white;color:var(--ink);border:1px solid #879c96;min-height:44px;border-radius:7px;padding:7px}
+.tl-jump button,.tl-warning button,.tl-map-btn{border:none;cursor:pointer;background:var(--jade);color:white;min-height:44px;font:600 15px/1.35 Inter,system-ui,sans-serif;padding:10px 17px;border-radius:8px}
+.tl-map-btn:hover,.tl-jump button:hover,.tl-warning button:hover{filter:none;background:var(--ink)}
+.tl-stream{padding-left:32px}
+.tl-stream:before{background:var(--border);left:9px}
+.tl-period:before{left:-32px;top:25px;box-shadow:0 0 0 1px var(--c)}
+.tl-period{margin-bottom:22px}
+.tl-card{padding:clamp(16px,3.5vw,30px);transition:none;border-radius:4px 15px 15px 4px}
+.tl-card:hover{transform:none}
+.tl-dates{color:#874727;filter:none;font-size:14px;letter-spacing:.015em;text-transform:none}
+.tl-name{font:normal clamp(25px,3.8vw,34px)/1.18 Georgia,serif;letter-spacing:-.016em;gap:4px 15px;margin:7px 0}
+.tl-he{font-size:16px;letter-spacing:normal}
+.tl-cultures{gap:6px;margin:13px 0}
+.tl-chip{font:500 13px/1.4 Inter,system-ui,sans-serif;border:0;background:#f2ecdf;padding:5px 10px}
+.tl-blurb{font-size:16px;line-height:1.65;max-width:76ch;margin:15px 0}
+.tl-sites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin:15px 0}
+.tl-sites-label{grid-column:1/-1;font:600 14px/1.5 Inter,system-ui,sans-serif;margin-bottom:4px}
+.tl-site-link,.tl-return{display:flex;align-items:center;min-height:44px;color:var(--jade);font-size:14px;font-weight:500;line-height:1.4;text-underline-offset:3px}
+.tl-site-link{align-self:stretch;white-space:normal;margin:0;padding:8px 0;border:0;border-top:1px solid var(--border);border-radius:0;background:none}
+.tl-site-link:hover,.tl-return:hover{background:none;color:var(--ink);text-decoration:underline}
+.tl-actions,.tl-horizon{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+.tl-horizon{border:0;margin:28px 0 0 32px;padding:20px;background:#e5efea;gap:15px}
+.tl-horizon h2{font:normal 26px/1.2 Georgia,serif;color:var(--ink)}
+@media(max-width:650px){
+  .tl-page{padding:25px 13px 48px}
+  .tl-jump{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 9px;padding:12px}
+  .tl-jump label{grid-column:1/-1}
+  .tl-stream{padding-left:0}
+  .tl-stream:before,.tl-period:before{display:none}
+  .tl-sites{grid-template-columns:1fr}
+  .tl-actions{gap:6px}
+  .tl-map-btn,.tl-jump button{font-size:14px;padding:8px 12px}
+  .tl-horizon{margin-left:0}
+  .tl-chip{font-size:12.5px}
+  .tl-site-link{font-size:15px}
+}

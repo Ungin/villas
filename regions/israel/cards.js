@@ -3,6 +3,29 @@ const ILCards = (() => {
   const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   const link=(url,label,kind="",hint="")=>`<a class="il-link ${kind}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗${hint?'<small>'+esc(hint)+'</small>':""}</a>`;
   const jump=(id,name)=>`<a class="il-jump" data-il-id="${esc(id)}" href="sites.html#site=${esc(id)}">${esc(name)} →</a>`;
+  // A boolean on an older record does not identify which UNESCO list applies.
+  function heritageLabel(site,lang,compact=false){
+    const wh=IL.heritage(site);
+    if(!wh)return "";
+    const tr=(ru,en)=>lang==="ru"?ru:en;
+    const prefix=tr("ЮНЕСКО · ","UNESCO · ");
+    if(wh.list==="unknown")return prefix+tr("статус не уточнён","status unspecified");
+    const listed=wh.list==="list";
+    const status=listed?tr("Всемирное наследие","World Heritage"):
+      tr("предварительный список","Tentative List");
+    if(compact)return prefix+status;
+    const group=wh.id===1491?tr(" · ансамбль Арсуфа"," · Arsuf ensemble"):
+      site.id==="caesarea-promontory-palace"?tr(" · город Кесария"," · city of Caesarea"):"";
+    return prefix+status+group;
+  }
+  function pinLabel(p,lang){
+    const tr=(ru,en)=>lang==="ru"?ru:en;
+    if(!p)return tr("Точность не указана","Precision unspecified");
+    if(p.locator?.catalog==="HMDB")return tr("Метка у стенда","Sign location");
+    if(p.accessKind==="area")return tr("Район раскопок","General dig area");
+    if(p.approx)return tr("Примерная привязка","Approximate location");
+    return "";
+  }
   const formatBytes=(bytes,lang)=>new Intl.NumberFormat(lang,{maximumFractionDigits:1}).format(bytes/1048576)+(lang==="ru"?" МБ":" MB");
   function reference([key,locator,page],lang,mention=false){
     const ru=lang==="ru", src=IL.sources[key];
@@ -55,9 +78,16 @@ const ILCards = (() => {
     if(!p)return "";
     const others=IL.citedTogether(p);
     if(!others.size)return "";
+    const ru=lang==="ru";
     const items=[...others].map(([other,keys])=>{
-      const titles=keys.map(key=>IL.sources[key].title[lang]);
-      return `<li>${jump(other.id,other.name[lang])}<small>${esc(titles.join(" · "))}</small></li>`;
+      const titles=keys.map(key=>{
+        const report=ILRecords.sourceRole.get(key)==="report";
+        const label=report?(ru?"Тот же отчёт":"Same field report"):(ru?"Та же работа":"Same study");
+        const mention=[p,other].some(place=>place.mentions?.some(id=>ILRecords.work(id)===key));
+        const note=mention?(ru?" · косвенное упоминание":" · contextual mention"):"";
+        return `<small>${label}${note} · ${esc(IL.sources[key].title[lang])}</small>`;
+      }).join("");
+      return `<li>${jump(other.id,other.name[lang])}${titles}</li>`;
     }).join("");
     return `<details class="il-near il-bibliography-links"><summary>${lang==="ru"?"В тех же публикациях":"In the same publications"} · ${others.size}</summary><ul>${items}</ul></details>`;
   }
@@ -93,11 +123,9 @@ const ILCards = (() => {
   function card(site,lang,arch,t,meta,research=false){
     const ru=lang==="ru", p=IL.byId.get(site.id), wh=IL.heritage(site), wb=site.region==="west_bank";
     const tr=(a,b)=>ru?a:b;
-    const tentative=wh?.list==="tentativelists";
-    const groupLabel=p?.tentative===1491?tr(" · ансамбль Арсуфа"," · Arsuf ensemble"):"";
-    const whLabel=t.unescoBadge+(tentative?tr(" · предварительный список"," · Tentative List"):"")+(site.id==="caesarea-promontory-palace"?tr(" города"," (city)"):"")+groupLabel;
+    const whLabel=heritageLabel(site,lang);
     const badges=[
-      wh?`<span class="badge b-unesco">★ ${esc(whLabel)}</span>`:"",
+      wh?`<span class="badge b-unesco" data-registry="${wh.list}">${esc(whLabel)}</span>`:"",
       wb?`<span class="badge b-wb">${esc(t.westBankBadge)}</span>`:""
     ].join("");
     const warning=wb?`<div class="popup-warn"><strong>${esc(t.wbWarnTitle)}</strong><span>${esc(t.wbWarnText)}</span></div>`:"";
@@ -110,7 +138,7 @@ const ILCards = (() => {
     const credit=site.imageFile?`<div class="il-credit">${caption?'<span class="il-caption">'+esc(caption)+'</span>':""}<a target="_blank" rel="noopener" href="${esc(photo?.url || "https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(site.imageFile))}">${tr("Фото","Photo")} · ${esc(photo?.author||"Wikimedia Commons")} ↗</a>${photo?` · <a target="_blank" rel="noopener" href="${esc(photo.licenseUrl)}">${esc(photo.license)}</a>`:""}</div>`:"";
     const whLink=wh?.id && site.id!==IL.hub && !p?.references.some(([key])=>key==="ceap")?link("https://whc.unesco.org/en/"+wh.list+"/"+wh.id+"/",whLabel+" · "+wh.id):"";
     const other=IL.counterpart(site.id,arch);
-    const cross=other?`<a class="il-jump" href="${arch?"villas.html#":"sites.html#site="}${esc(other)}">${arch?tr("Топ римских вилл","Top Roman villas"):tr("На карте объектов","On the site map")} →</a>`:"";
+    const cross=other?`<a class="il-jump" href="${arch?"villas.html":"sites.html"}?lang=${lang}#${arch?"":"site="}${esc(other)}">${arch?tr("Виллы и виды","Villas &amp; views"):tr("На карте объектов","On the site map")} →</a>`:"";
     const latlon=site.coords.join(",");
     const loc=p?.locator;
     const origin=loc && !loc.grid?link(loc.url,loc.catalog+" · "+loc.number,"il-source",
@@ -148,7 +176,7 @@ const ILCards = (() => {
         apPark:tr("Национальный парк Аполлония. Перед поездкой проверьте часы работы и доступ к тропам.","Apollonia National Park. Check hours and trail access before visiting."),
         restricted:tr("Закрытая территория за пределами паркового маршрута.","Restricted area outside the park route."),
         reserve:tr("Метка у плотины. Для посещения заповедника проверьте часы работы и условия входа на сайте Управления парков.","The pin marks the dam. Check visiting hours and admission on the parks authority website before going."),
-        removed:tr("На месте винодельни ничего не сохранилось. На вкладке «Археология» доступны план и фотографии раскопок.","The winepress no longer survives. See the Archaeology tab for the plan and excavation photographs."),
+        removed:tr("На месте винодельни ничего не сохранилось. На вкладке «Источники» доступны план и фотографии раскопок.","The winepress no longer survives. See the Sources tab for the plan and excavation photographs."),
         excavation:tr("Участок археологических работ. Сохранность на поверхности и доступ не подтверждены.","Fieldwork location. Access and visible remains are unconfirmed."),
         area:tr("Показан район находки. Точное место раскопа не установлено.","General find area. The precise dig location is unconfirmed."),
         sea:tr("Подводная разведка. Находки сделаны в море.","Underwater survey area. The finds were made offshore."),
@@ -176,6 +204,8 @@ const ILCards = (() => {
           visit+=link(entrance.url,tr("Касса у Старого города","Old City ticket office"),"il-map",tr("Ориентир на OpenStreetMap","OpenStreetMap landmark"));
       }else visit='<div class="popup-access">'+tr("Условия посещения этого участка пока не подтверждены.","Visitor access to this location has not been confirmed.")+'</div>';
     }else if(site.access)visit='<div class="popup-access">'+esc(site.access[lang])+'</div>';
+    // Keep the destination of a transferred find next to its original context.
+    const related=p?.relatedLabel?jump(p.related,p.relatedLabel[lang]+" · "+IL.byId.get(p.related).name[lang]):"";
     let nearby="";
     if(IL.hubZoom.has(p?.id)){
       const kids=IL.places.filter(s=>s.parent===p.id);
@@ -184,7 +214,7 @@ const ILCards = (() => {
       <details class="il-near"><summary>${tr("Места внутри города","Places in the city")}</summary>${kids.map(k=>jump(k.id,k.name[lang])).join("")}</details>`;
     }else if(p){
       const neighbours=new Set([p.related,p.parent,p.overview].filter(Boolean));
-      nearby=[...neighbours].map(id=>jump(id,(id===p.related && p.relatedLabel?p.relatedLabel[lang]+" · ":"")+IL.byId.get(id).name[lang])).join("");
+      nearby=[...neighbours].filter(id=>!related||id!==p.related).map(id=>jump(id,IL.byId.get(id).name[lang])).join("");
       const children=IL.places.filter(s=>s.overview===p.id && !neighbours.has(s.id));
       if(children.length)nearby+='<details class="il-near"><summary>'+tr("Рядом","Nearby")+" · "+children.length+"</summary>"+
         children.map(s=>jump(s.id,s.name[lang])).join("")+"</details>";
@@ -204,26 +234,51 @@ const ILCards = (() => {
     const citations=bibliography.length?`<details class="il-near"><summary>${tr("Библиография","Bibliography")}</summary>${bibliography.map(c=>"<p>"+esc(c)+"</p>").join("")}</details>`:"";
     const science=p?`<p class="il-detail">${esc(p.detail[lang])}</p>`:"";
     const record=(p||arch) && ILRecords.byId.get(site.id);
-    const scope=record?`<div class="il-scope">${ILRecords.scopes[record.scope][ru?0:1]}</div>`:"";
-    const panel=(key,label)=>`<button type="button" data-il-panel="${key}" aria-pressed="${research===(key==="research")}">${label}</button>`;
+    const scope=record?`<span class="il-scope">${ILRecords.scopes[record.scope][ru?0:1]}</span>`:"";
+    const precision=pinLabel(p,lang);
+    const context=scope||precision?`<div class="il-context">${scope}${precision?`<span class="il-precision">${precision}</span>`:""}</div>`:"";
+    // A scenic rating does not imply visitor access. Only use a guide entry for a
+    // shared, classified location. Older villa records contain no access field.
+    const access=!arch && record && typeof ILGuide!=="undefined"?ILGuide.accessLabel(site,lang):"";
+    const villaInfo=arch?"":`<div class="il-villa-access">${esc(access||tr("Доступ не уточнён","Access not recorded"))}</div>`;
+    const heading=title=>`<h4 class="il-heading">${title}</h4>`;
+    const title=key=>"il-"+esc(site.id)+"-"+key;
+    const panel=(key,label)=>`<button type="button" data-il-panel="${key}" aria-controls="${title(key)}" aria-pressed="${research===(key==="research")}">${label}</button>`;
+    const expand=tr("Режим чтения","Reading mode");
+    const overview=tr("Обзор","Overview"), sources=tr("Источники","Sources");
     return `<div class="popup-body">
       <h3 class="popup-title">${esc(site.name[lang])}</h3>
-      <div class="il-tabs">${panel("overview",tr("Обзор","Overview"))}${panel("research",tr("Археология","Archaeology"))}
+      <div class="il-tabs" role="group" aria-label="${tr("Карточка","Entry")}">
+        ${panel("overview",overview)}${panel("research",sources)}
+        <button type="button" data-expand-card aria-pressed="false" aria-label="${expand}" title="${expand}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/>
+            <path d="M9 4v5H4m16 0h-5V4M9 20v-5H4m16 0h-5v5"/>
+          </svg>
+        </button>
         <button type="button" data-share aria-label="${tr("Поделиться","Share")}" title="${tr("Поделиться","Share")}">${ILExplore.icon("share")}</button>
       </div>
       <div class="il-feedback" role="status"></div>
-      <div class="il-scroll" data-il-content="overview" ${research?"hidden":""}>
-        ${site.name.he?`<div class="popup-he" dir="rtl">${esc(site.name.he)}</div>`:""}
-        ${badges?'<div class="popup-badges">'+badges+'</div>':""}${warning}
-        ${image}${credit}${meta}
+      <div class="il-scroll" id="${title("overview")}" data-il-content="overview" role="region" tabindex="0" aria-label="${overview}" ${research?"hidden":""}>
+        ${warning}${context}
+        <div class="il-summary">${villaInfo}${meta}</div>
+        ${related}
+        ${site.name.he?`<div class="popup-he" lang="he" dir="rtl">${esc(site.name.he)}</div>`:""}
+        ${badges?'<div class="popup-badges">'+badges+'</div>':""}
+        ${image}${credit}
         <p class="popup-desc">${esc(site.desc[lang])}</p>
-        ${media}${nearby}${visit}${mapLink}${cross}
+        ${nearby}${visit}${mapLink}${media}${cross}
       </div>
-      <div class="il-scroll" data-il-content="research" ${research?"":"hidden"}>
-        ${scope}${science}${evidence(p,lang)}${sketch(p,lang)}${reading(p,lang)}${figures.join("")}${researchLinks}${shore}${origin}${whLink}${links}${paperLink}${citations}${coords}
+      <div class="il-scroll" id="${title("research")}" data-il-content="research" role="region" tabindex="0" aria-label="${sources}" ${research?"":"hidden"}>
+        ${context}${science?heading(tr("Археология","Archaeology"))+science:""}
+        ${paperLink}${evidence(p,lang)}${sketch(p,lang)}${reading(p,lang)}
+        ${researchLinks||links||whLink||shore?heading(tr("Публикации и ссылки","References and links")):""}
+        ${researchLinks}${citations}${shore}${whLink}${links}
+        ${figures.length?heading(tr("Иллюстрации","Figures"))+figures.join(""):""}
+        ${heading(tr("Привязка","Location"))}${origin}${coords}
       </div>
       <div class="il-story" hidden></div>
     </div>`;
   }
-  return {card,sizes};
+  return {card,sizes,heritageLabel};
 })();
