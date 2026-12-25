@@ -40,7 +40,7 @@ const IL = (() => {
     if(!index.has(site)){
       const p = byId.get(site.id);
       index.set(site, normalize([site.name,site.desc,site.highlight,site.periodText,site.period,site.viewNote]
-        .flatMap(obj=>Object.values(obj||{})).concat(p ? [...zones.sharon.aliases,...zones[section(p)].aliases,...p.aliases] : []).join(" ")));
+        .flatMap(obj=>Object.values(obj||{})).concat(p ? [...zones.sharon.aliases,...zones[section(p)].aliases,...p.aliases,p.locator?.number,p.sector,...Object.values(p.detail||{})] : []).join(" ")));
     }
     const text = index.get(site)+" "+normalize(extra||"");
     return q.split(" ").every(w=>text.includes(w));
@@ -83,11 +83,17 @@ const IL = (() => {
     const parents=new Set(vis.map(s=>byId.get(s.id)?.parent).filter(Boolean));
     return vis.filter(s=>{
       if(selected===s.id)return true;
-      const {parent,overview}=byId.get(s.id)||{};
-      if(overview && active.has(overview) && zoom<16)return false;
+      const {parent,overview,minZoom=16}=byId.get(s.id)||{};
+      if(overview && active.has(overview) && zoom<minZoom)return false;
       if(parent && active.has(parent))return zoom>=hubZoom.get(parent);
       return !parents.has(s.id)||zoom<hubZoom.get(s.id);
     });
   }
-  return {zones,section,inZone,hubZoom,hub,byId,places,sources,group,matches,heritage,counterpart,hash,displayed};
+  // Sector letters/numbers refer to the excavation plan, never to marker counts.
+  function sectors(p) {
+    if(!p)return [];
+    const root=p.parent||p.overview||p.id;
+    return places.filter(q=>q.sector && (q.id===root||q.parent===root||q.overview===root));
+  }
+  return {sectors,zones,section,inZone,hubZoom,hub,byId,places,sources,group,matches,heritage,counterpart,hash,displayed};
 })();

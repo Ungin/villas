@@ -29,11 +29,40 @@ const ILCards = (() => {
       });
     });
   }
+  // North up, one scale on both axes. Derive the sketch from the same positions
+  // as Leaflet. Link to the excavation drawing for walls and excavation limits.
+  function sketch(p,lang){
+    const sectors=IL.sectors(p);
+    if(sectors.length<2)return "";
+    const ru=lang==="ru";
+    const lat=sectors[0].coords[0],lon=sectors[0].coords[1];
+    const xy=sectors.map(({coords:[y,x]})=>[(x-lon)*111320*Math.cos(lat*Math.PI/180),(lat-y)*110900]);
+    const xs=xy.map(a=>a[0]),ys=xy.map(a=>a[1]);
+    const xmin=Math.min(...xs),ymin=Math.min(...ys);
+    const w=Math.max(...xs)-xmin,h=Math.max(...ys)-ymin;
+    const scale=Math.min(256/w,440/h);
+    const width=300,height=Math.round(h*scale)+82,bar=w>150?50:20;
+    const dots=sectors.map((s,i)=>{
+      const x=Math.round((width-w*scale)/2+(xy[i][0]-xmin)*scale),y=Math.round(25+(xy[i][1]-ymin)*scale);
+      const tag=s.sector.split(/[/–]/)[0],active=s.id===p.id;
+      return `<a data-il-id="${esc(s.id)}" href="sites.html#site=${esc(s.id)}" aria-label="${esc(s.name[lang])}">
+        <circle cx="${x}" cy="${y}" r="15" fill="${active?"#a94921":"#18574d"}" stroke="#fff" stroke-width="2"/>
+        <text x="${x}" y="${y+5}" text-anchor="middle" fill="#fff">${esc(tag)}</text></a>`;
+    }).join("");
+    const list=sectors.map(s=>jump(s.id,s.name[lang])).join("");
+    return `<details class="il-near il-plan"><summary>${ru?"Схема раскопок":"Excavation sketch"} · ${sectors.length}</summary>
+      <p>${ru?"Выберите участок. Метки показывают примерное положение раскопов.":"Select an area. Positions are approximate."}</p>
+      <svg viewBox="0 0 300 ${height}" role="group" aria-label="${ru?"Участки с севера на юг":"Areas from north to south"}">
+        ${dots}<path stroke="#444032" stroke-width="2" fill="none" d="M18 ${height-23}v6h${Math.round(bar*scale)}v-6"/>
+        <text x="${28+Math.round(bar*scale)}" y="${height-14}">${bar} ${ru?"м":"m"}</text>
+        <text x="276" y="${height-14}" text-anchor="end">↑ ${ru?"Север":"North"}</text>
+      </svg>${list}</details>`;
+  }
   function card(site,lang,arch,t,meta,research=false){
     const ru=lang==="ru", p=IL.byId.get(site.id), wh=IL.heritage(site), wb=site.region==="west_bank";
     const tr=(a,b)=>ru?a:b;
     const tentative=wh?.list==="tentativelists";
-    const groupLabel=p?.tentative===1491?tr(" · крепости крестоносцев, Арсуф"," · Crusader Fortresses, Arsuf"):"";
+    const groupLabel=p?.tentative===1491?tr(" · ансамбль Арсуфа"," · Arsuf ensemble"):"";
     const whLabel=t.unescoBadge+(tentative?tr(" · предварительный список"," · Tentative List"):"")+(site.id==="caesarea-promontory-palace"?tr(" города"," (city)"):"")+groupLabel;
     const badges=[
       wh?`<span class="badge b-unesco">★ ${esc(whLabel)}</span>`:"",
@@ -42,7 +71,9 @@ const ILCards = (() => {
     const warning=wb?`<div class="popup-warn"><strong>${esc(t.wbWarnTitle)}</strong><span>${esc(t.wbWarnText)}</span></div>`:"";
     const photo=p?.photo;
     const caption=photo?.label?.[lang];
-    const media=p?.media?reference([p.media],lang):"";
+    const figures=(p?.figures||[]).map(fig=>link(fig.url,fig[lang],"il-figure",
+      tr("Рис. ","Fig. ")+fig.n+tr(" · IAA · изображение на внешнем сайте"," · IAA · external image")));
+    const media=figures[0] || (p?.media?reference([p.media],lang):"");
     const image=site.imageFile?`<div class="popup-img"><img loading="lazy" alt="${esc(caption||site.name[lang])}" src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(site.imageFile)}?width=640" onerror="this.parentElement.hidden=true"></div>`:"";
     const credit=site.imageFile?`<div class="il-credit">${caption?'<span class="il-caption">'+esc(caption)+'</span>':""}<a target="_blank" rel="noopener" href="${esc(photo?.url || "https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(site.imageFile))}">${tr("Фото","Photo")} · ${esc(photo?.author||"Wikimedia Commons")} ↗</a>${photo?` · <a target="_blank" rel="noopener" href="${esc(photo.licenseUrl)}">${esc(photo.license)}</a>`:""}</div>`:"";
     const whLink=wh?.id && site.id!==IL.hub && !p?.references.some(([key])=>key==="ceap")?link("https://whc.unesco.org/en/"+wh.list+"/"+wh.id+"/",whLabel+" · "+wh.id):"";
@@ -58,7 +89,9 @@ const ILCards = (() => {
     const researchLinks=p?p.references.map(r=>reference(r,lang)).join(""):"";
     const grid=loc?.grid?'<div class="il-locator">IAA · '+esc(loc.number)+'<br>ITM · '+loc.grid.join(" / ")+' (EPSG:2039)</div>':"";
     const approx=p?.approx?tr("Ориентир · ","Approximate · "):"";
-    const coords=grid+`<div class="il-coords">${approx}${esc(site.coords.join(", "))}</div>`;
+    const method=loc?.method==="plan"?tr("Ориентир по сетке плана экспедиции","Approximate position read from the excavation grid"):
+      loc?.method==="range"?tr("Середина диапазона координат в отчёте","Midpoint of the published grid range"):"";
+    const coords=(method?'<p class="il-locator">'+esc(method)+'</p>':"")+grid+`<div class="il-coords">${approx}${esc(site.coords.join(", "))}</div>`;
     const showMap=!p?.section || (!p.approx && ["apPark","display","trail"].includes(p.accessKind));
     const mapLink=!showMap?"":link("https://www.google.com/maps/search/?api=1&query="+latlon,tr("Показать на Google Картах","View on Google Maps"),"il-map",
       p?.id==="caesarea-harbour"?tr("Акватория порта","Harbour basin"):tr("Место объекта · без маршрута","Site location · no directions"));
@@ -97,7 +130,11 @@ const ILCards = (() => {
       nearby=`<a class="il-focus" href="sites.html#${area}" data-il-focus="${area}">${esc(label)} · ${tr("крупным планом","explore")} · ${kids.length} →</a>
       <details class="il-near"><summary>${tr("Места внутри города","Places in the city")}</summary>${kids.map(k=>jump(k.id,k.name[lang])).join("")}</details>`;
     }else if(p){
-      nearby=[p.related,p.parent].filter(Boolean).map(id=>jump(id,IL.byId.get(id).name[lang])).join("");
+      const neighbours=new Set([p.related,p.parent,p.overview].filter(Boolean));
+      nearby=[...neighbours].map(id=>jump(id,IL.byId.get(id).name[lang])).join("");
+      const children=IL.places.filter(s=>s.overview===p.id && !neighbours.has(s.id));
+      if(children.length)nearby+='<details class="il-near"><summary>'+tr("Рядом","Nearby")+" · "+children.length+"</summary>"+
+        children.map(s=>jump(s.id,s.name[lang])).join("")+"</details>";
     }
     const shore=p?.shore?link(p.shore.url,tr("Стенд о гавани Себастос","Sebastos harbour panel"),"il-source",p.shore.coords.join(", ")):"";
     const bibliography=p?.references.map(([key])=>IL.sources[key].citation).filter(Boolean)||[];
@@ -112,10 +149,10 @@ const ILCards = (() => {
         ${badges?'<div class="popup-badges">'+badges+'</div>':""}${warning}
         ${image}${credit}${meta}
         <p class="popup-desc">${esc(site.desc[lang])}</p>
-        ${nearby}${media}${visit}${mapLink}${cross}
+        ${media}${nearby}${visit}${mapLink}${cross}
       </div>
       <div class="il-scroll" data-il-content="research" ${research?"":"hidden"}>
-        ${science}${researchLinks}${shore}${origin}${whLink}${links}${citations}${coords}
+        ${science}${sketch(p,lang)}${figures.join("")}${researchLinks}${shore}${origin}${whLink}${links}${citations}${coords}
       </div>
     </div>`;
   }

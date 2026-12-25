@@ -131,16 +131,15 @@ const IL_CAESAREA = {
         "roman",
         "hellenistic",
         "byzantine",
-        "early-islamic",
-        "medieval"
+        "early-islamic"
       ],
       "periodText": {
-        "ru": "Эллинизм — Средневековье",
-        "en": "Hellenistic to medieval"
+        "ru": "Эллинизм — ранний ислам",
+        "en": "Hellenistic to Early Islamic"
       },
       "desc": {
-        "ru": "Кесария выросла вокруг искусственной гавани Ирода. Над причалами возвышался храм Августа. К югу вдоль берега тянулись арена, дворец и театр. Позднее в городе появился второй ипподром, восточнее первого. Над гаванью сохранились укрепления крестоносцев.",
-        "en": "Caesarea grew around Herod’s artificial harbour. A temple to Augustus overlooked the quays. The arena, promontory palace and theatre lay to the south. A second racecourse was later built inland. Crusader fortifications survive above the harbour."
+        "ru": "Кесария выросла вокруг искусственной гавани Ирода. Над причалами возвышался храм Августа. К югу вдоль берега тянулись арена, дворец и театр. Позднее в городе появился второй ипподром, восточнее первого.",
+        "en": "Caesarea grew around Herod’s artificial harbour. A temple to Augustus overlooked the quays. The arena, promontory palace and theatre lay to the south. A second racecourse was later built inland."
       },
       "highlight": {
         "ru": "Город Ирода на берегу Средиземного моря",
@@ -736,8 +735,8 @@ const IL_CAESAREA = {
         "en": "Byzantine period"
       },
       "desc": {
-        "ru": "У южной стены города крестоносцев сохранились бани частного крыла дворца. В остальном комплексе располагались залы для судебных дел и сбора налогов.",
-        "en": "Beside the southern Crusader wall, baths survive from the private wing of the governor’s residence. The larger complex housed courtrooms and tax offices."
+        "ru": "В частном крыле дворца наместника сохранились бани. В остальном комплексе располагались залы для судебных дел и сбора налогов.",
+        "en": "Baths survive in the private wing of the governor’s residence. The larger complex housed courtrooms and tax offices."
       },
       "highlight": {
         "ru": "Личные покои наместника",

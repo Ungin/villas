@@ -1,5 +1,5 @@
 // VILLAE ROMANAE — archaeological periods of the Land of Israel / Southern Levant
-// Stone Age through Ottoman rule. Coverage after 1099 is regional.
+// Editorial cutoff for both Israel maps: 1000 CE inclusive.
 // Chronology follows the conventional "museum" scheme used by the Israel
 // Antiquities Authority and the Israel Museum; early dates per radiocarbon
 // consensus (Natufian c. 12,500–9,500 BCE, etc.).
@@ -213,40 +213,16 @@ const PERIODS = [
   {
     id: "early-islamic",
     name: { en: "Early Islamic", ru: "Ранний исламский период", he: "התקופה המוסלמית הקדומה" },
-    start: 638, end: 1099,
-    dateText: { en: "638 – 1099 CE", ru: "638 – 1099 гг. н.э." },
+    start: 638, end: 1000,
+    dateText: { en: "638 – 1000 CE", ru: "638 – 1000 гг. н.э." },
     color: "#21998c",
     cultures: {
       en: ["Umayyads", "Abbasids", "Fatimids"],
       ru: ["Омейяды", "Аббасиды", "Фатимиды"]
     },
     blurb: {
-      en: "The Arab conquest of 638 opened a new world. The Umayyads built the Dome of the Rock and desert estates; the Abbasids founded Ramla as the district capital with its great cisterns. Trade and learning flourished until the Crusaders stormed in in 1099.",
-      ru: "Арабское завоевание 638 года открыло новый мир. Омейяды возвели Купол Скалы и загородные дворцы-усадьбы; Аббасиды основали Рамлу как столицу округа с её огромными цистернами. Торговля и науки процветали, пока в 1099 году не ворвались крестоносцы."
-    }
-  },
-  {
-    id: "medieval",
-    name: {en:"Crusaders and Mamluks",ru:"Крестоносцы и мамлюки",he:"התקופה הצלבנית והממלוכית"},
-    start: 1099, end: 1517,
-    dateText: {en:"1099–1517 CE",ru:"1099–1517 гг."},
-    color: "#914053",
-    cultures: {en:["Kingdom of Jerusalem","Ayyubids","Mamluks"],ru:["Иерусалимское королевство","Айюбиды","Мамлюки"]},
-    blurb: {
-      ru:"В Арсуфе можно различить два рубежа обороны. Один ров охватывал город, другой защищал цитадель над бухтой. В 1265 году крепость взял мамлюкский султан Бейбарс.",
-      en:"Arsuf had two lines of defence. One ditch surrounded the town, another protected the citadel above the bay. The Mamluk sultan Baybars took the fortress in 1265."
-    }
-  },
-  {
-    id: "ottoman",
-    name: {en:"Ottoman period",ru:"Османская эпоха",he:"התקופה העות'מאנית"},
-    start: 1517, end: 1917,
-    dateText: {en:"1517–1917 CE",ru:"1517–1917 гг."},
-    color: "#4b5d2b",
-    cultures: {en:["Ottoman Empire"],ru:["Османская империя"]},
-    blurb: {
-      ru:"Следы позднеосманского Шарона сохранились даже между новыми кварталами. У стадиона Нетании виден двор усадьбы Байярат-Ханун, а на берегу реки Хадеры — дома работников цитрусовой фермы.",
-      en:"Traces of late Ottoman Sharon survive among modern neighbourhoods. Look for a farm courtyard near Netanya stadium and citrus workers’ homes by the Hadera River."
+      en: "In Apollonia, houses with paved courtyards and plastered pools reveal daily life in the 9th and 10th centuries. Farther north, charcoal in the plaster of a tower at Tel Gador dates to the same centuries. The atlas covers the Early Islamic period through 1000 CE.",
+      ru: "В Аполлонии о жизни IX–X веков рассказывают дома с мощёными дворами и оштукатуренными бассейнами. Севернее, в Тель-Гадоре, теми же веками датируют уголь в штукатурке башни. В атласе ранний исламский период показан по 1000 год включительно."
     }
   }
 ];

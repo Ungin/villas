@@ -1,5 +1,5 @@
 // VILLAE ROMANAE — archaeological sites of Israel open to visitors.
-// ~49 sites spanning the Stone Age to the Early Islamic period (pre-Crusader).
+// Israel base collection through 1000 CE. Regional data is merged by catalog.js.
 // Each site is multi-period; `mainPeriod` drives the marker color, `periods`
 // drives the era filter (a site shows if its periods include the selected era).
 //
@@ -359,7 +359,7 @@ const ARCH_SITES = [
     access: { en: "INPA National Park (two adjacent parks)", ru: "Нац. парк INPA (два смежных участка)" },
     desc: {
       en: "Achziv was a fortified Canaanite city that became one of the most prosperous Phoenician trading towns on the Levantine coast, exporting purple dye and fine pottery as far as Spain and Sardinia. Its cemeteries yielded hundreds of Phoenician clay masks. The park sits on a dramatic rocky headland with sea pools and beach.",
-      ru: "Ахзив — укреплённый ханаанский, а затем процветающий финикийский торговый город: его пурпурные красители и керамика расходились до Испании и Сардинии. Погребальные поля дали сотни финикийских глиняных масок и терракот. Национальный парк раскинулся на скалистом мысу с морскими ваннами; заселён непрерывно от среднего бронзового века до крестоносцев."
+      ru: "Ахзив — укреплённый ханаанский, а затем процветающий финикийский торговый город: его пурпурные красители и керамика расходились до Испании и Сардинии. Погребальные поля дали сотни финикийских глиняных масок и терракот. Национальный парк раскинулся на скалистом мысу с морскими ваннами и пляжем."
     },
     highlight: {
       en: "Phoenician purple-dye town whose masks reached Sardinia",
@@ -416,16 +416,16 @@ const ARCH_SITES = [
     coords: [32.1953, 34.8067],
     periods: ["babylonian-persian", "hellenistic", "roman", "byzantine", "early-islamic"],
     mainPeriod: "byzantine",
-    periodText: { en: "Persian period – Crusader", ru: "Персидский период – крестоносцы" },
+    periodText: { en: "Persian period – Early Islamic", ru: "Персидский период – ранний ислам" },
     region: "coast",
     access: { en: "INPA National Park (Apollonia, Herzliya)", ru: "Нац. парк INPA (Аполлония, Герцлия)" },
     desc: {
-      en: "A coastal tel occupied from the Persian period through the Crusader era, Apollonia–Arsuf preserves dramatic Crusader fortress ruins on a cliff above the Mediterranean — beside the field of the Battle of Arsuf (1191), where Richard the Lionheart defeated Saladin. Below lie Roman villas with mosaic floors, Byzantine wine presses and Persian-era workshops.",
-      ru: "Прибрежный тель, обитаемый с персидских времён до крестоносцев: на обрывистом утёсе над морем нависают стены крепости крестоносцев Арсуф, рядом с полем битвы при Арсуфе (1191), где Ричард Львиное Сердце разгромил Саладина. Под крепостью — мозаики римских вилл, византийские винные прессы и персидские мастерские. Парк открыт с 2002 года."
+      en: "A Roman villa stood on the cliff. In Byzantine times the town made glass and wine and stored water in cisterns. The excavation plan locates the workshops and homes.",
+      ru: "На обрыве у моря стояла римская вилла. В византийском городе варили стекло, давили виноград и собирали воду в цистернах. На плане раскопок видно, где стояли мастерские и жилые дома."
     },
     highlight: {
-      en: "Cliff-top Crusader fortress where Richard the Lionheart beat Saladin",
-      ru: "Крепость на обрыве, где Ричард Львиное Сердце разбил Саладина"
+      en: "From a seafront villa to glass furnaces",
+      ru: "От приморской виллы до стекольных печей"
     },
     links: [{ label: "Wikipedia (EN)", url: "https://en.wikipedia.org/wiki/Apollonia-Arsuf" }],
     imageFile: "Apollonia-Arsuf-045.jpg"
@@ -436,7 +436,7 @@ const ARCH_SITES = [
     coords: [32.0522, 34.7531],
     periods: ["bronze-early", "bronze-middle", "bronze-late", "iron-i", "iron-ii", "babylonian-persian", "hellenistic", "roman", "byzantine", "early-islamic"],
     mainPeriod: "bronze-late",
-    periodText: { en: "Early Bronze Age – Ottoman", ru: "Ранний бронзовый век – Османская эпоха" },
+    periodText: { en: "Early Bronze Age – Early Islamic", ru: "Ранний бронзовый век – ранний ислам" },
     region: "coast",
     access: { en: "Open archaeological garden (Abrasha Park), free; visitor centre", ru: "Открытый археологический сад (парк Абраша), бесплатно; визит-центр" },
     desc: {
@@ -456,12 +456,12 @@ const ARCH_SITES = [
     coords: [32.1050, 34.9304],
     periods: ["chalcolithic", "bronze-early", "bronze-middle", "bronze-late", "iron-i", "iron-ii", "babylonian-persian", "hellenistic", "roman", "byzantine", "early-islamic"],
     mainPeriod: "roman",
-    periodText: { en: "Chalcolithic – Ottoman", ru: "Халколит – Османская эпоха" },
+    periodText: { en: "Chalcolithic – Early Islamic", ru: "Халколит – ранний ислам" },
     region: "coast",
     access: { en: "INPA National Park (Yarkon–Tel Afek)", ru: "Нац. парк INPA (Яркон–Тель-Афек)" },
     desc: {
-      en: "At the headwaters of the Yarkon, Tel Afek controlled the narrow pass where the coastal road met the hills — every army from Thutmose III to the British marched through. Herod built the Roman city of Antipatris here, named for his father. The photogenic Ottoman Binar Bashi fortress (1573) looms above the river, with Bronze Age palace walls and Roman milestones below.",
-      ru: "У истоков реки Яркон Тель-Афек контролировал единственный удобный проход с побережья в горы — здесь маршировали все армии от Тутмоса III до британских войск. Ирод назвал выстроенный тут город Антипатридой в честь своего отца. Сегодня над рекой нависает османская крепость Бинар-Баши (1573), а под ней — дворцы бронзового века и римские мильные столбы."
+      en: "Tel Afek controlled the narrow pass between the Yarkon springs and the hills. Bronze Age palaces and Roman milestones survive here. Herod named the city Antipatris after his father.",
+      ru: "У истоков Яркона Тель-Афек контролировал узкий проход между рекой и холмами. Здесь сохранились остатки дворцов бронзового века и римские мильные столбы. Ирод назвал город Антипатридой в честь отца."
     },
     highlight: {
       en: "Every conqueror of Canaan passed through this river-pass for 5,000 years",
@@ -496,7 +496,7 @@ const ARCH_SITES = [
     coords: [31.5970, 34.9006],
     periods: ["iron-ii", "babylonian-persian", "hellenistic", "roman", "byzantine", "early-islamic"],
     mainPeriod: "hellenistic",
-    periodText: { en: "Iron Age II – Crusader", ru: "Железный век II – крестоносцы" },
+    periodText: { en: "Iron Age II – Early Islamic", ru: "Железный век II – ранний ислам" },
     region: "coast", unesco: true,
     access: { en: "INPA National Park (UNESCO World Heritage Site)", ru: "Нац. парк INPA (объект ЮНЕСКО)" },
     desc: {
@@ -579,12 +579,12 @@ const ARCH_SITES = [
     coords: [31.6639, 34.5458],
     periods: ["bronze-middle", "bronze-late", "iron-i", "iron-ii", "babylonian-persian", "hellenistic", "roman", "byzantine", "early-islamic"],
     mainPeriod: "bronze-middle",
-    periodText: { en: "Middle Bronze Age – Crusader", ru: "Средний бронзовый век – крестоносцы" },
+    periodText: { en: "Middle Bronze Age – Early Islamic", ru: "Средний бронзовый век – ранний ислам" },
     region: "coast",
     access: { en: "INPA National Park", ru: "Нац. парк INPA" },
     desc: {
-      en: "Ancient Ashkelon was one of the five cities of the Philistine Pentapolis and before that a major Canaanite port. The national park preserves a Middle Bronze Age gate with the world's oldest known arch (c. 1850 BCE), a silver-calf sanctuary, a Roman basilica and Crusader ramparts — all right on the beach, one of Israel's most scenic archaeological sites.",
-      ru: "Древний Ашкелон — один из пяти городов Филистимского пятиградия, а ещё раньше крупный ханаанский порт. В национальном парке сохранились ворота среднего бронзового века с древнейшей известной аркой мира (ок. 1850 г. до н.э.), святилище с серебряным тельцом, римская базилика и валы крестоносцев. И всё это прямо на берегу моря — один из самых живописных археологических парков Израиля."
+      en: "Ancient Ashkelon was one of the five cities of the Philistine Pentapolis and before that a major Canaanite port. The national park preserves a Middle Bronze Age gate with the world's oldest known arch (c. 1850 BCE), a silver-calf sanctuary and a Roman basilica — all right on the beach, one of Israel's most scenic archaeological sites.",
+      ru: "Древний Ашкелон — один из пяти городов Филистимского пятиградия, а ещё раньше крупный ханаанский порт. В национальном парке сохранились ворота среднего бронзового века с древнейшей известной аркой мира (ок. 1850 г. до н.э.), святилище с серебряным тельцом и римская базилика. И всё это прямо на берегу моря — один из самых живописных археологических парков Израиля."
     },
     highlight: {
       en: "The world's oldest arch (1850 BCE) in a park right on the beach",
@@ -599,16 +599,16 @@ const ARCH_SITES = [
     coords: [31.8392, 34.9894],
     periods: ["hellenistic", "roman", "byzantine", "early-islamic"],
     mainPeriod: "byzantine",
-    periodText: { en: "Hellenistic – Crusader", ru: "Эллинизм – крестоносцы" },
+    periodText: { en: "Hellenistic – Early Islamic", ru: "Эллинизм – ранний ислам" },
     region: "coast",
     access: { en: "Open to visitors (Community of the Beatitudes), in Canada Park", ru: "Открыт для посещения (Братство Блаженств), в парке «Канада»" },
     desc: {
-      en: "Identified by many with the Emmaus of Luke's Gospel, where the risen Jesus walked with two disciples, this site at the western gate of the Judean hills was raised to 'Nicopolis' (City of Victory) by Rome after the Bar Kokhba revolt. A magnificent 5th-century Byzantine basilica with baptistery and mosaic floors survives, overlaid by a 12th-century Crusader church.",
-      ru: "Многие отождествляют это место с евангельским Эммаусом, где воскресший Иисус шёл с двумя учениками. Римляне переименовали город в Никополис («Город победы») после подавления восстания Бар-Кохбы. Сохранилась великолепная византийская базилика V века с баптистерием и мозаичными полами, поверх которой легла церковь крестоносцев XII в."
+      en: "Identified by many with the Emmaus of Luke's Gospel, where the risen Jesus walked with two disciples, this site at the western gate of the Judean hills was raised to 'Nicopolis' (City of Victory) by Rome after the Bar Kokhba revolt. A magnificent 5th-century Byzantine basilica with baptistery and mosaic floors survives.",
+      ru: "Многие отождествляют это место с евангельским Эммаусом, где воскресший Иисус шёл с двумя учениками. Римляне переименовали город в Никополис («Город победы») после подавления восстания Бар-Кохбы. Сохранилась великолепная византийская базилика V века с баптистерием и мозаичными полами"
     },
     highlight: {
-      en: "A Byzantine basilica and Crusader church on the road to Emmaus",
-      ru: "Византийская базилика и церковь крестоносцев на пути в Эммаус"
+      en: "A Byzantine basilica on the road to Emmaus",
+      ru: "Византийская базилика на пути в Эммаус"
     },
     links: [{ label: "Wikipedia (EN)", url: "https://en.wikipedia.org/wiki/Emmaus_Nicopolis" }],
     imageFile: "Emmaus_Nicopolis_basilica.JPG"
@@ -992,8 +992,8 @@ const ARCH_SITES = [
     region: "west_bank",
     access: { en: "Archaeological park (Shomron), via Sebastia village", ru: "Археологический парк (Шомрон), въезд через деревню Себастия" },
     desc: {
-      en: "Sebastia was the capital of the northern Kingdom of Israel for two centuries, founded by King Omri around 880 BCE and later expanded by Herod, who renamed it for Augustus. Visible today: Herod's colonnaded street, an Israelite palace famed for its ivory carvings, a Roman theatre, city walls and a Crusader cathedral over a Byzantine church — nine civilisations on one hilltop.",
-      ru: "Себастия два века была столицей Северного царства Израиля — царь Омри основал её около 880 года до н.э., а затем Ирод переименовал и пышно перестроил в честь Августа. Сегодня видны римская колоннадная улица, израильский дворец, прославленный резными пластинами из слоновой кости, театр, городские стены и церковь крестоносцев поверх византийской базилики. Девять цивилизаций — на одном холме."
+      en: "Sebastia was the capital of the northern Kingdom of Israel for two centuries, founded by King Omri around 880 BCE and later expanded by Herod, who renamed it for Augustus. Visible today: Herod's colonnaded street, an Israelite palace famed for its ivory carvings, a Roman theatre, city walls and a Byzantine church.",
+      ru: "Себастия два века была столицей Северного царства Израиля — царь Омри основал её около 880 года до н.э., а затем Ирод переименовал и пышно перестроил в честь Августа. Сегодня видны римская колоннадная улица, израильский дворец, прославленный резными пластинами из слоновой кости, театр, городские стены и византийская базилика."
     },
     highlight: {
       en: "Nine layers of civilisation on the hill where Israel's kings ruled",

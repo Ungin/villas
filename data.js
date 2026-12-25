@@ -118,8 +118,8 @@ const SITES = [
       ru: "С кромки песчаникового обрыва Средиземное море заполняет весь горизонт: прибой, древняя гавань и побережье Герцлии далеко внизу."
     },
     desc: {
-      en: "On the sea cliff south of Apollonia's harbor town, a peristyle villa maritima of the 1st century CE caught the breeze until the earthquake of 118 CE brought it down. Its restored colonnaded courtyard now stands in Apollonia National Park, sharing the headland with a Crusader fortress and medieval moat.",
-      ru: "На морском обрыве к югу от гавани Аполлонии в I веке н.э. стояла перистильная villa maritima, ловившая бриз, пока её не обрушило землетрясение 118 года. Её восстановленный двор с колоннадой стоит в национальном парке Аполлония, деля мыс с крепостью крестоносцев и средневековым рвом."
+      en: "On the sea cliff south of Apollonia's harbor town, a peristyle villa maritima of the 1st century CE caught the breeze until the earthquake of 118 CE brought it down. Its restored colonnaded courtyard now stands in Apollonia National Park.",
+      ru: "На морском обрыве к югу от гавани Аполлонии в I веке н.э. стояла перистильная villa maritima, ловившая бриз, пока её не обрушило землетрясение 118 года. Её восстановленный двор с колоннадой стоит в национальном парке Аполлония."
     },
     links: [
       { label: "Wikipedia (EN)", url: "https://en.wikipedia.org/wiki/Apollonia%E2%80%93Arsuf" },
@@ -708,8 +708,8 @@ const SITES = [
       ru: "С морских стен над старой гаванью виден весь Хайфский залив до Хайфы и горы Кармель."
     },
     desc: {
-      en: "Ancient Akko became the Roman Colonia Claudia Ptolemais, a harbor city of more than 20,000 under Hadrian, where the apostle Paul landed on his way to Jerusalem. The Romans built the breakwater beneath today's picturesque port; the visible walls, khans and tunnels of the UNESCO-listed Old City are Crusader and Ottoman layers stacked over the ancient one.",
-      ru: "Древний Акко стал римской колонией Клавдия Птолемаидой — портовым городом, где при Адриане жило более 20 тысяч человек и куда по пути в Иерусалим причаливал апостол Павел. Римляне построили мол под нынешней живописной гаванью; видимые стены, ханы и туннели Старого города (ЮНЕСКО) — слои крестоносцев и османов поверх античности."
+      en: "Ancient Akko became the Roman Colonia Claudia Ptolemais, a harbor city of more than 20,000 under Hadrian, where the apostle Paul landed on his way to Jerusalem. The Romans built the breakwater beneath today's picturesque port.",
+      ru: "Древний Акко стал римской колонией Клавдия Птолемаидой — портовым городом, где при Адриане жило более 20 тысяч человек и куда по пути в Иерусалим причаливал апостол Павел. Римляне построили мол под нынешней живописной гаванью."
     },
     links: [
       { label: "Wikipedia (EN)", url: "https://en.wikipedia.org/wiki/Acre,_Israel" }
@@ -749,12 +749,12 @@ const SITES = [
     period: { en: "Founded by Herod, 1st century BCE", ru: "Основан Иродом в I веке до н.э." },
     view: 2,
     viewNote: {
-      en: "Flat parkland at the Yarkon springs; the Ottoman fort walls give a modest view over ponds and greenery.",
-      ru: "Вокруг — плоский парк у истоков Яркона; со стен османской крепости открывается скромный вид на пруды и зелень."
+      en: "The low hill overlooks the ponds and greenery of the Yarkon springs.",
+      ru: "С невысокого холма видны пруды и зелень парка у истоков Яркона."
     },
     desc: {
-      en: "Herod founded Antipatris at the Yarkon springs in memory of his father Antipater, at the strategic Afek Pass where the road from Caesarea to Jerusalem squeezed between river and hills; the apostle Paul was brought through here under Roman escort. Inside Yarkon National Park you find a reconstructed cardo with shops, a small theater, and the Ottoman Binar Bashi fortress crowning the tell.",
-      ru: "Ирод основал Антипатриду у истоков Яркона в память об отце Антипатре — у стратегического Афекского прохода, где дорога из Кейсарии в Иерусалим зажата между рекой и холмами; через неё под римским конвоем везли апостола Павла. В национальном парке Яркон — восстановленное кардо с лавками, маленький театр и османская крепость Бинар-Баши на вершине телля."
+      en: "Herod founded Antipatris at the Yarkon springs in memory of his father Antipater, at the strategic Afek Pass where the road from Caesarea to Jerusalem squeezed between river and hills; the apostle Paul was brought through here under Roman escort. Inside Yarkon National Park you find a reconstructed cardo with shops and a small theater.",
+      ru: "Ирод основал Антипатриду у истоков Яркона в память об отце Антипатре — у стратегического Афекского прохода, где дорога из Кейсарии в Иерусалим зажата между рекой и холмами; через неё под римским конвоем везли апостола Павла. В национальном парке Яркон — восстановленное кардо с лавками и маленький театр."
     },
     links: [
       { label: "Wikipedia (EN)", url: "https://en.wikipedia.org/wiki/Antipatris" },

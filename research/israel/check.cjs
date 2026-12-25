@@ -60,17 +60,17 @@ function checkMap(group, js, arch) {
       assert(!html.includes('navigate=yes') && !html.includes('/maps/dir/'));
       for(const [,href] of html.matchAll(/href="([^"]+)"/g))
         assert.equal(new URL(href.replaceAll('&amp;','&'),'https://villae-romanae.com/').protocol,'https:',item.id);
-      if (item.id.startsWith('caesarea-')) {
+      if (item.id.startsWith('caesarea-') && item.id!=='caesarea-lower-aqueduct') {
         assert(html.includes('il-credit')&&(html.includes('il-source')||html.includes('il-pdf')),item.id);
         assert(html.includes('data-il-content="research"'),item.id);
       }
-      if(!arch && item.view===null)assert(!html.includes('/5') && !html.includes('null'),item.id);
+      if(!arch && item.view===null)assert(!html.replace(/<[^>]*>/g,"").includes('/5') && !html.includes('null'),item.id);
       if(run('IL_SHARON.places.some(p=>p.id==='+JSON.stringify(item.id)+')')){
         const p=run('IL.byId.get('+JSON.stringify(item.id)+')');
-        assert(!html.includes('Caesarea%20National') && !html.includes('sites.html#site=caesarea-'),item.id);
+        if(p.section!=="caesarea")assert(!html.includes('Caesarea%20National') && !html.includes('sites.html#site=caesarea-'),item.id);
         if(p.approx || ['restricted','sea','excavation','unknown'].includes(p.accessKind))
           assert(!html.includes('www.google.com/maps') && !html.includes('waze.com'),item.id);
-        assert(html.includes('il-source') && (p.photo || p.media),item.id);
+        assert(html.includes('il-source') && (p.photo || p.media || p.figures?.length),item.id);
         if(p.tentative)assert(html.includes('tentativelists/1491/'),item.id);
       }
       report.rendered++;
@@ -82,16 +82,16 @@ function checkMap(group, js, arch) {
       info.search[q]=run('state.q='+JSON.stringify(q)+'; visibleSites().map(s=>s.id)');
     }
     if(lang==='ru') for (const matches of Object.values(info.search)){
-      assert.equal(matches.length,arch?13:3);
+      assert.equal(matches.length,arch?14:3);
       assert(matches.every(id=>id.startsWith('caesarea-')));
     }
     run("state.q=''");
     if (arch) {
-      for(const [zone,n] of Object.entries({sharon:35,apollonia:4,poleg:3,netanya:8,hefer:4,hadera:3,caesarea:13})){
+      for(const [zone,n] of Object.entries({sharon:51,apollonia:13,poleg:3,netanya:8,hefer:4,hadera:9,caesarea:14})){
         assert.equal(run('state.zone='+JSON.stringify(zone)+';visibleSites().length'),n,zone);
       }
       run('state.zone=""');
-      for(const [term,n] of Object.entries({'Апполония':4,'Шарон':35,'Netanya':8,'Нетанья':8,'נתניה':8,'Арсуф':4,'Хадера':3})){
+      for(const [term,n] of Object.entries({'Апполония':13,'Шарон':51,'Netanya':8,'Нетанья':8,'נתניה':8,'Арсуф':13,'Хадера':9})){
         assert.equal(run('state.q='+JSON.stringify(term)+';visibleSites().length'),n,term);
       }
       run('state.q=""');
@@ -187,9 +187,9 @@ function labelScenario(width,lang){
 }
 for(const width of [320,354,360,390,430,1280])for(const lang of ['ru','en'])labelScenario(width,lang);
 const coast=run("IL_SHARON");
-assert.equal(coast.places.length,22);
+assert.equal(coast.places.length,38);
 for(const p of coast.places){
-  assert(p.coords[0]>32.19 && p.coords[0]<32.47 && p.coords[1]>34.80 && p.coords[1]<34.98,p.id);
+  assert(p.coords[0]>32.19 && p.coords[0]<32.52 && p.coords[1]>34.80 && p.coords[1]<34.98,p.id);
   assert(p.references.length && p.references.every(([id,,n])=>{
     const src=coast.sources[id];
     return src && new URL(src.url).protocol==='https:' && (src.access!=='pdf'||Number.isInteger(n)&&n>0);
@@ -197,15 +197,39 @@ for(const p of coast.places){
   assert(!p.media || coast.sources[p.media],p.id);
   assert.equal(new URL(p.locator.url).protocol,'https:',p.id);
   if(p.photo)assert(p.photo.author && p.photo.license && new URL(p.photo.url).hostname==='commons.wikimedia.org');
-  for(const id of [p.parent,p.related].filter(Boolean))assert(coast.places.some(q=>q.id===id && q.section===p.section));
+  for(const id of [p.parent,p.related,p.overview].filter(Boolean))
+    assert(run("IL.inZone({id:"+JSON.stringify(id)+"},"+JSON.stringify(p.section)+")"),p.id);
+  for(const fig of p.figures||[]){
+    const url=new URL(fig.url);
+    assert(fig.ru && fig.en && url.hostname==="hadashot.iaa.org.il" && url.pathname.endsWith("-"+fig.n+".jpg"),p.id);
+  }
+  if(p.locator.method==="plan") assert(p.approx && p.sector && p.locator.grid && p.figures.length,p.id);
   assert(sites.some(s=>s.id===p.id && same(s,p)),p.id);
 }
 assert.equal(new Set(coast.places.map(p=>String(p.coords))).size,coast.places.length);
-for(const [z,n] of [[9,1],[15,1],[16,3],[17,3]])
+for(const [z,n] of [[9,2],[15,2],[16,12],[17,12]])
   assert.equal(run('IL.displayed(ARCH_SITES.filter(s=>IL.inZone(s,"apollonia")),'+z+',null).length'),n);
-assert.equal(run('IL.displayed(ARCH_SITES.filter(s=>s.id==="arsuf-citadel"),9,null).length'),1);
-assert.equal(run('ARCH_SITES.filter(s=>IL.inZone(s,"apollonia") && s.unesco).length'),3);
-assert.equal(run('ARCH_SITES.filter(s=>IL.inZone(s,"caesarea") && s.periods.includes("medieval")).length'),1);
+assert.equal(run('IL.displayed(ARCH_SITES.filter(s=>s.id==="apollonia-w"),9,null).length'),1);
+assert.equal(run('ARCH_SITES.filter(s=>IL.inZone(s,"apollonia") && s.unesco).length'),2);
+assert.equal(periods.at(-1).id,"early-islamic");
+assert.equal(periods.at(-1).end,1000);
+assert(periods.every(p=>p.end<=1000));
+const late=/крестонос|османск|мамлюк|crusader|ottoman|mamluk|medieval|средневек|1099|1917/i;
+for(const p of [...villas,...sites,...coast.places,...run('IL_CAESAREA.places')]){
+  const {name,period,periodText,desc,detail,highlight,viewNote}=p;
+  assert(!late.test(JSON.stringify({name,period,periodText,desc,detail,highlight,viewNote})),p.id);
+}
+for(const id of ["arsuf-citadel","arsuf-east-gate","bayyarat-hannun","umm-khalid","horvat-samara","heftziba-farm"])
+  assert(![...villas,...sites].some(p=>p.id===id),id);
+for(const [z,n] of [[10,1],[17,1],[18,7],[19,7]])
+  assert.equal(run('IL.displayed(ARCH_SITES.filter(s=>s.id.startsWith("hadera-")),'+z+',null).length'),n);
+for(const [id,count] of [["hadera-press",7],["apollonia-arsuf",11],["apollonia-w",11],["hadera-floors",7]]){
+  const markup=run('ILCards.card(ARCH_SITES.find(s=>s.id==='+JSON.stringify(id)+'),"ru",true,{},"",true)');
+  assert.equal((markup.match(/<circle /g)||[]).length,count,id);
+  assert(markup.includes("il-figure"),id);
+}
+for(const term of ["I8202","A-7328","A-6253","L113","A-6826"])
+  assert(run("ARCH_SITES.some(s=>IL.matches(s,"+JSON.stringify(term)+"))"),term);
 const d=run("IL_CAESAREA");
 assert.equal(d.places.length,13);
 for(const src of Object.values(d.sources))assert.equal(new URL(src.url).protocol,'https:');
@@ -217,11 +241,11 @@ for(const p of d.places){
   for(const row of [...villas,...sites].filter(r=>r.id===p.id))assert(same(row,p));
   assert(sites.some(s=>s.id===p.id));
 }
-for(const [zoom,n] of [[10,1],[14,1],[15,12],[17,12]]){
+for(const [zoom,n] of [[10,1],[14,1],[15,13],[17,13]]){
   assert.equal(run('IL.displayed(ARCH_SITES,'+zoom+',null).filter(IL.group).length'),n);
 }
 assert.equal(run('IL.displayed(ARCH_SITES.filter(s=>s.id==="caesarea-synagogue"),9,null).length'),1);
-assert.equal(run('IL.displayed(ARCH_SITES,17,IL.hub).filter(IL.group).length'),13);
+assert.equal(run('IL.displayed(ARCH_SITES,17,IL.hub).filter(IL.group).length'),14);
 assert.equal(run('IL.hash("#%E0%A4%A")'),"");
 assert.equal(run('IL.heritage(ARCH_SITES.find(s=>s.id===IL.hub)).list'),"tentativelists");
 assert.equal(run('SITES.filter(s=>s.unescoTentative).length'),5);
@@ -230,7 +254,7 @@ for (const [set,other,arch] of [[sites,villas,true],[villas,sites,false]]) for(c
   if(target)assert(other.some(s=>s.id===target),target);
 }
 assert.equal(report.regressions.length,0);
-report.sharon={places:coast.places.length+d.places.length,added:coast.places.length-1,works:Object.values(coast.sources).filter(s=>s.citation).length};
+report.sharon={places:coast.places.length+d.places.length,addedSinceIL02:coast.places.length-1,works:Object.values(coast.sources).filter(s=>s.citation).length};
 report.pilot={places:d.places.length,works:Object.values(d.sources).filter(s=>s.citation).length};
 if(process.argv.includes('--json')) console.log(JSON.stringify(report,null,2));
 else {

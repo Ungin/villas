@@ -88,3 +88,11 @@
   #search{font-size:16px}
   #il-region{min-height:44px}
 }
+
+#map .il-card .il-figure{background:#244d68;border-color:#244d68;color:#fff}
+#map .il-card .il-figure small{color:#f0f7ff;opacity:1}
+#map .il-plan svg{width:100%;max-width:340px;display:block;margin:8px auto;background:#eee9d9;border-radius:10px}
+#map .il-plan text{font:600 14px system-ui,sans-serif;pointer-events:none}
+#map .il-plan svg a{cursor:pointer}
+#map .il-plan a:is(:hover,:focus-visible) circle{stroke:#d09812;stroke-width:3px}
+#map .il-plan p{font:14px/1.4 system-ui,sans-serif;margin:4px 0;color:#4f483c}

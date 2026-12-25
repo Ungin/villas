@@ -59,6 +59,8 @@ const ILMap = (() => {
     "caesarea-maritima":["Кесария","Caesarea"],
     "apollonia-arsuf":["Аполлония","Apollonia"],
     "apollonia-roman-villa":["Вилла Аполлонии","Apollonia villa"],
+    "hadera-press":["Маслодавильня","Oil press"],
+    "apollonia-east":["Ноф-Ям","Nof Yam"],
     "netanya-mosaic":["Нетания · мозаика","Netanya mosaic"],
     "netanya-anchors":["Каменные якоря","Stone anchors"],
     "netanya-iron-anchors":["Железные якоря","Iron anchors"],
@@ -152,8 +154,13 @@ const ILMap = (() => {
       const keep=new Set(IL.displayed(vis,map.getZoom(),state.selectedId).map(s=>s.id));
       for(const site of data){
         const marker=markers[site.id],shown=layer.hasLayer(marker);
-        if(arch && IL.group(site) && site.id!==state.selectedId)
-          marker.setRadius(map.getZoom()===15?5.5:8);
+        if(arch && site.id!==state.selectedId){
+          const p=IL.byId.get(site.id);
+          if(IL.group(site)||p?.sector){
+            const threshold=IL.hubZoom.get(p?.parent) || p?.minZoom || 18;
+            marker.setRadius(map.getZoom()<=threshold?5.5:8);
+          }
+        }
         if(keep.has(site.id)){
           if(!shown)layer.addLayer(marker);
         }else if(shown){
@@ -175,7 +182,7 @@ const ILMap = (() => {
         }).join("");
       quick.dataset.active=String(!!state.zone);
     }
-    function focus(key="caesarea"){
+    function focus(key="caesarea",closeUp=false){
       ++flight;
       map.closePopup();
       if(arch){
@@ -187,7 +194,7 @@ const ILMap = (() => {
       document.getElementById("sidebar").classList.remove("open");
       const points=data.filter(s=>IL.inZone(s,key)).map(s=>s.coords);
       if(key==="caesarea")map.setView([32.5038,34.8954],15);
-      else if(key==="apollonia")map.setView([32.19372,34.80725],16);
+      else if(key==="apollonia" && closeUp)map.setView([32.1931,34.8071],16);
       else if(points.length)map.fitBounds(L.latLngBounds(points).pad(.08),{padding:[24,42],maxZoom:16});
       redraw();
       history.replaceState(null,"",key?"#"+key:location.pathname+location.search);
@@ -211,7 +218,7 @@ const ILMap = (() => {
         // Resolve group membership synchronously before opening a child popup.
         map.closePopup();
         if(pan){
-          const zoom=target.parent||target.overview?Math.max(map.getZoom(),17)
+          const zoom=target.parent||target.overview?Math.max(map.getZoom(),(target.minZoom||16)+1)
             : IL.hubZoom.has(id)?14:Math.max(map.getZoom(),14);
           map.setView(place.coords,zoom);
         }
@@ -235,13 +242,14 @@ const ILMap = (() => {
       el.querySelectorAll("[data-il-panel]").forEach(b=>b.onclick=()=>{research=b.dataset.ilPanel==="research";panel()});
       if(arch){
         const btn=el.querySelector("[data-il-focus]");
-        if(btn)btn.onclick=e=>{e.preventDefault();focus(btn.dataset.ilFocus)};
+        if(btn)btn.onclick=e=>{e.preventDefault();focus(btn.dataset.ilFocus,true)};
         el.querySelectorAll("[data-il-id]").forEach(a=>a.onclick=e=>{
           // A filtered-out relative may still be visited via its canonical deep link.
           e.preventDefault();
           const next=a.dataset.ilId;
           if(!visible().some(s=>s.id===next)){
             state.q="";document.getElementById("search").value="";
+            if(!IL.inZone({id:next},state.zone))state.zone="";
             state.unescoOnly=false;document.getElementById("f-unesco").checked=false;
             state.eras=new Set(PERIODS.map(p=>p.id));refresh();
           }

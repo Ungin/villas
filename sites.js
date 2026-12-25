@@ -7,7 +7,7 @@
 /* ---------- i18n ---------- */
 const I18N = {
   ru: {
-    subtitle: "Археология Израиля от каменного века до османской эпохи. Цвет обозначает главную эпоху.",
+    subtitle: "Археология Израиля от каменного века по 1000 год н. э. включительно. Цвет обозначает главную эпоху.",
     searchPh: "Поиск: Нетания, Кесария, Мегиддо…",
     westBank: "включая Западный берег",
     unescoFilter: "только ЮНЕСКО ★",
@@ -28,7 +28,7 @@ const I18N = {
     wbWarnText: "Страховка проката тут не действует, а въезд в зону A опасен."
   },
   en: {
-    subtitle: "Archaeology of Israel from the Stone Age to the Ottoman period. Colour indicates the main period.",
+    subtitle: "Archaeology of Israel from the Stone Age through 1000 CE. Colour indicates the main period.",
     searchPh: "Search: Megiddo, Caesarea, Nabataean…",
     westBank: "include the West Bank",
     unescoFilter: "UNESCO only ★",
