@@ -87,10 +87,15 @@ const ILCards = (() => {
       tr("Картографический ориентир","Map reference")):"";
     const links=site.links.filter(l=>!p || !l.url.includes("parks.org.il")).map(l=>link(l.url,l.label)).join("");
     const researchLinks=p?p.references.map(r=>reference(r,lang)).join(""):"";
-    const grid=loc?.grid?'<div class="il-locator">IAA · '+esc(loc.number)+'<br>ITM · '+loc.grid.join(" / ")+' (EPSG:2039)</div>':"";
+    const grid=loc?.grid?'<div class="il-locator">'+esc(loc.catalog||"IAA")+' · '+esc(loc.number)+'<br>ITM · '+loc.grid.join(" / ")+' (EPSG:2039)</div>':"";
     const approx=p?.approx?tr("Ориентир · ","Approximate · "):"";
     const method=loc?.method==="overlay"?tr("Приблизительное совмещение схем IAA, рис. 1 и 3. Возможна погрешность в десятки метров.","Approximate alignment of IAA Figs. 1 and 3. Positions may be off by tens of metres."):
       loc?.method==="plan"?tr("Ориентир по сетке плана экспедиции","Approximate position read from the excavation grid"):
+      loc?.method==="site"?tr("Общая привязка холма. Точное положение здания не установлено.","Reference for the hill as a whole. The exact building position is uncertain."):
+      loc?.method==="reference"?tr("Один ориентир из отчёта для всех участков раскопа.","One published map reference for all excavation areas."):
+      loc?.method==="survey"?tr("Положение раскопа на сводной карте IAA. Возможна погрешность в десятки метров.","Location on the IAA excavation map. The position may be off by tens of metres."):
+      loc?.method==="overviewMap"?tr("Участок по обзорной карте отчёта. Погрешность может достигать десятков метров.","Area read from the report location map. Positions may be off by tens of metres."):
+      loc?.method==="scaled"?tr("План совмещён с диапазоном координат отчёта по масштабу и северу. Возможна погрешность в десятки метров.","Plan aligned to the published grid range using its scale and north arrow. Positions may be off by tens of metres."):
       loc?.method==="range"?tr("Середина диапазона координат в отчёте","Midpoint of the published grid range"):"";
     const coords=(method?'<p class="il-locator">'+esc(method)+'</p>':"")+grid+`<div class="il-coords">${approx}${esc(site.coords.join(", "))}</div>`;
     const showMap=!p?.section || (!p.approx && ["apPark","display","trail"].includes(p.accessKind));
@@ -136,9 +141,10 @@ const ILCards = (() => {
       const children=IL.places.filter(s=>s.overview===p.id && !neighbours.has(s.id));
       if(children.length)nearby+='<details class="il-near"><summary>'+tr("Рядом","Nearby")+" · "+children.length+"</summary>"+
         children.map(s=>jump(s.id,s.name[lang])).join("")+"</details>";
+      if(IL.inZone(site,"ibreika"))nearby+='<a class="il-focus" data-il-focus="ibreika" href="sites.html?lang='+esc(lang)+'#ibreika">'+tr("Все раскопы Ибрейки","All Ibreika excavations")+" →</a>";
     }
     const shore=p?.shore?link(p.shore.url,tr("Стенд о гавани Себастос","Sebastos harbour panel"),"il-source",p.shore.coords.join(", ")):"";
-    const bibliography=p?.references.map(([key])=>IL.sources[key].citation).filter(Boolean)||[];
+    const bibliography=[...new Set(p?.references.map(([key])=>IL.sources[key].citation).filter(Boolean))];
     const citations=bibliography.length?`<details class="il-near"><summary>${tr("Библиография","Bibliography")}</summary>${bibliography.map(c=>"<p>"+esc(c)+"</p>").join("")}</details>`:"";
     const science=p?`<p class="il-detail">${esc(p.detail[lang])}</p>`:"";
     const panel=(key,label)=>`<button type="button" data-il-panel="${key}" aria-pressed="${research===(key==="research")}">${label}</button>`;

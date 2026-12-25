@@ -10,12 +10,20 @@ const IL = (() => {
     poleg:{ru:"Шфаим, Полег и Эвен-Йехуда",en:"Shefayim, Poleg and Even Yehuda",aliases:["Полег","Poleg","פולג"]},
     netanya:{ru:"Нетания",en:"Netanya",aliases:["Нетания","Нетанья","Натания","Натанья","Нетании","Netanya","Natanya","נתניה"]},
     east:{ru:"Восточный Шарон",en:"Eastern Sharon",aliases:["Восточный Шарон","Eastern Sharon","מזרח השרון"]},
+    ibreika:{ru:"Ибрейка",en:"Ibreika",aliases:["Ибрейка","Ибрика","Хирбат Ибрейка","Хирбет Ибрейка","Ibreika","Khirbat Ibreika","Kh. Ibreika","אבריכה","אבריקה"]},
     hefer:{ru:"Долина Хефер",en:"Emek Hefer",aliases:["Хефер","Долина Хефер","Emek Hefer","עמק חפר"]},
     hadera:{ru:"Хадера",en:"Hadera",aliases:["Хадера","Hadera","חדרה"]},
     caesarea:{ru:"Кесария",en:"Caesarea",aliases:byId.get(hub).aliases}
   };
   const section = p=>p?.section || (p?"caesarea":null);
-  const inZone = (site,key)=>!key || (key==="sharon"?byId.has(site.id):section(byId.get(site.id))===key);
+  function inZone(site,key){
+    if(!key)return true;
+    const p=byId.get(site.id);
+    if(key==="sharon")return !!p;
+    // The early Bronze Age areas on the same pipeline belong to a separate site.
+    if(key==="ibreika")return p?.section==="east" && p.id.startsWith("ibreika-");
+    return section(p)===key;
+  }
   const hubZoom = new Map([[hub,15],["apollonia-arsuf",16]]);
   const existingPairs = {
     ...Object.fromEntries(places.filter(p=>p.villa).map(p=>[p.id,p.id])),
@@ -29,7 +37,10 @@ const IL = (() => {
   };
   const reverse = Object.fromEntries(Object.entries(existingPairs).map(([a,b])=>[b,a]));
   const counterpart = (id,arch) => arch ? reverse[id] : existingPairs[id];
-  const normalize = s => s.toLowerCase().replace(/ё/g,"е").replace(/[·–—-]/g," ").replace(/\s+/g," ").trim();
+  // Keep the permit prefix with its number. "B-255" must not match A-8255.
+  const normalize = s => s.toLowerCase().replace(/ё/g,"е")
+    .replace(/\b([ab])[\s–—-]*(\d{3,5})\b/g,"$1$2")
+    .replace(/[·–—-]/g," ").replace(/\s+/g," ").trim();
   const zoneForQuery = new Map(Object.entries(zones).flatMap(([key,z]) =>
     z.aliases.map(alias=>[normalize(alias),key])));
   const index = new WeakMap();

@@ -31,7 +31,7 @@ function checkMap(group, js, arch) {
     if (arch) {
       assert(s.periods.includes(s.mainPeriod),s.id);
       assert(s.periods.every(p=>ids(periods).includes(p)),s.id);
-    } else if (s.view===null) assert.equal(s.subtype,s.id==='ibreika-villa'?'villa':'probable-villa');
+    } else if (s.view===null) assert.equal(s.subtype,'probable-villa');
     else assert(Number.isInteger(s.view) && s.view>=1 && s.view<=5,s.id);
   }
   const info = report.collections[group] = {
@@ -87,11 +87,11 @@ function checkMap(group, js, arch) {
     }
     run("state.q=''");
     if (arch) {
-      for(const [zone,n] of Object.entries({sharon:69,apollonia:13,poleg:4,netanya:9,hefer:4,hadera:14,caesarea:14,east:11})){
+      for(const [zone,n] of Object.entries({sharon:82,apollonia:13,poleg:4,netanya:9,hefer:4,hadera:15,caesarea:14,east:23,ibreika:18})){
         assert.equal(run('state.zone='+JSON.stringify(zone)+';visibleSites().length'),n,zone);
       }
       run('state.zone=""');
-      for(const [term,n] of Object.entries({'Апполония':13,'Шарон':69,'Netanya':9,'Нетанья':9,'נתניה':9,'Арсуф':13,'Хадера':14,'Eastern Sharon':11,'Ибрейка':9,'A-8215':9,'J9':1,'T30':1,'A-8338':2})){
+      for(const [term,n] of Object.entries({'Апполония':13,'Шарон':82,'Netanya':9,'Нетанья':9,'נתניה':9,'Арсуф':13,'Хадера':15,'Eastern Sharon':23,'Ибрейка':18,'Kh. Ibreika':18,'אבריכה':18,'A-7497':4,'A-8255':3,'A-4093':1,'1472-2013':1,'A-2178':1,'B-255':1,'B255/2002':1,'A 8255':3,'A-5123':1,'A-4201':1,'A-8000':1,'A-8215':9,'J9':1,'T30':1,'A-8338':2})){
         assert.equal(run('state.q='+JSON.stringify(term)+';visibleSites().length'),n,term);
       }
       run('state.q=""');
@@ -187,9 +187,9 @@ function labelScenario(width,lang){
 }
 for(const width of [320,354,360,390,430,1280])for(const lang of ['ru','en'])labelScenario(width,lang);
 const coast=run("IL_SHARON");
-assert.equal(coast.places.length,56);
+assert.equal(coast.places.length,69);
 for(const p of coast.places){
-  assert(p.coords[0]>32.18 && p.coords[0]<32.52 && p.coords[1]>34.80 && p.coords[1]<34.99,p.id);
+  assert(p.coords[0]>32.14 && p.coords[0]<32.52 && p.coords[1]>34.80 && p.coords[1]<34.99,p.id);
   assert(p.references.length && p.references.every(([id,,n])=>{
     const src=coast.sources[id];
     return src && new URL(src.url).protocol==='https:' && (src.access!=='pdf'||Number.isInteger(n)&&n>0);
@@ -223,12 +223,12 @@ for(const id of ["arsuf-citadel","arsuf-east-gate","bayyarat-hannun","umm-khalid
   assert(![...villas,...sites].some(p=>p.id===id),id);
 for(const [z,n] of [[10,1],[17,1],[18,7],[19,7]])
   assert.equal(run('IL.displayed(ARCH_SITES.filter(s=>IL.byId.get(s.id)?.locator?.number.startsWith("A-6253")),'+z+',null).length'),n);
-for(const [id,count] of [["hadera-press",7],["apollonia-arsuf",11],["apollonia-w",11],["hadera-floors",7],["ibreika-villa",7],["ibreika-oil",7],["bet-eliezer-pool",2]]){
+for(const [id,count] of [["hadera-press",7],["apollonia-arsuf",11],["apollonia-w",11],["hadera-floors",7],["ibreika-villa",7],["ibreika-oil",7],["bet-eliezer-pool",2],["ibreika-pebbles",3],["ibreika-east-b",2],["eyal-bronze-a",2]]){
   const markup=run('ILCards.card(ARCH_SITES.find(s=>s.id==='+JSON.stringify(id)+'),"ru",true,{},"",true)');
   const dots=Array.from(markup.matchAll(/<circle cx="(\d+)" cy="(\d+)" r="(\d+)"/g),m=>m.slice(1).map(Number));
   assert.equal(dots.length,count,id);
   assert(Number(markup.match(/v6h(\d+)v-6/)[1])<=155,id+" scale overflow");
-  if(id.startsWith('ibreika-'))assert(markup.includes("рис. 1 и 3"));
+  if(run('IL.byId.get('+JSON.stringify(id)+').locator.method')==='overlay')assert(markup.includes("рис. 1 и 3"));
 
   for(const [i,[x,y,r]] of dots.entries())for(const [a,b,t] of dots.slice(0,i))
     assert(Math.hypot(x-a,y-b)>=r+t+2,id+' sketch has overlapping targets');
@@ -236,8 +236,35 @@ for(const [id,count] of [["hadera-press",7],["apollonia-arsuf",11],["apollonia-w
 }
 for(const term of ["I8202","A-7328","A-6253","L113","A-6826"])
   assert(run("ARCH_SITES.some(s=>IL.matches(s,"+JSON.stringify(term)+"))"),term);
-assert.equal(sites.length,116);
+assert.equal(sites.length,129);
 assert.equal(villas.length,42);
+assert(!villas.some(s=>s.id==="tel-afar-basilica"));
+assert.equal(villas.find(s=>s.id==="ibreika-villa").subtype,"probable-villa");
+const ibreika=run('ARCH_SITES.filter(s=>IL.inZone(s,"ibreika"))');
+assert(ibreika.every(s=>s.id.startsWith("ibreika-")&&sandbox.IL.inZone(s,"east")));
+assert.equal(ibreika.filter(s=>sandbox.IL.matches(s,"A-7497")).length,2);
+assert.equal(ibreika.filter(s=>s.periods.includes("paleolithic")).length,2);
+assert.equal(ibreika.filter(s=>s.periods.includes("early-islamic")).length,1);
+assert.equal(ibreika.filter(s=>s.periods.includes("bronze-early")).length,0);
+for(const id of ["eyal-bronze-a","eyal-bronze-d"]){
+  assert(sandbox.IL.inZone({id},"east")&&!sandbox.IL.inZone({id},"ibreika"));
+}
+const il06 = new Set(["afarch","ibdoor","ibeast","ibwest","ibpit","ibnw","ibyannai","jal"]);
+const additions = coast.places.filter(p=>il06.has(p.references[0][0]));
+assert.equal(additions.length,13);
+for(const p of additions){
+  assert(p.approx && p.locator.grid && p.figures.length && !p.villa,p.id);
+  assert(p.references.some(([key])=>coast.sources[key].citation),p.id);
+  for(const lang of ["ru","en"]){
+    const html=run('ILCards.card(ARCH_SITES.find(s=>s.id==='+JSON.stringify(p.id)+'),'+JSON.stringify(lang)+',true,{},"",true)');
+    assert.equal(html.includes('data-il-focus="ibreika"'),p.id.startsWith("ibreika-"),p.id);
+    assert(html.includes(p.locator.grid.join(" / ")),p.id);
+    assert(html.includes(p.locator.catalog+" · "+p.locator.number),p.id);
+  }
+}
+const villaCard=run('ILCards.card(ARCH_SITES.find(s=>s.id==="ibreika-villa"),"ru",true,{},"",true)');
+assert(villaCard.includes("#page=8")&&villaCard.includes("#page=31"));
+assert.equal(villaCard.split("10.26351/JSRS/30-2/1").length,2);
 assert.equal(sites.filter(s=>s.id==="ibreika-villa").length,1);
 assert.equal(villas.find(s=>s.id==="ibreika-villa").view,null);
 assert.equal(run('IL.displayed(ARCH_SITES.filter(s=>IL.byId.get(s.id)?.mark),14,null).length'),1);

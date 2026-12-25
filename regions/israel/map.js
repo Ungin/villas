@@ -61,7 +61,13 @@ const ILMap = (() => {
     "apollonia-roman-villa":["Вилла Аполлонии","Apollonia villa"],
     "hadera-press":["Маслодавильня","Oil press"],
     "hadera-winepress":["Чан винодельни","Winepress vat"],
-    "ibreika-villa":["Вилла Ибрейки","Ibreika villa"],
+    "ibreika-villa":["Ибрейка · мозаики","Ibreika · mosaics"],
+    "ibreika-west-wine":["Западная винодельня","Western winepress"],
+    "ibreika-east-wine":["Восточная винодельня","Eastern winepress"],
+    "ibreika-pebbles":["Ибрейка · галька","Ibreika · pebbles"],
+    "ibreika-dinars":["Ибрейка · динары","Ibreika · dinars"],
+    "ibreika-press-bed":["Основание пресса","Press bed"],
+    "ibreika-east-b":["Ибрейка · керамика","Ibreika · pottery"],
     "ibreika-b2":["Ибрейка · B2","Ibreika · B2"],
     "ibreika-road":["Римская дорога","Roman road"],
     "bet-eliezer-pool":["Рыбный бассейн","Fish pool"],
@@ -194,6 +200,11 @@ const ILMap = (() => {
         state.zone=key;
         state.q="";
         document.getElementById("search").value="";
+        if(closeUp && key==="ibreika"){
+          state.eras=new Set(PERIODS.map(p=>p.id));
+          state.unescoOnly=false;
+          document.getElementById("f-unesco").checked=false;
+        }
         refresh();
       }
       document.getElementById("sidebar").classList.remove("open");
