@@ -1,3 +1,212 @@
-// Reviewed public records only. Candidates are kept in research/bodrum/.
+// Coordinates are published gazetteer references, not visitor entrances.
 "use strict";
-const BODRUM_SITES = [];
+const BODRUM_SITES = [
+  {
+    id: "termera", region: "bodrum", type: "fortress",
+    name: { ru: "Термера · акрополь", en: "Termera · acropolis", tr: "Asarlık Kalesi" },
+    nameAncient: "Τέρμερα · Termera",
+    modernPlace: { ru: "Асарлык, полуостров Бодрум", en: "Asarlık, Bodrum Peninsula", tr: "Asarlık, Akyarlar" },
+    coords: [37.003387, 27.298073], localizationCertain: false,
+    periods: ["archaic", "classical", "late-antique"], mainPeriod: "classical",
+    periodText: { ru: "Архаика и классика · цистерна использовалась и в поздней античности", en: "Archaic and Classical · cistern also used in Late Antiquity" },
+    significance: 5, access: "unknown", preservation: "partial",
+    highlight: { ru: "На вершине холма воду собирали в высеченной в скале цистерне.", en: "A rock-cut cistern collected water on the summit." },
+    desc: {
+      ru: "На холме Асарлык за линиями стен лежит площадка с цистерной. Её расширяли, пристраивая стены. Археологи нашли рядом архаическую керамику, а самой цистерной пользовались ещё в поздней античности. Эти находки помогают различить этапы жизни акрополя, хотя точную дату постройки пока установить нельзя.",
+      en: "Beyond the walls on Asarlık hill, a cistern occupies the summit terrace. Added walls enlarged it. Archaeologists recorded Archaic pottery nearby and use of the cistern in Late Antiquity. These clues distinguish phases of activity without fixing the construction date."
+    },
+    accessNote: { ru: "Метка обозначает холм. Открытый вход не подтверждён.", en: "Hill reference only. Public entry is unconfirmed." },
+    links: [{label: "ToposText", url: "https://topostext.org/place/370273UTer"}, {label:"Vici · 28650",url:"https://vici.org/vici/28650/"}],
+    bibliography: [
+      {type:"modern",ref:"Diler, Gümüş & Topaloğlu · AST 37/3, 2019, p. 369 · Termera (Asarkale)",url:"https://www.academia.edu/44777619"},
+      {type:"modern",ref:"Paton · Excavations in Caria, 1887, p. 64",url:"https://doi.org/10.2307/623451"},
+      {type:"modern",ref:"Foss · Strobilos and Related Sites, 1988, n. 58",url:"https://doi.org/10.2307/3642848"},
+      {type:"modern",ref:"Güner · Turgutreis Kasabası’nın Coğrafyası, 2013, p. 255",url:"https://www.bodrum.bel.tr/upload/basili_kaynaklar/1_Turgut_Reis_Turk_Denizcilik_Tarihi_Sempozyumu.pdf#page=255"}
+    ],
+    _libRef:"research/bodrum/termera.md", _verified:"2026-12-25", _confidence:"medium"
+  },
+  {
+    id: "asarlik-necropolis", region:"bodrum", type:"necropolis",
+    name:{ru:"Асарлык · некрополь", en:"Asarlık · necropolis", tr:"Asarlık Nekropolü"},
+    modernPlace:{ru:"Склоны у Термеры", en:"Slopes around Termera", tr:"Termera Nekropolü"},
+    coords:[37.00367,27.298429], localizationCertain:false,
+    periods:["iron"], mainPeriod:"iron", periodText:{ru:"Ранние погребения с XII века до н. э.",en:"Early burials from the 12th century BCE"},
+    significance:4, access:"unknown", preservation:"partial",
+    highlight:{ru:"В некрополе изучили 70 погребальных сооружений. В части из них сохранилась 161 нетронутая погребальная яма.",en:"Researchers examined 70 funerary structures across the necropolis. Some of them contained a total of 161 undisturbed burial pits."},
+    desc:{
+      ru:"В одной каменной постройке могли находиться несколько погребений. У гробницы A коридор вёл в камеру, а на платформе O нашли урну. На западе археологи описали и погребения, и мастерские. Точка условно обозначает район находок. Положение отдельных гробниц по старым планам остаётся спорным.",
+      en:"A single structure could contain several burials. A passage led into the chamber of Tomb A, while platform O held an urn. West of the hill, researchers documented both tombs and workshops. This marker represents the wider area. Individual tombs remain difficult to relocate from early plans."
+    },
+    accessNote:{ru:"Часть путей проходит по частным землям. Вход не проверен.",en:"Some tracks cross private land. Access is unverified."},
+    links:[{label:"Bodrum Belediyesi",url:"https://www.bodrum.bel.tr/leleg_uygarligi.php?id=31"},{label:"Vici · 28651",url:"https://vici.org/vici/28651/"}],
+    bibliography:[
+      {type:"modern",ref:"Eryılmaz · Termera Nekropolisi, 2019, abstract",url:"https://tezara.org/theses/590113"},
+      {type:"modern",ref:"Diler et al. · AST 31/2, 2014, pp. 421–422",url:"https://www.academia.edu/40305229"},
+      {type:"modern",ref:"Carstens · 2011, pp. 484–486, fig. 4",url:"https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/Turkey/Halicarnassus-Carstens2011.pdf#page=5"},
+      {type:"modern",ref:"Özer & Şimşek Özer · Asarlık Paton Tomb O, 2017",url:"https://dergipark.org.tr/en/pub/collan/article/919736"},
+      {type:"modern",ref:"Diler · Early Iron Age Termera, 2019, n. 18",url:"https://www.academia.edu/42482721/EARLY_IRON_AGE_TERMERA_ASARLIK_"},
+      {type:"modern",ref:"Mokrišová · 2023, figs. 5–7",url:"https://doi.org/10.1017/S0066154623000042"}
+    ],
+    _libRef:"research/bodrum/termera.md", _verified:"2026-12-25", _confidence:"medium"
+  },
+  {
+    id:"geris-burgaztepe", region:"bodrum", type:"settlement",
+    name:{ru:"Гериш · Бургаз-Тепе",en:"Geriş · Burgaz Tepe",tr:"Geriş Burgaztepe"},
+    modernPlace:{ru:"Ялыкавак, Бодрум", en:"Yalıkavak, Bodrum", tr:"Yalıkavak Geriş Köyü"},
+    coords:[37.089771,27.274820], localizationCertain:false,
+    periods:["undated"], mainPeriod:"undated", periodText:{ru:"Датировка укреплений уточняется",en:"Fortification dates under review"},
+    significance:3, access:"unknown", preservation:"partial",
+    highlight:{ru:"На плане стена тянется на 250 метров. На земле первые разрывы уже через 15.",en:"A wall traced for 250 metres on the plan has gaps after just 15 on the ground."},
+    desc:{ru:"Поселение занимало три холма — Тилки, Бургаз и Караин. На среднем стояла дозорная башня. У её террасы встречаются два разных способа кладки. Чтобы датировать перестройки, предстоит сопоставить планы разных лет.",en:"The settlement spread across Tilki, Burgaz and Karain hills. A watchtower stood on the central hill. Two kinds of masonry meet at its terrace. The building phases still need to be checked against earlier plans."},
+    accessNote:{ru:"Сведения о свободном проходе отсутствуют.",en:"Public access is undocumented."},
+    links:[{label:"Vici · 28654",url:"https://vici.org/vici/28654"}],
+    bibliography:[{type:"modern",ref:"Diler & Gümüş · 2015-AST 33 / 1. C, pp. 154–155, 164 · Harita 2",url:"https://ukaas.ktb.gov.tr/TR-389974/arastirma-sonuclari-toplantisi.html"}],
+    _libRef:"research/bodrum/geris-burgaztepe.md", _verified:"2026-12-25", _confidence:"medium"
+  }
+];
+
+// Keep the source of each map position separate from the evidence for its history.
+const BODRUM_REFS = {
+  aspatView:["Ş. Çakmak · Strobilos · 2","https://dergipark.org.tr/tr/download/article-file/152404#page=3"],
+  islandPaint:["M. Andaloro · AST 15/1 · 185–186, figs. 8, 14","https://ukaas.ktb.gov.tr/TR-389974/arastirma-sonuclari-toplantisi.html"],
+  holyWell:["M. İhtiyar · IJSI 13/2 · 2020","https://dergipark.org.tr/en/pub/ijsi/article/837739"],
+  rock: ["Vici · Kaleyıkığı · 95295", "https://vici.org/vici/95295/"],
+  presses: ["Diler · 2010, pp. 148–150, figs. 52–55", "https://www.academia.edu/19905926/Olive_Oil_and_Wine_Production_of_the_Halikarnassos_Peninsula_in_Karia"],
+  dock: ["Dumankaya · 2015, pp. 40, 42, 46 · figs. 1–7", "https://dergipark.org.tr/tr/download/article-file/290444"],
+  survey: ["Diler et al. · AST 37/3, pp. 368–370", "https://www.academia.edu/44777619"],
+  geris: ["Diler & Gümüş · AST 33/1, pp. 154–155, 164", "https://ukaas.ktb.gov.tr/TR-389974/arastirma-sonuclari-toplantisi.html"],
+  kudur: ["Küçük · 2001, abstract · Yalıkavak", "https://tezara.org/theses/107242"],
+  walk: ["Bodrum Belediyesi · Küdür / Alacain", "https://www.bodrum.bel.tr/haber.php?id=10275"],
+  basilica: ["Andaloro · 1997 Report, AST 16/1, p. 183, figs. 3–4", "https://ukaas.ktb.gov.tr/TR-389974/arastirma-sonuclari-toplantisi.html"],
+  cave: ["Diler · AST 20/2, p. 12, fig. 1", "https://ukaas.ktb.gov.tr/Eklenti/130228%2C20arastirma2pdf.pdf"],
+  tel: ["Diler et al. · AST 31/2, pp. 419–420", "https://www.academia.edu/40305229"],
+  guner: ["Güner · 2013, Turgutreis, pp. 255–257", "https://www.bodrum.bel.tr/upload/basili_kaynaklar/1_Turgut_Reis_Turk_Denizcilik_Tarihi_Sempozyumu.pdf#page=255"],
+  myndos: ["Bodrum Belediyesi · Myndos / Bozdağ", "https://www.bodrum.bel.tr/leleg_uygarligi.php?id=27"],
+  foss: ["Foss · 1988, Strobilos, n. 58", "https://doi.org/10.2307/3642848"]
+};
+const BODRUM_AREAS = {
+  south: {ru:"Термера",en:"Termera"},
+  west: {ru:"Ялыкавак",en:"Yalıkavak"},
+  north: {ru:"Гюндоган",en:"Gündoğan"}
+};
+for (const site of BODRUM_SITES) site.area = site.id === "geris-burgaztepe" ? "west" : "south";
+
+function addBodrumSite(record) {
+  const {id, area, type, coords, name, place, periods, score, dating, lead, story, position, refs} = record;
+  const pair = ([ru,en]) => ({ru,en});
+  const link = typeof position === "number" ? ["Vici · " + position, "https://vici.org/vici/" + position + "/"] : position;
+  BODRUM_SITES.push({
+    id, area, region:"bodrum", type, coords, periods, mainPeriod:periods[0],
+    name:{...pair(name), tr:name[2]}, modernPlace:{...pair(place), tr:place[1]},
+    localizationCertain:!!record.measured, significance:score, access:record.access || "unknown",
+    periodText:pair(dating), highlight:pair(lead), desc:pair(story),
+    accessNote:pair(record.note || ["Сведения о свободном проходе отсутствуют.", "Check current access before visiting."]),
+    links:[{label:link[0],url:link[1]}],
+    bibliography:refs.map(key=>({type:"modern", ref:BODRUM_REFS[key][0], url:BODRUM_REFS[key][1]})),
+    precision:record.precision || (record.measured ? "paper" : "catalogue"),
+    _libRef:record.dossier || "research/bodrum/peninsula.md", _verified:"2026-12-25",
+    _confidence:record.measured ? "high" : "medium"
+  });
+}
+
+addBodrumSite({
+  id:"geris-press", area:"west", type:"press", coords:[37.0877,27.276159],
+  name:["Маслодавильня Гериша","Geriş olive press","Geriş zeytinyağı işliği"], place:["Гериш, Ялыкавак","Geriş, Yalıkavak"],
+  periods:["undated"], score:3, dating:["Дата установки не установлена","Installation date unknown"],
+  lead:["Два каменных груза помогли распознать в скальной выемке маслодавильню.","Two stone weights helped identify the rock-cut installation as an olive press."],
+  story:["У Гериша Дилер описал чашу для дробления оливок, площадку для отжима и два каменных груза. На рисунке 55 они показаны вместе. Точка из каталога Vici даёт ориентир, её совпадение с установкой на снимке ещё надо проверить.","At Geriş, Diler recorded a crushing basin, a press bed and two stone weights. Figure 55 shows the installation. The Vici marker is a reference point. Its match with the photographed press still needs checking."],
+  position:28683, refs:["presses"]
+});
+addBodrumSite({
+  id:"pasa-harbour",precision:"area", area:"west", type:"harbor", coords:[37.12868,27.260242],
+  name:["Бухта Паша","Paşa harbour","Paşalimanı Koyu"],place:["Кюдюр, Ялыкавак","Küdür, Yalıkavak"],
+  periods:["undated"], score:3, dating:["Античные террасы · дата пресса открыта","Ancient terraces · press undated"],
+  lead:["От террас на склоне до места отжима у воды.","From hillside terraces to a press by the water."],
+  story:["У берега исследователи нашли вырубленный в скале пресс и каменные грузы. Выше по склону идут сельскохозяйственные террасы. На рисунке 52 можно увидеть, как близко к гавани перерабатывали урожай.","Researchers recorded a rock-cut press and stone weights near the shore. Agricultural terraces climb the slope above them. Figure 52 shows how close processing took place to the harbour."],
+  note:["Метка в акватории обозначает бухту целиком.","The offshore marker represents the whole bay."],
+  position:["Paşalimanı · GPS","https://turkeymarinas.blogspot.com/2016/08/pasalimani-koyu-anchorage.html"],refs:["presses","kudur"]
+});
+addBodrumSite({
+  id:"alacain", area:"west", type:"necropolis", coords:[37.127384,27.281321],
+  name:["Скальные гробницы Аладжаина","Alacain rock tombs","Panormus Kaya Mezarları"], place:["Кюдюр, Ялыкавак","Küdür, Yalıkavak"],
+  periods:["undated"], score:3, dating:["Датировка спорная","Dating uncertain"],
+  lead:["Входы в скале обращены к морю и Красному острову.","The tombs face the sea and Kızıl Island."],
+  story:["В турецком каталоге гробницы на склоне бухты проходят под именем Панормус. Повреждения мешают точно датировать их. Неподалёку археологи описали и следы хозяйственной жизни — террасы, фермы и прессы.","The Turkish heritage inventory lists these tombs above the bay as Panormus. Damage makes precise dating difficult. The surrounding landscape also preserves agricultural terraces, farms and presses."],
+  note:["Муниципалитет проводил здесь экскурсию. Свободный вход не подтверждён.","The municipality led a guided walk here. Independent access is unconfirmed."],
+  position:["Kültür Envanteri · 45326","https://kulturenvanteri.com/yer/panormus-kaya-mezarlari/"],refs:["walk","kudur"]
+});
+addBodrumSite({
+  id:"koyunbaba-quarry",precision:"disputed",area:"west",type:"quarry",coords:[37.080567,27.251239],
+  note:["По координатам из статьи. В каталоге Vici выработка отмечена на 1,2 км западнее.","The marker follows the paper. Vici places the quarry 1.2 km farther west."],
+  name:["Каменоломня Коюнбаба","Koyunbaba quarry","Koyunbaba Taş Ocağı"],place:["Коюнбаба, Гюмюшлюк","Koyunbaba, Gümüşlük"],
+  periods:["classical"],score:4,dating:["IV век до н. э. · использование камня","4th century BCE · use of stone"],
+  lead:["Зелёный камень связывает эту выработку с Мавзолеем Галикарнаса.","Green stone connects this quarry to the Mausoleum at Halicarnassus."],
+  story:["Вулканическую породу легко обрабатывать. Октая Думанкая интересовало, как тяжёлые блоки попадали на стройки полуострова. Сравните точку добычи с расположением причала у моря.","The volcanic stone was easy to shape. Oktay Dumankaya investigated how heavy blocks reached construction sites around the peninsula. Compare the quarry with the dock on the coast."],
+  position:["Dumankaya · p. 40","https://dergipark.org.tr/tr/download/article-file/290444#page=1"],refs:["dock"]
+});
+addBodrumSite({
+  id:"koyunbaba-dock",area:"west",type:"harbor",coords:[37.080942,27.25],measured:true,
+  name:["Причал Коюнбаба","Koyunbaba dock","Koyunbaba Taş Ocağı İskelesi"],place:["Коюнбаба, Гюмюшлюк","Koyunbaba, Gümüşlük"],
+  periods:["classical"],score:4,dating:["Вероятно, классическая эпоха","Probably Classical"],
+  lead:["Швартовочные тумбы сохранились с двух сторон причала.","Mooring features survive on two sides of the dock."],
+  story:["На причале размером 44 × 19 м исследователь описал отверстия для швартовки и каменные тумбы. Суда могли подходить с запада и юга. Датировку автор предложил по постройкам, где использован местный камень.","The 44 × 19 m dock has mooring holes and bollards. Vessels could approach from the west and south. The proposed date relies on buildings that used stone from the nearby quarry."],
+  position:["Dumankaya · figs. 4–7","https://dergipark.org.tr/tr/download/article-file/290444#page=3"],refs:["dock"]
+});
+addBodrumSite({
+  id:"bozdag",precision:"area",area:"west",type:"fortress",coords:[37.0347,27.2591],
+  name:["Боздаг · укрепления","Bozdağ · fortifications","Bozdağ / Erenmezarlığı"],place:["Кадыкалеси","Kadıkalesi"],
+  periods:["classical"],score:3,dating:["Классический период · атрибуция спорна","Classical · identification debated"],
+  lead:["В укреплениях на гребне исследователи видят возможного предшественника Минда.","The ridge fort may have been a predecessor of Myndos."],
+  story:["На гребне за Кадыкалеси археологи нашли укрепления и остатки жилищ. Бин и Кук предложили искать здесь Старый Минд. Справочники ставят метку на разных участках гребня, поэтому здесь показан только район.","Fortifications and traces of dwellings survive on the ridge behind Kadıkalesi. Bean and Cook proposed this as Old Myndos. Gazetteers mark different parts of the ridge, so this is an area reference."],
+  position:["ToposText","https://topostext.org/place/370273UPal"],refs:["myndos","guner"]
+});
+addBodrumSite({
+  id:"aspat",area:"south",type:"fortress",coords:[36.980556,27.316668],
+  name:["Аспат · Стробилос","Aspat · Strobilos","Çıfıt Kalesi / Aspat Kalesi"],place:["Акьярлар","Akyarlar"],
+  periods:["byzantine"],score:4,dating:["Византийская крепость и порт","Byzantine fortress and port"],
+  lead:["Крепость над бухтой долго принимали за Термеру.","The fortress above the bay was once identified as Termera."],
+  story:["С вершины видно побережье и подступы к гавани. Клайв Фосс разобрал старую версию и связал Термеру с другим укреплённым холмом, Асарлыком. Сравните положение двух крепостей на карте.","The summit commands the coast and the approach to the harbour. Clive Foss discussed the older identification and placed Termera on another fortified hill, Asarlık. Compare their positions on the map."],
+  position:22189,refs:["foss","guner","aspatView"]
+});
+addBodrumSite({
+  id:"gurece",area:"south",type:"fortress",coords:[37.0397,27.3178],
+  name:["Гюредже · башня","Gürece · tower","Gürece Kaletepe / Telmissos"],place:["Гюредже, Ортакент","Gürece, Ortakent"],
+  periods:["classical"],score:4,dating:["Башня · начало IV века до н. э.","Tower · early 4th century BCE"],
+  lead:["На вершине башня, внизу следы отжима оливок.","A tower above, traces of olive pressing below."],
+  story:["Холм предположительно связывают с карийским Телмессом. Башню и стены сложили из андезита. Датировку исследователи предложили по обработке угловых блоков. На нижнем западном склоне они нашли вырубленную в скале маслодавильню. Дата башни не определяет возраст пресса.","The hill has been tentatively identified with Carian Telmessos. The tower and walls were built of andesite. The team dated the tower by its dressed corner blocks. A rock-cut olive press survives lower on the western slope. The tower date does not date the press."],
+  position:["ToposText","https://topostext.org/place/370273UTel"],refs:["tel"]
+});
+addBodrumSite({
+  id:"peynircicegi",area:"north",type:"cave",coords:[37.113029,27.346527],
+  name:["Пещера Пейнирчичеи","Peynirçiçeği cave","Peynirçiçeği Mağarası"],place:["Гюндоган","Gündoğan"],
+  periods:["prehistoric"],score:4,dating:["Энеолит и бронзовый век · керамика","Chalcolithic and Bronze Age pottery"],
+  lead:["Самые ранние следы на этой карте — фрагменты лепной посуды.","The earliest evidence on this map is handmade pottery."],
+  story:["При обследовании пещеры археологи заметили черепки в осыпавшемся грунте. Они свидетельствуют о присутствии людей задолго до античных городов. Продолжительность обитания по таким находкам определить трудно.","Archaeologists found sherds in recently collapsed earth. They indicate a human presence long before the ancient cities. This material alone cannot establish how long people lived here."],
+  note:["В отчёте отмечены обвалы. Вход в пещеру не предлагается.","The survey records collapses. No cave entry is suggested."],
+  position:55788,refs:["cave"]
+});
+addBodrumSite({
+  id:"madnasa",area:"north",type:"settlement",coords:[37.114521,27.36908],
+  name:["Кале-Йыкыгы · поселение","Kaleyıkığı · settlement","Göltürkbükü Kaleyıkığı"],place:["Гёльтюркбюкю","Göltürkbükü"],
+  periods:["archaic","classical"],score:4,dating:["Архаика и классика · находки","Archaic and Classical finds"],
+  lead:["Жилые кварталы выдают камни для растирания и повседневная посуда.","Grinding stones and ordinary pottery give the houses away."],
+  story:["На юго-западном склоне исследователи предположили жилую застройку за террасными стенами. В перемещённом грунте были и чернолаковые чаши V века до н. э. Маднаса — одно из предложенных древних названий этого поселения.","Finds behind the terrace walls suggest houses on the southwest slope. Disturbed soil also yielded fifth-century BCE black-glazed vessels. Madnasa is one proposed identification for this settlement."],
+  position:28652,refs:["survey"]
+});
+addBodrumSite({
+  id:"madnasa-rock-tombs",area:"north",type:"necropolis",coords:[37.114799,27.36738],
+  name:["Гробницы Кале-Йыкыгы","Kaleyıkığı rock tombs","Göltürkbükü kaya mezarları"],place:["Гёльтюркбюкю","Göltürkbükü"],
+  periods:["undated"],score:2,dating:["Без надёжной датировки","No secure date"],
+  lead:["Рядом с поселением каталог отдельно отмечает скальные гробницы.","The catalogue marks rock tombs separately from the settlement."],
+  story:["Это предварительная привязка по археологическому справочнику. В нём есть ссылка на обзор Бина и Кука, но для датировки самих гробниц нужно сверить его план и описания. Возраст керамики соседнего холма сюда не перенесён.","This is a preliminary gazetteer location. The catalogue cites Bean and Cook. Their plans and descriptions still need checking before the burials can be dated independently of the pottery on the nearby hill."],
+  position:95295,refs:["rock"]
+});
+addBodrumSite({
+  id:"kucuk-tavsan",area:"north",type:"sanctuary",coords:[37.165398,27.371107],
+  name:["Церковь на Кючюк-Тавшан","Küçük Tavşan church","Küçük Tavşan Adası / Fener Adası"],place:["У берегов Тюркбюкю","Off Türkbükü"],
+  periods:["late-antique","byzantine"],score:4,dating:["VI век · верхняя роспись не ранее конца XII века","6th century · latest painting from the late 12th century or later"],
+  lead:["В одном углу церкви исследователи различили четыре слоя росписи.","One corner revealed four layers of painted plaster."],
+  story:["На вершине острова стоит трёхнефная церковь. Между северной стеной центрального нефа и апсидой команда Марии Андалоро нанесла на схему четыре слоя расписанной штукатурки. На верхнем сохранился ангел Благовещения.","A three-aisled church crowns the island. Between the north wall of the central nave and the apse, Maria Andaloro’s team mapped four layers of painted plaster. An angel of the Annunciation survives on the latest layer."],
+  note:["Остров. Высадка и доступ к церкви не проверены.","Island site. Landing and church access are unverified."],
+  position:26525,refs:["basilica","islandPaint"]
+});

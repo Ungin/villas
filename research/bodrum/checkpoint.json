@@ -7,38 +7,875 @@
       "area": "Асарлык / Термера",
       "status": "reviewed",
       "reviews": [
-        {"work": "carstens-2011", "scope": "excerpt", "locator": "с. 484–486, рис. 3–4", "basis": "paton-1887-fig3"},
-        {"work": "diler-2019", "scope": "excerpt", "locator": "прим. 18, 20 и заключение"},
-        {"work": "mokrisova-2023", "scope": "excerpt", "locator": "рис. 5–7 и обсуждение инвентаря", "basis": "paton-1887-fig3"},
-        {"work": "ozer-2017", "scope": "abstract", "locator": "аннотация, Tomb O"}
+        {
+          "work": "carstens-2011",
+          "scope": "excerpt",
+          "locator": "с. 484–486, рис. 3–4",
+          "basis": "paton-1887-fig3"
+        },
+        {
+          "work": "diler-2019",
+          "scope": "excerpt",
+          "locator": "прим. 18, 20 и заключение"
+        },
+        {
+          "work": "mokrisova-2023",
+          "scope": "excerpt",
+          "locator": "рис. 5–7 и обсуждение инвентаря",
+          "basis": "paton-1887-fig3"
+        },
+        {
+          "work": "ozer-2017",
+          "scope": "abstract",
+          "locator": "аннотация, Tomb O"
+        },
+        {
+          "work": "eryilmaz-2019",
+          "scope": "abstract",
+          "locator": "Tez 590113 · аннотация"
+        },
+        {
+          "work": "paton-1887",
+          "scope": "excerpt",
+          "locator": "с. 64, начало статьи, цитата Ньютона"
+        },
+        {
+          "work": "foss-1988",
+          "scope": "excerpt",
+          "locator": "прим. 58"
+        },
+        {
+          "work": "guner-2013",
+          "scope": "excerpt",
+          "locator": "с. 255, Termera"
+        },
+        {
+          "work": "diler-2014",
+          "scope": "excerpt",
+          "locator": "AST 31/2, с. 421–422, Kuzeybatı Nekropol ve Kalıntılar"
+        },
+        {
+          "work": "diler-2019-survey",
+          "scope": "excerpt",
+          "locator": "AST 37/3, с. 369, Termera (Asarkale)"
+        }
       ],
       "claims": [
-        {"subject": "asarlik-tomb-a", "field": "architecture", "value": "Камера с перекрытым плитами коридором. Два воспроизведения одного плана Патона.", "evidence": ["carstens-2011", "mokrisova-2023"]},
-        {"subject": "asarlik-tomb-o", "field": "finds", "value": "Платформа с урной-пифосом. Находки датированы второй половиной XII века до н. э.", "evidence": ["ozer-2017"]},
-        {"subject": "asarlik-necropolis", "field": "sectors", "value": "Дилер относит раскопки Патона к юго-восточному сектору, Ньютона к западному.", "evidence": ["diler-2019"]}
+        {
+          "subject": "asarlik-tomb-a",
+          "field": "architecture",
+          "value": "Камера с перекрытым плитами коридором. Два воспроизведения одного плана Патона.",
+          "evidence": [
+            "carstens-2011",
+            "mokrisova-2023"
+          ]
+        },
+        {
+          "subject": "asarlik-tomb-o",
+          "field": "finds",
+          "value": "Платформа с урной-пифосом. Находки датированы второй половиной XII века до н. э.",
+          "evidence": [
+            "ozer-2017"
+          ]
+        },
+        {
+          "subject": "asarlik-necropolis",
+          "field": "sectors",
+          "value": "Дилер относит раскопки Патона к юго-восточному сектору, Ньютона к западному.",
+          "evidence": [
+            "diler-2019"
+          ]
+        },
+        {
+          "subject": "asarlik-necropolis",
+          "field": "structuresInSample",
+          "value": 70,
+          "evidence": [
+            "eryilmaz-2019"
+          ]
+        },
+        {
+          "subject": "asarlik-necropolis",
+          "field": "burialPitsInSample",
+          "value": 161,
+          "evidence": [
+            "eryilmaz-2019"
+          ]
+        },
+        {
+          "subject": "asarlik-necropolis",
+          "field": "northwest",
+          "value": "Разные типы погребений, мастерские и террасы.",
+          "evidence": [
+            "diler-2014"
+          ]
+        },
+        {
+          "subject": "termera",
+          "field": "summit",
+          "value": "Ньютон описал линии стен и выровненную площадку.",
+          "evidence": [
+            "paton-1887"
+          ]
+        },
+        {
+          "subject": "termera",
+          "field": "identification",
+          "value": "Фосс предпочитает Асарлык прежней локализации у Стробилоса.",
+          "evidence": [
+            "foss-1988"
+          ]
+        },
+        {
+          "subject": "termera",
+          "field": "classical",
+          "value": "Термера упоминается в контексте дани в V в. до н. э.",
+          "evidence": [
+            "guner-2013"
+          ]
+        },
+        {
+          "subject": "termera",
+          "field": "cistern",
+          "value": "Архаическая керамика в разрезе. Цистерна использовалась в поздней античности.",
+          "evidence": [
+            "diler-2019-survey"
+          ]
+        },
+        {
+          "subject": "asarlik-tomb-a",
+          "field": "planInches",
+          "value": {
+            "chamber": [
+              96,
+              82
+            ],
+            "passageLength": 156,
+            "opening": 36
+          },
+          "evidence": [
+            "carstens-2011",
+            "paton-1887"
+          ],
+          "qualifier": "Paton fig. 3 reproduced in Carstens fig. 4. Single drawing."
+        }
       ],
-      "open": ["Сверить западный сектор с обмерным планом. Не переносить даты из O на другие сооружения."],
-      "next": "Возобновить только при появлении плана западного сектора."
+      "open": [
+        "План западного сектора с привязкой сооружений и ориентировкой входов.",
+        "Не установлены точная дата сооружения цистерны и современный режим доступа.",
+        "Привязать план Дилера, с. 528, рис. 8 по опорным точкам с оценкой ошибки. Не подменять координаты гробницы A точкой кургана в Vici."
+      ],
+      "next": "Лимит исчерпан. Сохранить вопросы до появления новых полевых данных.",
+      "dossier": "termera.md"
     },
     {
       "id": 2,
       "area": "Ялыкавак / Yalıkavak",
-      "status": "active",
-      "dossier": "geris-burgaztepe.md",
+      "status": "reviewed",
+      "dossier": "peninsula.md",
       "reviews": [
-        {"work": "diler-gumus-2016", "scope": "excerpt", "locator": "AST 33/1, с. 154–155, Harita 2 на с. 164"}
+        {
+          "work": "diler-gumus-2016",
+          "scope": "excerpt",
+          "locator": "AST 33/1, с. 154–155, Harita 2 на с. 164"
+        },
+        {
+          "work": "diler-2019-survey",
+          "scope": "excerpt",
+          "locator": "AST 37/3, 368–370 · Kaleyıkığı и Кюдюр"
+        },
+        {
+          "work": "diler-2014",
+          "scope": "excerpt",
+          "locator": "AST 31/2, 419–420 · Гюредже"
+        },
+        {
+          "work": "guner-2013",
+          "scope": "excerpt",
+          "locator": "255–257 · Аспат и Боздаг"
+        },
+        {
+          "work": "diler-2010",
+          "scope": "excerpt",
+          "locator": "148–150, рис. 52 и 55"
+        },
+        {
+          "work": "dumankaya-2015",
+          "scope": "excerpt",
+          "locator": "40, 42, 46, рис. 1–7"
+        },
+        {
+          "work": "kucuk-2001",
+          "scope": "abstract",
+          "locator": "Аннотация №107242"
+        },
+        {
+          "work": "diler-2003",
+          "scope": "excerpt",
+          "locator": "AST 20/2, 12, рис. 1"
+        },
+        {
+          "work": "andaloro-1999",
+          "scope": "excerpt",
+          "locator": "AST 16/1, 183, рис. 3–4"
+        },
+        {
+          "work": "bean-cook-1955",
+          "scope": "excerpt",
+          "locator": "Примечания 146 и 148"
+        }
       ],
       "claims": [
-        {"subject": "geris", "field": "topography", "value": ["Tilki Tepe", "Burgaz Tepe", "Karain Tepe"], "evidence": ["diler-gumus-2016"]},
-        {"subject": "geris-burgaztepe", "field": "remains", "value": "Башня на террасе и примыкающие укрепления.", "evidence": ["diler-gumus-2016"]},
-        {"subject": "geris-burgaztepe", "field": "northWallTraceM", "value": 250, "qualifier": "approximate, discontinuous", "evidence": ["diler-gumus-2016"]}
+        {
+          "subject": "geris",
+          "field": "topography",
+          "value": [
+            "Tilki Tepe",
+            "Burgaz Tepe",
+            "Karain Tepe"
+          ],
+          "evidence": [
+            "diler-gumus-2016"
+          ]
+        },
+        {
+          "subject": "geris-burgaztepe",
+          "field": "remains",
+          "value": "Башня на террасе и примыкающие укрепления.",
+          "evidence": [
+            "diler-gumus-2016"
+          ]
+        },
+        {
+          "subject": "geris-burgaztepe",
+          "field": "northWallTraceM",
+          "value": 250,
+          "qualifier": "approximate, discontinuous",
+          "evidence": [
+            "diler-gumus-2016"
+          ]
+        },
+        {
+          "subject": "koyunbaba-dock",
+          "field": "sizeM",
+          "value": [
+            44,
+            19
+          ],
+          "evidence": [
+            "dumankaya-2015"
+          ]
+        },
+        {
+          "subject": "koyunbaba-quarry",
+          "field": "locationInPaper",
+          "value": [
+            37.080567,
+            27.251239
+          ],
+          "evidence": [
+            "dumankaya-2015"
+          ]
+        },
+        {
+          "subject": "koyunbaba-dock",
+          "field": "locationInPaper",
+          "value": [
+            37.080942,
+            27.25
+          ],
+          "evidence": [
+            "dumankaya-2015"
+          ]
+        },
+        {
+          "subject": "geris-press",
+          "field": "figure",
+          "value": 55,
+          "evidence": [
+            "diler-2010"
+          ]
+        },
+        {
+          "subject": "pasa-harbour",
+          "field": "pressFigure",
+          "value": 52,
+          "evidence": [
+            "diler-2010"
+          ]
+        },
+        {
+          "subject": "gurece",
+          "field": "finds",
+          "value": [
+            "tower",
+            "olive press"
+          ],
+          "evidence": [
+            "diler-2014"
+          ]
+        },
+        {
+          "subject": "madnasa",
+          "field": "finds",
+          "value": [
+            "terraces",
+            "pottery"
+          ],
+          "evidence": [
+            "diler-2019-survey"
+          ]
+        },
+        {
+          "subject": "peynircicegi",
+          "field": "pottery",
+          "value": [
+            "Chalcolithic",
+            "Bronze Age"
+          ],
+          "evidence": [
+            "diler-2003"
+          ]
+        },
+        {
+          "subject": "kucuk-tavsan",
+          "field": "paintLayers",
+          "value": 4,
+          "evidence": [
+            "andaloro-1999"
+          ]
+        }
       ],
-      "open": ["Как соотносятся названия Geriş, Burgaz и античные топонимы?", "Какие фазы укреплений датированы находками?", "Нет точной привязки и актуальных сведений о доступе."],
-      "next": "Сопоставить Harita 2 с планом 1950-х. Начать с Bean и Cook (1955), затем Radt (1970). Проверить разные написания Geriş/Gerish/Geris и Yalıkavak/Yalikavak."
+      "open": [
+        "Как соотносятся названия Geriş, Burgaz и античные топонимы?",
+        "Какие фазы укреплений датированы находками?",
+        "Нет точной привязки и актуальных сведений о доступе.",
+        "Сверить Harita 2 с картой Bean & Cook, проверить гробницы Кале-Йыкыгы и идентичность пресса Гериша.",
+        "Расхождение положения выработки Коюнбабы на 1,2 км с Vici 23551.",
+        "Проверить по независимым источникам резервуар Кюдюра, дорогу у Аспата и церковь 52 ступеней. Wikiloc даёт только ориентиры."
+      ],
+      "next": "Отдельная сверка планов Гериша и координат Коюнбабы. Следующий район — Минд."
     },
-    {"id": 3, "area": "Гюмюшлюк / Минд", "status": "queued", "reviews": [], "next": "Разграничить город, гавань и некрополь."},
-    {"id": 4, "area": "Педаса", "status": "queued", "reviews": [], "next": "Сопоставить планы укреплений и типы погребений с Асарлыком."},
-    {"id": 5, "area": "Бодрум / Галикарнас", "status": "queued", "reviews": [], "next": "Разделить городские стены, театр и Мавзолей по строительным фазам."},
-    {"id": 6, "area": "Полуостров", "status": "queued", "reviews": [], "next": "Сверить поздние фазы, дубли, точность локализации и сведения о доступе."}
+    {
+      "id": 3,
+      "area": "Гюмюшлюк / Минд",
+      "status": "reviewed",
+      "reviews": [
+        {
+          "work": "sahin-myndos-2004",
+          "locator": "AST 23/1, с. 174–180. Укрепления, хранилище воды, церкви, план и чертежи.",
+          "scope": "excerpt"
+        },
+        {
+          "work": "sahin-myndos-2005",
+          "locator": "KST 28/1, с. 561–567. Порт и обмер апсиды, чертежи 1–2.",
+          "scope": "excerpt"
+        },
+        {
+          "work": "gunduz-2008",
+          "locator": "Аннотация и [резюме диссертации](https://arkeoloji.uludag.edu.tr/sualti/Antik%20limanlar%20%C4%B1%C5%9F%C4%B1%C4%9F%C4%B1nda%20Myndos%20Liman%C4%B1%20ve%20liman%20yap%C4%B1lar%C4%B1.pdf). Мол, возможная пристань и стена между островом и берегом.",
+          "scope": "abstract"
+        },
+        {
+          "work": "sahin-myndos-2009",
+          "locator": "KST 32/1, с. 154–168. Башенный раскоп, первая терраса, общий план острова и план погребальных сооружений.",
+          "scope": "excerpt"
+        },
+        {
+          "work": "sahin-myndos-2010",
+          "locator": "KST 33/1, с. 342–344. Подъём шириной около 3 м, базилика и последующие перестройки.",
+          "scope": "excerpt"
+        },
+        {
+          "work": "sahin-west-2014",
+          "locator": "TINA 1, с. 64–69. Рис. 1–6. Подводная разведка 2012 года и два кораблекрушения.",
+          "scope": "excerpt"
+        },
+        {
+          "work": "sahin-sener-2015",
+          "locator": "JMR 8, с. 141, 145–151 и заключение. Сравнение апсиды и двух церквей, мозаики и стены башни.",
+          "scope": "excerpt"
+        },
+        {
+          "work": "ihtiyar-2016",
+          "locator": "Аннотация диссертации. Аргументы в пользу священного колодца и сравнительная датировка мозаик.",
+          "scope": "abstract"
+        },
+        {
+          "work": "gunduz-ozer-2019",
+          "locator": "Nekropol ve Peyzaj, с. 106–114, рис. 3. Разные участки некрополя и погребения бронзового века.",
+          "scope": "excerpt"
+        },
+        {
+          "work": "gumusluk-local",
+          "locator": "Раздел о порте, абзац «Hamam». Краеведческое издание. Гипотеза о башне без надёжного сопоставления с планом раскопа.",
+          "scope": "excerpt"
+        }
+      ],
+      "next": "Педаса. Отдельно проверить привязки по ортофотоплану Минда.",
+      "dossier": "myndos.md",
+      "claims": [
+        {
+          "subject": "myndos",
+          "field": "acropolisCisternRooms",
+          "value": 2,
+          "evidence": [
+            "sahin-myndos-2004"
+          ]
+        },
+        {
+          "subject": "myndos-apse",
+          "field": "apseOpeningM",
+          "value": 7.4,
+          "evidence": [
+            "sahin-myndos-2005"
+          ]
+        },
+        {
+          "subject": "myndos-asar",
+          "field": "excavationUnits2009",
+          "value": [
+            "Kule Açması",
+            "1. Teras"
+          ],
+          "evidence": [
+            "sahin-myndos-2009"
+          ]
+        },
+        {
+          "subject": "myndos-asar",
+          "field": "approxRampWidthM",
+          "value": 3,
+          "evidence": [
+            "sahin-myndos-2010"
+          ]
+        },
+        {
+          "subject": "myndos-asar",
+          "field": "mosaic",
+          "value": "Больше всего сохранилось в центральном нефе.",
+          "evidence": [
+            "sahin-sener-2015"
+          ]
+        },
+        {
+          "subject": "myndos-spring",
+          "field": "interpretation",
+          "value": "Вероятный святой источник.",
+          "evidence": [
+            "gunduz-2008",
+            "ihtiyar-2016"
+          ]
+        },
+        {
+          "subject": "myndos-west",
+          "field": "submergedBreakwaterM",
+          "value": [
+            76.56,
+            34.15
+          ],
+          "evidence": [
+            "sahin-west-2014"
+          ]
+        },
+        {
+          "subject": "myndos-west",
+          "field": "wreckCount",
+          "value": 2,
+          "evidence": [
+            "sahin-west-2014"
+          ]
+        },
+        {
+          "subject": "myndos-north",
+          "field": "earlyBurials",
+          "value": "Бронзовый век, часть погребений.",
+          "evidence": [
+            "gunduz-ozer-2019"
+          ]
+        },
+        {
+          "subject": "myndos-east",
+          "field": "innerHarbour",
+          "value": "Мол при входе, возможная пристань под водой.",
+          "evidence": [
+            "gunduz-2008",
+            "sahin-west-2014"
+          ]
+        }
+      ],
+      "open": [
+        "Не сопоставлены номера кораблекрушений из Vici с концами волнолома.",
+        "Проверить связь здания с апсидой с термами и выяснить, о том ли сооружении говорит муниципальный обзор.",
+        "Привязать городской план и островную сетку независимо, проверить церковь у гавани, восточный некрополь и расположение цистерны."
+      ]
+    },
+    {
+      "id": 4,
+      "area": "Педаса",
+      "status": "reviewed",
+      "reviews": [
+        {
+          "work": "pedasa-2021",
+          "scope": "excerpt",
+          "locator": "с. 233–239, 248, рис. 16, 18–19, 37–38, раздел о курганах"
+        },
+        {
+          "work": "pedasa-2016",
+          "scope": "excerpt",
+          "locator": "начало отчёта, PDF с. 96"
+        },
+        {
+          "work": "gumus-2013",
+          "scope": "abstract",
+          "locator": "английская аннотация диссертации"
+        },
+        {
+          "work": "bulut-athena",
+          "scope": "abstract",
+          "locator": "английская аннотация"
+        },
+        {
+          "work": "ozer-platforms",
+          "scope": "abstract",
+          "locator": "турецкая аннотация"
+        },
+        {
+          "work": "bulut-sivricam",
+          "scope": "excerpt",
+          "locator": "с. 63–64, аннотация и начало обсуждения"
+        },
+        {
+          "work": "pedasa-2018",
+          "scope": "excerpt",
+          "locator": "с. 39–41, Savaşçı (T79) и Sivriçamtepe Konut Yapısı (T46)"
+        }
+      ],
+      "next": "Сопоставить датировки находок с отдельными строительными фазами. Первым использовать материалы KST 41/1.",
+      "dossier": "pedasa.md",
+      "claims": [
+        {
+          "subject": "pedasa-acropolis",
+          "field": "planFigure",
+          "value": 16,
+          "evidence": [
+            "pedasa-2021"
+          ]
+        },
+        {
+          "subject": "pedasa-athena",
+          "field": "faienceCenturiesBCE",
+          "value": [
+            7,
+            6
+          ],
+          "evidence": [
+            "bulut-athena",
+            "pedasa-2016"
+          ]
+        },
+        {
+          "subject": "pedasa-t1",
+          "field": "excavationYear",
+          "value": 2010,
+          "evidence": [
+            "pedasa-2021"
+          ]
+        },
+        {
+          "subject": "pedasa-t79",
+          "field": "burialPhases",
+          "value": [
+            "кремация XII–XI вв. до н. э.",
+            "ингумация X–IX вв. до н. э."
+          ],
+          "evidence": [
+            "pedasa-2018"
+          ]
+        },
+        {
+          "subject": "pedasa-t79",
+          "field": "ringDiameterM",
+          "value": 7,
+          "evidence": [
+            "pedasa-2018"
+          ]
+        },
+        {
+          "subject": "pedasa-t46",
+          "field": "dwellingRoomM",
+          "value": [
+            3.05,
+            4.17
+          ],
+          "evidence": [
+            "pedasa-2018"
+          ]
+        },
+        {
+          "subject": "pedasa-t46",
+          "field": "floorBrooches",
+          "value": 3,
+          "evidence": [
+            "pedasa-2018"
+          ]
+        }
+      ],
+      "open": [
+        "Проверить точку T46 по плану раскопок, в Vici сохранилось старое толкование.",
+        "Проверить строительную дату T1 и точное положение ворот Педасы. Не смешивать отдельные курганы Сивричамтепе."
+      ]
+    },
+    {
+      "id": 5,
+      "area": "Бодрум / Галикарнас",
+      "status": "reviewed",
+      "reviews": [
+        {
+          "work": "hal-plan",
+          "scope": "excerpt",
+          "locator": "перечень объектов 1–17 по эпохам"
+        },
+        {
+          "work": "hal-topography",
+          "scope": "excerpt",
+          "locator": "рис. 1 и вводная часть"
+        },
+        {
+          "work": "hal-wall",
+          "scope": "excerpt",
+          "locator": "рис. 1, раздел Myndos Gate"
+        },
+        {
+          "work": "hal-mausoleum",
+          "scope": "excerpt",
+          "locator": "описание террасы и улицы, рис. 1–3"
+        },
+        {
+          "work": "hal-fountain",
+          "scope": "excerpt",
+          "locator": "надпись 1995 года, The Architectural Remains"
+        },
+        {
+          "work": "hal-apollo",
+          "scope": "excerpt",
+          "locator": "рис. 1–2, сполии в башнях"
+        },
+        {
+          "work": "hal-palace",
+          "scope": "excerpt",
+          "locator": "Зефирион, обсуждение Витрувия"
+        },
+        {
+          "work": "hal-2023",
+          "scope": "excerpt",
+          "locator": "разделы A, B, D, рис. 1–2 на с. 3–4"
+        },
+        {
+          "work": "hal-necropolis",
+          "scope": "excerpt",
+          "locator": "введение, Tomb 2, рис. 6"
+        },
+        {
+          "work": "hal-theatre",
+          "scope": "excerpt",
+          "locator": "музейная брошюра, с. 2"
+        }
+      ],
+      "next": "Для сверки начинать с плана 2023 года и grid.cjs. Новые публикации учитывать отдельно в шестом этапе.",
+      "dossier": "halikarnassos.md",
+      "claims": [
+        {
+          "subject": "hal-myndos",
+          "field": "restorationYears",
+          "value": [
+            1998,
+            2000
+          ],
+          "evidence": [
+            "hal-wall"
+          ]
+        },
+        {
+          "subject": "hal-mausoleum",
+          "field": "terraceM",
+          "value": [
+            242,
+            105
+          ],
+          "evidence": [
+            "hal-mausoleum"
+          ]
+        },
+        {
+          "subject": "hal-theatre",
+          "field": "catalogueDates",
+          "value": [
+            "IV век до н. э.",
+            "эллинизм"
+          ],
+          "evidence": [
+            "hal-theatre",
+            "hal-plan"
+          ]
+        },
+        {
+          "subject": "hal-west",
+          "field": "minimumMonumentalTombs",
+          "value": 22,
+          "evidence": [
+            "hal-necropolis"
+          ]
+        },
+        {
+          "subject": "hal-charidemos",
+          "field": "planNumber",
+          "value": 3,
+          "evidence": [
+            "hal-2023"
+          ]
+        },
+        {
+          "subject": "hal-hospital",
+          "field": "planNumber",
+          "value": 5,
+          "evidence": [
+            "hal-2023"
+          ]
+        },
+        {
+          "subject": "hal-salmakis",
+          "field": "poemLines",
+          "value": 60,
+          "evidence": [
+            "hal-fountain"
+          ]
+        },
+        {
+          "subject": "hal-zephyrion",
+          "field": "palaceLocation",
+          "value": "дискуссионная",
+          "evidence": [
+            "hal-apollo",
+            "hal-palace"
+          ]
+        },
+        {
+          "subject": "hal-stadium",
+          "field": "cataloguePeriod",
+          "value": "roman",
+          "evidence": [
+            "hal-plan"
+          ]
+        },
+        {
+          "subject": "hal-port",
+          "field": "evidence",
+          "value": "Submerged Mole, fig. 1",
+          "evidence": [
+            "hal-wall"
+          ]
+        }
+      ],
+      "open": [
+        "Проверить раздельную датировку театральных конструкций.",
+        "Нужны обмеры для контура мола, отдельного дворца и точной локализации гробниц.",
+        "Проверить сетку по геодезическим опорным точкам до работы в крупном масштабе."
+      ]
+    },
+    {
+      "id": 6,
+      "area": "Полуостров",
+      "status": "reviewed",
+      "reviews": [
+        {
+          "work": "sdu-charidemos",
+          "scope": "excerpt",
+          "locator": "рис. 2–6, датировка по мозаикам и надписи"
+        },
+        {
+          "work": "sdu-zephyrion",
+          "scope": "excerpt",
+          "locator": "рис. 2–5, раздел Date"
+        },
+        {
+          "work": "ihtiyar-2020",
+          "scope": "excerpt",
+          "locator": "с. 620–624, рис. 1–2, хронология мозаик"
+        },
+        {
+          "work": "cakmak-aspat",
+          "scope": "excerpt",
+          "locator": "введение и рис. 1–3, идентификация холма"
+        },
+        {
+          "work": "andaloro-1996",
+          "scope": "excerpt",
+          "locator": "с. 185–186, слои A–D, ссылки на рис. 8 и 14"
+        },
+        {
+          "work": "hospital-photo",
+          "scope": "excerpt",
+          "locator": "фото 3.6 и подпись, PDF с. 178. Временная подписанная ссылка не сохранялась. Для карточки использован открытый фоторепортаж Anadolu."
+        }
+      ],
+      "next": "Следующая итерация — сверка обратной связи и привязок. Не менять спорные интерпретации без источника.",
+      "dossier": "review.md",
+      "claims": [
+        {
+          "subject": "hal-charidemos",
+          "field": "buildingDate",
+          "value": "Середина или вторая половина V века н. э.",
+          "evidence": [
+            "sdu-charidemos"
+          ]
+        },
+        {
+          "subject": "hal-zephyrion",
+          "field": "mosaicCenturyAD",
+          "value": 5,
+          "evidence": [
+            "sdu-zephyrion"
+          ]
+        },
+        {
+          "subject": "myndos-spring",
+          "field": "mosaicDate",
+          "value": "Конец V – начало VI века",
+          "evidence": [
+            "ihtiyar-2020"
+          ]
+        },
+        {
+          "subject": "aspat",
+          "field": "historicalName",
+          "value": "Strobilos",
+          "evidence": [
+            "cakmak-aspat"
+          ]
+        },
+        {
+          "subject": "kucuk-tavsan",
+          "field": "angelEarliestDate",
+          "value": "Конец XII века",
+          "evidence": [
+            "andaloro-1996"
+          ]
+        },
+        {
+          "subject": "hal-hospital",
+          "field": "photoLocator",
+          "value": "3.6",
+          "evidence": [
+            "hospital-photo"
+          ]
+        }
+      ],
+      "open": [
+        "Проверить доступность точек с неизвестным режимом по данным владельцев и музеев.",
+        "Найти точные обмеры поздних домов и независимые координаты ворот Педасы.",
+        "Проверить привязку T46 и идентификаторы судов на волноломе Минда."
+      ]
+    }
   ]
 }

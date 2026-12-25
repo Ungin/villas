@@ -2,7 +2,7 @@
 
 ## Асарлык · первый проход, 25.12.2026
 
-Четыре работы просмотрены выборочно. Планы Патона сверены по репродукциям.
+Десять работ изучены выборочно, включая две аннотации. Планы Патона сверены по репродукциям.
 
 ### carstens-2011
 
@@ -17,6 +17,30 @@ Jana Mokrišová (2023). [Who were the Lelegians? Interrogating affiliations, bo
 
 Bekir Özer, Özlem Şimşek Özer (2017). [Asarlık Paton Tomb O](https://dergipark.org.tr/en/pub/collan/article/919736). *Colloquium Anatolicum* 16, 139–162. По аннотации уточнены устройство платформы и датировка находок из O.
 
+### eryilmaz-2019
+
+N. S. Eryılmaz (2019). [Termera Nekropolisi seramik buluntuları](https://tezara.org/theses/590113). Магистерская диссертация № 590113. По аннотации сверены объём выборки и начало использования некрополя.
+
+### paton-1887
+
+W. R. Paton (1887). [Excavations in Caria](https://doi.org/10.2307/623451). JHS 8, 64–82. В доступном начале статьи прочитано приведённое Патоном описание Ньютона. План на рис. 3 известен по репродукциям.
+
+### foss-1988
+
+Clive Foss (1988). [Strobilos and Related Sites](https://doi.org/10.2307/3642848). Anatolian Studies 38, 147–174. Прим. 58 об отличии Термеры от Стробилоса.
+
+### guner-2013
+
+İbrahim Güner (2013). [Turgutreis Kasabası’nın Coğrafyası](https://www.bodrum.bel.tr/upload/basili_kaynaklar/1_Turgut_Reis_Turk_Denizcilik_Tarihi_Sempozyumu.pdf#page=255). Материалы симпозиума 2011 года. С. 255, раздел Termera.
+
+### diler-2014
+
+A. Diler, Ş. Gümüş, N. S. Eryılmaz, M. Çur (2014). [Bodrum Yarımadası … Yüzey Araştırmaları 2012](https://www.academia.edu/40305229). AST 31/2, с. 421–422. Kuzeybatı Nekropol ve Kalıntılar, Yuvarlak Mezar, Oda Mezar-Konut?
+
+### diler-2019-survey
+
+A. Diler, Ş. Gümüş, S. Topaloğlu (2019). [Muğla İli Adalar, Bodrum Yarımadası … Yüzey Araştırmaları 2018](https://www.academia.edu/44777619). AST 37/3, с. 369, Termera (Asarkale). Ссылка ведёт на сборник. [Каталог министерства](https://ukaas.ktb.gov.tr/TR-389974/arastirma-sonuclari-toplantisi.html) — 2019-AST 37 / 3. C.
+
 Для географической проверки использованы [Bodrum Belediyesi](https://www.bodrum.bel.tr/leleg_uygarligi.php?id=31), [ToposText](https://topostext.org/place/370273UTer) и [Vici](https://vici.org/vici/28650/). Справочные отметки дают ориентиры для района. Для отдельных сооружений нужны обмерные планы.
 
 ## [Ялыкавак · Гери́ш](geris-burgaztepe.md)
@@ -27,17 +51,182 @@ Adnan Diler, Şahin Gümüş (2016). Bodrum Yarımadası Leleg Yerleşimleri, Ad
 
 В [архиве Министерства культуры и туризма Турции](https://ukaas.ktb.gov.tr/TR-389974/arastirma-sonuclari-toplantisi.html) выбрать **2015-AST 33 / 1. C**, затем раздел *Yalıkavak Geriş Köyü Burgaztepe*, печатные с. 154–155. План *Harita 2* на с. 164. Полевой сезон 2014 года, конференция 2015 года, публикация 2016 года. Ссылка ведёт в каталог, поскольку адрес выдачи PDF временный.
 
+## Запад и север полуострова · второй проход
+
+Повторно использованы diler-2019-survey (с. 368–370), diler-2014 (с. 419–420) и guner-2013 (с. 255–257). Вместе с отчётом Дилера и Гюмюша и шестью позициями ниже это десять работ.
+
+### diler-2010
+
+Adnan Diler (2010). [Olive Oil and Wine Production of the Halikarnassos Peninsula in Karia](https://www.academia.edu/19905926/Olive_Oil_and_Wine_Production_of_the_Halikarnassos_Peninsula_in_Karia). С. 148–150, рис. 52 и 55. Паша и Гериш.
+
+### dumankaya-2015
+
+Oktay Dumankaya (2015). [Koyunbaba Ancient Stone Quarry Dock](https://dergipark.org.tr/tr/download/article-file/290444). IJEGEO 2(3), 40–48. Координаты с. 40, план рис. 1, каменоломня рис. 3, гипотеза датировки с. 46.
+
+### kucuk-2001
+
+E. Küçük (2001). [Bodrum-Yalıkavak ve çevresi arkeolojik malzemesinin yüzey çalışması ile incelenmesi](https://tezara.org/theses/107242). Аннотация диссертации. Кюдюр, хозяйство и скальные гробницы. Отдельно [описание прогулки муниципалитета](https://www.bodrum.bel.tr/haber.php?id=10275).
+
+### diler-2003
+
+Adnan Diler (2003). [Damlıboğaz/Hydai ve Leleg Yarımadası Araştırmaları 2001](https://ukaas.ktb.gov.tr/Eklenti/130228%2C20arastirma2pdf.pdf). AST 20/2, с. 12, рис. 1. Керамика из осыпи в пещере.
+
+### andaloro-1999
+
+Maria Andaloro (1999). [Küçük Tavşan Adası: 1997 Report](https://ukaas.ktb.gov.tr/TR-389974/arastirma-sonuclari-toplantisi.html). В каталоге выбрать 1998-AST 16 / 1. C. Печатная с. 183, рис. 3–4. Последовательность росписей.
+
+### bean-cook-1955
+
+G. E. Bean, J. M. Cook (1955). [The Halicarnassus Peninsula](https://www.cambridge.org/core/journals/annual-of-the-british-school-at-athens/article/abs/halicarnassus-peninsula/1FB77F034D962FE5BC356F9168898532). *The Annual of the British School at Athens*, 50, 85–171. Прочитаны только примечания 146, 148. План из статьи ещё не сопоставлен с Harita 2.
+
+## [Гюмюшлюк и Минд](myndos.md) · третий проход
+
+Девять научных публикаций и исследований, включая две аннотации, и один краеведческий обзор. Все десять учтены в лимите.
+
+### sahin-myndos-2004
+
+M. Şahin (2006). [Myndos 2004 Yılı Yüzey Araştırması](https://uludag.edu.tr/dosyalar/arkeoloji/mustafa/KST-AST%20pdf/2004_myndos_yuzey_arastirmasi_23_arastirma_sonuclari_toplantisi_1cilt.pdf#page=14). AST 23/1, с. 174–180. Укрепления, хранилище воды, церкви, план и чертежи.
+
+### sahin-myndos-2005
+
+M. Şahin и др. (2007). [2005 Yılı Myndos Kazısı](https://uludag.edu.tr/dosyalar/arkeoloji/mustafa/KST-AST%20pdf/2005_yili_myndos_kazisi_28_kazi_sonuclari_toplantisi_1cilt.pdf#page=15). KST 28/1, с. 561–567. Порт и обмер апсиды, чертежи 1–2.
+
+### gunduz-2008
+
+S. Gündüz (2008). [Antik limanlar ışığında Myndos Limanı ve liman yapıları](https://tezara.org/theses/231169). Аннотация и [резюме диссертации](https://arkeoloji.uludag.edu.tr/sualti/Antik%20limanlar%20%C4%B1%C5%9F%C4%B1%C4%9F%C4%B1nda%20Myndos%20Liman%C4%B1%20ve%20liman%20yap%C4%B1lar%C4%B1.pdf). Мол, возможная пристань и стена между островом и берегом.
+
+### sahin-myndos-2009
+
+M. Şahin и др. (2011). [Myndos Kazıları, 2009](https://uludag.edu.tr/dosyalar/arkeoloji/mustafa/KST-AST%20pdf/2009_myndos_kazilari_32_kazi_1.pdf#page=20). KST 32/1, с. 154–168. Башенный раскоп, первая терраса, общий план острова и план погребальных сооружений.
+
+### sahin-myndos-2010
+
+M. Şahin и др. (2012). [Myndos Kazısı – 2010](https://arkeoloji.uludag.edu.tr/documents/mustafa/KST-AST%20pdf/2010%20Y%C4%B1l%C4%B1%20Myndos%20Kaz%C4%B1s%C4%B1%20-33.%20Kaz%C4%B1%20Sonu%C3%A7lar%C4%B1%20Toplant%C4%B1s%C4%B1%20-1.cilt.pdf#page=10). KST 33/1, с. 342–344. Подъём шириной около 3 м, базилика и последующие перестройки.
+
+### sahin-west-2014
+
+M. Şahin (2014). [A New Discovery in the Myndos Harbor Survey: The West Harbor](https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/Turkey/Myndos-Sahin2014b.pdf). TINA 1, с. 64–69. Рис. 1–6. Подводная разведка 2012 года и два кораблекрушения.
+
+### sahin-sener-2015
+
+D. Şahin, Y. S. Şener (2015). [The Basilica Mosaic on Asar Island at Myndos](https://dergipark.org.tr/tr/download/article-file/294122). JMR 8, с. 141, 145–151 и заключение. Сравнение апсиды и двух церквей, мозаики и стены башни.
+
+### ihtiyar-2016
+
+M. İhtiyar (2016). [Myndos Ayazması](https://avesis.uludag.edu.tr/yonetilen-tez/a3df785b-4ce9-405e-8a73-27da81e48a83/myndos-ayazmasi). Аннотация диссертации. Аргументы в пользу священного колодца и сравнительная датировка мозаик.
+
+### gunduz-ozer-2019
+
+S. Gündüz, G. Kırlı Özer (2019). [Myndos Nekropol Alanları: Doğu Nekropolü Peyzaj Önerisi](https://uludag.edu.tr/dosyalar/arkeoloji/mustafa/nekropolkitap.pdf). Nekropol ve Peyzaj, с. 106–114, рис. 3. Разные участки некрополя и погребения бронзового века.
+
+### gumusluk-local
+
+Bodrum Belediyesi. [Gümüşlük (Karakaya) 1950–1960](https://www.bodrum.bel.tr/upload/basili_kaynaklar/Mehmet_Ulkum_-_Gumusluk_%28Karakaya_1950-1960%29.pdf#page=16). Раздел о порте, абзац «Hamam». Краеведческое издание. Гипотеза о башне без надёжного сопоставления с планом раскопа.
+
+## [Педаса](pedasa.md) · четвёртый проход
+
+### pedasa-2021
+
+[A. Diler et al. (2021). Pedasa Kazı ve Araştırmaları, bitig 1, 182–267](https://dergipark.org.tr/tr/download/article-file/2151220#page=56). с. 233–239, 248, рис. 16, 18–19, 37–38, раздел о курганах. План акрополя, изображения T1 и T79, годы раскопок.
+
+### pedasa-2016
+
+[Pedasa 2016, ANMED 15 (2017)](https://akmedmedia.ku.edu.tr/ANMED/ANMED_15.pdf#page=96). начало отчёта, PDF с. 96. Работы у святилища, ранние слои и консервация.
+
+### gumus-2013
+
+[Ş. Gümüş (2013). Pedasa Leleg Tümülüsleri](https://thesis.rawdatalibrary.net/en/thesis/pedasa-leleg-tumulusleri). английская аннотация диссертации. Терминология курганов, ограда, дромос, типы погребений.
+
+### bulut-athena
+
+[H. Bulut (2018). Pedasa Athena Kutsal Alanı Arkaik Dönem Fayans Adak Sunuları](https://dergipark.org.tr/tr/pub/tubaar/article/925540). английская аннотация. Привозные фаянсовые дары VII–VI вв. до н. э.
+
+### ozer-platforms
+
+[B. Özer (2018). Pedasa’dan Erken Demir Çağ Başlarına Ait Mezar Platformları ve Urne Pithoslar](https://dergipark.org.tr/tr/pub/tubaar/article/925515). турецкая аннотация. Прямоугольные платформы выделены отдельно от курганов.
+
+### bulut-sivricam
+
+[H. Bulut (2014). Амфоры из кургана Сивричам-Тепе](https://dergipark.org.tr/en/download/article-file/763975#page=14). с. 63–64, аннотация и начало обсуждения. Могила на том же холме. Номер T46 не подтверждён, датировку керамики на комнату не переносить.
+
+### pedasa-2018
+
+[A. Diler et al. Pedasa 2018, KST 41/1, раздел Ş. Gümüş](https://kazilar.com/bildiriler/3094). с. 39–41, Savaşçı (T79) и Sivriçamtepe Konut Yapısı (T46). Прочитан текст тома. Стабильная ссылка ведёт на запись доклада с переходом к PDF. T46 определён как жилой объект, T79 содержит две фазы.
+
+## [Галикарнас](halikarnassos.md) · пятый проход
+
+### hal-plan
+
+[SDU. Plan of Halikarnassos](https://www.sdu.dk/en/om-sdu/institutter-centre/iks/forskning/forskningsprojekter/halikarnassos/plan). перечень объектов 1–17 по эпохам. Стадион, театр, поздние дома, мозаика Зефириона.
+
+### hal-topography
+
+[SDU. Topography and town plan](https://www.sdu.dk/en/om-sdu/institutter-centre/iks/forskning/forskningsprojekter/halikarnassos/plan/topography). рис. 1 и вводная часть. План нового города Мавсола около 370 г. до н. э., пределы исследования.
+
+### hal-wall
+
+[P. Pedersen. City Wall](https://www.sdu.dk/en/om-sdu/institutter-centre/iks/forskning/forskningsprojekter/halikarnassos/plan/city-wall). рис. 1, раздел Myndos Gate. Западные стены, Трипилон, расположение мола. Авторы плана N. Bargfeldt и F. S. Nielsen.
+
+### hal-mausoleum
+
+[SDU. The Maussolleion](https://www.sdu.dk/en/om-sdu/institutter-centre/iks/forskning/forskningsprojekter/halikarnassos/halikarnassos-gl/sites_and_places/mausolleion). описание террасы и улицы, рис. 1–3. Вырубка 32,5 × 38,5 м и терраса 242 × 105 м измеряют разные элементы.
+
+### hal-fountain
+
+[SDU. The Salmakis Fountain](https://www.sdu.dk/en/om-sdu/institutter-centre/iks/forskning/forskningsprojekter/halikarnassos/plan/salmakis-fountain). надпись 1995 года, The Architectural Remains. Шестьдесят строк в помещении III, часть B.
+
+### hal-apollo
+
+[SDU. The Sanctuary of Apollo](https://www.sdu.dk/en/om-sdu/institutter-centre/iks/forskning/forskningsprojekter/halikarnassos/plan/apollo). рис. 1–2, сполии в башнях. Камни использованы повторно, место находки не устанавливает контур святилища.
+
+### hal-palace
+
+[SDU. Palace of Maussollos](https://www.sdu.dk/en/om-sdu/institutter-centre/iks/forskning/forskningsprojekter/halikarnassos/plan/palacemaussollos). Зефирион, обсуждение Витрувия. Отдельная точка дворца отложена из-за неоднозначной локализации.
+
+### hal-2023
+
+[Turkish-Danish archaeological project, Bodrum 2023](https://www.sdu.dk/-/media/images/om_sdu/institutter/iks/forskning/forskningsprojekter/halikarnassos/annual-reports/report-turkish-danish-archaeological-project-bodrum-2023.pdf#page=3). разделы A, B, D, рис. 1–2 на с. 3–4. План N. Bargfeldt с сеткой UTM 35 и план дома Харидема. Описание комплекса у больницы.
+
+### hal-necropolis
+
+[SDU. The Western Necropolis outside the Myndos Gate](https://www.sdu.dk/en/om-sdu/institutter-centre/iks/forskning/forskningsprojekter/halikarnassos/plan/wnecropolis). введение, Tomb 2, рис. 6. Не менее 22 монументальных гробниц, мозаика с оленем.
+
+### hal-theatre
+
+[Kültür ve Turizm Bakanlığı. Bodrum Antik Tiyatrosu](https://kvmgm.ktb.gov.tr/Eklenti/91086%2Cmugla-bodrum-antik-tiyatrosupdf.pdf?0=#page=2). музейная брошюра, с. 2. Южный склон, датировка IV в. до н. э. Учтена как отдельная публикация.
+
+## [Проверка полуострова](review.md) · шестой проход
+
+### sdu-charidemos
+
+[SDU. House of Charidemos](https://www.sdu.dk/en/om-sdu/institutter-centre/iks/forskning/forskningsprojekter/halikarnassos/plan/charidemos). рис. 2–6, датировка по мозаикам и надписи
+
+### sdu-zephyrion
+
+[SDU. Late Antique Mosaic on Zephyrion](https://www.sdu.dk/en/om-sdu/institutter-centre/iks/forskning/forskningsprojekter/halikarnassos/plan/zephyrion). рис. 2–5, раздел Date
+
+### ihtiyar-2020
+
+[M. İhtiyar. Myndos Antik Kenti Ayazma Yapısı. IJSI 13/2](https://dergipark.org.tr/en/pub/ijsi/article/837739). с. 620–624, рис. 1–2, хронология мозаик
+
+### cakmak-aspat
+
+[Ş. Çakmak. Menteşe Beyliği ve Osmanlı Dönemlerinde Strobilos](https://dergipark.org.tr/tr/download/article-file/152404#page=3). введение и рис. 1–3, идентификация холма
+
+### andaloro-1996
+
+[M. Andaloro. Küçük Tavşan Adası 1996. The Wall Paintings, AST 15/1](https://ukaas.ktb.gov.tr/TR-389974/arastirma-sonuclari-toplantisi.html). с. 185–186, слои A–D, ссылки на рис. 8 и 14
+
+### hospital-photo
+
+[Istanbul University, коллекция AVESIS, документ 47164283-5162-4fd2-a938-d7f0d50b118e](https://abis-files.istanbul.edu.tr/avesis/47164283-5162-4fd2-a938-d7f0d50b118e). фото 3.6 и подпись, PDF с. 178. Временная подписанная ссылка не сохранялась. Для карточки использован открытый фоторепортаж Anadolu.
+
 ## Очередь чтения
 
 #### Полуостров и район Ялыкавака
 
-1. G. E. Bean, J. M. Cook (1955). [The Halicarnassus Peninsula](https://www.cambridge.org/core/journals/annual-of-the-british-school-at-athens/article/abs/halicarnassus-peninsula/1FB77F034D962FE5BC356F9168898532). *The Annual of the British School at Athens*, 50, 85–171. Начать с карт и указателя названий. Для Термеры проверить с. 116–118 по примечанию 8 у Carstens (2011).
-2. Wolfgang Radt (1970). [Siedlungen und Bauten auf der Halbinsel von Halikarnassos](https://katalog.bibliothek.kit.edu/bib/551367). *Istanbuler Mitteilungen*, Beiheft 3. Tübingen, Wasmuth. Проверить планы поселений и описания кладки, особенно для архаического времени.
-
-#### Педаса
-
-3. Bekir Özer (2018). [Pedasa’dan Erken Demir Çağ Başlarına Ait Mezar Platformları ve Urne Pithoslar](https://dergipark.org.tr/tr/pub/tubaar/article/925515). *TÜBA-AR*, 22, 35–55. Сравнить типы погребальных площадок и контекст находок.
+1. Wolfgang Radt (1970). [Siedlungen und Bauten auf der Halbinsel von Halikarnassos](https://katalog.bibliothek.kit.edu/bib/551367). *Istanbuler Mitteilungen*, Beiheft 3. Tübingen, Wasmuth. Проверить планы поселений и описания кладки, особенно для архаического времени.
 
 ## Следующая подборка
 
-Нужны локальная съёмка окрестностей Ялыкавака, тома раскопок Галикарнаса, материалы по римским и византийским слоям. Вести раздельно дату основания поселения, строительства и повторного использования.
+Нужны локальная съёмка окрестностей Ялыкавака, детальные обмеры Галикарнаса, материалы по римским и византийским слоям. Вести раздельно дату основания поселения, строительства и повторного использования.

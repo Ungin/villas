@@ -14,6 +14,68 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="styles.css?v=28">
+  <style>
+    #sidebar { overflow-y:auto; scrollbar-width:thin }
+    #sidebar > * { flex-shrink:0 }
+    #site-list { flex:1 0 auto; overflow:visible }
+    .sb-controls details summary { cursor:pointer; color:var(--gold-bright); font-size:13px }
+    .sb-controls details[open] summary { margin-bottom:10px }
+    .sb-controls details > div, .sb-controls details > label { margin:8px 0 }
+    .popup-links .nav, .popup-coords { display:none }
+    .popup-body { max-height:min(59vh,530px) }
+    #bodrum-sites { position:absolute; z-index:850; bottom:24px; left:calc(50% + var(--sidebar-w)/2); transform:translateX(-50%); display:flex; padding:4px; gap:3px; background:#1d1812f5; border-radius:11px; box-shadow:0 3px 15px #0004; max-width:95vw }
+    #bodrum-sites:empty { display:none }
+    #bodrum-sites button { display:flex; align-items:center; gap:6px; font:600 13px Inter,sans-serif; border:0; background:none; color:#fff3db; padding:10px 12px; cursor:pointer; border-radius:8px }
+    #bodrum-sites button span { color:#e5be63; font-size:11px; font-variant-numeric:tabular-nums }
+    #bodrum-sites button:first-child { background:#463921 }
+    .bd-folded { display:none!important }
+    .bd-group {background:transparent;border:0;color:#fff8e6;font:600 12px Inter,sans-serif}
+    .bd-dot {position:absolute;inset:5px;border:2px solid #fff1bf;border-radius:50%;background:#342919;box-shadow:0 0 0 1px #534324,0 1px 5px #0008}
+    .bd-name {display:flex;align-items:center;gap:7px;position:absolute;white-space:nowrap;padding:5px 6px 5px 10px;background:#241e16f5;border:1px solid #d7bd85;border-radius:9px;box-shadow:0 2px 8px #0005}
+    .bd-name small {color:#f9d68b;background:#59492d;padding:2px 5px;border-radius:5px;font:600 10px Inter,sans-serif;font-variant-numeric:tabular-nums}
+    .bd-major .bd-dot {inset:3px;background:#e9b850;border:3px solid #382e1b;box-shadow:0 0 0 1.5px #ffe6a2,0 1px 6px #0009}
+    .bd-major .bd-name {font-size:14px;font-weight:700;padding:6px 7px 6px 11px;border-color:#fed783}
+    .bd-group:hover .bd-name,.bd-group:focus-visible .bd-name {background:#534224;outline:2px solid #fff2c1}
+    .bd-detail { font-size:12px; color:#735615; font-weight:600; margin:6px 0 }
+    .bd-detail button { display:block; margin-top:6px; border:1px solid #d7b667; border-radius:8px; padding:7px; color:inherit; background:#fff3d6; cursor:pointer }
+    @media(max-width:590px), (min-width:881px) and (max-width:1020px){ #bodrum-sites {display:grid; grid-template-columns:auto auto; width:min(95vw,310px)} #bodrum-sites button {justify-content:space-between} }
+    #bodrum-sites button:hover, #bodrum-sites button[aria-pressed=true] { background:#53432a }
+    @media(max-width:880px) { #bodrum-sites { left:50% } #bodrum-sites button { padding:10px 7px; font-size:12px } #sidebar.open ~ #bodrum-sites { display:none } }
+    @media(max-width:520px) { .leaflet-popup-content {width:min(315px,82vw)!important} }
+    .bd-resources {display:flex; flex-wrap:wrap; gap:6px; margin:9px 0}
+    .bd-resources button, .bd-plans button {border:0; border-radius:8px; padding:10px 12px; font:600 13px Inter,sans-serif; cursor:pointer}
+    .bd-resources button {width:100%; background:#392e1d; color:#ffdf93}
+    .bd-resources a, .bd-plans a {font:600 12px/1.5 Inter,sans-serif; color:#74500d; text-decoration:underline; text-underline-offset:3px}
+    .bd-plans {position:fixed; margin:auto; padding:0; border:0; width:min(92vw,525px); max-height:85dvh; border-radius:15px; color:#392e1d; background:#fffaf0; font:14px/1.55 Inter,sans-serif}
+    .bd-plans::backdrop {background:#18140fcc}
+    .bd-plans header {display:flex; align-items:center; justify-content:space-between; background:#302619; color:#fff6da; padding:14px 20px}
+    .bd-plans header button {font-size:23px; color:inherit; background:#ffffff15}
+    .bd-plans h2 {font:600 19px/1.25 Inter,sans-serif; margin:5px 0 0}
+    .bd-plans small {letter-spacing:2px; color:#ffda80}
+    .bd-plans nav {display:flex; gap:6px; margin:16px 18px 0}
+    .bd-plans nav button {flex:1; background:#eee5d4; color:#392e1d}
+    .bd-plans button[aria-pressed=true] {background:#23544e; color:white}
+    .bd-plans section {padding:15px 21px 22px}
+    .bd-plans section p {margin:0 0 12px}
+    .bd-plans article {margin-top:10px; border-top:1px solid #ddceb1; padding-top:9px}
+    .bd-plans strong {display:block}
+    .bd-plans svg {display:block; width:100%; background:#f6efdf; border-radius:9px; margin:8px 0 14px}
+    .bd-island {position:relative}
+    .bd-island button {position:absolute; transform:translate(-50%,-50%); width:34px; height:34px; border-radius:50%; padding:0; color:#fff; background:#47321f; border:2px solid #fff5d9; box-shadow:0 2px 6px #190e0944}
+    .bd-island button[aria-pressed=true] {outline:3px solid #d09a37}
+    .bd-plans footer {font-size:12px; margin-top:12px; color:#725530}
+    .popup-loc a {color:inherit; text-underline-offset:2px}
+    .bd-related {display:flex; gap:6px; margin:9px 0; flex-wrap:wrap}
+    .bd-related button {border:1px solid #c5ae79; border-radius:8px; color:#55421a; background:#fff9ea; padding:7px 9px; font:600 12px/1.3 Inter,sans-serif; cursor:pointer}
+    .bd-related button:hover {background:#f9e9bd}
+    #site-list .site-card:focus-visible {outline:2px solid var(--gold-bright); outline-offset:-2px}
+    @media(max-width:590px), (min-width:881px) and (max-width:1020px) {
+      #bodrum-sites button:first-child {grid-row:span 2; justify-content:center; flex-direction:column}
+      #bodrum-sites {grid-template-columns:auto 1fr 1fr; width:min(98vw,355px)}
+      #bodrum-sites button {gap:3px; font-size:11px; white-space:nowrap; padding:9px 5px}
+    }
+  </style>
+  <link rel="stylesheet" href="regions/bodrum/archaeology.css?v=35">
 </head>
 <body class="map-page" data-page="psites" data-region="bodrum">
   <header class="site-nav">
@@ -40,6 +102,7 @@
 
       <section class="sb-controls">
         <input id="search" type="search" autocomplete="off">
+        <details><summary data-i18n="moreFilters"></summary>
         <div class="filter-label" data-i18n="accessLabel"></div>
         <label class="chk acc-chk">
           <input type="checkbox" id="f-tour" checked>
@@ -68,6 +131,7 @@
 
         <div class="filter-label type-lbl" data-i18n="typeLabel"></div>
         <div class="type-filter" id="type-filter"></div>
+        </details>
       </section>
 
       <section class="sb-periods">
@@ -89,6 +153,7 @@
     </aside>
 
     <div id="map"></div>
+    <div id="bodrum-sites" role="group" aria-label="Районы / Areas"></div>
     <a id="map-reading" href="bodrum-timeline.html#reading" hidden>
       <strong data-i18n="regionName"></strong>
       <span data-i18n="waiting"></span>
@@ -101,11 +166,17 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="regions/bodrum/periods.js?v=28"></script>
-  <script src="regions/bodrum/sites-data.js?v=28"></script>
-  <script src="regions/bodrum/images.js?v=28"></script>
-  <script src="regions/bodrum/region.js?v=29"></script>
+  <script src="regions/bodrum/periods.js?v=35"></script>
+  <script src="regions/bodrum/sites-data.js?v=35"></script>
+  <script src="regions/bodrum/myndos.js?v=35"></script>
+  <script src="regions/bodrum/east.js?v=35"></script>
+  <script src="regions/bodrum/images.js?v=35"></script>
+  <script src="regions/bodrum/region.js?v=35"></script>
   <script src="nav.js?v=28"></script>
   <script src="pontus.js?v=28"></script>
+  <script src="regions/bodrum/guide.js?v=35"></script>
+  <script src="regions/bodrum/groups.js?v=35"></script>
+  <script src="regions/bodrum/map.js?v=35"></script>
+  <script src="regions/bodrum/archaeology.js?v=35"></script>
 </body>
 </html>
