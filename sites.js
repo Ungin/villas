@@ -56,7 +56,7 @@ const GOLD = "#c9a227";
 const state = {
   lang: (window.VRNav ? VRNav.getLang() : localStorage.getItem("vr_lang")) || "ru",
   q: "",
-  zone: "",
+  areaHash: "", // Return to the area link after closing a card.
   westBank: true,
   unescoOnly: false,
   eras: new Set(PERIODS.map(p => p.id)), // all on by default
@@ -184,7 +184,7 @@ function onPopupClose(id) {
   document.querySelectorAll(`.site-card[data-id="${id}"]`).forEach(el => el.classList.remove("selected"));
   state.selectedId = null;
   atlas.sync();
-  history.replaceState(null, "", location.pathname + location.search + (state.zone ? '#'+state.zone : ''));
+  history.replaceState(null, "", location.pathname + location.search + state.areaHash);
 }
 
 // Used when a filter hides the selected marker → closing drives the cleanup.
@@ -201,7 +201,6 @@ function select(id, { pan = true } = {}) {
 function visibleSites() {
   const q = state.q.trim().toLowerCase();
   return ARCH_SITES.filter(s => {
-    if (!IL.inZone(s,state.zone)) return false;
     if (!s.periods.some(p => state.eras.has(p))) return false;
     if (!state.westBank && s.region === "west_bank") return false;
     if (state.unescoOnly && !s.unesco) return false;
@@ -213,7 +212,7 @@ function visibleSites() {
 function applyFilters() {
   const vis = visibleSites();
   atlas.redraw(vis);
-  document.getElementById("count").textContent = t().shown(vis.length, ARCH_SITES.filter(s=>IL.inZone(s,state.zone)).length);
+  document.getElementById("count").textContent = t().shown(vis.length, ARCH_SITES.length);
   renderList(vis);
 }
 
@@ -262,7 +261,7 @@ function renderPeriodFilter() {
   const wrap = document.getElementById("period-filter");
   wrap.innerHTML = "";
   for (const p of PERIODS) {
-    const count = ARCH_SITES.filter(s => IL.inZone(s,state.zone) && s.periods.includes(p.id)).length;
+    const count = ARCH_SITES.filter(s => s.periods.includes(p.id)).length;
     const on = state.eras.has(p.id);
     const row = document.createElement("button");
     row.className = "pf-row" + (on ? "" : " off");
@@ -293,7 +292,6 @@ function applyLang() {
   });
   document.getElementById("search").placeholder = L8.searchPh;
 
-  atlas.regions();
   bindTooltips();
   renderBasemapControl();
   renderPeriodFilter();

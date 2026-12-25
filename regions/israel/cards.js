@@ -141,7 +141,7 @@ const ILCards = (() => {
       const children=IL.places.filter(s=>s.overview===p.id && !neighbours.has(s.id));
       if(children.length)nearby+='<details class="il-near"><summary>'+tr("Рядом","Nearby")+" · "+children.length+"</summary>"+
         children.map(s=>jump(s.id,s.name[lang])).join("")+"</details>";
-      if(IL.inZone(site,"ibreika"))nearby+='<a class="il-focus" data-il-focus="ibreika" href="sites.html?lang='+esc(lang)+'#ibreika">'+tr("Все раскопы Ибрейки","All Ibreika excavations")+" →</a>";
+      if(IL.inZone(site,"ibreika"))nearby+='<a class="il-focus" data-il-focus="ibreika" href="sites.html?lang='+esc(lang)+'#ibreika">'+tr("Ибрейка крупным планом","Zoom to Ibreika")+" →</a>";
     }
     const shore=p?.shore?link(p.shore.url,tr("Стенд о гавани Себастос","Sebastos harbour panel"),"il-source",p.shore.coords.join(", ")):"";
     const bibliography=[...new Set(p?.references.map(([key])=>IL.sources[key].citation).filter(Boolean))];

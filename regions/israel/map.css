@@ -1,11 +1,6 @@
 /* Loaded only on the Israel maps. The map stays interactive above the mobile sheet. */
-#il-region{display:block;min-width:0;text-overflow:ellipsis;width:100%;border:1px solid #957142;border-radius:9px;background:#463620;color:#fff0c8;padding:9px 10px;margin:0;font:600 13px/1.35 Inter,system-ui,sans-serif;cursor:pointer}
-#il-region:hover{background:#63502a}
-#il-region:focus-visible{outline:3px solid #d6ac4f;outline-offset:2px}
-#il-region[data-active="true"]{background:#195449;border-color:#7ebca7;color:white}
 .il-caption{display:block;color:#564e40;font-size:12px;margin:3px 0 2px}
 .il-locator{color:#625b4a;line-height:1.4;font-size:13px;margin:6px 0}
-@media(max-width:880px){#il-region{font-size:16px}}
 #map .il-card{font:14px/1.48 Inter,system-ui,sans-serif;color:#342b1e}
 #map .il-card .leaflet-popup-content-wrapper{padding:0;overflow:hidden}
 #map .il-card .leaflet-popup-content{width:340px!important;margin:0}
@@ -86,7 +81,6 @@
 }
 @media(max-width:880px){
   #search{font-size:16px}
-  #il-region{min-height:44px}
 }
 
 #map .il-card .il-figure{background:#244d68;border-color:#244d68;color:#fff}

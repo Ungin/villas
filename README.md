@@ -46,6 +46,8 @@ python3 -m http.server 8137
 - `sites.html#sharon` — весь Шарон
 - `sites.html#east` — восточная часть равнины
 
+Ссылки на районы меняют масштаб и центр карты. В списке остаются все объекты Израиля. Чтобы выбрать места одного района, введите его название в поиск.
+
 ## Как добавить объект (карта объектов)
 
 В `sites-data.js` добавь объект в массив `ARCH_SITES`:
@@ -75,7 +77,7 @@ python3 -m http.server 8137
 Корень ветки `main` обслуживает [villae-romanae.com](https://villae-romanae.com/). Перед следующей публикацией укажите целое число больше текущего выпуска. Один коммит должен включать изменённые файлы, все страницы и `release.json`.
 
 ```sh
-node scripts/release.cjs 51
+node scripts/release.cjs 52
 node scripts/check-release.cjs
 node research/israel/check.cjs
 ```

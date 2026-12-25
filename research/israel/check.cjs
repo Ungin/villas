@@ -88,9 +88,10 @@ function checkMap(group, js, arch) {
     run("state.q=''");
     if (arch) {
       for(const [zone,n] of Object.entries({sharon:82,apollonia:13,poleg:4,netanya:9,hefer:4,hadera:15,caesarea:14,east:23,ibreika:18})){
-        assert.equal(run('state.zone='+JSON.stringify(zone)+';visibleSites().length'),n,zone);
+        assert.equal(run('ARCH_SITES.filter(s=>IL.inZone(s,'+JSON.stringify(zone)+')).length'),n,zone);
+        assert.equal(run('state.areaHash="#'+zone+'";visibleSites().length'),data.length,zone);
       }
-      run('state.zone=""');
+      run('state.areaHash=""');
       for(const [term,n] of Object.entries({'Апполония':13,'Шарон':82,'Netanya':9,'Нетанья':9,'נתניה':9,'Арсуф':13,'Хадера':15,'Eastern Sharon':23,'Ибрейка':18,'Kh. Ibreika':18,'אבריכה':18,'A-7497':4,'A-8255':3,'A-4093':1,'1472-2013':1,'A-2178':1,'B-255':1,'B255/2002':1,'A 8255':3,'A-5123':1,'A-4201':1,'A-8000':1,'A-8215':9,'J9':1,'T30':1,'A-8338':2})){
         assert.equal(run('state.q='+JSON.stringify(term)+';visibleSites().length'),n,term);
       }
@@ -112,6 +113,8 @@ function checkMap(group, js, arch) {
     }
   }
 }
+for (const file of ["index.html","sites.html","app.js","sites.js","regions/israel/map.js","regions/israel/map.css"])
+  assert(!read(file).includes("il-region"),file+" should not use an area selector");
 checkMap('villas','app.js',false);
 checkMap('sites','sites.js',true);
 for (const a of villas) for(const b of sites) if(same(a,b)||a.id===b.id) {
@@ -149,7 +152,7 @@ const labelMap=vm.runInNewContext(read('regions/israel/map.js')+'\nILMap',sandbo
 // A search hides the related marker. Refreshing the list replaces the popup
 // content and Leaflet can no longer recognise the detached link as a popup click.
 function filteredJump(zone,term,from,to){
-  const controls={search:{value:term},"il-region":{},"f-unesco":{}};
+  const controls={search:{value:term},"f-unesco":{}};
   const link={dataset:{ilId:to}};
   const popup={options:{},isOpen:()=>false,getElement:()=>({
     querySelector:()=>null,querySelectorAll:q=>q==="[data-il-id]"?[link]:[]
@@ -158,10 +161,10 @@ function filteredJump(zone,term,from,to){
     document:{getElementById:id=>controls[id]},
     window:{matchMedia:()=>({matches:false,addEventListener(){}})}};
   const mapUI=vm.runInNewContext(read("regions/israel/map.js")+"\nILMap",context);
-  const state={zone,q:term};
+  const state={areaHash:"#"+zone,q:term};
   const map={getContainer:()=>({classList:{toggle(){}}}),createPane:()=>({classList:{add(){}}}),on(){}};
   const events=[];
-  const visible=()=>sites.filter(s=>context.IL.inZone(s,state.zone)&&context.IL.matches(s,state.q));
+  const visible=()=>sites.filter(s=>context.IL.matches(s,state.q));
   const atlas=mapUI.install({map,data:sites,state,arch:true,markers:{[from]:{getPopup:()=>popup}},
     visible,refresh:()=>events.push("refresh"),select:id=>events.push(id)});
   assert.deepEqual(Array.from(visible(),s=>s.id),[from]);
@@ -169,7 +172,8 @@ function filteredJump(zone,term,from,to){
   link.onclick({preventDefault:()=>events.push("prevent"),stopPropagation:()=>events.push("stop")});
   assert.deepEqual(events,["prevent","stop","refresh",to]);
   assert.equal(controls.search.value,"");
-  assert.equal(state.zone,zone);
+  assert.equal(state.areaHash,"#"+zone);
+  assert.equal(visible().length,sites.length);
   assert(visible().some(s=>s.id===to));
 }
 filteredJump("netanya","A-4093","kiryat-nordau","netanya-mosaic");

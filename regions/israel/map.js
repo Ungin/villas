@@ -181,50 +181,19 @@ const ILMap = (() => {
       }
       declutter();
     }
-    const quick=document.getElementById("il-region");
-    function regions(){
-      const ru=state.lang==="ru";
-      quick.setAttribute("aria-label",ru?"Выбрать район на карте эпох":"Select area on the period map");
-      const first=arch?(ru?"Весь Израиль":"All Israel"):(ru?"Шарон · все объекты по районам →":"Sharon · explore by area →");
-      quick.innerHTML='<option value="">'+first+'</option>'+
-        Object.entries(IL.zones).map(([key,z])=>{
-          const count=IL.places.filter(p=>IL.inZone(p,key)).length;
-          return '<option value="'+key+'"'+(arch && key===state.zone?' selected':'')+'>'+z[state.lang]+' · '+count+'</option>';
-        }).join("");
-      quick.dataset.active=String(!!state.zone);
-    }
+    // Area links change the viewport only. Keep all other places and counts available.
     function focus(key="caesarea",closeUp=false){
       ++flight;
       map.closePopup();
-      if(arch){
-        state.zone=key;
-        state.q="";
-        document.getElementById("search").value="";
-        if(closeUp && key==="ibreika"){
-          state.eras=new Set(PERIODS.map(p=>p.id));
-          state.unescoOnly=false;
-          document.getElementById("f-unesco").checked=false;
-        }
-        refresh();
-      }
+      if(arch)state.areaHash="#"+key;
       document.getElementById("sidebar").classList.remove("open");
       const points=data.filter(s=>IL.inZone(s,key)).map(s=>s.coords);
       if(key==="caesarea")map.setView([32.5038,34.8954],15);
       else if(key==="apollonia" && closeUp)map.setView([32.1931,34.8071],16);
       else if(points.length)map.fitBounds(L.latLngBounds(points).pad(.08),{padding:[24,42],maxZoom:16});
       redraw();
-      history.replaceState(null,"",key?"#"+key:location.pathname+location.search);
+      history.replaceState(null,"","#"+key);
     }
-    quick.onchange=()=>{
-      if(arch)focus(quick.value);
-      else if(quick.value){
-        const dest=new URL("sites.html",location.href);
-        dest.searchParams.set("lang",state.lang);
-        if(document.documentElement.dataset.release)dest.searchParams.set("vr",document.documentElement.dataset.release);
-        dest.hash=quick.value;
-        location.href=dest.href;
-      }
-    };
     function open(id,pan){
       const place=byId.get(id),m=markers[id];
       if(!place||!visible().some(s=>s.id===id))return;
@@ -273,7 +242,6 @@ const ILMap = (() => {
           const next=a.dataset.ilId;
           if(!visible().some(s=>s.id===next)){
             state.q="";document.getElementById("search").value="";
-            if(!IL.inZone({id:next},state.zone))state.zone="";
             state.unescoOnly=false;document.getElementById("f-unesco").checked=false;
             state.eras=new Set(PERIODS.map(p=>p.id));refresh();
           }
@@ -291,7 +259,7 @@ const ILMap = (() => {
     map.on("popupopen",()=>{++flight});
     map.on("dragstart",()=>{++flight});
     configure();
-    return {regions,redraw,focus,open,attach,sync,isResearch:()=>research};
+    return {redraw,focus,open,attach,sync,isResearch:()=>research};
   }
   return {basemaps,labelGap,labels,install};
 })();

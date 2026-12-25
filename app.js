@@ -328,7 +328,6 @@ function applyLang() {
   });
   document.getElementById("search").placeholder = L8.searchPh;
 
-  atlas.regions();
   bindTooltips();
   renderBasemapControl();
   applyFilters();
