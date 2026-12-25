@@ -1,0 +1,121 @@
+/* Bodrum only. Keep the title, section switcher and Leaflet close button in reach. */
+#map .bd-site-card {color:#302613;font:14px/1.48 Inter,system-ui,sans-serif}
+#map .bd-site-card .leaflet-popup-content-wrapper {padding:0;overflow:hidden}
+#map .bd-site-card .popup-body {
+  height:min(59vh,530px);max-height:none;display:flex;flex-direction:column;
+  overflow:hidden;padding:0;background:#fbf7ee
+}
+#map .bd-site-card .popup-title {
+  flex:none;padding:15px 52px 10px 16px;margin:0;
+  font:700 17px/1.25 Inter,system-ui,sans-serif;overflow-wrap:anywhere
+}
+#map .bd-site-card .leaflet-popup-close-button {
+  display:grid;place-items:center;position:absolute;right:3px;top:3px;
+  width:44px;height:44px;line-height:1;font-size:25px;color:#493822;text-decoration:none
+}
+.bd-site-card .leaflet-popup-close-button span {
+  display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#ede6d7
+}
+.bd-site-card .leaflet-popup-close-button:hover span {background:#e3d6bc}
+.bd-sections {
+  flex:none;display:flex;margin:0 14px;gap:9px;border-bottom:1px solid #dcd0b9
+}
+.bd-sections button {
+  appearance:none;cursor:pointer;flex:auto;border:none;background:none;
+  font:600 11.5px/1.25 Inter,system-ui,sans-serif;min-height:42px;
+  color:#736449;padding:5px 0;border-bottom:3px solid transparent
+}
+.bd-sections button[aria-pressed=true] {color:#19594e;border-color:#24685d}
+.bd-section[hidden] {display:none!important}
+.bd-site-card .bd-section {
+  display:block;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:#bdaf97 transparent;
+  padding:13px 16px 20px;margin:0;overflow-wrap:anywhere
+}
+.bd-site-card :focus-visible {outline:2px solid #297064;outline-offset:-2px}
+.bd-site-card .popup-period {font-weight:600;font-size:12.5px;color:#77561d;margin:0 0 6px}
+.bd-site-card .popup-eras {margin-bottom:11px}
+#map .bd-site-card .popup-viewnote,#map .bd-site-card .popup-desc {
+  font-size:13.5px;line-height:1.52;margin:0 0 12px;color:#392e1d
+}
+#map .bd-site-card .popup-viewnote {font-style:normal;font-weight:600;padding-left:11px}
+.bd-site-card .popup-loc,.bd-site-card .popup-acc {font-size:12px;line-height:1.45}
+.bd-site-card .popup-metrics,.bd-site-card .bd-detail {font-size:12px}
+.bd-site-card .bd-resources>button {margin-bottom:8px}
+.bd-site-card .bd-resources>a {display:block;padding:10px 0;border-bottom:1px solid #dfd6c2}
+.bd-site-card .bd-resources>a,.bd-site-card .bd-papers a,.bd-site-card .popup-bib li {
+  font-size:13px;line-height:1.5
+}
+.bd-site-card .bd-resources .bd-papers {margin-top:0}
+.bd-site-card .bd-papers>div {align-items:flex-start;padding:13px 0;gap:6px}
+.bd-site-card .bd-papers>div:first-child {padding-top:0;border-top:none}
+.bd-site-card .bd-papers strong {font-size:13px}
+.bd-site-card .bd-papers a.bd-download {min-height:38px}
+.bd-site-card .popup-bib li {margin-bottom:8px}
+.bd-site-card .popup-links a {padding:7px 10px;font-size:12px}
+.bd-site-card .bd-access {white-space:normal}
+.bd-card-pane {pointer-events:none}
+#bd-arch .bd-choose {display:none}
+@media(min-width:881px) and (max-width:1200px) {
+  #map.bd-reading .leaflet-top,#map.bd-reading ~ #bodrum-sites {display:none}
+}
+@media(max-width:880px) {
+  #map {--card-height:60%;--card-top-radius:18px}
+  #map .bd-card-pane {top:auto;bottom:0;width:100%;height:var(--card-height);z-index:1100}
+  #map .bd-card-pane .bd-site-card {
+    transform:none!important;left:0!important;bottom:0!important;right:0;
+    width:100%;height:100%;margin:0;pointer-events:auto;
+    border-radius:var(--card-top-radius) var(--card-top-radius) 0 0;box-shadow:0 -5px 22px #251b172e
+  }
+  #map .bd-card-pane .leaflet-popup-content-wrapper {
+    width:100%;height:100%;border-radius:inherit;box-shadow:none
+  }
+  #map .bd-card-pane .leaflet-popup-content,
+  #map .bd-card-pane .popup-body {width:100%!important;height:100%;margin:0}
+  #map .bd-card-pane .leaflet-popup-tip-container {display:none}
+  #map .bd-site-card .popup-title {font-size:18px;padding:15px 50px 6px 18px}
+  #map .bd-site-card .bd-sections {margin-inline:15px;gap:6px}
+  #map .bd-site-card .bd-sections button {min-height:44px;font-size:clamp(11.5px,3.45vw,14px)}
+  #map .bd-site-card .bd-section {
+    padding:14px 18px calc(20px + env(safe-area-inset-bottom));touch-action:pan-y pinch-zoom
+  }
+  #map .bd-site-card .popup-viewnote,#map .bd-site-card .popup-desc {font-size:14px}
+  #map .bd-site-card .popup-period {font-size:13px}
+  #map .bd-site-card .bd-resources>button {min-height:44px}
+  #map .bd-site-card .popup-bib a {display:block;padding:3px 0}
+  #map.bd-reading .leaflet-top,#map.bd-reading .leaflet-bottom.leaflet-left,
+  #map.bd-reading ~ #bodrum-sites,#app:has(#map.bd-reading) ~ #sidebar-toggle {display:none}
+  #map.bd-reading .leaflet-bottom.leaflet-right {bottom:var(--card-height)}
+  #map.bd-reading .leaflet-control-attribution {font-size:10px;max-width:100vw}
+  #map.bd-reading .map-label {display:none!important}
+  #map.bd-reading .bd-name {display:none}
+  #map.bd-reading .pmk-wrap:not(.sel),#map.bd-reading .bd-group {opacity:.55}
+}
+@media(max-width:880px) and (max-height:510px) and (orientation:landscape) {
+  #map {--card-height:74%}
+  #map .bd-site-card .popup-title {font-size:16px;padding-block:9px 1px}
+  #map .bd-site-card .bd-sections button {min-height:36px}
+}
+/* The menu already has About, region and language choices. */
+@media(max-width:660px) {
+  .site-nav .nav-about,.site-nav .nav-lang {display:none}
+  .site-nav .nav-tabs {flex:1;justify-content:space-evenly}
+  .site-nav .nav-tabs a {font-size:clamp(12px,3.65vw,15px);padding:10px 6px}
+  .site-nav .nav-burger {width:40px}
+  #bodrum-sites {display:flex;width:max-content;max-width:calc(100vw - 20px);scrollbar-width:none;gap:2px}
+  #bodrum-sites button,#bodrum-sites button:first-child {flex-direction:row;font-size:12px;gap:5px;padding:10px 9px}
+  #bodrum-sites button:first-child {position:sticky;left:0}
+  #map .bd-scale {margin-bottom:76px}
+  #map .leaflet-top.leaflet-left {top:0}
+  #bd-arch {margin-top:12px}
+  #bd-arch:has(.bd-choose) .bd-start,#bd-arch .bd-discover {display:none}
+  #bd-arch .bd-choose {
+    display:block;width:145px;min-height:40px;padding:8px 11px;border:1px solid #917645;
+    background:#201b15f7;color:#fff1ce;box-shadow:0 2px 8px #0003;border-radius:10px
+  }
+}
+@media(max-width:355px) {
+  .site-nav .nav-logo {display:none}
+  #sidebar-toggle {padding-inline:9px;gap:4px;font-size:13px}
+  #map .leaflet-top.leaflet-right {top:0}
+}

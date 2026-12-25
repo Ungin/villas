@@ -185,6 +185,22 @@ const BODRUM_ARCH = (() => {
     };
     if(!active) {
       start(title);
+      // A single native picker replaces the two floating entry points on phones.
+      const choose=document.createElement("select");
+      choose.className="bd-choose";
+      choose.setAttribute("aria-label",title);
+      choose.add(new Option(title,""));
+      const sites=visibleSites();
+      for(const key of ["south","hal","pedasa","myndos"]) {
+        if(!relevant(key,sites).length) continue;
+        const label=key==="south"?t("Термера · план экспедиции","Termera · survey map"):BODRUM_AREAS[key][state.lang];
+        choose.add(new Option(label,key));
+      }
+      choose.onchange=()=>{
+        if(choose.value==="south") openWest();
+        else if(choose.value) open(choose.value);
+      };
+      if(choose.options.length>1) panel.append(choose);
       if(relevant("south",visibleSites()).length) {
         const west=document.createElement("button");
         west.type="button";

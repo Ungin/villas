@@ -140,7 +140,7 @@ const BODRUM_GUIDE = (() => {
   ];
   function link(label,url) {
     const a=document.createElement("a");
-    a.textContent=label+" ↗"; a.href=url; a.target="_blank"; a.rel="noopener noreferrer";
+    a.textContent=label+" ↗"; a.setAttribute("href",url); a.target="_blank"; a.rel="noopener noreferrer";
     return a;
   }
   function openPlan(ru,tab=0) {
@@ -314,7 +314,6 @@ const BODRUM_GUIDE = (() => {
       if(!rights.url) terms.textContent=rights.label;
       terms.className="bd-rights";
       block.append(title,a,note,terms);
-      for(const [r,e,url] of file.links) block.append(link(ru?r:e,url));
       group.append(block);
     }
     const hint=document.createElement("small");
@@ -381,11 +380,12 @@ const BODRUM_GUIDE = (() => {
       box.append(button,sector);
     }
     if(id==="termera-watch") box.append(towerDiagram(ru));
-    appendPdfs(box,site,ru);
+    const sources=document.createElement("div");
+    sources.className="bd-resources bd-sources";
+    appendPdfs(sources,site,ru);
     for(const [r,e,url] of resources[id]||[]) {
-      if(!papers.has(baseUrl(url))) box.append(link(ru?r:e,url));
+      box.append(link(ru?r:e,url));
     }
-    if(box.childElementCount) body.querySelector(".popup-title").after(box);
     const img=body.querySelector("img.popup-img");
     const photo=ATLAS.images[id];
     if(photo) {
@@ -398,7 +398,6 @@ const BODRUM_GUIDE = (() => {
         img.replaceWith(full);
         full.append(img);
       } else box.append(original);
-      if(!box.isConnected) body.querySelector(".popup-title").after(box);
     }
     const topic=articles[id], lang=topic==="Göltürkbükü"?"de":"en";
     const links=body.querySelector(".popup-links");
@@ -410,6 +409,47 @@ const BODRUM_GUIDE = (() => {
       trail.className="popup-link";
       links.prepend(trail);
     }
+    // Keep the native popup and its close button. Only the current section scrolls.
+    const title=body.querySelector(".popup-title");
+    title.textContent=site.name[ru?"ru":"en"];
+    const bar=document.createElement("div"), about=document.createElement("div");
+    bar.className="bd-sections";
+    bar.setAttribute("role","group");
+    bar.setAttribute("aria-label",ru?"Разделы карточки":"Site information");
+    const move=(dest,selectors)=>{
+      for(const selector of selectors) {
+        const el=body.querySelector(selector);
+        if(el) dest.append(el);
+      }
+    };
+    move(about,[".popup-period",".popup-eras",".popup-viewnote",".popup-desc",".popup-acc",".popup-loc",
+      ".popup-anc",".popup-metro",".popup-metrics",".popup-badges",".bd-detail",".bd-related"]);
+    const figure=body.querySelector(".popup-carousel,.popup-fig");
+    if(figure) box.prepend(figure);
+    move(sources,[".popup-bib",".popup-links"]);
+    body.replaceChildren(title,bar);
+    function section(label,panel) {
+      if(!panel.childElementCount) return;
+      const button=document.createElement("button");
+      button.type="button";
+      button.textContent=label;
+      panel.classList.add("bd-section");
+      panel.setAttribute("aria-label",label);
+      panel.setAttribute("role","region");
+      panel.tabIndex=0;
+      panel.hidden=bar.childElementCount>0;
+      button.setAttribute("aria-pressed",String(!panel.hidden));
+      button.onclick=()=>{
+        for(const other of bar.children) other.setAttribute("aria-pressed",String(other===button));
+        for(const other of body.querySelectorAll(".bd-section")) other.hidden=other!==panel;
+      };
+      bar.append(button);
+      body.append(panel);
+    }
+    section(ru?"О месте":"Overview",about);
+    section(ru?"Планы и фото":"Plans & photos",box);
+    const total=sources.querySelectorAll(".bd-download").length;
+    section((ru?"Источники":"Sources")+(total?" · "+total+" PDF":""),sources);
     annotate(body,ru);
   }
   return {append,sitePdfs,papers,sizeLabel,articles,resources,trails,features,west,gallery,openPlan,openAsar};

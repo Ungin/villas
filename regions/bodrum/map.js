@@ -158,9 +158,45 @@
       };
       row.append(button);
     }
-    if (row.childElementCount) body.querySelector(".popup-desc").after(row);
+    if (row.childElementCount) (body.querySelector(".bd-section") || body).append(row);
     else row.remove();
   }
+
+  // Leaflet's default popup pane moves with the map and sits below the controls.
+  // On smaller screens use an untransformed pane anchored to the map viewport.
+  const compact=matchMedia("(max-width: 880px)");
+  const viewport=map.getContainer();
+  const dock=map.createPane("bodrumCards",viewport);
+  dock.classList.add("bd-card-pane");
+  function configureCards() {
+    for(const marker of Object.values(markers)) {
+      const popup=marker.getPopup();
+      popup.options.className="bd-site-card";
+      popup.getElement()?.classList.add("bd-site-card");
+      popup.options.autoPan=!compact.matches;
+      popup.options.pane=compact.matches?"bodrumCards":"popupPane";
+      if(popup.isOpen()) {
+        popup.getPane().append(popup.getElement());
+        popup.update();
+        details();
+      }
+    }
+    syncCard();
+  }
+  function syncCard() {
+    const site=SITE_BY_ID[state.selectedId];
+    viewport.classList.toggle("bd-reading",!!site);
+    if(!compact.matches || !site) return;
+    // Leave a tappable map above the card and bring a covered pin back into view.
+    const height=viewport.clientHeight-dock.offsetHeight;
+    const pin=map.latLngToContainerPoint(site.coords);
+    const dx=pin.x<28 || pin.x>viewport.clientWidth-28 ? pin.x-viewport.clientWidth/2 : 0;
+    const dy=pin.y<24 || pin.y>height-46 ? pin.y-(height-16)/2 : 0;
+    if(dx || dy) map.panBy([dx,dy],{animate:false});
+  }
+  compact.addEventListener("change",configureCards);
+  map.on("resize",syncCard);
+  configureCards();
 
   function details() {
     const s = SITE_BY_ID[state.selectedId];
@@ -199,6 +235,9 @@
     loc.replaceChildren(labels[level][ru()?0:1] + " · ", a);
     if (!loc.isConnected) body.querySelector(".popup-period").before(loc);
     BODRUM_GUIDE.append(body,s,ru());
+    const close=body.closest(".leaflet-popup").querySelector(".leaflet-popup-close-button");
+    close.setAttribute("aria-label",ru()?"Закрыть карточку":"Close site card");
+    close.title=close.getAttribute("aria-label");
   }
   const refresh = () => {
     refreshPicker();
@@ -218,7 +257,7 @@
   map.on("zoomend",regroup);
   map.on("moveend resize",placeLabels);
   document.fonts?.ready.then(placeLabels);
-  map.on("popupopen popupclose",()=>queueMicrotask(()=>{regroup(); details();}));
+  map.on("popupopen popupclose",()=>queueMicrotask(()=>{details(); syncCard(); regroup();}));
   if (!location.hash) focus(visibleSites());
   refresh();
 })();
