@@ -1,6 +1,6 @@
 // VILLAE ROMANAE — shared top navigation: region switcher, language sync,
 // About modal, and a mobile burger menu that mirrors all nav options.
-// Pages set <body data-page="..."> and (optionally) <body data-region="israel|pontus">.
+// Pages set <body data-page="..."> and (optionally) <body data-region="israel|pontus|bodrum">.
 // Default region is "israel" (back-compatible). Each page script listens for
 // the "vr:langchange" event and re-renders its own content.
 "use strict";
@@ -12,14 +12,14 @@
       psites: "Карта объектов", ptimeline: "Таймлайн",
       filters: "Фильтры", about: "О проекте", aboutTitle: "О проекте",
       aboutLine: "Завайбкожено Димой", aboutClose: "Закрыть",
-      regionIsrael: "Израиль", regionPontus: "Причерноморье", regionLabel: "Регион"
+      regionIsrael: "Израиль", regionPontus: "Причерноморье", regionBodrum: "Бодрум", regionLabel: "Регион"
     },
     en: {
       villas: "Villa map", timeline: "Timeline", sites: "Sites map",
       psites: "Sites map", ptimeline: "Timeline",
       filters: "Filters", about: "About", aboutTitle: "About",
       aboutLine: "vibecoded by Dima", aboutClose: "Close",
-      regionIsrael: "Israel", regionPontus: "Black Sea", regionLabel: "Region"
+      regionIsrael: "Israel", regionPontus: "Black Sea", regionBodrum: "Bodrum", regionLabel: "Region"
     }
   };
 
@@ -39,9 +39,16 @@
         { nav: "psites", href: "pontus.html" },
         { nav: "ptimeline", href: "pontus-timeline.html" }
       ]
+    },
+    bodrum: {
+      key: "bodrum", labelKey: "regionBodrum", emoji: "🏺", home: "bodrum.html",
+      pages: [
+        { nav: "psites", href: "bodrum.html" },
+        { nav: "ptimeline", href: "bodrum-timeline.html" }
+      ]
     }
   };
-  const REGION_ORDER = ["israel", "pontus"];
+  const REGION_ORDER = Object.keys(REGIONS);
   const currentRegion = () => (REGIONS[document.body.dataset.region] ? document.body.dataset.region : "israel");
 
   const VALID = ["ru", "en"];
@@ -110,9 +117,11 @@
 
   function updateRegion(lang) {
     const cur = currentRegion();
-    document.querySelectorAll("#nav-region .region-btn").forEach(b =>
-      b.classList.toggle("active", b.dataset.region === cur)
-    );
+    document.getElementById("nav-region")?.setAttribute("aria-label", NAV_I18N[lang].regionLabel);
+    document.querySelectorAll("#nav-region .region-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.region === cur);
+      b.setAttribute("aria-pressed", String(b.dataset.region === cur));
+    });
     // labels handled by the generic [data-i18n-nav] pass in applyNav
   }
 

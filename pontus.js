@@ -1,8 +1,4 @@
-// VILLAE ROMANAE — PONTUS sites map. Greek/Bosporan sites of the North Black Sea,
-// colored by headline era (mainPeriod), shaped by type, filterable by era & access.
-// Depends on regions/pontus/periods.js (PONTUS_PERIODS, PONTUS_PERIOD_BY_ID,
-// PONTUS_PERIOD_COLOR, PONTUS_PERIOD_INDEX) and regions/pontus/sites-data.js (PONTUS_SITES).
-// Language is synced via nav.js (vr:langchange).
+// Shared Leaflet renderer. Each regional page loads its own ATLAS first.
 "use strict";
 
 /* ---------- i18n ---------- */
@@ -23,7 +19,7 @@ const I18N = {
     sources: "Данные: КБН/IOSPE, Страбон, ИА РАН, музеи · полные досье — research/pontus/. Карта: Esri, CARTO, OpenStreetMap.",
     route: "Маршрут", yandex: "Яндекс Карты",
     basemaps: { topo: "Рельеф", sat: "Спутник", light: "Светлая" },
-    typeName: { city: "город", settlement: "поселение", fortress: "крепость", necropolis: "некрополь", sanctuary: "святилище", harbor: "гавань", kurgan: "скифский курган" },
+    typeName: { city: "город", settlement: "поселение", fortress: "крепость", necropolis: "некрополь", sanctuary: "святилище", harbor: "гавань", tomb: "гробница", kurgan: "скифский курган" },
     sizeName: { metropolis: "мегаполис", city: "город", town: "городок", small: "малый", unknown: "размер неизв." },
     presName: { excellent: "сохранность отличная", good: "сохранность хорошая", partial: "сохранность частичная", poor: "сохранность слабая", lost: "не сохранилось" },
     accTour: "🟢 Можно посетить", accClosed: "🔴 Закрытый / археологический",
@@ -49,7 +45,7 @@ const I18N = {
     sources: "Data: CIRB/IOSPE, Strabo, IA RAS, museums · full dossiers — research/pontus/. Map: Esri, CARTO, OpenStreetMap.",
     route: "Directions", yandex: "Yandex Maps",
     basemaps: { topo: "Terrain", sat: "Satellite", light: "Light" },
-    typeName: { city: "city", settlement: "settlement", fortress: "fortress", necropolis: "necropolis", sanctuary: "sanctuary", harbor: "harbour", kurgan: "Scythian kurgan" },
+    typeName: { city: "city", settlement: "settlement", fortress: "fortress", necropolis: "necropolis", sanctuary: "sanctuary", harbor: "harbour", tomb: "tomb", kurgan: "Scythian kurgan" },
     sizeName: { metropolis: "metropolis", city: "city", town: "town", small: "small", unknown: "size unknown" },
     presName: { excellent: "excellent preservation", good: "good preservation", partial: "partial preservation", poor: "poor preservation", lost: "not preserved" },
     accTour: "🟢 Open to visitors", accClosed: "🔴 Restricted / archaeological",
@@ -62,7 +58,14 @@ const I18N = {
 };
 
 const GOLD = "#c9a227";
-const SHAPE = { city: "circle", settlement: "circle", harbor: "circle", fortress: "square", necropolis: "diamond", sanctuary: "tri", kurgan: "kurgan" };
+const SHAPE = ATLAS.shapes;
+const SITE_BY_ID = Object.fromEntries(ATLAS.sites.map(s => [s.id, s]));
+const PERIOD_BY_ID = Object.fromEntries(ATLAS.periods.map(p => [p.id, p]));
+const PERIOD_INDEX = Object.fromEntries(ATLAS.periods.map((p, i) => [p.id, i]));
+const periodColor = id => PERIOD_BY_ID[id]?.color || "#888";
+for (const lang of ["ru", "en"]) {
+  Object.assign(I18N[lang], ATLAS.mapText?.[lang]);
+}
 const TOURISTIC = new Set(["museum", "open"]);
 
 /* ---------- state ---------- */
@@ -73,15 +76,15 @@ const state = {
   closed: true,
   minSig: 1,
   unescoOnly: false,
-  types: new Set(["circle", "square", "diamond", "tri", "kurgan"]),
-  eras: new Set(PONTUS_PERIODS.map(p => p.id)),
+  types: new Set(Object.values(SHAPE)),
+  eras: new Set(ATLAS.periods.map(p => p.id)),
   selectedId: null
 };
 let pendingSelect = null;
 const t = () => I18N[state.lang];
 const isTour = s => TOURISTIC.has(s.access);
 // Base marker colour = the earliest era the site appears in (its founding/first horizon).
-const firstPeriodId = s => [...s.periods].sort((a, b) => PONTUS_PERIOD_INDEX[a] - PONTUS_PERIOD_INDEX[b])[0];
+const firstPeriodId = s => [...s.periods].sort((a, b) => PERIOD_INDEX[a] - PERIOD_INDEX[b])[0];
 // Every site is a label candidate; the declutter keeps the highest-priority ones that fit
 // (priority: selected > significance > area) and hides the rest — more appear as you zoom in.
 const isLabelSite = s => true;
@@ -98,7 +101,8 @@ const BASEMAPS = {
 };
 let currentBase = "topo";
 BASEMAPS[currentBase].addTo(map);
-map.fitBounds(L.latLngBounds(PONTUS_SITES.map(s => s.coords)).pad(0.06));
+const extent = ATLAS.bounds || ATLAS.sites.map(s => s.coords);
+map.fitBounds(L.latLngBounds(extent).pad(0.06), { maxZoom: 15 });
 
 const BasemapControl = L.Control.extend({
   options: { position: "topright" },
@@ -136,7 +140,7 @@ const markerLayer = L.layerGroup().addTo(map);
 
 function makeIcon(site, selected) {
   const shape = SHAPE[site.type] || "circle";
-  const color = PONTUS_PERIOD_COLOR(firstPeriodId(site));
+  const color = periodColor(firstPeriodId(site));
   const isStar = site.significance >= 5;
   if (shape === "kurgan") {
     // Scythian kurgans render as a 🦌 emoji glyph (drawn in CSS via ::before) — no shape box, no ★ overlay.
@@ -166,7 +170,7 @@ function makeMarker(site) {
 }
 
 function bindTooltips() {
-  for (const site of PONTUS_SITES) {
+  for (const site of ATLAS.sites) {
     const m = markers[site.id];
     m.unbindTooltip();
     if (isLabelSite(site)) {
@@ -184,7 +188,7 @@ function bindTooltips() {
 function scheduleDeclutter() { declutterLabels(); }
 function declutterLabels() {
   const items = [];
-  for (const site of PONTUS_SITES) {
+  for (const site of ATLAS.sites) {
     if (!isLabelSite(site)) continue;
     const m = markers[site.id];
     if (!markerLayer.hasLayer(m)) continue;
@@ -211,7 +215,7 @@ function declutterLabels() {
   }
 }
 
-for (const site of PONTUS_SITES) markers[site.id] = makeMarker(site);
+for (const site of ATLAS.sites) markers[site.id] = makeMarker(site);
 map.on("zoomend moveend", scheduleDeclutter);
 
 /* ---------- popup ---------- */
@@ -220,9 +224,9 @@ const esc = s => String(s)
   .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 function eraChipsHtml(site) {
-  const ordered = [...site.periods].sort((a, b) => PONTUS_PERIOD_INDEX[a] - PONTUS_PERIOD_INDEX[b]);
+  const ordered = [...site.periods].sort((a, b) => PERIOD_INDEX[a] - PERIOD_INDEX[b]);
   return ordered.map(id => {
-    const p = PONTUS_PERIOD_BY_ID[id];
+    const p = PERIOD_BY_ID[id];
     if (!p) return "";
     const main = id === site.mainPeriod ? " style=\"outline:2px solid #fff;outline-offset:1px\"" : "";
     return `<span class="era-chip" style="background:${p.color}"${main}>${esc(p.name[state.lang])}</span>`;
@@ -255,13 +259,13 @@ function figHtml(im, site) {
   const cap = im.caption ? esc(im.caption[state.lang] || im.caption.ru) : "";
   const credit = [im.credit, im.license].filter(Boolean).map(esc).join(" · ");
   return `<figure class="popup-fig">` +
-    `<img class="popup-img" src="${PONTUS_IMAGE_URL(im.file, 800)}" alt="${esc(site.name[state.lang])}" loading="lazy" onerror="pcImgErr(this)">` +
+    `<img class="popup-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(im.file)}?width=800" alt="${esc(site.name[state.lang])}" loading="lazy" onerror="pcImgErr(this)">` +
     `<figcaption class="popup-cap">${cap}${credit ? ` <a class="popup-credit" href="${esc(im.page)}" target="_blank" rel="noopener">📷 ${credit} ↗</a>` : ""}</figcaption>` +
     `</figure>`;
 }
 // One image → a single figure; several → a swipeable carousel (arrows + dots, scroll-snap for touch).
 function imageHtml(site) {
-  const raw = (typeof PONTUS_IMAGES !== "undefined") ? PONTUS_IMAGES[site.id] : null;
+  const raw = ATLAS.images[site.id];
   if (!raw) return "";
   const ims = (Array.isArray(raw) ? raw : [raw]).filter(Boolean);
   if (!ims.length) return "";
@@ -350,7 +354,7 @@ function popupHtml(site) {
 
 /* ---------- selection (driven by popup open/close events) ---------- */
 function highlight(id, on) {
-  const site = PONTUS_SITE_BY_ID[id];
+  const site = SITE_BY_ID[id];
   const m = markers[id];
   if (site && m) {
     m.setIcon(makeIcon(site, on));
@@ -390,7 +394,7 @@ function clearSelection() {
 
 // Programmatic open from a list card or deep-link. Marker clicks open via Leaflet's own toggle.
 function select(id, { pan = true } = {}) {
-  const site = PONTUS_SITE_BY_ID[id];
+  const site = SITE_BY_ID[id];
   if (!site) return;
   const m = markers[id];
   if (pan) {
@@ -405,9 +409,10 @@ function select(id, { pan = true } = {}) {
 }
 
 /* ---------- filtering ---------- */
+const searchKey = text => text.toLowerCase().replace(/ı/g, "i").replace(/i\u0307/g, "i");
 function visibleSites() {
-  const q = state.q.trim().toLowerCase();
-  return PONTUS_SITES.filter(s => {
+  const q = searchKey(state.q.trim());
+  return ATLAS.sites.filter(s => {
     if (!s.periods.some(p => state.eras.has(p))) return false;
     const tour = isTour(s);
     if (tour && !state.tour) return false;
@@ -417,11 +422,11 @@ function visibleSites() {
     if (state.unescoOnly && !s.unesco) return false;
     if (q) {
       const hay = [
-        s.name.en, s.name.ru, s.nameAncient || "",
+        s.name.en, s.name.ru, s.name.tr || "", s.nameAncient || "",
         s.desc[state.lang], s.highlight[state.lang], s.periodText[state.lang],
-        s.modernPlace ? s.modernPlace[state.lang] : ""
-      ].join(" ").toLowerCase();
-      if (!hay.includes(q)) return false;
+        s.modernPlace?.tr || "", s.modernPlace?.[state.lang] || ""
+      ].join(" ");
+      if (!searchKey(hay).includes(q)) return false;
     }
     return true;
   });
@@ -430,7 +435,7 @@ function visibleSites() {
 function applyFilters() {
   const vis = visibleSites();
   const visIds = new Set(vis.map(s => s.id));
-  for (const site of PONTUS_SITES) {
+  for (const site of ATLAS.sites) {
     const m = markers[site.id];
     const shouldShow = visIds.has(site.id);
     const isShown = markerLayer.hasLayer(m);
@@ -440,7 +445,7 @@ function applyFilters() {
       markerLayer.removeLayer(m);
     }
   }
-  document.getElementById("count").textContent = t().shown(vis.length, PONTUS_SITES.length);
+  document.getElementById("count").textContent = ATLAS.sites.length ? t().shown(vis.length, ATLAS.sites.length) : t().waiting;
   renderList(vis);
   scheduleDeclutter();
 }
@@ -450,11 +455,11 @@ function renderList(vis) {
   const list = document.getElementById("site-list");
   list.innerHTML = "";
   if (!vis.length) {
-    list.innerHTML = `<div class="list-empty">🏺 ${t().empty}</div>`;
+    list.innerHTML = `<div class="list-empty">🏺 ${ATLAS.sites.length ? t().empty : t().waitingList}</div>`;
     return;
   }
   const sorted = [...vis].sort((a, b) =>
-    PONTUS_PERIOD_INDEX[firstPeriodId(a)] - PONTUS_PERIOD_INDEX[firstPeriodId(b)] ||
+    PERIOD_INDEX[firstPeriodId(a)] - PERIOD_INDEX[firstPeriodId(b)] ||
     a.name[state.lang].localeCompare(b.name[state.lang], state.lang)
   );
   for (const site of sorted) {
@@ -466,7 +471,7 @@ function renderList(vis) {
       t().typeName[site.type] || "",
       site.localizationCertain === false ? "🟡" : ""
     ].filter(Boolean).join(" · ");
-    card.innerHTML = `<span class="card-dot" style="background:${PONTUS_PERIOD_COLOR(firstPeriodId(site))}"></span>
+    card.innerHTML = `<span class="card-dot" style="background:${periodColor(firstPeriodId(site))}"></span>
       <div class="card-body">
         <div class="card-name">${esc(site.name[state.lang])}</div>
         <div class="card-meta">${esc(meta)}</div>
@@ -481,12 +486,13 @@ function renderList(vis) {
 function renderPeriodFilter() {
   const wrap = document.getElementById("period-filter");
   wrap.innerHTML = "";
-  for (const p of PONTUS_PERIODS) {
-    const count = PONTUS_SITES.filter(s => s.periods.includes(p.id)).length;
+  for (const p of ATLAS.periods) {
+    const count = ATLAS.sites.filter(s => s.periods.includes(p.id)).length;
     const on = state.eras.has(p.id);
     const row = document.createElement("button");
     row.className = "pf-row" + (on ? "" : " off");
     row.dataset.id = p.id;
+    row.setAttribute("aria-pressed", String(on));
     row.style.setProperty("--d", p.color);
     row.innerHTML =
       `<span class="pf-dot" style="background:${p.color}"></span>` +
@@ -510,12 +516,14 @@ function renderTypeFilter() {
   const defs = [["circle", L8.shapeCircle], ["square", L8.shapeSquare], ["diamond", L8.shapeDiamond], ["tri", L8.shapeTri], ["kurgan", L8.shapeKurgan]];
   wrap.innerHTML = "";
   for (const [sh, lab] of defs) {
-    const count = PONTUS_SITES.filter(s => (SHAPE[s.type] || "circle") === sh).length;
+    if (!Object.values(SHAPE).includes(sh)) continue;
+    const count = ATLAS.sites.filter(s => (SHAPE[s.type] || "circle") === sh).length;
     const on = state.types.has(sh);
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "type-chip" + (on ? "" : " off");
     btn.dataset.shape = sh;
+    btn.setAttribute("aria-pressed", String(on));
     btn.innerHTML =
       `<span class="tc-mk"><span class="pmk pmk-${sh}" style="--c:#a89880"></span></span>` +
       `<span class="tc-name">${esc(lab)}</span><span class="tc-count">${count}</span>`;
@@ -537,6 +545,8 @@ function applyLang() {
     const v = L8[el.dataset.i18n];
     if (typeof v === "string") el.textContent = v;
   });
+  const reading = document.getElementById("map-reading");
+  if (reading) reading.hidden = ATLAS.sites.length > 0;
   document.getElementById("search").placeholder = L8.searchPh;
   bindTooltips();
   renderBasemapControl();
@@ -544,7 +554,7 @@ function applyLang() {
   renderTypeFilter();
   applyFilters();
   if (state.selectedId) {
-    const site = PONTUS_SITE_BY_ID[state.selectedId];
+    const site = SITE_BY_ID[state.selectedId];
     const m = markers[state.selectedId];
     if (site && m && m.getPopup() && m.getPopup().isOpen()) m.getPopup().setContent(popupHtml(site));
   }
@@ -562,7 +572,7 @@ document.querySelectorAll("#sig-filter .sig-btn").forEach(b =>
     applyFilters();
   })
 );
-document.getElementById("pf-all").onclick = () => { state.eras = new Set(PONTUS_PERIODS.map(p => p.id)); renderPeriodFilter(); applyFilters(); };
+document.getElementById("pf-all").onclick = () => { state.eras = new Set(ATLAS.periods.map(p => p.id)); renderPeriodFilter(); applyFilters(); };
 document.getElementById("pf-none").onclick = () => { state.eras = new Set(); renderPeriodFilter(); applyFilters(); };
 document.getElementById("sidebar-toggle").onclick = () => { document.getElementById("sidebar").classList.toggle("open"); };
 window.addEventListener("vr:langchange", e => { state.lang = e.detail.lang; applyLang(); });
@@ -573,11 +583,11 @@ function parseHash() {
   if (!h) return;
   if (h.startsWith("period=")) {
     const id = h.slice(7);
-    if (PONTUS_PERIOD_BY_ID[id]) state.eras = new Set([id]);
+    if (PERIOD_BY_ID[id]) state.eras = new Set([id]);
   } else if (h.startsWith("site=")) {
     const id = h.slice(5);
-    if (PONTUS_SITE_BY_ID[id]) pendingSelect = id;
-  } else if (PONTUS_SITE_BY_ID[h]) {
+    if (SITE_BY_ID[id]) pendingSelect = id;
+  } else if (SITE_BY_ID[h]) {
     pendingSelect = h;
   }
 }
@@ -587,7 +597,7 @@ parseHash();
 applyLang();
 if (pendingSelect) {
   setTimeout(() => select(pendingSelect), 350);
-} else if (state.eras.size < PONTUS_PERIODS.length && state.eras.size > 0) {
+} else if (state.eras.size < ATLAS.periods.length && state.eras.size > 0) {
   const vis = visibleSites();
-  if (vis.length) map.fitBounds(L.latLngBounds(vis.map(s => s.coords)).pad(0.12));
+  if (vis.length) map.fitBounds(L.latLngBounds(vis.map(s => s.coords)).pad(0.12), { maxZoom: 15 });
 }

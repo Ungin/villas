@@ -1,5 +1,4 @@
-// VILLAE ROMANAE — PONTUS timeline. Renders PONTUS_PERIODS (regions/pontus/periods.js)
-// as a vertical chronology and links each era to its sites on the Pontus map.
+// Shared timeline renderer for regional maps.
 "use strict";
 
 const TL_I18N = {
@@ -45,7 +44,7 @@ const tlLang = () => (window.VRNav ? VRNav.getLang() : localStorage.getItem("vr_
 
 function renderTimeline() {
   const lg = tlLang();
-  const L = TL_I18N[lg];
+  const L = { ...TL_I18N[lg], ...ATLAS.timelineText?.[lg] };
   document.documentElement.lang = lg;
 
   document.getElementById("tl-title").textContent = L.title;
@@ -55,20 +54,20 @@ function renderTimeline() {
   const stream = document.getElementById("tl-stream");
   stream.innerHTML = "";
 
-  for (const p of PONTUS_PERIODS) {
-    const sites = PONTUS_SITES.filter(s => s.mainPeriod === p.id);
+  for (const p of ATLAS.periods) {
+    const sites = ATLAS.sites.filter(s => s.mainPeriod === p.id);
     const shown = sites.slice(0, MAX_SITES);
     const extra = sites.length - shown.length;
 
-    const chips = (p.cultures[lg] || [])
+    const chips = (p.cultures?.[lg] || [])
       .map(c => `<span class="tl-chip">${esc(c)}</span>`).join("");
 
     const siteLinks = shown
-      .map(s => `<a class="tl-site-link" href="pontus.html#site=${s.id}">${esc(s.name[lg])}</a>`)
+      .map(s => `<a class="tl-site-link" href="${ATLAS.map}#site=${s.id}">${esc(s.name[lg])}</a>`)
       .join("");
 
     const moreLink = extra > 0
-      ? `<a class="tl-site-link" href="pontus.html#period=${p.id}">${L.more(extra)}</a>`
+      ? `<a class="tl-site-link" href="${ATLAS.map}#period=${p.id}">${L.more(extra)}</a>`
       : "";
 
     const sitesRow = sites.length
@@ -86,27 +85,36 @@ function renderTimeline() {
         <div class="tl-cultures">${chips}</div>
         <p class="tl-blurb">${esc(p.blurb[lg])}</p>
         ${sitesRow}
-        <a class="tl-map-btn" href="pontus.html#period=${p.id}">${L.onMap} →</a>
+        <a class="tl-map-btn" href="${ATLAS.map}#period=${p.id}">${L.onMap} →</a>
       </div>`;
     stream.appendChild(art);
     // Standalone thematic card for the Scythian kurgans, right after the pre-Greek steppe context.
-    if (p.id === "pre-greek") stream.appendChild(buildScythiansCard(lg, L));
+    if (ATLAS.scythians && p.id === "pre-greek") stream.appendChild(buildScythiansCard(lg, L));
   }
 
+  if (ATLAS.reading) {
+    document.getElementById("reading-jump").textContent = L.reading;
+    document.getElementById("reading").innerHTML =
+      `<h2>${esc(L.reading)}</h2><ol>` + ATLAS.reading.map(([author, title, url]) =>
+        `<li><span>${esc(author)}</span><a href="${esc(url)}" target="_blank" rel="noopener">${esc(title)} ↗</a></li>`
+      ).join("") + "</ol>";
+  }
+  if (!ATLAS.horizon) return;
   const h = document.getElementById("tl-horizon");
   h.innerHTML =
-    `<h2>⚔️ ${esc(PONTUS_HORIZON.name[lg])}</h2>` +
-    `<div class="tl-dates">${esc(PONTUS_HORIZON.dateText[lg])}</div>` +
-    `<p>${esc(PONTUS_HORIZON.note[lg])}</p>`;
+    `<h2>⚔️ ${esc(ATLAS.horizon.name[lg])}</h2>` +
+    `<div class="tl-dates">${esc(ATLAS.horizon.dateText[lg])}</div>` +
+    `<p>${esc(ATLAS.horizon.note[lg])}</p>`;
 }
 
 // A dedicated "🦌 Скифы Причерноморья" card — the kurgans span pre-Greek→classical, so they
 // get one thematic card of their own rather than being scattered across period cards.
 function buildScythiansCard(lg, L) {
   const KURGANS = ["kul-oba", "kostromskaya", "kelermes", "ulsky", "seven-brothers"];
+  const byId = Object.fromEntries(ATLAS.sites.map(s => [s.id, s]));
   const links = KURGANS
-    .filter(id => PONTUS_SITE_BY_ID[id])
-    .map(id => `<a class="tl-site-link" href="pontus.html#site=${id}">${esc(PONTUS_SITE_BY_ID[id].name[lg])}</a>`)
+    .filter(id => byId[id])
+    .map(id => `<a class="tl-site-link" href="${ATLAS.map}#site=${id}">${esc(byId[id].name[lg])}</a>`)
     .join("");
   const art = document.createElement("article");
   art.className = "tl-period tl-scythians";
@@ -118,7 +126,7 @@ function buildScythiansCard(lg, L) {
         <h2 class="tl-name">${esc(L.scy.name)}</h2>
         <div class="tl-sites"><span class="tl-sites-label">${esc(L.scy.sites)}:</span> ${links}</div>
         <p class="tl-blurb">${esc(L.scy.blurb)}</p>
-        <a class="tl-map-btn" href="pontus.html#site=kul-oba">${esc(L.onMap)} →</a>
+        <a class="tl-map-btn" href="${ATLAS.map}#site=kul-oba">${esc(L.onMap)} →</a>
       </div>`;
   return art;
 }
