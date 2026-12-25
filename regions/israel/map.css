@@ -1,6 +1,11 @@
 /* Loaded only on the Israel maps. The map stays interactive above the mobile sheet. */
-#il-caesarea{display:block;width:100%;border:1px solid #957142;border-radius:9px;background:#463620;color:#fff0c8;padding:9px 10px;margin:0;font:600 13px/1.35 Inter,system-ui,sans-serif;cursor:pointer}
-#il-caesarea:hover{background:#63502a}
+#il-region{display:block;min-width:0;text-overflow:ellipsis;width:100%;border:1px solid #957142;border-radius:9px;background:#463620;color:#fff0c8;padding:9px 10px;margin:0;font:600 13px/1.35 Inter,system-ui,sans-serif;cursor:pointer}
+#il-region:hover{background:#63502a}
+#il-region:focus-visible{outline:3px solid #d6ac4f;outline-offset:2px}
+#il-region[data-active="true"]{background:#195449;border-color:#7ebca7;color:white}
+.il-caption{display:block;color:#564e40;font-size:12px;margin:3px 0 2px}
+.il-locator{color:#625b4a;line-height:1.4;font-size:13px;margin:6px 0}
+@media(max-width:880px){#il-region{font-size:16px}}
 #map .il-card{font:14px/1.48 Inter,system-ui,sans-serif;color:#342b1e}
 #map .il-card .leaflet-popup-content-wrapper{padding:0;overflow:hidden}
 #map .il-card .leaflet-popup-content{width:340px!important;margin:0}
@@ -59,6 +64,12 @@
   .site-nav .nav-tabs a{font-size:clamp(12px,3.65vw,15px);padding:10px 6px}
 }
 @media(max-width:355px){.site-nav .nav-logo{display:none}#sidebar-toggle{padding-inline:9px;gap:4px;font-size:13px}}
+/* Wrap long captions on narrow maps without blocking taps. */
+#map .map-label{max-width:min(210px,40vw);overflow-wrap:anywhere;white-space:normal;line-height:1.24;pointer-events:none}
+#map .il-card .il-locator{font-variant-numeric:tabular-nums}
+@media(min-width:881px) and (max-height:960px){
+  #sidebar .period-filter{max-height:29vh;overflow-y:auto;scrollbar-width:thin}
+}
 /* Keep the result list reachable on short desktop screens. */
 @media(min-width:881px){
   #sidebar{overflow-y:auto}
@@ -67,5 +78,5 @@
 }
 @media(max-width:880px){
   #search{font-size:16px}
-  #il-caesarea{min-height:44px}
+  #il-region{min-height:44px}
 }

@@ -1,5 +1,5 @@
 // VILLAE ROMANAE — archaeological periods of the Land of Israel / Southern Levant
-// From the Stone Age to the eve of the Crusades (1099 CE).
+// Stone Age through Ottoman rule. Coverage after 1099 is regional.
 // Chronology follows the conventional "museum" scheme used by the Israel
 // Antiquities Authority and the Israel Museum; early dates per radiocarbon
 // consensus (Natufian c. 12,500–9,500 BCE, etc.).
@@ -224,18 +224,32 @@ const PERIODS = [
       en: "The Arab conquest of 638 opened a new world. The Umayyads built the Dome of the Rock and desert estates; the Abbasids founded Ramla as the district capital with its great cisterns. Trade and learning flourished until the Crusaders stormed in in 1099.",
       ru: "Арабское завоевание 638 года открыло новый мир. Омейяды возвели Купол Скалы и загородные дворцы-усадьбы; Аббасиды основали Рамлу как столицу округа с её огромными цистернами. Торговля и науки процветали, пока в 1099 году не ворвались крестоносцы."
     }
+  },
+  {
+    id: "medieval",
+    name: {en:"Crusaders and Mamluks",ru:"Крестоносцы и мамлюки",he:"התקופה הצלבנית והממלוכית"},
+    start: 1099, end: 1517,
+    dateText: {en:"1099–1517 CE",ru:"1099–1517 гг."},
+    color: "#914053",
+    cultures: {en:["Kingdom of Jerusalem","Ayyubids","Mamluks"],ru:["Иерусалимское королевство","Айюбиды","Мамлюки"]},
+    blurb: {
+      ru:"В Арсуфе можно различить два рубежа обороны. Один ров охватывал город, другой защищал цитадель над бухтой. В 1265 году крепость взял мамлюкский султан Бейбарс.",
+      en:"Arsuf had two lines of defence. One ditch surrounded the town, another protected the citadel above the bay. The Mamluk sultan Baybars took the fortress in 1265."
+    }
+  },
+  {
+    id: "ottoman",
+    name: {en:"Ottoman period",ru:"Османская эпоха",he:"התקופה העות'מאנית"},
+    start: 1517, end: 1917,
+    dateText: {en:"1517–1917 CE",ru:"1517–1917 гг."},
+    color: "#4b5d2b",
+    cultures: {en:["Ottoman Empire"],ru:["Османская империя"]},
+    blurb: {
+      ru:"Следы позднеосманского Шарона сохранились даже между новыми кварталами. У стадиона Нетании виден двор усадьбы Байярат-Ханун, а на берегу реки Хадеры — дома работников цитрусовой фермы.",
+      en:"Traces of late Ottoman Sharon survive among modern neighbourhoods. Look for a farm courtyard near Netanya stadium and citrus workers’ homes by the Hadera River."
+    }
   }
 ];
-
-// horizon marker — where this timeline deliberately stops
-const CRUSADER_HORIZON = {
-  name: { en: "Crusaders", ru: "Крестоносцы", he: "התקופה הצלבנית" },
-  dateText: { en: "from 1099 CE", ru: "с 1099 г. н.э." },
-  note: {
-    en: "The Crusader conquest of Jerusalem in 1099 closes this timeline.",
-    ru: "Здесь таймлайн заканчивается: в 1099 году крестоносцы взяли Иерусалим."
-  }
-};
 
 const PERIOD_BY_ID = Object.fromEntries(PERIODS.map(p => [p.id, p]));
 const PERIOD_COLOR = id => (PERIOD_BY_ID[id] ? PERIOD_BY_ID[id].color : "#888");

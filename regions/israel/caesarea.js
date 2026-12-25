@@ -131,15 +131,16 @@ const IL_CAESAREA = {
         "roman",
         "hellenistic",
         "byzantine",
-        "early-islamic"
+        "early-islamic",
+        "medieval"
       ],
       "periodText": {
-        "ru": "Эллинизм — ранний ислам",
-        "en": "Hellenistic to Early Islamic"
+        "ru": "Эллинизм — Средневековье",
+        "en": "Hellenistic to medieval"
       },
       "desc": {
-        "ru": "Кесария выросла вокруг искусственной гавани Ирода. Над причалами возвышался храм Августа. К югу вдоль берега тянулись арена, дворец и театр. Позднее в городе появился второй ипподром, восточнее первого.",
-        "en": "Caesarea grew around Herod’s artificial harbour. A temple to Augustus overlooked the quays. The arena, promontory palace and theatre lay to the south. A second racecourse was later built inland."
+        "ru": "Кесария выросла вокруг искусственной гавани Ирода. Над причалами возвышался храм Августа. К югу вдоль берега тянулись арена, дворец и театр. Позднее в городе появился второй ипподром, восточнее первого. Над гаванью сохранились укрепления крестоносцев.",
+        "en": "Caesarea grew around Herod’s artificial harbour. A temple to Augustus overlooked the quays. The arena, promontory palace and theatre lay to the south. A second racecourse was later built inland. Crusader fortifications survive above the harbour."
       },
       "highlight": {
         "ru": "Город Ирода на берегу Средиземного моря",

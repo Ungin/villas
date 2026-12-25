@@ -4,16 +4,16 @@
 
 const TL_I18N = {
   ru: {
-    title: "Хронология древнего Израиля",
-    intro: "От палеолита до ранних халифатов. В каждой эпохе собраны знаковые места. Карта покажет все памятники со следами этого периода.",
+    title: "Археология Израиля по эпохам",
+    intro: "От палеолита до османской эпохи. В каждой эпохе собраны знаковые места. Карта покажет все памятники со следами этого периода.",
     note: "Шкала намеренно не линейная: каменный век длился сотни тысяч лет, а поздние эпохи — века. Будь масштаб честным, всё, кроме палеолита, схлопнулось бы в точку.",
     cultures: "Культуры и державы",
     sites: "Знаковые объекты",
     onMap: "Показать на карте",
   },
   en: {
-    title: "Chronology of Ancient Israel",
-    intro: "From the Palaeolithic to the early caliphates. Each period features selected sites. The map includes all places with evidence of that period.",
+    title: "Archaeology of Israel by period",
+    intro: "From the Palaeolithic to the Ottoman period. Each period features selected sites. The map includes all places with evidence of that period.",
     note: "The scale is deliberately non-linear: the Stone Age lasted hundreds of thousands of years while later eras span centuries. An honest scale would collapse everything but the Paleolithic into a dot.",
     cultures: "Cultures & powers",
     sites: "Notable sites",
@@ -73,11 +73,11 @@ function renderTimeline() {
     stream.appendChild(art);
   }
 
-  const h = document.getElementById("tl-horizon");
-  h.innerHTML =
-    `<h2>⚔️ ${esc(CRUSADER_HORIZON.name[lg])}</h2>` +
-    `<div class="tl-dates">${esc(CRUSADER_HORIZON.dateText[lg])}</div>` +
-    `<p>${esc(CRUSADER_HORIZON.note[lg])}</p>`;
+  const ru = lg === "ru";
+  document.getElementById("tl-horizon").innerHTML =
+    '<h2>'+(ru?"Побережье Шарона":"The Sharon coast")+'</h2>'+
+    '<p>'+(ru?"Периоды после 1099 года пока представлены на участке от Аполлонии до Кесарии.":"Coverage after 1099 currently focuses on the coast from Apollonia to Caesarea.")+'</p>'+
+    '<a class="tl-map-btn" href="sites.html#sharon">'+(ru?"Открыть карту Шарона":"Explore Sharon")+' →</a>';
 }
 
 renderTimeline();

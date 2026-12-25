@@ -3,7 +3,7 @@
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const assert = require('node:assert/strict');
 const read = f => fs.readFileSync(path.resolve(__dirname, '../..', f), 'utf8');
-const source = ['periods.js','data.js','sites-data.js','regions/israel/caesarea.js','regions/israel/catalog.js','regions/israel/cards.js'].map(read).join('\n');
+const source = ['periods.js','data.js','sites-data.js','regions/israel/caesarea.js','regions/israel/sharon.js','regions/israel/catalog.js','regions/israel/cards.js'].map(read).join('\n');
 function execute(lang, code, globals = {}) {
   const ctx = vm.createContext({ localStorage:{getItem:()=>lang}, window:{addEventListener(){}}, location:{hash:''}, ...globals });
   const run = s => vm.runInContext(s,ctx,{timeout:3000});
@@ -31,7 +31,8 @@ function checkMap(group, js, arch) {
     if (arch) {
       assert(s.periods.includes(s.mainPeriod),s.id);
       assert(s.periods.every(p=>ids(periods).includes(p)),s.id);
-    } else assert(Number.isInteger(s.view) && s.view>=1 && s.view<=5,s.id);
+    } else if(s.view===null) assert.equal(s.subtype,'probable-villa');
+    else assert(Number.isInteger(s.view) && s.view>=1 && s.view<=5,s.id);
   }
   const info = report.collections[group] = {
     rows:data.length, links:links.length,
@@ -54,7 +55,7 @@ function checkMap(group, js, arch) {
       assert(!html.includes('undefined')&&!html.includes('NaN'),item.id);
       assert.equal(html.includes('popup-warn'),item.region==='west_bank');
       assert.equal(html.includes('<img '),Boolean(item.imageFile));
-      for(const link of item.links) if (!item.id.startsWith('caesarea-') || !link.url.includes('parks.org.il'))
+      for(const link of item.links) if (!/^(caesarea|apollonia)-/.test(item.id) || !link.url.includes('parks.org.il'))
         assert(html.includes(run('esc('+JSON.stringify(link.url)+')')),item.id);
       assert(!html.includes('navigate=yes') && !html.includes('/maps/dir/'));
       for(const [,href] of html.matchAll(/href="([^"]+)"/g))
@@ -62,6 +63,15 @@ function checkMap(group, js, arch) {
       if (item.id.startsWith('caesarea-')) {
         assert(html.includes('il-credit')&&(html.includes('il-source')||html.includes('il-pdf')),item.id);
         assert(html.includes('data-il-content="research"'),item.id);
+      }
+      if(!arch && item.view===null)assert(!html.includes('/5') && !html.includes('null'),item.id);
+      if(run('IL_SHARON.places.some(p=>p.id==='+JSON.stringify(item.id)+')')){
+        const p=run('IL.byId.get('+JSON.stringify(item.id)+')');
+        assert(!html.includes('Caesarea%20National') && !html.includes('sites.html#site=caesarea-'),item.id);
+        if(p.approx || ['restricted','sea','excavation','unknown'].includes(p.accessKind))
+          assert(!html.includes('www.google.com/maps') && !html.includes('waze.com'),item.id);
+        assert(html.includes('il-source') && (p.photo || p.media),item.id);
+        if(p.tentative)assert(html.includes('tentativelists/1491/'),item.id);
       }
       report.rendered++;
     });
@@ -77,6 +87,14 @@ function checkMap(group, js, arch) {
     }
     run("state.q=''");
     if (arch) {
+      for(const [zone,n] of Object.entries({sharon:35,apollonia:4,poleg:3,netanya:8,hefer:4,hadera:3,caesarea:13})){
+        assert.equal(run('state.zone='+JSON.stringify(zone)+';visibleSites().length'),n,zone);
+      }
+      run('state.zone=""');
+      for(const [term,n] of Object.entries({'Апполония':4,'Шарон':35,'Netanya':8,'Нетанья':8,'נתניה':8,'Арсуф':4,'Хадера':3})){
+        assert.equal(run('state.q='+JSON.stringify(term)+';visibleSites().length'),n,term);
+      }
+      run('state.q=""');
       for(const s of data) for(const hash of ['#'+s.id,'#site='+s.id]) {
         assert.equal(run("pendingSelect=null;location.hash="+JSON.stringify(hash)+";parseHash();pendingSelect"),s.id);
       }
@@ -120,6 +138,26 @@ for (const lang of ['ru','en']) {
   }
 }
 const run = execute('ru','');
+const coast=run("IL_SHARON");
+assert.equal(coast.places.length,22);
+for(const p of coast.places){
+  assert(p.coords[0]>32.19 && p.coords[0]<32.47 && p.coords[1]>34.80 && p.coords[1]<34.98,p.id);
+  assert(p.references.length && p.references.every(([id,,n])=>{
+    const src=coast.sources[id];
+    return src && new URL(src.url).protocol==='https:' && (src.access!=='pdf'||Number.isInteger(n)&&n>0);
+  }),p.id);
+  assert(!p.media || coast.sources[p.media],p.id);
+  assert.equal(new URL(p.locator.url).protocol,'https:',p.id);
+  if(p.photo)assert(p.photo.author && p.photo.license && new URL(p.photo.url).hostname==='commons.wikimedia.org');
+  for(const id of [p.parent,p.related].filter(Boolean))assert(coast.places.some(q=>q.id===id && q.section===p.section));
+  assert(sites.some(s=>s.id===p.id && same(s,p)),p.id);
+}
+assert.equal(new Set(coast.places.map(p=>String(p.coords))).size,coast.places.length);
+for(const [z,n] of [[9,1],[15,1],[16,3],[17,3]])
+  assert.equal(run('IL.displayed(ARCH_SITES.filter(s=>IL.inZone(s,"apollonia")),'+z+',null).length'),n);
+assert.equal(run('IL.displayed(ARCH_SITES.filter(s=>s.id==="arsuf-citadel"),9,null).length'),1);
+assert.equal(run('ARCH_SITES.filter(s=>IL.inZone(s,"apollonia") && s.unesco).length'),3);
+assert.equal(run('ARCH_SITES.filter(s=>IL.inZone(s,"caesarea") && s.periods.includes("medieval")).length'),1);
 const d=run("IL_CAESAREA");
 assert.equal(d.places.length,13);
 for(const src of Object.values(d.sources))assert.equal(new URL(src.url).protocol,'https:');
@@ -144,11 +182,12 @@ for (const [set,other,arch] of [[sites,villas,true],[villas,sites,false]]) for(c
   if(target)assert(other.some(s=>s.id===target),target);
 }
 assert.equal(report.regressions.length,0);
+report.sharon={places:coast.places.length+d.places.length,added:coast.places.length-1,works:Object.values(coast.sources).filter(s=>s.citation).length};
 report.pilot={places:d.places.length,works:Object.values(d.sources).filter(s=>s.citation).length};
 if(process.argv.includes('--json')) console.log(JSON.stringify(report,null,2));
 else {
   for(const [k,o] of Object.entries(report.collections)) console.log(k,o.rows,'links',o.links,'only Wikipedia',o.wikiOnly.length,'no photo',o.missingImage.length,'UNESCO incl. tentative',o.unesco,'WB',o.wb,'same coordinates',o.sameCoords.length,'search',o.search);
   console.log('Rendered',report.rendered,'popups. Shared by id',report.crosswalk.filter(s=>s.sameId).length,'by coords',report.crosswalk.filter(s=>s.sameCoords).length);
   console.table(report.timeline);
-  console.log('Known issues (non-fatal)',report.regressions,report.pilot||'');
+  console.log('Sharon', report.sharon, 'Caesarea',report.pilot,'Known issues (non-fatal)',report.regressions);
 }

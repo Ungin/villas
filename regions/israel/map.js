@@ -63,7 +63,7 @@ const ILMap = (() => {
       el.style.display="";
       items.push({site,el});
     }
-    const score=s=>s.id===selected?100:s.id===IL.hub?50:priority(s);
+    const score=s=>s.id===selected?100:IL.hubZoom.has(s.id)?50:priority(s);
     items.sort((a,b)=>score(b.site)-score(a.site));
     for(const {el} of items){
       const r=el.getBoundingClientRect();
@@ -119,22 +119,39 @@ const ILMap = (() => {
       }
       declutter();
     }
-    function focus(){
+    const quick=document.getElementById("il-region");
+    function regions(){
+      const ru=state.lang==="ru";
+      quick.setAttribute("aria-label",ru?"Выбрать район на карте эпох":"Select area on the period map");
+      const first=arch?(ru?"Весь Израиль":"All Israel"):(ru?"Побережье Шарона на карте эпох →":"Sharon on the period map →");
+      quick.innerHTML='<option value="">'+first+'</option>'+
+        Object.entries(IL.zones).map(([key,z])=>{
+          const count=IL.places.filter(p=>IL.inZone(p,key)).length;
+          return '<option value="'+key+'"'+(arch && key===state.zone?' selected':'')+'>'+z[state.lang]+' · '+count+'</option>';
+        }).join("");
+      quick.dataset.active=String(!!state.zone);
+    }
+    function focus(key="caesarea"){
       ++flight;
       map.closePopup();
-      if(arch && !visible().some(IL.group)){
+      if(arch){
+        state.zone=key;
         state.q="";
         document.getElementById("search").value="";
-        state.unescoOnly=false;
-        document.getElementById("f-unesco").checked=false;
-        state.eras=new Set(PERIODS.map(p=>p.id));
         refresh();
       }
       document.getElementById("sidebar").classList.remove("open");
-      map.setView([32.5038,34.8954],15);
+      const points=data.filter(s=>IL.inZone(s,key)).map(s=>s.coords);
+      if(key==="caesarea")map.setView([32.5038,34.8954],15);
+      else if(key==="apollonia")map.setView([32.19372,34.80725],16);
+      else if(points.length)map.fitBounds(L.latLngBounds(points).pad(.08),{padding:[24,42],maxZoom:16});
       redraw();
-      history.replaceState(null,"","#caesarea");
+      history.replaceState(null,"",key?"#"+key:location.pathname+location.search);
     }
+    quick.onchange=()=>{
+      if(arch)focus(quick.value);
+      else if(quick.value)location.href="sites.html#"+quick.value;
+    };
     function open(id,pan){
       const place=byId.get(id),m=markers[id];
       if(!place||!visible().some(s=>s.id===id))return;
@@ -149,7 +166,11 @@ const ILMap = (() => {
       if(target){
         // Resolve group membership synchronously before opening a child popup.
         map.closePopup();
-        if(pan)map.setView(place.coords,target.parent?Math.max(map.getZoom(),17):14);
+        if(pan){
+          const zoom=target.parent||target.overview?Math.max(map.getZoom(),17)
+            : IL.hubZoom.has(id)?14:Math.max(map.getZoom(),14);
+          map.setView(place.coords,zoom);
+        }
         redraw();show();return;
       }
       if(!pan){show();return}
@@ -170,7 +191,7 @@ const ILMap = (() => {
       el.querySelectorAll("[data-il-panel]").forEach(b=>b.onclick=()=>{research=b.dataset.ilPanel==="research";panel()});
       if(arch){
         const btn=el.querySelector("[data-il-focus]");
-        if(btn)btn.onclick=e=>{e.preventDefault();focus()};
+        if(btn)btn.onclick=e=>{e.preventDefault();focus(btn.dataset.ilFocus)};
         el.querySelectorAll("[data-il-id]").forEach(a=>a.onclick=e=>{
           // A filtered-out relative may still be visited via its canonical deep link.
           e.preventDefault();
@@ -192,10 +213,8 @@ const ILMap = (() => {
     map.on("popupclose",()=>requestAnimationFrame(()=>redraw()));
     map.on("popupopen",()=>{++flight});
     map.on("dragstart",()=>{++flight});
-    const quick=document.getElementById("il-caesarea");
-    quick.onclick=()=>{if(arch)focus();else location.href="sites.html#caesarea"};
     configure();
-    return {redraw,focus,open,attach,sync,isResearch:()=>research};
+    return {regions,redraw,focus,open,attach,sync,isResearch:()=>research};
   }
   return {basemaps,labels,install};
 })();

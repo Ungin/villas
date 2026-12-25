@@ -1,8 +1,24 @@
 // Maintain the original collections and address formats. A place can feature in both.
 const IL = (() => {
-  const {hub, places, sources} = IL_CAESAREA;
+  const {hub} = IL_CAESAREA;
+  const places = [...IL_CAESAREA.places,...IL_SHARON.places];
+  const sources = {...IL_CAESAREA.sources,...IL_SHARON.sources};
   const byId = new Map(places.map(p => [p.id,p]));
+  const zones = {
+    sharon:{ru:"Шарон · от Аполлонии до Кесарии",en:"Sharon · Apollonia to Caesarea",aliases:["Шарон","Sharon","שרון","השרון"]},
+    apollonia:{ru:"Аполлония — Арсуф",en:"Apollonia–Arsuf",aliases:byId.get("apollonia-arsuf").aliases},
+    poleg:{ru:"Шфаим и Полег",en:"Shefayim and Poleg",aliases:["Полег","Poleg","פולג"]},
+    netanya:{ru:"Нетания",en:"Netanya",aliases:["Нетания","Нетанья","Натания","Натанья","Нетании","Netanya","Natanya","נתניה"]},
+    hefer:{ru:"Долина Хефер",en:"Emek Hefer",aliases:["Хефер","Долина Хефер","Emek Hefer","עמק חפר"]},
+    hadera:{ru:"Хадера",en:"Hadera",aliases:["Хадера","Hadera","חדרה"]},
+    caesarea:{ru:"Кесария",en:"Caesarea",aliases:byId.get(hub).aliases}
+  };
+  const section = p=>p?.section || (p?"caesarea":null);
+  const inZone = (site,key)=>!key || (key==="sharon"?byId.has(site.id):section(byId.get(site.id))===key);
+  const hubZoom = new Map([[hub,15],["apollonia-arsuf",16]]);
   const existingPairs = {
+    ...Object.fromEntries(places.filter(p=>p.villa).map(p=>[p.id,p.id])),
+    "apollonia-roman-villa":"apollonia-roman-villa",
     "caesarea-maritima":"caesarea-maritima", "caesarea-promontory-palace":"caesarea-promontory-palace",
     "caesarea-birds-mosaic":"caesarea-birds-mosaic", "banias-caesarea-philippi":"banias",
     "beit-shean-scythopolis":"beit-shean", "antipatris-tel-afek":"tel-afek-antipatris",
@@ -13,17 +29,18 @@ const IL = (() => {
   const reverse = Object.fromEntries(Object.entries(existingPairs).map(([a,b])=>[b,a]));
   const counterpart = (id,arch) => arch ? reverse[id] : existingPairs[id];
   const normalize = s => s.toLowerCase().replace(/ё/g,"е").replace(/[·–—-]/g," ").replace(/\s+/g," ").trim();
-  const aliases = byId.get(hub).aliases.map(normalize);
+  const zoneForQuery = new Map(Object.entries(zones).flatMap(([key,z]) =>
+    z.aliases.map(alias=>[normalize(alias),key])));
   const index = new WeakMap();
-  const group = site => byId.has(site.id);
+  const group = site => inZone(site,"caesarea");
   function matches(site,query,extra) {
     const q = normalize(query);
     if(!q) return true;
-    if(aliases.includes(q)) return group(site);
+    if(zoneForQuery.has(q))return inZone(site,zoneForQuery.get(q));
     if(!index.has(site)){
       const p = byId.get(site.id);
       index.set(site, normalize([site.name,site.desc,site.highlight,site.periodText,site.period,site.viewNote]
-        .flatMap(obj=>Object.values(obj||{})).concat(p ? [...aliases,...p.aliases] : []).join(" ")));
+        .flatMap(obj=>Object.values(obj||{})).concat(p ? [...zones.sharon.aliases,...zones[section(p)].aliases,...p.aliases] : []).join(" ")));
     }
     const text = index.get(site)+" "+normalize(extra||"");
     return q.split(" ").every(w=>text.includes(w));
@@ -41,13 +58,16 @@ const IL = (() => {
     for(const p of places) {
       let row=collection.find(s=>s.id===p.id);
       // No invented scenic ratings on the villas map.
-      if(!row && !arch)continue;
+      if(!row && !arch && !p.villa)continue;
       if(!row){
         row={id:p.id,region:"coast",links:[]};
+        if(!arch)Object.assign(row,{type:"villa",subtype:"probable-villa",view:null,
+          viewNote:{ru:"Панорама с места раскопок не оценена.",en:"The view from the excavation has not been rated."}});
         collection.push(row);
       }
-      const imageFile=decodeURIComponent(p.photo.url.split("File:")[1]);
+      const imageFile=p.photo?decodeURIComponent(p.photo.url.split("File:")[1]):null;
       Object.assign(row,{name:p.name,coords:p.coords,desc:p.desc,imageFile});
+      if(p.tentative)row.unescoTentative=p.tentative;
       if(p.id===hub || p.id==="caesarea-promontory-palace")row.unescoTentative=1480;
       if(arch) Object.assign(row,{periods:p.periods,mainPeriod:p.periods[0],highlight:p.highlight,
         periodText:p.periodText,unesco:!!heritage(row)});
@@ -59,9 +79,15 @@ const IL = (() => {
   // At small scales keep a named city if it passes the filters. A filtered-out
   // parent must never hide a match, including a single child reached via search.
   function displayed(vis,zoom,selected){
-    const hasHub=vis.some(s=>s.id===hub), children=vis.some(s=>byId.get(s.id)?.parent);
-    const overview=hasHub && children && zoom<15;
-    return vis.filter(s=>!group(s) || selected===s.id || (s.id===hub ? !children||overview : !overview));
+    const active=new Set(vis.map(s=>s.id));
+    const parents=new Set(vis.map(s=>byId.get(s.id)?.parent).filter(Boolean));
+    return vis.filter(s=>{
+      if(selected===s.id)return true;
+      const {parent,overview}=byId.get(s.id)||{};
+      if(overview && active.has(overview) && zoom<16)return false;
+      if(parent && active.has(parent))return zoom>=hubZoom.get(parent);
+      return !parents.has(s.id)||zoom<hubZoom.get(s.id);
+    });
   }
-  return {hub,byId,places,sources,group,matches,heritage,counterpart,hash,displayed};
+  return {zones,section,inZone,hubZoom,hub,byId,places,sources,group,matches,heritage,counterpart,hash,displayed};
 })();

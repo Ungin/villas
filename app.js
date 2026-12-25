@@ -5,7 +5,6 @@
 const I18N = {
   ru: {
     subtitle: "Интерактивный археологический атлас римских вилл и дворцов — с рейтингом панорам!",
-    caesarea: "Кесария крупным планом →",
     searchPh: "Поиск: Масада, Кейсария, вилла…",
     villas: "Виллы",
     palaces: "Дворцы",
@@ -33,6 +32,7 @@ const I18N = {
     wbWarnText: "Страховка проката тут не действует, а въезд в зону A опасен.",
     subtypes: {
       "villa": "Вилла",
+      "probable-villa": "Вероятная вилла",
       "manor": "Усадьба",
       "mansion": "Особняк",
       "palace": "Дворец",
@@ -43,7 +43,6 @@ const I18N = {
   },
   en: {
     subtitle: "An interactive archaeological atlas of Roman villas and palaces — ranked by their views!",
-    caesarea: "Explore Caesarea →",
     searchPh: "Search: Masada, Caesarea, villa…",
     villas: "Villas",
     palaces: "Palaces",
@@ -71,6 +70,7 @@ const I18N = {
     wbWarnText: "Rental-car insurance is void here, and entering Area A is dangerous.",
     subtypes: {
       "villa": "Villa",
+      "probable-villa": "Probable villa",
       "manor": "Manor",
       "mansion": "Mansion",
       "palace": "Palace",
@@ -81,7 +81,7 @@ const I18N = {
   }
 };
 
-const RATING_COLORS = { 1: "#d7191c", 2: "#f17c33", 3: "#f5c518", 4: "#77c25e", 5: "#1a9641" };
+const RATING_COLORS = { null: "#657582", 1: "#d7191c", 2: "#f17c33", 3: "#f5c518", 4: "#77c25e", 5: "#1a9641" };
 const CITY_COLOR = "#4263eb";
 const GOLD = "#c9a227";
 
@@ -89,7 +89,7 @@ const GOLD = "#c9a227";
 const state = {
   lang: localStorage.getItem("vr_lang") || "ru",
   shapes: { circle: true, square: true, diamond: true },
-  minView: 1,
+  minView: 0,
   westBank: true,
   unescoOnly: false,
   q: "",
@@ -157,7 +157,7 @@ function bindTooltips() {
 /* Label declutter: show permanent labels where they fit, hide collisions (priority first). */
 function scheduleDeclutter() { declutterLabels(); }
 function declutterLabels() {
-  ILMap.labels(SITES,markers,markerLayer,state.selectedId,s=>s.view);
+  ILMap.labels(SITES,markers,markerLayer,state.selectedId,s=>s.view??0);
 }
 
 for (const site of SITES) markers[site.id] = makeMarker(site);
@@ -174,7 +174,7 @@ function starsHtml(view) {
 function popupHtml(site) {
   const lang=state.lang;
   const meta=`<span class="badge b-type">${esc(t().subtypes[site.subtype])}</span>
-    <div class="popup-view">${t().viewLabel} · ${starsHtml(site.view)} ${site.view}/5</div>
+    ${site.view==null?"":`<div class="popup-view">${t().viewLabel} · ${starsHtml(site.view)} ${site.view}/5</div>`}
     <p class="popup-viewnote">${esc(site.viewNote[lang])}</p>
     <div class="popup-period">${esc(site.period[lang])}</div>`;
   return ILCards.card(site,lang,false,t(),meta,atlas.isResearch());
@@ -227,7 +227,7 @@ function visibleSites() {
   const q = state.q.trim().toLowerCase();
   return SITES.filter(s => {
     if (!state.shapes[shapeOf(s)]) return false;
-    if (s.view < state.minView) return false;
+    if ((s.view ?? 0) < state.minView) return false;
     if (!state.westBank && s.region === "west_bank") return false;
     if (state.unescoOnly && !(s.unesco || s.unescoTentative)) return false;
     if (q && !IL.matches(s,q,[I18N.ru.subtypes[s.subtype], I18N.en.subtypes[s.subtype]].join(" "))) return false;
@@ -253,7 +253,7 @@ function renderList(vis) {
   }
 
   const sorted = [...vis].sort((a, b) =>
-    b.view - a.view ||
+    (b.view ?? 0) - (a.view ?? 0) ||
     a.type.localeCompare(b.type) ||
     a.name[state.lang].localeCompare(b.name[state.lang], state.lang)
   );
@@ -267,6 +267,7 @@ function renderList(vis) {
 
     const meta = [
       t().subtypes[site.subtype],
+      site.view==null?(state.lang==="ru"?"Вид без оценки":"View unrated"):"",
       (site.unesco || site.unescoTentative) ? "★ " + t().unescoBadge : "",
       site.region === "west_bank" ? t().westBankBadge : ""
     ].filter(Boolean).join(" · ");
@@ -276,7 +277,7 @@ function renderList(vis) {
         <div class="card-name">${esc(site.name[state.lang])}</div>
         <div class="card-meta">${esc(meta)}</div>
       </div>
-      <span class="card-stars" style="color:${RATING_COLORS[site.view]}">${"★".repeat(site.view)}</span>`;
+      <span class="card-stars" style="color:${RATING_COLORS[site.view]}">${"★".repeat(site.view??0)}</span>`;
 
     card.tabIndex = 0;
     card.setAttribute("role","button");
@@ -296,7 +297,7 @@ function renderStarFilter() {
     b.textContent = "★";
     b.title = `≥ ${i}`;
     b.onclick = () => {
-      state.minView = (state.minView === i) ? 1 : i;
+      state.minView = (state.minView === i) ? 0 : i;
       renderStarFilter();
       applyFilters();
     };
@@ -327,6 +328,7 @@ function applyLang() {
   });
   document.getElementById("search").placeholder = L8.searchPh;
 
+  atlas.regions();
   bindTooltips();
   renderBasemapControl();
   applyFilters();
