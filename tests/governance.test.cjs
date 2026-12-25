@@ -19,17 +19,23 @@ function documents(dir = "") {
 
 test("one rule owner, import-only entry points and link-only roles", () => {
   assert.equal(read("CLAUDE.md").trim(), "@AGENTS.md");
-  const main = read("AGENTS.md");
-  const blocks = main.split("\n\n").filter(p => p.length >= 100);
+  const owners = new Map();
+  for (const file of documents().filter(f => f.startsWith(".agents/skills/") && f.endsWith("/SKILL.md"))) {
+    const body = read(file).replace(/^---\n[\s\S]*?\n---\n/, "");
+    for (const block of body.split("\n\n").filter(p => p.length >= 100)) {
+      assert(!owners.has(block), "Repeated rule: " + file + " and " + owners.get(block));
+      owners.set(block, file);
+    }
+  }
   for (const file of documents()) {
-    if (file === "AGENTS.md" || file === "CLAUDE.md") continue;
+    if (file === "CLAUDE.md") continue;
     const text = read(file);
-    if (/(^|\/)(agents|claude|copilot-instructions)\.md$/i.test(file) || file.startsWith(".claude/agents/")) {
+    if (file !== "AGENTS.md" && (/(^|\/)(agents|claude|copilot-instructions)\.md$/i.test(file) || file.startsWith(".claude/agents/"))) {
       const body = text.replace(/^---\n[\s\S]*?\n---\n/, "").trim();
       assert.match(body, /AGENTS\.md/, file);
       assert.equal(body.replace(/\[[^\]]+\]\((?:\.\.\/)*AGENTS\.md(?:#[\w-]+)?\)|[·\s]/g, ""), "", file);
     }
-    assert(!blocks.some(p => text.includes(p)), "Repeated instruction in " + file);
+    for (const [block,owner] of owners) if (file !== owner) assert(!text.includes(block), "Repeated rule in " + file);
     assert(!/git push (?:origin )?main\b|dangerouslyDisableSandbox/.test(text), file);
   }
 });

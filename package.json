@@ -7,7 +7,8 @@
     "indexes": "node scripts/israel-indexes.cjs",
     "locales": "node scripts/check-locales.cjs",
     "check:change": "node scripts/check-change.cjs",
-    "publications": "node scripts/publications.cjs"
+    "publications": "node scripts/publications.cjs",
+    "check:queue": "node scripts/check-queue.cjs"
   },
   "devDependencies": {
     "jsdom": "26.1.0",

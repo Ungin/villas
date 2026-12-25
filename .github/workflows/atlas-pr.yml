@@ -4,6 +4,7 @@ on:
     branches: [main]
 permissions:
   contents: read
+  pull-requests: read
 concurrency:
   group: atlas-pr-${{ github.event.pull_request.number }}
   cancel-in-progress: true
@@ -22,6 +23,21 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
+      - name: Compare proposed paths and IDs with open pull requests
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ATLAS_PR: ${{ github.event.pull_request.number }}
+          ATLAS_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/check-queue.cjs
+      - name: Validate Agent Skills
+        shell: bash
+        run: |
+          python3 -m venv "$RUNNER_TEMP/atlas-skills"
+          tools="$RUNNER_TEMP/atlas-skills/bin"
+          "$tools/pip" install --disable-pip-version-check "git+https://github.com/agentskills/agentskills.git@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref"
+          for skill in .agents/skills/*; do
+            "$tools/skills-ref" validate "$skill"
+          done
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Check proposed scope, base and languages
         shell: bash
