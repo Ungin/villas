@@ -16,7 +16,7 @@ const ILMap = (() => {
       )
     };
 
-    let currentBase = "topo";
+    let currentBase = "light";
     BASEMAPS[currentBase].addTo(map);
     map.fitBounds(L.latLngBounds(data.map(s => s.coords)).pad(0.06));
 
@@ -38,6 +38,7 @@ const ILMap = (() => {
         const btn = document.createElement("button");
         btn.className = "basemap-btn" + (key === currentBase ? " active" : "");
         btn.textContent = translations().basemaps[key];
+        btn.setAttribute("aria-pressed",String(key===currentBase));
         btn.onclick = () => {
           if (key === currentBase) return;
           map.removeLayer(BASEMAPS[currentBase]);
@@ -72,6 +73,11 @@ const ILMap = (() => {
     "ibreika-road":["Римская дорога","Roman road"],
     "bet-eliezer-pool":["Рыбный бассейн","Fish pool"],
     "apollonia-east":["Ноф-Ям","Nof Yam"],
+    "umm-khalid-zvi-alon":["Стекло Умм-Халида","Umm Khalid glass"],
+    "umm-khalid-quarry":["Каменоломня","Quarry"],
+    "netanya-agam-3":["Агам-3 · печь","Agam 3 · kiln"],
+    "ramat-poleg-flint":["Мастерская Полега","Poleg workshop"],
+    "kiryat-nordau":["Кирьят-Нордау","Kiryat Nordau"],
     "netanya-mosaic":["Нетания · мозаика","Netanya mosaic"],
     "netanya-anchors":["Каменные якоря","Stone anchors"],
     "netanya-iron-anchors":["Железные якоря","Iron anchors"],
@@ -79,7 +85,7 @@ const ILMap = (() => {
   };
   function labelText(site,lang,zoom){
     const full=site.name[lang];
-    if(zoom>=14)return full;
+    if(zoom>=14 && !IL.inZone(site,"netanya"))return full;
     return overviewNames[site.id]?.[lang==="ru"?0:1] || full.split(" · ")[0];
   }
   function placeLabel(x,y,w,h,leftFirst,bounds,blocks){
@@ -107,7 +113,7 @@ const ILMap = (() => {
     if(!items.length)return;
     const viewport=map.getContainer(),bounds=viewport.getBoundingClientRect();
     const blocks=[];
-    for(const el of [...viewport.querySelectorAll(".leaflet-control"),document.getElementById("sidebar-toggle")]){
+    for(const el of [...viewport.querySelectorAll(".leaflet-control,.il-bundle"),document.getElementById("sidebar-toggle"),document.getElementById("trip-toggle"),document.getElementById("map-feature")]){
       const r=el?.getBoundingClientRect();
       if(r?.width && r.height)blocks.push(r);
     }
@@ -131,13 +137,53 @@ const ILMap = (() => {
     }
   }
 
-  function install({map,data,markers,layer,state,arch,visible,refresh,declutter,select}){
+  const preferLeft=new Set(["netanya-iron-anchors","umm-khalid-roman-villa","netanya-anchors","netanya-mosaic",
+    "tel-poleg","tel-mikhmoret","caesarea-promontory-palace","caesarea-governor-baths","caesarea-harbour",
+    "caesarea-public-baths","caesarea-birds-mosaic","caesarea-eastern-hippodrome"]);
+  function bindTooltips(data,markers,lang){
+    for(const site of data){
+      const marker=markers[site.id];
+      marker.unbindTooltip();
+      marker.bindTooltip(site.name[lang],{permanent:true,direction:"right",offset:[labelGap,0],
+        className:preferLeft.has(site.id)?"map-label prefer-left":"map-label",interactive:false});
+    }
+  }
+
+  function install({map,data,markers,layer,state,arch,visible,refresh,declutter,select,reset,renderList}){
     const small=window.matchMedia("(max-width:880px)");
     const viewport=map.getContainer();
     const dock=map.createPane("israelCards",viewport);
     dock.classList.add("il-pane");
     const byId=new Map(data.map(s=>[s.id,s]));
     let research=false,flight=0;
+    const explore=ILExplore.setup({map,data,state,arch,visible,select,reset,focus});
+    const bundles=arch && L.layerGroup().addTo(map);
+    function pins(vis){
+      const z=map.getZoom();
+      // Zoom in to the excavation plans using the catalogue's parent/sector rules.
+      const rows=bundles && z<16?vis:IL.displayed(vis,z,state.selectedId);
+      if(!bundles)return rows;
+      bundles.clearLayers();
+      if(z>=19)return rows;
+      const singles=rows.filter(s=>s.id===state.selectedId);
+      const rest=rows.filter(s=>s.id!==state.selectedId);
+      const groups=ILExplore.groups(rest,c=>map.project(c,z),z<=11?39:z<=14?32:21);
+      for(const {x,y,sites} of groups){
+        if(sites.length===1){singles.push(sites[0]);continue}
+        const n=sites.length;
+        const title=(state.lang==="ru"?"Приблизить · мест в группе ":"Zoom to sites · ")+n;
+        const icon=L.divIcon({className:"il-bundle",html:"<span>"+n+"</span>",iconSize:[36,36],iconAnchor:[18,18]});
+        const pin=L.marker(map.unproject([x,y],z),{icon,title,keyboard:true});
+        pin.on("click",()=>{
+          map.closePopup();
+          explore.frame(sites.map(s=>s.coords),19);
+          if(map.getZoom()<=z)map.setView(pin.getLatLng(),z+1,{animate:false});
+        });
+        bundles.addLayer(pin);
+        pin.getElement().setAttribute("aria-label",title);
+      }
+      return singles;
+    }
     function sync(){
       const place=byId.get(state.selectedId);
       viewport.classList.toggle("il-reading",!!place);
@@ -162,7 +208,8 @@ const ILMap = (() => {
       sync();
     }
     function redraw(vis=visible()){
-      const keep=new Set(IL.displayed(vis,map.getZoom(),state.selectedId).map(s=>s.id));
+      explore.render(vis);
+      const keep=new Set(pins(vis).map(s=>s.id));
       for(const site of data){
         const marker=markers[site.id],shown=layer.hasLayer(marker);
         if(arch && site.id!==state.selectedId){
@@ -187,10 +234,14 @@ const ILMap = (() => {
       map.closePopup();
       if(arch)state.areaHash="#"+key;
       document.getElementById("sidebar").classList.remove("open");
-      const points=data.filter(s=>IL.inZone(s,key)).map(s=>s.coords);
+      const vis=visible();
+      const points=vis.filter(s=>IL.inZone(s,key)).map(s=>s.coords);
+      explore.render(vis);
+      renderList(vis);
+      document.getElementById("site-list").scrollTop=0;
       if(key==="caesarea")map.setView([32.5038,34.8954],15);
       else if(key==="apollonia" && closeUp)map.setView([32.1931,34.8071],16);
-      else if(points.length)map.fitBounds(L.latLngBounds(points).pad(.08),{padding:[24,42],maxZoom:16});
+      else if(points.length)explore.frame(points);
       redraw();
       history.replaceState(null,"","#"+key);
     }
@@ -211,7 +262,7 @@ const ILMap = (() => {
         if(pan){
           const zoom=target.parent||target.overview||target.mark?Math.max(map.getZoom(),(target.minZoom||16)+1)
             : IL.hubZoom.has(id)?14:Math.max(map.getZoom(),14);
-          map.setView(place.coords,zoom);
+          map.setView(place.coords,zoom,{animate:false});
         }
         redraw();show();return;
       }
@@ -243,11 +294,14 @@ const ILMap = (() => {
           if(!visible().some(s=>s.id===next)){
             state.q="";document.getElementById("search").value="";
             state.unescoOnly=false;document.getElementById("f-unesco").checked=false;
-            state.eras=new Set(PERIODS.map(p=>p.id));refresh();
+            state.eras=new Set(PERIODS.map(p=>p.id));
+            state.guide=ILGuide.defaults();
+            refresh();
           }
           select(next);
         });
       }
+      explore.attach(el,byId.get(id));
       panel();sync();
     }
     small.addEventListener("change",configure);
@@ -255,11 +309,20 @@ const ILMap = (() => {
     document.fonts?.ready.then(declutter);
     map.on("zoomend",()=>redraw());
     map.on("moveend",declutter);
-    map.on("popupclose",()=>requestAnimationFrame(()=>redraw()));
-    map.on("popupopen",()=>{++flight});
+    let queued=false;
+    function schedule(){
+      if(queued)return;
+      queued=true;
+      requestAnimationFrame(()=>{queued=false;redraw()});
+    }
+    map.on("popupclose",schedule);
+    map.on("popupopen",()=>{
+      ++flight;
+      if(bundles)schedule();
+    });
     map.on("dragstart",()=>{++flight});
     configure();
-    return {redraw,focus,open,attach,sync,isResearch:()=>research};
+    return {redraw,focus,open,attach,sync,frame:explore.frame,isResearch:()=>research};
   }
-  return {basemaps,labelGap,labels,install};
+  return {basemaps,labelGap,bindTooltips,labels,install};
 })();

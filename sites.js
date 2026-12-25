@@ -7,20 +7,21 @@
 /* ---------- i18n ---------- */
 const I18N = {
   ru: {
-    subtitle: "Археология Израиля от каменного века по 1000 год н. э. включительно. Цвет обозначает главную эпоху.",
-    searchPh: "Поиск: Нетания, Кесария, Мегиддо…",
+    visit:"Для поездки", editor:"По значимости", byVisit:"Сначала доступные", byEra:"По эпохе", byName:"По алфавиту",
+    access:"Доступ", level:"Значимость · выбор редакции", type:"Тип объекта", any:"Все",
+    guideNote:"По описаниям в атласе. Перед поездкой проверьте условия входа.",
+    heading: "Археология Израиля",
+    subtitle: "От каменного века до 1000 года н. э.",
+    catalog: "Поиск", toMap: "К карте", reset: "Сбросить", refine: "Фильтры",
+    searchPh: "Город или находка",
     westBank: "включая Западный берег",
     unescoFilter: "только ЮНЕСКО ★",
-    erasLabel: "Эпохи (фильтр и легенда)",
+    erasLabel: "Эпохи",
     allEras: "Все",
-    clearEras: "Сброс",
-    shown: (n, total) => `Показано: ${n} из ${total}`,
-    empty: "Для этих фильтров нет мест. Измените район, эпоху или поиск.",
+    clearEras: "Снять все",
+    shown: (n, total) => `Показано ${n} из ${total}`,
+    empty: "Ничего не нашлось. Измените запрос или сбросьте фильтры.",
     sources: "Данные: IAA · Wikipedia · Vici · HMDB · Israel Nature & Parks Authority · UNESCO. Карта: Esri, CARTO, OpenStreetMap.",
-    periodLabel: "Период",
-    accessLabel: "Как посетить",
-    route: "Маршрут",
-    waze: "Waze",
     basemaps: { topo: "Рельеф", sat: "Спутник", light: "Светлая" },
     westBankBadge: "Западный берег",
     unescoBadge: "ЮНЕСКО",
@@ -28,20 +29,21 @@ const I18N = {
     wbWarnText: "Страховка проката тут не действует, а въезд в зону A опасен."
   },
   en: {
-    subtitle: "Archaeology of Israel from the Stone Age through 1000 CE. Colour indicates the main period.",
-    searchPh: "Search: Megiddo, Caesarea, Nabataean…",
+    visit:"Places to visit", editor:"By significance", byVisit:"Easiest to visit", byEra:"By era", byName:"By name",
+    access:"Access", level:"Significance · editor’s picks", type:"Site type", any:"All",
+    guideNote:"Based on catalogue descriptions. Check admission before visiting.",
+    heading: "Archaeology of Israel",
+    subtitle: "From the Stone Age through 1000 CE",
+    catalog: "Search", toMap: "Map", reset: "Reset", refine: "Filters",
+    searchPh: "Town or find",
     westBank: "include the West Bank",
     unescoFilter: "UNESCO only ★",
-    erasLabel: "Eras (filter & legend)",
+    erasLabel: "Eras",
     allEras: "All",
     clearEras: "Clear",
     shown: (n, total) => `Showing ${n} of ${total}`,
-    empty: "No results. Try changing your area, period or search.",
+    empty: "No results. Try a different search or reset the filters.",
     sources: "Data: IAA · Wikipedia · Vici · HMDB · Israel Nature & Parks Authority · UNESCO. Map: Esri, CARTO, OpenStreetMap.",
-    periodLabel: "Period",
-    accessLabel: "How to visit",
-    route: "Directions",
-    waze: "Waze",
     basemaps: { topo: "Terrain", sat: "Satellite", light: "Light" },
     westBankBadge: "West Bank",
     unescoBadge: "UNESCO",
@@ -56,6 +58,7 @@ const GOLD = "#c9a227";
 const state = {
   lang: (window.VRNav ? VRNav.getLang() : localStorage.getItem("vr_lang")) || "ru",
   q: "",
+  guide: ILGuide.defaults(),
   areaHash: "", // Return to the area link after closing a card.
   westBank: true,
   unescoOnly: false,
@@ -101,33 +104,13 @@ const ARCH_LABEL_PRIO = {
   "sebastia-samaria": 3, "tel-gezer": 3, "mamshit": 3, "shivta": 3, "haluza": 3,
   "tel-arad": 3, "old-jaffa": 3, "apollonia-arsuf": 3, "ein-gedi": 3, "khirbet-qeiyafa": 3
 };
-// Every site is a label candidate; declutter keeps the top by curated priority (ARCH_LABEL_PRIO,
-// 0 for non-curated = shown only where room remains) and hides the rest — more appear on zoom-in.
-const isLabelSite = s => true;
-
-function bindTooltips() {
-  for (const site of ARCH_SITES) {
-    const m = markers[site.id];
-    m.unbindTooltip();
-    if (isLabelSite(site)) {
-      const left=["netanya-iron-anchors","umm-khalid-roman-villa","netanya-anchors","netanya-mosaic","tel-poleg","tel-mikhmoret","caesarea-promontory-palace","caesarea-governor-baths","caesarea-harbour","caesarea-public-baths","caesarea-birds-mosaic","caesarea-eastern-hippodrome"].includes(site.id);
-      m.bindTooltip(site.name[state.lang], { permanent: true, direction:"right", offset: [ILMap.labelGap, 0], className: left?"map-label prefer-left":"map-label", interactive: false });
-    } else {
-      m.bindTooltip(site.name[state.lang], { direction: "top", offset: [0, -6], opacity: 0.95 });
-    }
-  }
-  scheduleDeclutter();
-}
-
-/* Label declutter: show permanent labels where they fit, hide collisions (priority first). */
-function scheduleDeclutter() { declutterLabels(); }
 function declutterLabels() {
   ILMap.labels(map,state.lang,ARCH_SITES,markers,markerLayer,state.selectedId,s=>ARCH_LABEL_PRIO[s.id] || 0);
 }
 
 for (const site of ARCH_SITES) markers[site.id] = makeMarker(site);
 const atlas = ILMap.install({map, data:ARCH_SITES, markers, layer:markerLayer, state, arch:true,
-  visible:visibleSites, refresh:applyLang, declutter:scheduleDeclutter, select});
+  visible:visibleSites, refresh:applyLang, declutter:declutterLabels, select, reset:resetControls, renderList});
 
 /* ---------- popup ---------- */
 const esc = s => String(s)
@@ -140,14 +123,16 @@ function eraChipsHtml(site) {
   return ordered.map(id => {
     const p = PERIOD_BY_ID[id];
     if (!p) return "";
-    const main = id === site.mainPeriod ? " style=\"outline:2px solid #fff;outline-offset:1px\"" : "";
-    return `<span class="era-chip" style="background:${p.color}"${main}>${esc(p.name[state.lang])}</span>`;
+    const main = id === site.mainPeriod ? " main-era" : "";
+    return `<span class="era-chip${main}" style="background:${p.color}">${esc(p.name[state.lang])}</span>`;
   }).join("");
 }
 
 function popupHtml(site) {
   const lang=state.lang;
-  const meta=`<div class="popup-period">${esc(site.periodText[lang])}</div>
+  const entry=ILGuide.entry(site);
+  const meta=`<div class="il-access ${entry.access}">${esc(ILGuide.name("access",entry.access,lang))} · ${esc(ILGuide.name("level",entry.level,lang))}</div>
+    <div class="popup-period">${esc(site.periodText[lang])}</div>
     <div class="popup-eras">${eraChipsHtml(site)}</div>
     <p class="popup-viewnote">${esc(site.highlight[lang])}</p>`;
   return ILCards.card(site,lang,true,t(),meta,atlas.isResearch());
@@ -164,14 +149,15 @@ function highlightMarker(id, on) {
 function onPopupOpen(id) {
   if (state.selectedId && state.selectedId !== id) {
     highlightMarker(state.selectedId, false);
-    document.querySelectorAll(".site-card.selected").forEach(el => el.classList.remove("selected"));
+    document.querySelectorAll(".site-card.selected").forEach(el => {el.classList.remove("selected");el.setAttribute("aria-pressed","false")});
   }
   state.selectedId = id;
   highlightMarker(id, true);
   const card = document.querySelector(`.site-card[data-id="${id}"]`);
   if (card) {
     card.classList.add("selected");
-    card.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    card.setAttribute("aria-pressed","true");
+    if (window.innerWidth>880) card.scrollIntoView({block:"nearest"});
   }
   history.replaceState(null, "", "#site=" + id);
   if (window.innerWidth <= 880) document.getElementById("sidebar").classList.remove("open");
@@ -181,15 +167,10 @@ function onPopupOpen(id) {
 function onPopupClose(id) {
   if (state.selectedId !== id) return;
   highlightMarker(id, false);
-  document.querySelectorAll(`.site-card[data-id="${id}"]`).forEach(el => el.classList.remove("selected"));
+  document.querySelectorAll(`.site-card[data-id="${id}"]`).forEach(el => {el.classList.remove("selected");el.setAttribute("aria-pressed","false")});
   state.selectedId = null;
   atlas.sync();
-  history.replaceState(null, "", location.pathname + location.search + state.areaHash);
-}
-
-// Used when a filter hides the selected marker → closing drives the cleanup.
-function clearSelection() {
-  if (state.selectedId != null) map.closePopup();
+  history.replaceState(null, "", location.pathname + location.search + (state.areaHash || (state.guide.access==="visit"?"#visit":"")));
 }
 
 // Programmatic open from a list card / deep-link. Marker taps open via Leaflet's own toggle.
@@ -198,20 +179,21 @@ function select(id, { pan = true } = {}) {
 }
 
 /* ---------- filtering ---------- */
-function visibleSites() {
+function visibleSites(except) {
   const q = state.q.trim().toLowerCase();
   return ARCH_SITES.filter(s => {
     if (!s.periods.some(p => state.eras.has(p))) return false;
     if (!state.westBank && s.region === "west_bank") return false;
     if (state.unescoOnly && !s.unesco) return false;
     if (q && !IL.matches(s,q)) return false;
-    return true;
+    return ILGuide.accepts(s,state.guide,except);
   });
 }
 
 function applyFilters() {
   const vis = visibleSites();
   atlas.redraw(vis);
+  updateGuide(vis.length);
   document.getElementById("count").textContent = t().shown(vis.length, ARCH_SITES.length);
   renderList(vis);
 }
@@ -222,50 +204,117 @@ function renderList(vis) {
   list.innerHTML = "";
 
   if (!vis.length) {
-    list.innerHTML = `<div class="list-empty">🏺 ${t().empty}</div>`;
+    list.innerHTML = `<div class="list-empty">${t().empty}</div>`;
     return;
   }
 
+  const city = state.guide.order==="editor" && (state.areaHash === "#netanya" || vis.every(s=>ILExplore.stories.has(s.id)));
+  const rank = s => city && ILExplore.stories.has(s.id) ? ILExplore.ids.indexOf(s.id) : Infinity;
   const sorted = [...vis].sort((a, b) =>
-    PERIOD_INDEX[a.mainPeriod] - PERIOD_INDEX[b.mainPeriod] ||
+    rank(a) - rank(b) ||
+    ILGuide.priority(a,state.guide.order) - ILGuide.priority(b,state.guide.order) ||
     a.name[state.lang].localeCompare(b.name[state.lang], state.lang)
   );
 
+  const items = document.createDocumentFragment();
   for (const site of sorted) {
-    const card = document.createElement("div");
+    const card = document.createElement("button");
+    card.type = "button";
+    card.setAttribute("aria-pressed",String(site.id === state.selectedId));
     card.className = "site-card" + (site.id === state.selectedId ? " selected" : "");
     card.dataset.id = site.id;
 
     const meta = [
-      site.periodText[state.lang],
+      PERIOD_BY_ID[site.mainPeriod].name[state.lang],
+      ILGuide.name("access",ILGuide.entry(site).access,state.lang),
       site.region === "west_bank" ? t().westBankBadge : ""
     ].filter(Boolean).join(" · ");
 
+    const teaser = ILExplore.stories.get(site.id)?.[state.lang==="ru"?0:1] || site.highlight[state.lang];
     card.innerHTML = `<span class="card-dot" style="background:${PERIOD_COLOR(site.mainPeriod)}"></span>
-      <div class="card-body">
-        <div class="card-name">${esc(site.name[state.lang])}</div>
-        <div class="card-meta">${esc(meta)}</div>
-      </div>
+      <span class="card-body">
+        <span class="card-meta">${esc(meta)}</span>
+        <span class="card-name">${esc(site.name[state.lang])}</span>
+        <span class="card-teaser">${esc(teaser)}</span>
+      </span>
       ${site.unesco ? '<span class="card-stars" title="UNESCO" style="color:var(--gold-bright)">★</span>' : ""}`;
 
-    card.tabIndex = 0;
-    card.setAttribute("role","button");
-    card.onkeydown = e => { if (e.key==="Enter" || e.key===" ") { e.preventDefault(); select(site.id); } };
     card.onclick = () => select(site.id);
-    list.appendChild(card);
+    items.appendChild(card);
   }
+  list.append(items);
 }
 
+// Filter counts ignore only their own group, so the alternatives remain comparable.
+function changeGuide(key,value){
+  map.closePopup();
+  state.guide[key]=value;
+  if(location.hash==="#visit" && state.guide.access!=="visit")
+    history.replaceState(null,"",location.pathname+location.search);
+  applyFilters();
+  const rows=visibleSites();
+  const nearby=state.areaHash && rows.filter(s=>IL.inZone(s,state.areaHash.slice(1)));
+  atlas.frame((nearby?.length?nearby:rows).map(s=>s.coords));
+}
+function renderGuide(){
+  const wrap=document.getElementById("guide-filters");
+  wrap.replaceChildren();
+  for(const [key,labels] of Object.entries(ILGuide.labels)){
+    const group=document.createElement("fieldset");
+    group.dataset.filter=key;
+    group.innerHTML=`<legend>${esc(t()[key])}</legend>`;
+    for(const value of ["",...Object.keys(labels)]){
+      const b=document.createElement("button");
+      b.type="button";b.dataset.value=value;
+      b.textContent=value?ILGuide.name(key,value,state.lang):t().any;
+      b.appendChild(document.createElement("small"));
+      b.onclick=()=>changeGuide(key,state.guide[key]===value?"":value);
+      group.append(b);
+    }
+    wrap.append(group);
+    if(key==="access"){
+      const note=document.createElement("p");note.textContent=t().guideNote;wrap.append(note);
+    }
+  }
+}
+function updateGuide(count){
+  const label=state.guide.access==="visit"?t().visit+" · "+count:t().visit;
+  document.getElementById("trip-toggle").textContent=label;
+  document.getElementById("order").value=state.guide.order;
+  for(const b of document.querySelectorAll("[data-visit]"))
+    b.setAttribute("aria-pressed",String(state.guide.access==="visit"));
+  for(const group of document.querySelectorAll("[data-filter]")){
+    const key=group.dataset.filter;
+    const rows=visibleSites(key);
+    for(const b of group.querySelectorAll("button")){
+      const value=b.dataset.value;
+      b.setAttribute("aria-pressed",String(value===state.guide[key]));
+      const test={...state.guide,[key]:value};
+      b.querySelector("small").textContent=rows.filter(s=>ILGuide.accepts(s,test)).length;
+    }
+  }
+}
+document.querySelectorAll("[data-visit]").forEach(b=>{
+  b.onclick=()=>changeGuide("access",state.guide.access==="visit"?"":"visit");
+});
+document.getElementById("order").onchange=e=>{
+  state.guide.order=e.target.value;
+  renderList(visibleSites());
+  document.getElementById("site-list").scrollTop=0;
+};
+
 /* ---------- period filter (also the legend) ---------- */
+const periodCounts = new Map(PERIODS.map(p=>[p.id,ARCH_SITES.filter(s=>s.periods.includes(p.id)).length]));
 function renderPeriodFilter() {
   const wrap = document.getElementById("period-filter");
   wrap.innerHTML = "";
   for (const p of PERIODS) {
-    const count = ARCH_SITES.filter(s => s.periods.includes(p.id)).length;
+    const count = periodCounts.get(p.id);
     const on = state.eras.has(p.id);
     const row = document.createElement("button");
     row.className = "pf-row" + (on ? "" : " off");
     row.dataset.id = p.id;
+    row.setAttribute("aria-pressed",String(on));
     row.style.setProperty("--d", p.color);
     row.innerHTML =
       `<span class="pf-dot" style="background:${p.color}"></span>` +
@@ -274,7 +323,8 @@ function renderPeriodFilter() {
     row.onclick = () => {
       if (state.eras.has(p.id)) state.eras.delete(p.id);
       else state.eras.add(p.id);
-      renderPeriodFilter();
+      row.classList.toggle("off",!state.eras.has(p.id));
+      row.setAttribute("aria-pressed",String(state.eras.has(p.id)));
       applyFilters();
     };
     wrap.appendChild(row);
@@ -292,8 +342,9 @@ function applyLang() {
   });
   document.getElementById("search").placeholder = L8.searchPh;
 
-  bindTooltips();
+  ILMap.bindTooltips(ARCH_SITES,markers,state.lang);
   renderBasemapControl();
+  renderGuide();
   renderPeriodFilter();
   applyFilters();
 
@@ -335,9 +386,16 @@ document.getElementById("pf-none").onclick = () => {
   applyFilters();
 };
 
-document.getElementById("sidebar-toggle").onclick = () => {
-  document.getElementById("sidebar").classList.toggle("open");
-};
+function resetControls() {
+  state.guide=ILGuide.defaults();
+  if(location.hash==="#visit")history.replaceState(null,"",location.pathname+location.search);
+  state.q = document.getElementById("search").value = "";
+  state.westBank = document.getElementById("f-wb").checked = true;
+  state.unescoOnly = document.getElementById("f-unesco").checked = false;
+  state.eras = new Set(PERIODS.map(p=>p.id));
+  renderPeriodFilter();
+  applyFilters();
+}
 
 window.addEventListener("vr:langchange", e => { state.lang = e.detail.lang; applyLang(); });
 
@@ -345,6 +403,7 @@ window.addEventListener("vr:langchange", e => { state.lang = e.detail.lang; appl
 function parseHash() {
   const h = IL.hash(location.hash);
   if (!h) return;
+  if(h==="visit"){state.guide.access="visit";return}
   if (h.startsWith("period=")) {
     const id = h.slice(7);
     if (PERIOD_BY_ID[id]) state.eras = new Set([id]);
@@ -365,7 +424,6 @@ if (Object.hasOwn(IL.zones,area)) {
   atlas.focus(area);
 } else if (pendingSelect) {
   setTimeout(() => select(pendingSelect), 350);
-} else if (state.eras.size < PERIODS.length && state.eras.size > 0) {
-  const vis = visibleSites();
-  if (vis.length) map.fitBounds(L.latLngBounds(vis.map(s => s.coords)).pad(0.12));
+} else {
+  atlas.frame(visibleSites().map(s=>s.coords));
 }

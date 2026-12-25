@@ -3,7 +3,7 @@
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const assert = require('node:assert/strict');
 const read = f => fs.readFileSync(path.resolve(__dirname, '../..', f), 'utf8');
-const source = ['periods.js','data.js','sites-data.js','regions/israel/caesarea.js','regions/israel/sharon.js','regions/israel/catalog.js','regions/israel/cards.js'].map(read).join('\n');
+const source = ['periods.js','data.js','sites-data.js','regions/israel/caesarea.js','regions/israel/sharon.js','regions/israel/catalog.js','regions/israel/cards.js','regions/israel/explore.js','regions/israel/guide.js'].map(read).join('\n');
 function execute(lang, code, globals = {}) {
   const ctx = vm.createContext({ localStorage:{getItem:()=>lang}, window:{addEventListener(){}}, location:{hash:''}, ...globals });
   const run = s => vm.runInContext(s,ctx,{timeout:3000});
@@ -44,7 +44,7 @@ function checkMap(group, js, arch) {
   const code = src.slice(0,src.indexOf('/* ---------- map ---------- */'))+
     (arch?part(src,'function parseHash()', '/* ---------- init'):part(src,'function shapeOf(', 'function makeMarker('))+
     part(src,'/* ---------- popup ---------- */','/* ---------- selection')+
-    part(src,'function visibleSites()', 'function applyFilters(');
+    part(src,'function visibleSites(', 'function applyFilters(');
   for (const lang of ['ru','en']) {
     const run=execute(lang,code,{atlas:{isResearch:()=>false}});
     assert.equal(run('visibleSites().length'),data.length);
@@ -113,10 +113,49 @@ function checkMap(group, js, arch) {
     }
   }
 }
-for (const file of ["index.html","sites.html","app.js","sites.js","regions/israel/map.js","regions/israel/map.css"])
+for (const file of ["index.html","villas.html","sites.html","app.js","sites.js","regions/israel/map.js","regions/israel/map.css"])
   assert(!read(file).includes("il-region"),file+" should not use an area selector");
 checkMap('villas','app.js',false);
 checkMap('sites','sites.js',true);
+// The atlas home is independent of Leaflet. Only legacy deep links open a villa.
+const landing=read("index.html");
+assert(landing.includes('data-page="atlas"')&&!landing.includes('src="app.js'));
+assert(landing.includes('href="sites.html#visit"') && landing.includes('href="villas.html"'));
+assert(read("villas.html").includes('src="app.js'));
+const legacy=read("regions/israel/atlas.js");
+const dest=vm.runInNewContext(part(legacy,"const oldVillas","  function follow")+"\ndestination");
+for(const v of villas)assert.equal(dest("#"+v.id),"villas.html");
+for(const h of ["","#","#%E0%A4%A","#not-a-place"])assert.equal(dest(h),"");
+for(const h of ["#site=netanya-mosaic","#period=roman","#netanya","#visit"])assert.equal(dest(h),"sites.html");
+const guide=execute("ru","")("({ILGuide,ILExplore,IL})");
+const {ILGuide:g,ILExplore:ex}=guide;
+assert.deepEqual(Array.from(ex.ids).sort(),Array.from(ids(sites.filter(s=>guide.IL.inZone(s,"netanya")))).sort());
+for(const s of sites){
+  const row=g.entry(s);
+  assert(row.type.length>0,s.id+" missing topic");
+  for(const k of Object.keys(g.labels)){
+    for(const label of [].concat(row[k]))assert(g.labels[k][label].every(Boolean),s.id);
+  }
+  if(row.access==="visit"){
+    const regional=guide.IL.byId.get(s.id);
+    assert(s.region!=="west_bank" && (regional?["park","apPark","display"].includes(regional.accessKind):s.access?.ru),s.id);
+  }
+}
+for(const [key,labels] of Object.entries(g.labels)){
+  const covered=new Set();
+  for(const value of Object.keys(labels)){
+    const matching=sites.filter(s=>g.accepts(s,{...g.defaults(),[key]:value}));
+    assert(matching.length,key+" "+value);
+    for(const s of matching)covered.add(s.id);
+  }
+  assert.equal(covered.size,sites.length);
+}
+assert.equal(sites.filter(s=>g.entry(s).access==="visit").length,51);
+assert.deepEqual(Array.from(ids(sites.filter(s=>guide.IL.inZone(s,"netanya") && g.accepts(s,{access:"visit",type:"mosaic",level:"local"})))),["netanya-mosaic"]);
+for(const scale of [100,1000,10000]){
+  const pins=ex.groups(sites,([y,x])=>({x:x*scale,y:y*scale}),36);
+  assert.deepEqual(Array.from(pins).flatMap(p=>Array.from(p.sites,s=>s.id)).sort(),Array.from(ids(sites)).sort());
+}
 for (const a of villas) for(const b of sites) if(same(a,b)||a.id===b.id) {
   report.crosswalk.push({villa:a.id,site:b.id,meters:meters(a.coords,b.coords),sameId:a.id===b.id,sameCoords:same(a,b)});
 }
@@ -158,6 +197,7 @@ function filteredJump(zone,term,from,to){
     querySelector:()=>null,querySelectorAll:q=>q==="[data-il-id]"?[link]:[]
   })};
   const context={IL:sandbox.IL,PERIODS:periods,
+    ILExplore:{setup:()=>({attach(){}})}, ILGuide:{defaults:()=>({})}, L:{layerGroup:()=>({addTo(){}})},
     document:{getElementById:id=>controls[id]},
     window:{matchMedia:()=>({matches:false,addEventListener(){}})}};
   const mapUI=vm.runInNewContext(read("regions/israel/map.js")+"\nILMap",context);
@@ -257,7 +297,8 @@ for(const [z,n] of [[10,1],[17,1],[18,7],[19,7]])
   assert.equal(run('IL.displayed(ARCH_SITES.filter(s=>IL.byId.get(s.id)?.locator?.number.startsWith("A-6253")),'+z+',null).length'),n);
 for(const [id,count] of [["hadera-press",7],["apollonia-arsuf",11],["apollonia-w",11],["hadera-floors",7],["ibreika-villa",7],["ibreika-oil",7],["bet-eliezer-pool",2],["ibreika-pebbles",3],["ibreika-east-b",2],["eyal-bronze-a",2]]){
   const markup=run('ILCards.card(ARCH_SITES.find(s=>s.id==='+JSON.stringify(id)+'),"ru",true,{},"",true)');
-  const dots=Array.from(markup.matchAll(/<circle cx="(\d+)" cy="(\d+)" r="(\d+)"/g),m=>m.slice(1).map(Number));
+  const plan=markup.split('class="il-near il-plan"')[1].split("</svg>")[0];
+  const dots=Array.from(plan.matchAll(/<circle cx="(\d+)" cy="(\d+)" r="(\d+)"/g),m=>m.slice(1).map(Number));
   assert.equal(dots.length,count,id);
   assert(Number(markup.match(/v6h(\d+)v-6/)[1])<=155,id+" scale overflow");
   if(run('IL.byId.get('+JSON.stringify(id)+').locator.method')==='overlay')assert(markup.includes("рис. 1 и 3"));

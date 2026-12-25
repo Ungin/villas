@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html lang="ru" data-release="51">
+<html lang="ru" data-release="52">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Карта объектов — VILLAE ROMANAE</title>
+  <title>Археология Израиля на карте · Villae Romanae</title>
+  <meta property="og:title" content="Археология Израиля на карте · Villae Romanae">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Мозаика в саду Нетании, якоря у берега и древние винодельни Шарона. Откройте находки на карте и загляните в отчёты раскопок.">
   <meta name="description" content="Археологическая карта Израиля с фильтром по эпохам и раскопками на побережье и в глубине Шарона">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏛️</text></svg>">
 
@@ -13,19 +16,20 @@
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="styles.css?v=51">
-  <link rel="stylesheet" href="regions/israel/navigation.css?v=51">
-  <link rel="stylesheet" href="regions/israel/map.css?v=51">
-  <script defer src="release.js?v=51"></script>
+  <link rel="stylesheet" href="styles.css?v=52">
+  <link rel="stylesheet" href="regions/israel/navigation.css?v=52">
+  <link rel="stylesheet" href="regions/israel/map.css?v=52">
+  <script defer src="release.js?v=52"></script>
 </head>
 <body class="map-page" data-page="sites">
   <header class="site-nav">
-    <a class="nav-logo" href="index.html">🏛️ <span>VILLAE&nbsp;ROMANAE</span></a>
+    <a class="nav-logo" href="index.html" aria-label="Villae Romanae"><svg class="atlas-seal" width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m2 12 16-9 16 9H2ZM5 15h26M4 30h28M1 33h34M8 17v11m6-11v11m8-11v11m6-11v11"/><circle cx="18" cy="8.5" r="1" fill="currentColor"/></svg><span>VILLAE&nbsp;ROMANAE</span></a>
     <button class="nav-burger" id="nav-burger" aria-label="Menu" aria-haspopup="true">☰</button>
     <nav class="nav-tabs">
-      <a href="index.html" data-nav="villas" data-i18n-nav="villas"></a>
-      <a href="timeline.html" data-nav="timeline" data-i18n-nav="timeline"></a>
-      <a href="sites.html" data-nav="sites" data-i18n-nav="sites"></a>
+      <a href="index.html" data-nav="atlas" data-i18n-nav="atlas">Атлас</a>
+      <a href="sites.html" data-nav="sites" data-i18n-nav="sites">Карта объектов</a>
+      <a href="timeline.html" data-nav="timeline" data-i18n-nav="timeline">Эпохи</a>
+      <a href="villas.html" data-nav="villas" data-i18n-nav="villas">Топ римских вилл</a>
     </nav>
     <button class="nav-about" data-i18n-nav="about"></button>
     <div class="nav-lang lang-switch" role="group" aria-label="Language">
@@ -35,19 +39,34 @@
   </header>
 
   <div id="app">
-    <aside id="sidebar">
+    <aside id="sidebar" aria-label="Каталог / Catalogue">
       <header class="sb-header">
+        <h1 data-i18n="heading"></h1>
         <p class="sb-subtitle" data-i18n="subtitle"></p>
       </header>
-
+      <div id="feature-slot"></div>
+      <div class="atlas-tools">
+        <label class="atlas-search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg><input id="search" type="search" enterkeyhint="search" autocomplete="off" aria-label="Поиск / Search"></label>
+        <button id="refine" type="button" aria-controls="options" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M3 7h2m6 0h10M3 17h10m6 0h2"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg><span data-i18n="refine"></span></button>
+      </div>
+      <div class="atlas-shortcuts">
+        <button type="button" data-visit aria-pressed="false" data-i18n="visit"></button>
+        <select id="order" aria-label="Порядок мест / Sort sites">
+          <option value="editor" data-i18n="editor"></option>
+          <option value="visit" data-i18n="byVisit"></option>
+          <option value="era" data-i18n="byEra"></option>
+          <option value="alpha" data-i18n="byName"></option>
+        </select>
+      </div>
+      <div id="options" hidden>
+      <section id="guide-filters"></section>
       <section class="sb-controls">
-        <input id="search" type="search" autocomplete="off" aria-label="Поиск / Search">
         <label class="chk wb-chk">
           <input type="checkbox" id="f-wb" checked>
           <span class="chk-mark wb-mark">✓</span>
           <span data-i18n="westBank"></span>
         </label>
-        <label class="chk wb-chk">
+        <label class="chk unesco-chk">
           <input type="checkbox" id="f-unesco">
           <span class="chk-mark unesco-mark">★</span>
           <span data-i18n="unescoFilter"></span>
@@ -65,29 +84,37 @@
         <div class="period-filter" id="period-filter"></div>
       </section>
 
-      <div class="sb-count" id="count"></div>
-
+      </div>
+      <div class="atlas-summary">
+        <span id="count" class="sb-count" role="status"></span>
+        <button id="reset-atlas" type="button" data-i18n="reset" hidden></button>
+      </div>
       <div id="site-list"></div>
 
       <footer class="sb-footer" data-i18n="sources"></footer>
     </aside>
 
-    <div id="map"></div>
+    <div id="map" role="region" aria-label="Карта / Map"></div>
+    <div id="map-feature" hidden></div>
   </div>
 
-  <button id="sidebar-toggle" aria-label="Фильтры"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg><span data-i18n-nav="filters"></span></button>
-  <button id="sidebar-close" aria-label="Скрыть меню"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
+  <button id="sidebar-toggle" type="button" aria-controls="sidebar" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg><span data-i18n="catalog"></span></button>
+  <button type="button" id="trip-toggle" data-visit aria-pressed="false" data-i18n="visit"></button>
+  <button id="sidebar-close" type="button" aria-label="К карте / Map"><span data-i18n="toMap"></span> <span aria-hidden="true">→</span></button>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="periods.js?v=51"></script>
-  <script src="sites-data.js?v=51"></script>
-  <script src="nav.js?v=51"></script>
-  <script src="regions/israel/caesarea.js?v=51"></script>
-  <script src="regions/israel/sharon.js?v=51"></script>
-  <script src="regions/israel/catalog.js?v=51"></script>
-  <script src="regions/israel/cards.js?v=51"></script>
-  <script src="regions/israel/map.js?v=51"></script>
-  <script src="sites.js?v=51"></script>
+  <script src="periods.js?v=52"></script>
+  <script src="sites-data.js?v=52"></script>
+  <script src="nav.js?v=52"></script>
+  <script src="regions/israel/navigation.js?v=52"></script>
+  <script src="regions/israel/caesarea.js?v=52"></script>
+  <script src="regions/israel/sharon.js?v=52"></script>
+  <script src="regions/israel/catalog.js?v=52"></script>
+  <script src="regions/israel/cards.js?v=52"></script>
+  <script src="regions/israel/guide.js?v=52"></script>
+  <script src="regions/israel/explore.js?v=52"></script>
+  <script src="regions/israel/map.js?v=52"></script>
+  <script src="sites.js?v=52"></script>
 </body>
 </html>

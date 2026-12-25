@@ -3,12 +3,15 @@ const fs = require("node:fs"), path = require("node:path"), assert = require("no
 process.chdir(path.resolve(__dirname, ".."));
 const read = file => fs.readFileSync(file, "utf8");
 const check = process.argv[2] === "--check";
-const prior = fs.existsSync("release.json") ? JSON.parse(read("release.json")).version : 0;
+const manifest = fs.existsSync("release.json") ? JSON.parse(read("release.json")) : {version:0};
+const prior = manifest.version;
+const israelPages = ["index.html","sites.html","timeline.html","villas.html"];
+const scoped = check ? manifest.scope==="israel" : process.argv.includes("--israel");
 const version = check ? prior : Number(process.argv[2]);
 assert(Number.isSafeInteger(version) && version > 0 && (check || version > prior),
        "Use --check or supply a release integer higher than " + prior);
-const pages = fs.readdirSync(".").filter(p=>p.endsWith(".html") && read(p).includes('src="nav.js'));
-assert(pages.includes("index.html") && pages.includes("sites.html") && pages.includes("timeline.html"));
+const pages = scoped ? israelPages : fs.readdirSync(".").filter(p=>p.endsWith(".html") && read(p).includes('src="nav.js'));
+assert(israelPages.every(p=>pages.includes(p)));
 const results = new Map();
 for (const file of pages) {
   const src = read(file);
@@ -29,6 +32,6 @@ for (const file of pages) {
 }
 if (!check) {
   for (const [file,html] of results) fs.writeFileSync(file,html);
-  fs.writeFileSync("release.json", JSON.stringify({version})+"\n");
+  fs.writeFileSync("release.json", JSON.stringify(scoped ? {version,scope:"israel"} : {version})+"\n");
 }
 console.log("Atlas",version,"·",pages.length,"pages",check?"verified":"stamped");

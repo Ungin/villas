@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru" data-release="52">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Топ римских вилл · Израиль · Villae Romanae</title>
+  <meta name="description" content="Интерактивный археологический атлас римских вилл и дворцов Израиля — с рейтингом панорам. Виллы, дворцы и города на одной карте.">
+  <meta property="og:title" content="Интерактивный археологический атлас римских вилл и дворцов">
+  <meta property="og:description" content="Римские виллы, дворцы и города Израиля на интерактивной карте — с рейтингом панорам.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://villae-romanae.com/villas.html">
+  <meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Israel-2013-Aerial_21-Masada.jpg?width=1200">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏛️</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="styles.css?v=52">
+  <link rel="stylesheet" href="regions/israel/navigation.css?v=52">
+  <link rel="stylesheet" href="regions/israel/map.css?v=52">
+  <script defer src="release.js?v=52"></script>
+</head>
+<body class="map-page" data-page="villas">
+  <header class="site-nav">
+    <a class="nav-logo" href="index.html" aria-label="Villae Romanae"><svg class="atlas-seal" width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m2 12 16-9 16 9H2ZM5 15h26M4 30h28M1 33h34M8 17v11m6-11v11m8-11v11m6-11v11"/><circle cx="18" cy="8.5" r="1" fill="currentColor"/></svg><span>VILLAE&nbsp;ROMANAE</span></a>
+    <button class="nav-burger" id="nav-burger" aria-label="Menu" aria-haspopup="true">☰</button>
+    <nav class="nav-tabs">
+      <a href="index.html" data-nav="atlas" data-i18n-nav="atlas">Атлас</a>
+      <a href="sites.html" data-nav="sites" data-i18n-nav="sites">Карта объектов</a>
+      <a href="timeline.html" data-nav="timeline" data-i18n-nav="timeline">Эпохи</a>
+      <a href="villas.html" data-nav="villas" data-i18n-nav="villas">Топ римских вилл</a>
+    </nav>
+    <button class="nav-about" data-i18n-nav="about"></button>
+    <div class="nav-lang lang-switch" role="group" aria-label="Language">
+      <button class="lang-btn" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <div id="app">
+    <aside id="sidebar" aria-label="Каталог / Catalogue">
+      <header class="sb-header">
+        <h1 data-i18n="heading"></h1>
+        <p class="sb-subtitle" data-i18n="subtitle"></p>
+      </header>
+      <div id="feature-slot"></div>
+      <div class="atlas-tools">
+        <label class="atlas-search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg><input id="search" type="search" enterkeyhint="search" autocomplete="off" aria-label="Поиск / Search"></label>
+        <button id="refine" type="button" aria-controls="options" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M3 7h2m6 0h10M3 17h10m6 0h2"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg><span data-i18n="refine"></span></button>
+      </div>
+      <div id="options" hidden>
+      <section class="sb-controls">
+
+        <div class="filter-row type-filters">
+          <label class="chk">
+            <input type="checkbox" id="f-villa" checked>
+            <span class="chk-mark villa-mark"></span>
+            <span data-i18n="villas"></span>
+          </label>
+          <label class="chk">
+            <input type="checkbox" id="f-palace" checked>
+            <span class="chk-mark palace-mark"></span>
+            <span data-i18n="palaces"></span>
+          </label>
+          <label class="chk">
+            <input type="checkbox" id="f-city" checked>
+            <span class="chk-mark city-mark"></span>
+            <span data-i18n="cities"></span>
+          </label>
+        </div>
+
+        <div class="filter-row">
+          <span class="filter-label" data-i18n="minView"></span>
+          <div class="star-filter" id="star-filter"></div>
+        </div>
+
+        <label class="chk wb-chk">
+          <input type="checkbox" id="f-wb" checked>
+          <span class="chk-mark wb-mark">✓</span>
+          <span data-i18n="westBank"></span>
+        </label>
+
+        <label class="chk unesco-chk">
+          <input type="checkbox" id="f-unesco">
+          <span class="chk-mark unesco-mark">★</span>
+          <span data-i18n="unescoOnly"></span>
+        </label>
+      </section>
+
+      </div>
+      <div class="atlas-summary">
+        <span id="count" class="sb-count" role="status"></span>
+        <button id="reset-atlas" type="button" data-i18n="reset" hidden></button>
+      </div>
+      <div id="site-list"></div>
+
+      <footer class="sb-footer" data-i18n="sources"></footer>
+    </aside>
+
+    <div id="map" role="region" aria-label="Карта / Map"></div>
+    <div id="map-feature" hidden></div>
+  </div>
+
+  <button id="sidebar-toggle" type="button" aria-controls="sidebar" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg><span data-i18n="catalog"></span></button>
+  <button id="sidebar-close" type="button" aria-label="К карте / Map"><span data-i18n="toMap"></span> <span aria-hidden="true">→</span></button>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="data.js?v=52"></script>
+  <script src="nav.js?v=52"></script>
+  <script src="regions/israel/navigation.js?v=52"></script>
+  <script src="regions/israel/caesarea.js?v=52"></script>
+  <script src="regions/israel/sharon.js?v=52"></script>
+  <script src="regions/israel/catalog.js?v=52"></script>
+  <script src="regions/israel/cards.js?v=52"></script>
+  <script src="regions/israel/explore.js?v=52"></script>
+  <script src="regions/israel/map.js?v=52"></script>
+  <script src="app.js?v=52"></script>
+</body>
+</html>

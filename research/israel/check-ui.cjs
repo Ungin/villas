@@ -1,0 +1,189 @@
+// Optional DOM integration test with real Leaflet. No network or browser profile.
+const fs=require("node:fs"), path=require("node:path"), assert=require("node:assert/strict");
+const {JSDOM,VirtualConsole}=require('jsdom');
+const root=process.argv[2]||path.resolve(__dirname,'../..');
+const file=p=>fs.readFileSync(path.join(root,p),'utf8');
+const leaflet=fs.readFileSync(require.resolve('leaflet/dist/leaflet.js'),'utf8');
+const release=JSON.parse(file('release.json')).version;
+async function load(page,params,width){
+ const source=file(page),errors=[],vc=new VirtualConsole();
+ vc.on('jsdomError',e=>{console.error(page,e.message,e.detail?.stack?.slice(0,490));errors.push(e.message)});
+ const dom=new JSDOM(source,{url:'https://villae-romanae.com/'+page+params,runScripts:"outside-only",pretendToBeVisual:true,virtualConsole:vc});
+ const w=dom.window,d=w.document;
+ w.SVGSVGElement.prototype.createSVGRect=()=>({});
+ Object.defineProperty(w,"innerWidth",{value:width});
+ Object.defineProperty(w,"innerHeight",{value:850});
+ w.Element.prototype.scrollIntoView=()=>{};
+ Object.defineProperty(w.HTMLElement.prototype,"clientWidth",{get:()=>width});
+ Object.defineProperty(w.HTMLElement.prototype,"clientHeight",{get:()=>740});
+ w.matchMedia=q=>({matches:width<=parseInt(q.match(/(\d+)px/)[1]),addEventListener:()=>{}});
+ w.fetch=async()=>({ok:true,json:async()=>JSON.parse(file("release.json"))});
+ let vm=require("node:vm"),ctx=dom.getInternalVMContext();
+ const run=(s,filename='test')=>vm.runInContext(s,ctx,{filename});
+ for(let tag of d.querySelectorAll('script[src]')){
+  let url=new URL(tag.src),p=url.pathname.slice(1);
+  run(url.hostname==="unpkg.com"?leaflet:file(p),p);
+ }
+ await new Promise(r=>setTimeout(r,440));
+ const one=q=>d.querySelector(q),all=q=>[...d.querySelectorAll(q)];
+ const ru=params.includes('lang=ru');
+ assert(one('#about-title').textContent.endsWith(' · v'+release));
+ assert(one('#nm-about').textContent.includes('v'+release));
+ if(width<=660)assert.equal(one('.nav-tabs a').textContent,ru?'Атлас':'Atlas');
+ assert(!one('#il-region')); assert(!one('.sb-controls select'));
+ if(page==="sites.html" && params.endsWith("#visit")){
+   assert.equal(all(".site-card").length,51);assert.equal(one("[data-visit]").getAttribute("aria-pressed"),"true");
+   one("#reset-atlas").click();assert.equal(w.location.hash,"");assert.equal(all(".site-card").length,129);
+   console.log("Trip preset + reset OK");
+ }else if(page==="sites.html"){
+  assert.equal(all('.site-card').length,129);
+  assert.equal(all('.pf-row').length,14);
+  assert.equal(one('.pf-row[data-id="byzantine"] .pf-count').textContent,'86');
+  if(['#sharon','#ibreika','#netanya'].includes(w.location.hash)){
+   assert.equal(run('state.areaHash'),w.location.hash);
+   assert(run('map.getZoom()')>=10);
+   assert(one('[data-id="masada"]'));
+  }
+  if(!w.location.hash){
+   const count=()=>all(".site-card").length;
+   const action=(group,value)=>one('[data-filter="'+group+'"] [data-value="'+value+'"]').click();
+   assert.equal(run("markerLayer.getLayers().length")+all(".il-bundle span").reduce((sum,n)=>sum+Number(n.textContent),0),129);
+   const z=run("map.getZoom()");run("const cluster=Object.values(map._layers).find(l=>l.options?.icon?.options.className==='il-bundle');cluster.fire('click')");
+   assert(run("map.getZoom()")>z);one(".il-home").click();
+   one("#trip-toggle").click();assert.equal(count(),51);
+   one("#sidebar-toggle").click();one("#refine").click();assert(!one("#options").hidden);
+   action("type","mosaic");assert(count()>0&&count()<51);
+   assert(one('.site-card[data-id="netanya-mosaic"]'));assert(!one('.site-card[data-id="kiryat-nordau"]'));
+   action("level","local");assert(one('.site-card[data-id="netanya-mosaic"]'));
+   const q=one('#search');q.value='נתניה';q.dispatchEvent(new w.Event("input"));assert.equal(count(),1);
+   action("access","sea");assert.equal(count(),0);
+   one("#reset-atlas").click();assert.equal(count(),129);assert(one("#options").hidden);
+   one("#refine").click();action('access','sea');assert.equal(count(),2);
+   one('#f-unesco').click();assert.equal(count(),0);
+   one('#reset-atlas').click();assert.equal(count(),129);
+   one("#order").value="alpha";one('#order').dispatchEvent(new w.Event("change"));
+   assert(run('state.guide.order==="alpha"'));
+   one(".il-home").click();
+   one(".atlas-feature").click();assert.equal(w.location.hash,"#netanya");assert.equal(count(),129);
+   assert.equal(one(".site-card").dataset.id,"netanya-mosaic");
+   one(".atlas-feature").click();assert.equal(w.location.hash,"#site=netanya-mosaic");
+   let url; w.navigator.clipboard={writeText:async x=>{url=x}};
+   one("[data-share]").click();assert(url.includes("sites.html?lang=")&&url.endsWith("#site=netanya-mosaic"));
+   const trip=Array.from(run('ILExplore.ids'));
+   for(const id of trip){
+     assert.equal(w.location.hash,"#site="+id);assert(!one(".il-story").hidden);
+     one(".il-story button:last-child").click();
+   }
+   assert.equal(w.location.hash,"#site=netanya-mosaic");
+   one('.il-story button').click();assert.equal(w.location.hash,"#site="+trip.at(-1));
+   one(".il-story-map").click();assert.equal(w.location.hash,"#netanya");
+   one(".il-home").click();assert.equal(w.location.hash,"");
+   one("#sidebar-toggle").click();q.value="Netanya";q.dispatchEvent(new w.Event("input"));
+   await new Promise(r=>setTimeout(r,370));assert.equal(count(),9);assert(run("map.getZoom()")>z);
+   q.dispatchEvent(new w.KeyboardEvent("keydown",{key:"Enter"}));
+   assert(!one("#sidebar").classList.contains("open"));
+   console.log("Filters, 129 markers, search, zoom, 9 stops, share, return and clear OK",width);
+  }else if(params.endsWith('#sharon')){
+   assert.equal(one('#search').value,'');
+   one('#sidebar-toggle').click();
+   let q=one('#search');q.value='A-8215';q.dispatchEvent(new w.Event("input"));
+   assert.equal(all('.site-card').length,9);
+   one('[data-id="ibreika-villa"]').click();
+   one('[data-il-panel="research"]').click();
+   assert.equal(all('.il-plan circle').length,7);
+   one('.il-plan svg a[data-il-id="ibreika-oil"]').dispatchEvent(new w.MouseEvent('click',{bubbles:true,cancelable:true}));
+   assert.equal(w.location.hash,'#site=ibreika-oil');
+   assert(one('.il-scroll[data-il-content="research"]').hidden===false);
+   one('.leaflet-popup-close-button').click();
+   assert.equal(w.location.hash,'#sharon');
+   q.value=ru?'Ибрейка':'Ibreika';q.dispatchEvent(new w.Event("input"));assert.equal(all('.site-card').length,18);
+   q.value='';q.dispatchEvent(new w.Event("input"));assert.equal(all('.site-card').length,129);
+   one('#pf-none').click();assert.equal(all('.site-card').length,0);
+   one('.pf-row[data-id="byzantine"]').click();assert.equal(all('.site-card').length,86);
+   one('#pf-all').click();assert.equal(all('.site-card').length,129);
+   console.log('Sharon zoom, search, era counts and reset OK',one('#count').textContent);
+  }else if(params.endsWith('#ibreika')){
+
+   assert.equal(all('.site-card').length,129);
+   assert(one('[data-id="eyal-bronze-a"]'));
+   let q=one('#search');
+   function search(s){q.value=s;q.dispatchEvent(new w.Event("input"));return all('.site-card').length;}
+   assert.equal(search('A-7497'),4);
+   assert.equal(search('A-8255'),3);
+   assert.equal(search('B-255'),1);
+   one('[data-id="ibreika-dinars"]').click();
+   assert(one('.popup-title').textContent.includes(ru?'динары':'dinars'));
+   one('.il-jump[data-il-id="ibreika-press-bed"]').click();
+   assert.equal(w.location.hash,'#site=ibreika-press-bed');
+   assert.equal(q.value,'');
+   assert.equal(one('a.il-focus').dataset.ilFocus,'ibreika');
+   one('a.il-focus').click();
+   assert.equal(w.location.hash,'#ibreika');
+   assert.equal(all('.site-card').length,129);
+   one('[data-id="ibreika-pebbles"]').click();
+   one('[data-il-panel="research"]').click();
+   assert.equal(all('.il-plan circle').length,3);
+   one('.il-plan svg a[data-il-id="ibreika-flint-d"]').dispatchEvent(new w.MouseEvent("click",{bubbles:true,cancelable:true}));
+   assert.equal(w.location.hash,'#site=ibreika-flint-d');
+   assert.equal(one('.il-scroll[data-il-content="research"]').hidden,false);
+   one('.leaflet-popup-close-button').click();
+   assert.equal(w.location.hash,'#ibreika');
+   console.log('Ibreika',width,ru?'ru':'en','permit search, all excavations, sketch and return OK');
+  }else if(params.endsWith('#netanya')){
+
+   assert.equal(all('.site-card').length,129);
+   const q=one('#search');q.value='A-4093';q.dispatchEvent(new w.Event("input"));
+   assert.equal(all('.site-card').length,1);
+   one('[data-id="kiryat-nordau"]').click();
+   assert(one('.popup-title').textContent.includes(ru?'купель':'font'));
+   one('.il-jump[data-il-id="netanya-mosaic"]').click();
+   assert.equal(w.location.hash,'#site=netanya-mosaic');
+   assert.equal(q.value,'');
+   assert.equal(all('.site-card').length,129);
+   one('[data-il-panel="research"]').click();
+   assert(one('.il-detail').textContent.includes('1472-2013'));
+   assert(one('a[href*="s=9002"]'));
+   one('.leaflet-popup-close-button').click();
+   assert.equal(w.location.hash,'#netanya');
+   console.log('Netanya A-4093 → garden and sign OK');
+  }else if(params.includes('#site=tel-afar-basilica')){
+   assert(one('.popup-title').textContent.includes(ru?'базилика':'basilica'));
+   assert(one('.il-locator').textContent.includes(ru?'холма':'hill'));
+   assert(!one('.il-map'));
+   console.log('Tel Afar direct OK');
+  }else{
+   assert.equal(all('.site-card').length,129);
+   assert.equal(all('.il-plan circle').length,2);
+   console.log('Direct link',one('.popup-title').textContent,one('#count').textContent);
+  }
+ }else if(page==='villas.html'){
+   assert.equal(all('.site-card').length,42);
+   assert(!one('.popup-view')); assert(one('.popup-title').textContent.includes(ru?'Ибрейка':'Ibreika'));
+   assert(one('#f-villa')&&one('#search'));
+   console.log('Villa map',one('.popup-title').textContent,one('#count').textContent);
+   assert(one(".atlas-feature").href.endsWith("#netanya"));
+   let url; w.navigator.clipboard={writeText:async x=>{url=x}};
+   one("[data-share]").click();
+   assert(url.includes("villas.html?") && url.endsWith("#ibreika-villa"));
+ }else if(page==="index.html"){
+   assert(!one("#map")&&!one('script[src*="app.js"]'));
+   assert(one(".start a").href.includes('sites.html?lang='+(ru?'ru':'en')));
+   assert(one(".start a:last-child").href.endsWith('#visit'));
+   assert.equal(all(".chapter").length,3);
+   assert(one('.chapter').href.endsWith("#netanya"));
+   assert(one('.nav-tabs [data-nav=villas]').href.includes("villas.html"));
+   assert(one('#nav-menu [data-nav=villas]').textContent.includes(ru?'Топ римских вилл':'Top Roman villas'));
+   assert(one('h1').textContent.includes(ru?"Израиля":"Israel"));
+   run('VRNav.setLang("'+(ru?'en':'ru')+'")');
+   assert(one('h1').textContent.includes(ru?"Israel":"Израиля"));
+   console.log('Landing, language and explicit villa menu OK');
+ }else assert.equal(one('#tl-stream').children.length,14);
+ assert.equal(errors.length,0);
+ w.close();
+}
+(async()=>{
+ for(let [lang,width] of [['ru',384],['en',1280]]){
+  for(const [page,hash] of [['sites.html','#sharon'],['sites.html','#ibreika'],['sites.html','#netanya'],['sites.html','#site=tel-afar-basilica'],['villas.html','#ibreika-villa'],['index.html',''],['sites.html',''],['sites.html','#visit'],['sites.html','#site=bet-eliezer-pool'],['timeline.html','']])await load(page,'?lang='+lang+'&vr='+release+hash,width);
+ }
+ console.log('All UI flows passed')
+})().catch(e=>{console.error(e);process.exit(1)});

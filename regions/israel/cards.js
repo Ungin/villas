@@ -78,7 +78,7 @@ const ILCards = (() => {
     const credit=site.imageFile?`<div class="il-credit">${caption?'<span class="il-caption">'+esc(caption)+'</span>':""}<a target="_blank" rel="noopener" href="${esc(photo?.url || "https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(site.imageFile))}">${tr("Фото","Photo")} · ${esc(photo?.author||"Wikimedia Commons")} ↗</a>${photo?` · <a target="_blank" rel="noopener" href="${esc(photo.licenseUrl)}">${esc(photo.license)}</a>`:""}</div>`:"";
     const whLink=wh?.id && site.id!==IL.hub && !p?.references.some(([key])=>key==="ceap")?link("https://whc.unesco.org/en/"+wh.list+"/"+wh.id+"/",whLabel+" · "+wh.id):"";
     const other=IL.counterpart(site.id,arch);
-    const cross=other?`<a class="il-jump" href="${arch?"index.html#":"sites.html#site="}${esc(other)}">${arch?tr("На карте вилл","On the villas map"):tr("На карте эпох","On the period map")} →</a>`:"";
+    const cross=other?`<a class="il-jump" href="${arch?"villas.html#":"sites.html#site="}${esc(other)}">${arch?tr("Топ римских вилл","Top Roman villas"):tr("На карте объектов","On the site map")} →</a>`:"";
     const latlon=site.coords.join(",");
     const loc=p?.locator;
     const origin=loc && !loc.grid?link(loc.url,loc.catalog+" · "+loc.number,"il-source",
@@ -150,7 +150,10 @@ const ILCards = (() => {
     const panel=(key,label)=>`<button type="button" data-il-panel="${key}" aria-pressed="${research===(key==="research")}">${label}</button>`;
     return `<div class="popup-body">
       <h3 class="popup-title">${esc(site.name[lang])}</h3>
-      <div class="il-tabs">${panel("overview",tr("Обзор","Overview"))}${panel("research",tr("Археология","Archaeology"))}</div>
+      <div class="il-tabs">${panel("overview",tr("Обзор","Overview"))}${panel("research",tr("Археология","Archaeology"))}
+        <button type="button" data-share aria-label="${tr("Поделиться","Share")}" title="${tr("Поделиться","Share")}">${ILExplore.icon("share")}</button>
+      </div>
+      <div class="il-feedback" role="status"></div>
       <div class="il-scroll" data-il-content="overview" ${research?"hidden":""}>
         ${site.name.he?`<div class="popup-he" dir="rtl">${esc(site.name.he)}</div>`:""}
         ${badges?'<div class="popup-badges">'+badges+'</div>':""}${warning}
@@ -161,6 +164,7 @@ const ILCards = (() => {
       <div class="il-scroll" data-il-content="research" ${research?"":"hidden"}>
         ${science}${sketch(p,lang)}${figures.join("")}${researchLinks}${shore}${origin}${whLink}${links}${citations}${coords}
       </div>
+      <div class="il-story" hidden></div>
     </div>`;
   }
   return {card,sizes};

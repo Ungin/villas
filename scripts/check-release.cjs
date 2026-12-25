@@ -6,11 +6,11 @@ process.chdir(path.join(__dirname, ".."));
 execFileSync(process.execPath, ["scripts/release.cjs","--check"],{stdio:"inherit"});
 const code = fs.readFileSync("release.js","utf8");
 const settle = () => new Promise(r => setImmediate(r));
-function page(reply, href="https://villae-romanae.com/sites.html?lang=ru&v=47.1&ref=a#sharon") {
+function page(reply, href="https://villae-romanae.com/sites.html?lang=ru&v=47.1&ref=a#sharon",region) {
   let now=100000, requests=0;
   const events={}, jumps=[];
   const on=(key,fn)=>events[key]=fn;
-  const document={hidden:false,documentElement:{dataset:{release:"48"}},addEventListener:on};
+  const document={hidden:false,body:{dataset:{region}},documentElement:{dataset:{release:"48"}},addEventListener:on};
   const location={href,protocol:new URL(href).protocol,replace:u=>jumps.push(u)};
   const calls=[];
   const ctx={Date:{now:()=>now},location,document,AbortController,URL,setTimeout,clearTimeout,addEventListener:on,
@@ -48,6 +48,12 @@ const ok = version=>({ok:true,json:async()=>({version})});
   }
   const repeat=page(()=>ok(49),"https://villae-romanae.com/?lang=ru&vr=49#x");
   await settle();assert.equal(repeat.jumps.length,0);
+  const scoped=()=>({ok:true,json:async()=>({version:49,scope:"israel"})});
+  const other=page(scoped,"https://villae-romanae.com/bodrum.html?lang=en","bodrum");
+  const israel=page(scoped);
+  await settle();
+  assert.equal(other.jumps.length,0);
+  assert.equal(israel.jumps.length,1);
   const local=page(()=>ok(49),"file:///atlas/index.html");assert.equal(local.calls.length,0);
   const offline=page(i=>{if(!i) throw new Error("offline");return ok(49)});
   await settle();offline.advance();await offline.events.visibilitychange();assert.equal(offline.jumps.length,1);

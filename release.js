@@ -18,7 +18,8 @@
       url.searchParams.set("m", String(Math.floor(now / 60000)));
       const res = await fetch(url, {cache:"no-store", credentials:"omit", signal:abort.signal});
       if (!res.ok) return;
-      const {version} = await res.json();
+      const {version,scope} = await res.json();
+      if (scope==="israel" && document.body?.dataset.region && document.body.dataset.region!=="israel") return;
       if (!Number.isSafeInteger(version) || version <= here || document.hidden) return;
       // Keep the live language, hash (region/site/period) and any other query parameters.
       // If an edge has the manifest before the HTML, never cycle on the same release.

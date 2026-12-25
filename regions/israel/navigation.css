@@ -13,3 +13,29 @@
 @media (max-width:320px){
   .site-nav .nav-tabs a{font-size:12px;padding-inline:3px}
 }
+:root{--nav-h:64px;--ink:#103d3c;--jade:#145b54;--paper:#faf8f1;--ochre:#9b5028}
+.site-nav{--text-dim:#d1e0da;--text:#fff;--gold:#f3c983;--gold-bright:#ffdaa1;--border:#ffffff38;
+  background:#102f32;border:0;box-shadow:0 1px 8px #152e3129;padding-inline:clamp(12px,2.5vw,46px);gap:clamp(10px,1.2vw,22px)}
+.site-nav .nav-logo span{text-shadow:none;letter-spacing:.085em;font-size:15px}
+.site-nav .nav-logo{gap:12px}
+.site-nav .nav-tabs a{font-weight:600;font-size:14px;letter-spacing:0;padding:10px 12px;border:0}
+.site-nav .nav-tabs .active{background:#ffffff14;color:var(--gold-bright);box-shadow:inset 0 -2px var(--gold);border-radius:4px}
+.site-nav .nav-region{margin-left:auto}
+.site-nav .region-emoji{display:none}
+.site-nav .nav-burger{color:#f6d294;background:transparent;border-color:transparent}
+.site-nav .lang-switch,.site-nav .nav-region{background:#ffffff08}
+.site-nav :focus-visible,.nav-menu :focus-visible{outline:2px solid #ecbd78;outline-offset:1px}
+.nav-menu{background:#102f32;--text-dim:#d1e0da;--text:white;--gold:#f3c983;--border:#ffffff30}
+@media(max-width:1370px){.site-nav .nav-logo span{display:none}.site-nav{padding-inline:12px;gap:10px}}
+@media(max-width:1160px){.site-nav .nav-about{display:none}.site-nav .nav-burger{display:flex}.site-nav .nav-tabs a{padding-inline:8px;font-size:13px}}
+@media(max-width:1020px){.site-nav .nav-region{display:none}.site-nav .lang-switch{margin-left:auto}}
+@media(max-width:800px){.site-nav .nav-tabs{gap:2px}.site-nav .nav-tabs a{padding-inline:7px}.site-nav .nav-logo{display:none}}
+@media(max-width:715px){.site-nav .nav-lang{display:none}}
+@media(max-width:660px){
+  :root{--nav-h:56px}
+  .site-nav{padding:0 7px;gap:3px}
+  .site-nav .nav-tabs a{font-size:clamp(12px,3.55vw,15px);padding-inline:3px;min-height:41px}
+  .site-nav .nav-logo{display:flex}
+}
+@media(max-width:414px){.site-nav .nav-logo{display:none}}
+@media(max-width:350px){.site-nav{padding:0 3px;gap:0}.site-nav .nav-burger{width:37px}}

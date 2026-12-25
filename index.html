@@ -1,37 +1,34 @@
 <!DOCTYPE html>
-<html lang="ru" data-release="51">
+<html lang="ru" data-release="52">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Интерактивный археологический атлас римских вилл и дворцов — с рейтингом панорам</title>
-  <meta name="description" content="Интерактивный археологический атлас римских вилл и дворцов Израиля — с рейтингом панорам. Виллы, дворцы и города на одной карте.">
-  <meta property="og:title" content="Интерактивный археологический атлас римских вилл и дворцов">
-  <meta property="og:description" content="Римские виллы, дворцы и города Израиля на интерактивной карте — с рейтингом панорам.">
+  <title>Археологический атлас Израиля · Villae Romanae</title>
+  <meta name="description" content="129 мест от каменного века до 1000 года н. э. Мозаики Нетании, затонувшие якоря и древние винодельни на карте Израиля.">
+  <meta property="og:title" content="Археологический атлас Израиля">
+  <meta property="og:description" content="В одной Нетании девять мест. Начните с мозаики в саду Яд ле-Баним и узнайте, откуда её привезли.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://villae-romanae.com/">
-  <meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Israel-2013-Aerial_21-Masada.jpg?width=1200">
-  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏛️</text></svg>">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="styles.css?v=51">
-  <link rel="stylesheet" href="regions/israel/navigation.css?v=51">
-  <link rel="stylesheet" href="regions/israel/map.css?v=51">
-  <script defer src="release.js?v=51"></script>
+  <link rel="stylesheet" href="styles.css?v=52">
+  <link rel="stylesheet" href="regions/israel/navigation.css?v=52">
+  <link rel="stylesheet" href="regions/israel/atlas.css?v=52">
+  <script defer src="release.js?v=52"></script>
 </head>
-<body class="map-page" data-page="villas">
+<body class="atlas-page" data-page="atlas">
   <header class="site-nav">
-    <a class="nav-logo" href="index.html">🏛️ <span>VILLAE&nbsp;ROMANAE</span></a>
+    <a class="nav-logo" href="index.html" aria-label="Villae Romanae"><svg class="atlas-seal" width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m2 12 16-9 16 9H2ZM5 15h26M4 30h28M1 33h34M8 17v11m6-11v11m8-11v11m6-11v11"/><circle cx="18" cy="8.5" r="1" fill="currentColor"/></svg><span>VILLAE&nbsp;ROMANAE</span></a>
     <button class="nav-burger" id="nav-burger" aria-label="Menu" aria-haspopup="true">☰</button>
     <nav class="nav-tabs">
-      <a href="index.html" data-nav="villas" data-i18n-nav="villas"></a>
-      <a href="timeline.html" data-nav="timeline" data-i18n-nav="timeline"></a>
-      <a href="sites.html" data-nav="sites" data-i18n-nav="sites"></a>
+      <a href="index.html" data-nav="atlas" data-i18n-nav="atlas">Атлас</a>
+      <a href="sites.html" data-nav="sites" data-i18n-nav="sites">Карта объектов</a>
+      <a href="timeline.html" data-nav="timeline" data-i18n-nav="timeline">Эпохи</a>
+      <a href="villas.html" data-nav="villas" data-i18n-nav="villas">Топ римских вилл</a>
     </nav>
     <button class="nav-about" data-i18n-nav="about"></button>
     <div class="nav-lang lang-switch" role="group" aria-label="Language">
@@ -40,73 +37,124 @@
     </div>
   </header>
 
-  <div id="app">
-    <aside id="sidebar">
-      <header class="sb-header">
-        <p class="sb-subtitle" data-i18n="subtitle"></p>
-      </header>
-
-      <section class="sb-controls">
-        <input id="search" type="search" autocomplete="off" aria-label="Поиск / Search">
-
-        <div class="filter-row type-filters">
-          <label class="chk">
-            <input type="checkbox" id="f-villa" checked>
-            <span class="chk-mark villa-mark"></span>
-            <span data-i18n="villas"></span>
-          </label>
-          <label class="chk">
-            <input type="checkbox" id="f-palace" checked>
-            <span class="chk-mark palace-mark"></span>
-            <span data-i18n="palaces"></span>
-          </label>
-          <label class="chk">
-            <input type="checkbox" id="f-city" checked>
-            <span class="chk-mark city-mark"></span>
-            <span data-i18n="cities"></span>
-          </label>
+  <main>
+    <section class="coast">
+      <div class="front">
+        <div class="kicker" data-en="129 places · 14 eras">129 мест · 14 эпох</div>
+        <h1 data-en="Archaeological atlas of Israel">Археологический атлас Израиля</h1>
+        <p data-en="From the Stone Age to 1000 CE">От каменного века до 1000 года н. э.</p>
+        <div class="start">
+          <a href="sites.html"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linejoin="round" d="M3 5 9 3l6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16"/></svg><span data-en="Open map">Открыть карту</span></a>
+          <a href="sites.html#visit"><span data-en="Places to visit">Для поездки</span> →</a>
         </div>
-
-        <div class="filter-row">
-          <span class="filter-label" data-i18n="minView"></span>
-          <div class="star-filter" id="star-filter"></div>
-        </div>
-
-        <label class="chk wb-chk">
-          <input type="checkbox" id="f-wb" checked>
-          <span class="chk-mark wb-mark">✓</span>
-          <span data-i18n="westBank"></span>
-        </label>
-
-        <label class="chk unesco-chk">
-          <input type="checkbox" id="f-unesco">
-          <span class="chk-mark unesco-mark">★</span>
-          <span data-i18n="unescoOnly"></span>
-        </label>
-      </section>
-
-      <div class="sb-count" id="count"></div>
-
-      <div id="site-list"></div>
-
-      <footer class="sb-footer" data-i18n="sources"></footer>
-    </aside>
-
-    <div id="map"></div>
-  </div>
-
-  <button id="sidebar-toggle" aria-label="Фильтры"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg><span data-i18n-nav="filters"></span></button>
-  <button id="sidebar-close" aria-label="Скрыть меню"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
-
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="data.js?v=51"></script>
-  <script src="nav.js?v=51"></script>
-  <script src="regions/israel/caesarea.js?v=51"></script>
-  <script src="regions/israel/sharon.js?v=51"></script>
-  <script src="regions/israel/catalog.js?v=51"></script>
-  <script src="regions/israel/cards.js?v=51"></script>
-  <script src="regions/israel/map.js?v=51"></script>
-  <script src="app.js?v=51"></script>
+      </div>
+      <!-- Decorative coastal landscape, drawn independently of the site records. -->
+      <svg class="seascape" aria-hidden="true" viewBox="0 0 850 480" preserveAspectRatio="xMaxYMax meet" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sky" x2="0.15" y2="1"><stop stop-color="#bedad5"/><stop offset=".57" stop-color="#f9dea5"/></linearGradient>
+          <linearGradient id="sea" x2=".25" y2="1"><stop stop-color="#469991"/><stop offset="1" stop-color="#0d4c59"/></linearGradient>
+          <linearGradient id="fade"><stop stop-color="#f9f3e5"/><stop offset=".44" stop-color="#f9f3e5" stop-opacity="0"/></linearGradient>
+          <pattern id="blocks" width="45" height="22" patternUnits="userSpaceOnUse">
+            <path fill="#e6a769" d="M0 0h45v22H0z"/><path fill="#f0bd7b" d="M1 1h22v9H1zM14 12h30v9H14z"/>
+            <path d="M0 1h45M0 12h45M25 0v12M12 12v10" stroke="#c58250" stroke-width=".9"/>
+          </pattern>
+          <pattern id="ripples" width="153" height="31" patternUnits="userSpaceOnUse">
+            <path d="M0 2h65m32 13h61m-90 9h18M21 21h31m-19-6h10" stroke="#e4e3b3" stroke-width="1.6" opacity=".43"/>
+          </pattern>
+          <g id="arch">
+            <path fill="#8b4939" d="M0 0h130v202h-24V95a41 50 0 0 0-82 0v107H0z"/>
+            <path fill="url(#blocks)" d="M0 0h130v202h-13V93a48 58 0 0 0-96 0v109H0z"/>
+            <path d="M14 94a55 66 0 0 1 110 0" fill="none" stroke="#bd7644" stroke-width="14"/>
+            <path d="M14 94a55 66 0 0 1 110 0" fill="none" stroke="#ffe0a1" stroke-width="13" stroke-dasharray="11 1.65"/>
+            <path d="M0 0h130v8H0zM0 96h24v7H0zm113 0h17v7h-17z" fill="#ffe6ae"/>
+            <path d="M0 9h130v4H0zM0 103h21v5H0zm117 0h13v5h-13z" fill="#a55f41"/>
+          </g>
+          <g id="cypress">
+            <path fill="#153e38" d="M-2 0v-30Q-27-31-6-147l6-25 4 20Q28-31 3-30V0z"/>
+            <path fill="#4a7051" d="M-3-145q-11 86-5 101L0-70l-5 5 7-36-6 9 4-70z"/>
+          </g>
+          <g id="leaf">
+            <path d="M0 0Q-6-58 13-90Q23-31 0 0" fill="currentColor"/>
+            <path d="M0-6 11-79" stroke="#efc580" stroke-width="1.1"/>
+          </g>
+          <g id="bush">
+            <use href="#leaf" color="#55845e" transform="rotate(-67)"/><use href="#leaf" color="#8a975c" transform="rotate(-36)"/>
+            <use href="#leaf" color="#547851" transform="rotate(-13)"/><use href="#leaf" color="#91a669" transform="rotate(25)"/>
+            <use href="#leaf" color="#277264" transform="rotate(54)"/><use href="#leaf" color="#216257" transform="rotate(-49) scale(.8)"/>
+            <use href="#leaf" color="#1c554d" transform="rotate(9) scale(.7)"/>
+          </g>
+        </defs>
+        <path fill="url(#sky)" d="M0 0h850v480H0z"/>
+        <circle cx="466" cy="148" r="86" fill="#e78b51"/>
+        <g fill="none" stroke="#f9ebc4" stroke-linecap="round">
+          <path d="M186 116h152m-92-10h47m35 38h95M566 54h124m-173 15h126m-148 0h5" stroke-width="4"/>
+          <path d="M256 157h184m-117 11h68m117-42h188M528 117h92" stroke-width="2"/>
+        </g>
+        <path d="M0 252 180 193l26 6 50-11 80 26 68-12 84 20 103-11 48-21 68-16 143 14v102H0" fill="#82a89b"/>
+        <path d="m0 233 207-12 136 11 87-11 46 15 86-21 60 4 106-18 122 4v75H0" fill="#558583"/>
+        <path fill="url(#sea)" d="M0 242h850v238H0z"/><path fill="url(#ripples)" d="M0 242h850v238H0z"/>
+        <path d="M412 245h110l-62 4 73 2-117 4 59 3-39 2h75l-86 5h60m-70 10h63m-54 9h32" fill="#ffd98f" stroke="#ffd98f" stroke-width="2"/>
+        <g fill="none" stroke="#244a47" stroke-width="3.6" stroke-linecap="round">
+          <path d="M304 73q14-1 21 10 5-12 20-16m-80 26q11-2 16 7 3-8 14-11m53 10q8 1 12 6 3-7 11-9"/>
+        </g>
+        <path d="M244 290h66l-12 9h-41z" fill="#1c4a48"/><path d="m277 246-25 40h25zm4 7v33h21z" fill="#ffe5b3"/>
+        <path d="M850 283Q698 258 539 305L415 330l105 11 91 8Q415 398 198 429L0 474v6h850" fill="#f9e0a3"/>
+        <path d="M850 295 657 286 477 324l165 20-142 66 350-29" fill="#c88853"/>
+        <use href="#cypress" transform="translate(763 225) scale(1.25)"/><use href="#cypress" transform="translate(807 221) scale(.9)"/>
+        <use href="#cypress" transform="translate(710 223) scale(.78)"/><use href="#cypress" transform="translate(675 238) scale(.5)"/>
+        <g transform="translate(433 244) skewY(-14)">
+          <use href="#arch" transform="scale(.39)"/><use href="#arch" transform="translate(50 0) scale(.48)"/>
+          <use href="#arch" transform="translate(112 0) scale(.61)"/><use href="#arch" transform="translate(191 0) scale(.79)"/>
+          <use href="#arch" transform="translate(293 0) scale(1.03)"/><use href="#arch" transform="translate(426 0) scale(1.24)"/>
+        </g>
+        <path fill="#965739" d="m400 328 153-16 65-3 128-8 104-10v56l-108-4-124-12-119 3z"/>
+        <path fill="#f2bc71" d="m460 329 101-12 31 5 99-15 159-4v49l-153-17-56 6-36-14z"/>
+        <path d="m289 431 107-13 57-15 20 8 77-29 111-20 48-18 141-17v153H160" fill="#a76443"/>
+        <path d="m156 480 180-66 45 11 96-6 29-15 48-9 42-9 16-10 38-4 54-16 37 3 72-27 37 1v147" fill="#315648"/>
+        <path d="M262 480 530 429l94-19 49 3 14-19 43 4 46-35 74-8v125" fill="#123f3e"/>
+        <use href="#bush" transform="translate(809 431) scale(1.65)"/><use href="#bush" transform="translate(643 462) scale(1.1)"/>
+        <use href="#bush" transform="translate(493 477) scale(.75)"/><use href="#bush" transform="translate(730 503) scale(1.16)"/>
+        <path fill="url(#fade)" d="M0 0h850v480H0z"/>
+      </svg>
+    </section>
+    <section class="collections">
+      <div class="section-title"><h2 data-en="Discover the Sharon plain">Находки Шарона</h2><a href="sites.html#sharon"><span data-en="All 82 places">Все 82 места</span> →</a></div>
+      <div class="chapters">
+        <a class="chapter" href="sites.html#netanya">
+          <svg aria-hidden="true" viewBox="0 0 80 80">
+            <g fill="none" stroke="currentColor" stroke-width="3.2">
+              <circle cx="40" cy="40" r="33" stroke-dasharray="3 3"/><circle cx="40" cy="40" r="27" stroke-width="1"/>
+              <circle cx="40" cy="24" r="4"/><path d="M40 28v30M29 35h22M21 43q4 12 19 15 15-3 19-15M21 51v-8h8m22 0h8v8"/>
+            </g>
+          </svg>
+          <div><strong data-en="Netanya">Нетания</strong><small data-en="9 places">9 мест</small>
+          <p data-en="A mosaic in a garden and five stone anchors beneath the waves.">Мозаика в городском саду и пять каменных якорей на дне моря.</p></div>
+        </a>
+        <a class="chapter" href="sites.html#caesarea">
+          <svg aria-hidden="true" viewBox="0 0 80 80">
+            <g fill="none" stroke="currentColor" stroke-width="3">
+              <circle cx="40" cy="40" r="33" stroke-dasharray="3 3"/><circle cx="40" cy="40" r="27" stroke-width="1"/>
+              <path d="M20 29h40M25 54V33h30v21m-24 0V42a9 9 0 0 1 18 0v12M21 55h38M21 43h9m20 0h9"/>
+            </g>
+          </svg>
+          <div><strong data-en="Caesarea">Кесария</strong><small data-en="14 places">14 мест</small>
+          <p data-en="A palace on the headland, a harbour and the aqueduct by the beach.">Дворец на мысе, гавань и акведук у пляжа.</p></div>
+        </a>
+        <a class="chapter" href="sites.html#ibreika">
+          <svg aria-hidden="true" viewBox="0 0 80 80">
+            <g fill="none" stroke="currentColor" stroke-width="3">
+              <circle cx="40" cy="40" r="33" stroke-dasharray="3 3"/><circle cx="40" cy="40" r="27" stroke-width="1"/>
+              <path d="M31 21h18M35 22v8c-15 8-8 20 5 30 13-10 20-22 5-30v-8M33 28q-18-4-5 13m19-13q18-4 5 13M28 38h24M29 44h22"/>
+            </g>
+          </svg>
+          <div><strong data-en="Ibreika">Ибрейка</strong><small data-en="18 places">18 мест</small>
+          <p data-en="Winepresses, an olive press and gold dinars in the excavation records.">Винодельни, маслодавильня и золотые динары в отчётах раскопок.</p></div>
+        </a>
+      </div>
+    </section>
+  </main>
+  <script src="nav.js?v=52"></script>
+  <script src="regions/israel/navigation.js?v=52"></script>
+  <script src="regions/israel/atlas.js?v=52"></script>
 </body>
 </html>

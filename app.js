@@ -4,27 +4,20 @@
 /* ---------- i18n ---------- */
 const I18N = {
   ru: {
-    subtitle: "Интерактивный археологический атлас римских вилл и дворцов — с рейтингом панорам!",
-    searchPh: "Поиск: Масада, Кейсария, вилла…",
+    heading: "Топ римских вилл",
+    subtitle: "Виллы, дворцы и города по красоте вида",
+    catalog: "Поиск", toMap: "К карте", reset: "Сбросить", refine: "Фильтры",
+    searchPh: "Город или вилла",
     villas: "Виллы",
     palaces: "Дворцы",
     cities: "Города",
-    minView: "Вид от:",
+    minView: "Вид от",
     westBank: "включая Западный берег",
     unescoOnly: "только ЮНЕСКО ★",
-    legendView: "Рейтинг вида (все объекты)",
-    viewMeh: "так себе",
-    viewEpic: "охуенный",
-    legendCity: "римский город",
-    shapeVilla: "вилла",
-    shapePalace: "дворец",
-    shapeCity: "город",
-    shown: (n, total) => `Показано: ${n} из ${total}`,
-    empty: "Ничего не нашлось. Римляне сюда не дошли.",
+    shown: (n, total) => `Показано ${n} из ${total}`,
+    empty: "Ничего не нашлось. Измените запрос или сбросьте фильтры.",
     sources: "Данные: Wikipedia · Vici · HMDB · Israel Nature & Parks Authority · BibleWalks · Madain Project. Карта: Esri, CARTO, OpenStreetMap.",
     viewLabel: "Вид",
-    route: "Маршрут",
-    waze: "Waze",
     basemaps: { topo: "Рельеф", sat: "Спутник", light: "Светлая" },
     westBankBadge: "Западный берег",
     unescoBadge: "ЮНЕСКО",
@@ -42,27 +35,20 @@ const I18N = {
     }
   },
   en: {
-    subtitle: "An interactive archaeological atlas of Roman villas and palaces — ranked by their views!",
-    searchPh: "Search: Masada, Caesarea, villa…",
+    heading: "Top Roman villas",
+    subtitle: "Villas, palaces and cities ranked by view",
+    catalog: "Search", toMap: "Map", reset: "Reset", refine: "Filters",
+    searchPh: "Town or villa",
     villas: "Villas",
     palaces: "Palaces",
     cities: "Cities",
-    minView: "View from:",
+    minView: "View from",
     westBank: "include the West Bank",
     unescoOnly: "UNESCO only ★",
-    legendView: "View rating (all sites)",
-    viewMeh: "meh",
-    viewEpic: "epic",
-    legendCity: "Roman city",
-    shapeVilla: "villa",
-    shapePalace: "palace",
-    shapeCity: "city",
     shown: (n, total) => `Showing ${n} of ${total}`,
-    empty: "Nothing found. The Romans never made it here.",
+    empty: "No results. Try a different search or reset the filters.",
     sources: "Data: Wikipedia · Vici · HMDB · Israel Nature & Parks Authority · BibleWalks · Madain Project. Map: Esri, CARTO, OpenStreetMap.",
     viewLabel: "View",
-    route: "Directions",
-    waze: "Waze",
     basemaps: { topo: "Terrain", sat: "Satellite", light: "Light" },
     westBankBadge: "West Bank",
     unescoBadge: "UNESCO",
@@ -82,12 +68,11 @@ const I18N = {
 };
 
 const RATING_COLORS = { null: "#657582", 1: "#d7191c", 2: "#f17c33", 3: "#f5c518", 4: "#77c25e", 5: "#1a9641" };
-const CITY_COLOR = "#4263eb";
 const GOLD = "#c9a227";
 
 /* ---------- state ---------- */
 const state = {
-  lang: localStorage.getItem("vr_lang") || "ru",
+  lang: (window.VRNav ? VRNav.getLang() : localStorage.getItem("vr_lang")) || "ru",
   shapes: { circle: true, square: true, diamond: true },
   minView: 0,
   westBank: true,
@@ -136,33 +121,13 @@ function makeMarker(site) {
   return m;
 }
 
-// Every villa is a label candidate; declutter keeps the top by view rating and hides the rest
-// (more appear as you zoom in). Priority: selected > view rating.
-const isLabelSite = s => true;
-
-function bindTooltips() {
-  for (const site of SITES) {
-    const m = markers[site.id];
-    m.unbindTooltip();
-    if (isLabelSite(site)) {
-      const left=["caesarea-promontory-palace","caesarea-governor-baths","caesarea-harbour","caesarea-public-baths","caesarea-birds-mosaic","caesarea-eastern-hippodrome"].includes(site.id);
-      m.bindTooltip(site.name[state.lang], { permanent: true, direction:"right", offset: [ILMap.labelGap, 0], className: left?"map-label prefer-left":"map-label", interactive: false });
-    } else {
-      m.bindTooltip(site.name[state.lang], { direction: "top", offset: [0, -8], opacity: 0.95 });
-    }
-  }
-  scheduleDeclutter();
-}
-
-/* Label declutter: show permanent labels where they fit, hide collisions (priority first). */
-function scheduleDeclutter() { declutterLabels(); }
 function declutterLabels() {
   ILMap.labels(map,state.lang,SITES,markers,markerLayer,state.selectedId,s=>s.view??0);
 }
 
 for (const site of SITES) markers[site.id] = makeMarker(site);
 const atlas = ILMap.install({map, data:SITES, markers, layer:markerLayer, state, arch:false,
-  visible:visibleSites, refresh:applyLang, declutter:scheduleDeclutter, select});
+  visible:visibleSites, refresh:applyLang, declutter:declutterLabels, select, reset:resetControls, renderList});
 
 /* ---------- popup ---------- */
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -189,14 +154,15 @@ function highlightMarker(id, on) {
 function onPopupOpen(id) {
   if (state.selectedId && state.selectedId !== id) {
     highlightMarker(state.selectedId, false);
-    document.querySelectorAll(".site-card.selected").forEach(el => el.classList.remove("selected"));
+    document.querySelectorAll(".site-card.selected").forEach(el => {el.classList.remove("selected");el.setAttribute("aria-pressed","false")});
   }
   state.selectedId = id;
   highlightMarker(id, true);
   const card = document.querySelector(`.site-card[data-id="${id}"]`);
   if (card) {
     card.classList.add("selected");
-    card.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    card.setAttribute("aria-pressed","true");
+    if (window.innerWidth>880) card.scrollIntoView({block:"nearest"});
   }
   history.replaceState(null, "", "#" + id);
   if (window.innerWidth <= 880) document.getElementById("sidebar").classList.remove("open");
@@ -206,15 +172,10 @@ function onPopupOpen(id) {
 function onPopupClose(id) {
   if (state.selectedId !== id) return;
   highlightMarker(id, false);
-  document.querySelectorAll(`.site-card[data-id="${id}"]`).forEach(el => el.classList.remove("selected"));
+  document.querySelectorAll(`.site-card[data-id="${id}"]`).forEach(el => {el.classList.remove("selected");el.setAttribute("aria-pressed","false")});
   state.selectedId = null;
   atlas.sync();
   history.replaceState(null, "", location.pathname + location.search);
-}
-
-// Used when a filter hides the selected marker → closing the popup drives the cleanup.
-function clearSelection() {
-  if (state.selectedId != null) map.closePopup();
 }
 
 // Programmatic open from a list card / deep-link. Marker taps open via Leaflet's own toggle.
@@ -248,7 +209,7 @@ function renderList(vis) {
   list.innerHTML = "";
 
   if (!vis.length) {
-    list.innerHTML = `<div class="list-empty">🏺 ${t().empty}</div>`;
+    list.innerHTML = `<div class="list-empty">${t().empty}</div>`;
     return;
   }
 
@@ -258,8 +219,11 @@ function renderList(vis) {
     a.name[state.lang].localeCompare(b.name[state.lang], state.lang)
   );
 
+  const items = document.createDocumentFragment();
   for (const site of sorted) {
-    const card = document.createElement("div");
+    const card = document.createElement("button");
+    card.type = "button";
+    card.setAttribute("aria-pressed",String(site.id === state.selectedId));
     card.className = "site-card" + (site.id === state.selectedId ? " selected" : "");
     card.dataset.id = site.id;
 
@@ -273,18 +237,16 @@ function renderList(vis) {
     ].filter(Boolean).join(" · ");
 
     card.innerHTML = `${dot}
-      <div class="card-body">
-        <div class="card-name">${esc(site.name[state.lang])}</div>
-        <div class="card-meta">${esc(meta)}</div>
-      </div>
+      <span class="card-body">
+        <span class="card-name">${esc(site.name[state.lang])}</span>
+        <span class="card-meta">${esc(meta)}</span>
+      </span>
       <span class="card-stars" style="color:${RATING_COLORS[site.view]}">${"★".repeat(site.view??0)}</span>`;
 
-    card.tabIndex = 0;
-    card.setAttribute("role","button");
-    card.onkeydown = e => { if (e.key==="Enter" || e.key===" ") { e.preventDefault(); select(site.id); } };
     card.onclick = () => select(site.id);
-    list.appendChild(card);
+    items.appendChild(card);
   }
+  list.append(items);
 }
 
 /* ---------- static UI ---------- */
@@ -296,24 +258,14 @@ function renderStarFilter() {
     b.className = "star-btn" + (i <= state.minView ? " lit" : "");
     b.textContent = "★";
     b.title = `≥ ${i}`;
+    b.setAttribute("aria-label",b.title);
+    b.setAttribute("aria-pressed",String(i===state.minView));
     b.onclick = () => {
       state.minView = (state.minView === i) ? 0 : i;
       renderStarFilter();
       applyFilters();
     };
     wrap.appendChild(b);
-  }
-}
-
-function renderLegendScale() {
-  const scale = document.getElementById("legend-scale");
-  scale.innerHTML = "";
-  for (let i = 1; i <= 5; i++) {
-    const sw = document.createElement("div");
-    sw.className = "legend-swatch";
-    sw.style.background = RATING_COLORS[i];
-    sw.title = i;
-    scale.appendChild(sw);
   }
 }
 
@@ -328,7 +280,7 @@ function applyLang() {
   });
   document.getElementById("search").placeholder = L8.searchPh;
 
-  bindTooltips();
+  ILMap.bindTooltips(SITES,markers,state.lang);
   renderBasemapControl();
   applyFilters();
 
@@ -376,9 +328,16 @@ document.getElementById("f-unesco").addEventListener("change", e => {
   applyFilters();
 });
 
-document.getElementById("sidebar-toggle").onclick = () => {
-  document.getElementById("sidebar").classList.toggle("open");
-};
+function resetControls() {
+  state.q = document.getElementById("search").value = "";
+  state.westBank = document.getElementById("f-wb").checked = true;
+  state.unescoOnly = document.getElementById("f-unesco").checked = false;
+  for (const id of ["f-villa","f-palace","f-city"]) document.getElementById(id).checked = true;
+  state.shapes = {circle:true,square:true,diamond:true};
+  state.minView = 0;
+  renderStarFilter();
+  applyFilters();
+}
 
 /* ---------- init ---------- */
 renderStarFilter();
@@ -390,4 +349,6 @@ if (hashId === "caesarea") {
   atlas.focus();
 } else if (hashId && SITES.some(s => s.id === hashId)) {
   setTimeout(() => select(hashId), 400);
+} else {
+  atlas.frame(SITES.map(s=>s.coords));
 }
