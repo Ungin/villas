@@ -101,7 +101,7 @@ M. Şahin и др. (2011). [Myndos Kazıları, 2009](https://uludag.edu.tr/dosya
 
 ### sahin-myndos-2010
 
-M. Şahin и др. (2012). [Myndos Kazısı – 2010](https://arkeoloji.uludag.edu.tr/documents/mustafa/KST-AST%20pdf/2010%20Y%C4%B1l%C4%B1%20Myndos%20Kaz%C4%B1s%C4%B1%20-33.%20Kaz%C4%B1%20Sonu%C3%A7lar%C4%B1%20Toplant%C4%B1s%C4%B1%20-1.cilt.pdf#page=10). KST 33/1, с. 342–344. Подъём шириной около 3 м, базилика и последующие перестройки.
+M. Şahin и др. (2012). [Myndos Kazısı – 2010](https://uludag.edu.tr/dosyalar/arkeoloji/mustafa/KST-AST%20pdf/2010_yili_myndos_kazisi_33_kazi_sonuclari_toplantisi_1cilt.pdf#page=11). KST 33/1, с. 342–344. Подъём шириной около 3 м, базилика и последующие перестройки.
 
 ### sahin-west-2014
 
@@ -250,3 +250,11 @@ Arzu Boyraz. [Karia ve Lykia Bölgelerinde Erken ve Orta Demir Çağı](https://
 ## Следующая подборка
 
 Нужны локальная съёмка окрестностей Ялыкавака, детальные обмеры Галикарнаса, материалы по римским и византийским слоям. Вести раздельно дату основания поселения, строительства и повторного использования.
+
+### cur-2025
+
+Mazlum Çur (2025). [Karia Bölgesinde Maussollos Döneminde Kent Girişlerinde Konumlanan Bağımsız Kuleler Üzerine Bir Değerlendirme](https://doi.org/10.48122/amisos.1715369). Amisos 10/19, 302–314. [С. 304–305, прим. 2–4, рис. 1](https://dergipark.org.tr/en/download/article-file/4940595#page=4). На с. 305 читается Termera 2012. Подпись указывает Diler 2013, Fig. 21, в библиографии дан Diler 2019, а в статье 2019 года рис. 21 подписан как башни южной границы. Это зависимые иллюстрации. [Политика журнала](https://dergipark.org.tr/en/pub/amisos/page/11033) указывает [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Новая схема на сайте отражает взаимное положение построек без копирования рисунка. На PDF ведёт ссылка издателя.
+
+## Документы в карточках · 25.12.2026
+
+В [guide.js](../../regions/bodrum/guide.js) указаны размеры в байтах проверенных копий издателей. Числа в интерфейсе округлены в двоичных единицах. Фрагмент #page указывает номер в PDF. Один документ с несколькими фрагментами получает одну кнопку скачивания. Для страниц каталогов и аннотаций размер не назначается. У 19 публикаций на карте сохранены внешние адреса. Проверка файла не означает прочтения статьи. Перед повторной публикацией конкретного документа нужно проверить разрешение на распространение, условия использования иллюстраций и требуемую атрибуцию.

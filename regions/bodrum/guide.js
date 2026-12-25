@@ -35,9 +35,10 @@ const BODRUM_GUIDE = (() => {
   const halMap=["Карта раскопок · рис. 1","Excavation map · fig. 1",BODRUM_REFS.halReport[1]];
   const burial=["Камера T1 и фотография T79 · рис. 37–38","T1 plan and T79 photo · figs 37–38",BODRUM_REFS.pedasaWest[1]];
   const astPage = page=>BODRUM_REFS.termeraPlan[1].split("#")[0]+"#page="+page;
-  const areaPlan=["Карта экспедиции · с. 264, внизу · PDF 149 МБ","Survey map · bottom of p. 264 · 149 MB PDF",astPage(265)];
+  const areaPlan=["Карта экспедиции · с. 264, внизу","Survey map · bottom of p. 264",astPage(265)];
+  const sectorsPlan=["Три сектора некрополя · план 2012 года, рис. 1","Three burial areas · 2012 map, fig. 1",BODRUM_REFS.termeraTowers[1]];
   const resources = {
-    ...Object.fromEntries(TERMERA_SECTORS.map(s=>[s.id,[areaPlan,
+    ...Object.fromEntries(TERMERA_SECTORS.map(s=>[s.id,s.type==="necropolis"?[sectorsPlan]:[areaPlan,
       s.type==="wall" ? ["Укрепления Асарлыка · фото 2","Asarlık fortifications · photo 2",astPage(267)] :
       s.type==="tower" ? ["Описание башни · с. 258","Tower description · p. 258",astPage(259)] :
         ["Хозяйственные постройки в округе · фото 5","Farm structures in the district · photo 5",astPage(269)]
@@ -70,13 +71,13 @@ const BODRUM_GUIDE = (() => {
     "myndos-apse":[["План и разрез апсиды · с. 567","Apse plan and section · p. 567",BODRUM_REFS.apse[1]],["Фото · рис. 6","Photograph · fig. 6",MYNDOS_PDF.mosaic+"#page=5"]],
     "myndos-north":[["Расположение некрополей · с. 114, рис. 3","Cemeteries · p. 114, fig. 3",BODRUM_REFS.graves[1]]],
     "myndos-church":[cityPlan],
-    termera:[areaPlan,
+    termera:[areaPlan,sectorsPlan,
       ["План акрополя · с. 528, рис. 8","Acropolis plan · p. 528, fig. 8",diler],
       ["Фото ворот · рис. 2","Gate photograph · fig. 2",carstens+4],
       ["Стены и ворота · фотографии","Walls and gate · photos",gallery],
       ["План местности и фото цистерны · Harita 2, Resim 1","Map and cistern photo · Harita 2, Resim 1",wallSurvey]
     ],
-    "asarlik-necropolis":[areaPlan,
+    "asarlik-necropolis":[areaPlan,sectorsPlan,
       ["Обмер Патона · план и разрез A","Paton · plan and section of A",carstens+5],
       ["Фото погребальной камеры · рис. 3","Chamber photograph · fig. 3",carstens+4],
       ["Фото камеры со скатным перекрытием · Т. Бильгин","Pitched-roof chamber · T. Bilgin","https://www.carianmonuments.com/wp-content/uploads/2026/07/Termera7_TB2026.jpg"],
@@ -90,6 +91,9 @@ const BODRUM_GUIDE = (() => {
     "koyunbaba-dock":[["План и вид причала · рис. 1","Dock plan and view · fig. 1",dock+2],["Фото двух фасадов · рис. 4–5","Two faces of the dock · figs. 4–5",dock+4]],
     "kucuk-tavsan":[["Фото росписей · AST 16/1, с. 183, рис. 3–4","Painting photos · AST 16/1, p. 183, figs. 3–4",BODRUM_REFS.basilica[1]]]
   };
+  resources["termera-watch"].unshift(["Карта, фото и план двух башен · рис. 1","Map, photo and plan of both towers · fig. 1",BODRUM_REFS.termeraTowers[1]]);
+  resources["termera-s"].push(["Платформы и дорога · с. 257","Platforms and road · p. 257",astPage(258)]);
+  resources["termera-ridge"].push(["Длина террас · с. 256","Terrace lengths · p. 256",astPage(257)]);
   // Deliberately relative descriptions. No coordinate is assigned from a caption or a bearing alone.
   const features = [
     ["Главные ворота","Main gate","Юго-западная стена и вид от входа.","Southwest wall and the view from the entrance.","Diler 2019 · 527–528 · fig. 6–7",diler],
@@ -259,6 +263,94 @@ const BODRUM_GUIDE = (() => {
     dialog.onclose=()=>dialog.remove();
     document.body.append(dialog); dialog.showModal();
   }
+  // Sizes in bytes from the publisher files, checked 2026-12-25.
+  // Different page anchors point into a single download.
+  const baseUrl=url=>url.split("#")[0];
+  const papers=new Map([
+    [BODRUM_REFS.guner[1],39747192,"Güner · Turgutreis 2013"],
+    [astPage(265),156433093,"Diler et al. · AST 30/1"],
+    [carstens,6645640,"Carstens · 2011"],
+    [BODRUM_REFS.dock[1],867873,"Dumankaya · 2015"],
+    [BODRUM_REFS.aspatView[1],978226,"Çakmak · Strobilos"],
+    [BODRUM_REFS.cave[1],10911086,"Diler · AST 20/2"],
+    [MYNDOS_PDF.survey,419295,"Şahin · AST 23/1"],
+    [MYNDOS_PDF.ports,788772,"Şahin · TINA 1"],
+    [MYNDOS_PDF.mosaic,1457706,"Şahin & Şener · JMR 8"],
+    [MYNDOS_PDF.island,1064330,"Şahin et al. · KST 32/1"],
+    [BODRUM_REFS.ramp[1],853673,"Şahin et al. · KST 33/1"],
+    [MYNDOS_PDF.apse,805474,"Şahin · KST 28/1"],
+    ["https://dergipark.org.tr/en/download/article-file/1437910",5596650,"İhtiyar · IJSI 13/2"],
+    [BODRUM_REFS.graves[1],7077987,"Gündüz & Kırlı Özer · 2019"],
+    [PEDASA_PDF,11211977,"Diler et al. · Pedasa 2021"],
+    [BODRUM_REFS.pedasa2016[1],13366224,"Pedasa · ANMED 15"],
+    [BODRUM_REFS.halTheatre[1],13202875,"Bodrum Antik Tiyatrosu"],
+    [HAL_REPORT,2401747,"SDU · Halikarnassos 2023"],
+    [BODRUM_REFS.termeraTowers[1],1242483,"Çur · Amisos 2025"]
+  ].map(([url,bytes,title])=>[baseUrl(url),{bytes,title}]));
+  function sizeLabel(bytes,ru) {
+    const small=bytes<1048576;
+    const n=bytes/(small?1024:1048576);
+    const unit=small?(ru?"КБ":"KB"):(ru?"МБ":"MB");
+    return n.toLocaleString(ru?"ru-RU":"en-US",{maximumFractionDigits:n<100?1:0})+" "+unit;
+  }
+  function sitePdfs(site) {
+    const files=new Map();
+    const add=(url,row)=>{
+      const key=baseUrl(url), meta=papers.get(key);
+      if(!meta) return;
+      if(!files.has(key)) files.set(key,{...meta,url:key,links:[]});
+      if(row) files.get(key).links.push(row);
+    };
+    for(const row of resources[site.id]||[]) add(row[2],row);
+    for(const ref of [...site.bibliography,...site.links]) add(ref.url);
+    return [...files.values()].sort((a,b)=>a.bytes-b.bytes);
+  }
+  function appendPdfs(box,site,ru) {
+    const files=sitePdfs(site);
+    if(!files.length) return;
+    const group=document.createElement("section");
+    group.className="bd-papers";
+    group.setAttribute("aria-label",ru?"Публикации в PDF":"PDF publications");
+    for(const file of files) {
+      const block=document.createElement("div"), title=document.createElement("strong");
+      title.textContent=file.title;
+      const label=(ru?"Скачать PDF":"Download PDF")+" · "+sizeLabel(file.bytes,ru);
+      const a=link(label,file.url);
+      a.className="bd-download";
+      a.download="";
+      a.setAttribute("aria-label",label+" · "+file.title);
+      block.append(title,a);
+      for(const [r,e,url] of file.links) block.append(link(ru?r:e,url));
+      group.append(block);
+    }
+    const hint=document.createElement("small");
+    hint.textContent=ru?"Если файл открылся в браузере, нажмите значок скачивания в просмотрщике.":"If the file opens in your browser, use the viewer’s download icon.";
+    group.append(hint);
+    box.append(group);
+  }
+  function towerDiagram(ru) {
+    const figure=document.createElement("figure");
+    figure.className="bd-towers";
+    const t=(r,e)=>ru?r:e;
+    figure.innerHTML=`<svg viewBox="0 0 310 153" role="img" aria-label="${t("Две башни по сторонам дороги, север вверху","Two towers on opposite sides of a road, north up")}">
+      <path d="M-4 1L210 112 322 154" fill="none" stroke="#d8be8e" stroke-width="19"/>
+      <path d="M-4 1L210 112 322 154" stroke="#947141" fill="none" stroke-width="1.4" stroke-dasharray="6 4"/>
+      <g stroke="#57412e" stroke-width="5" fill="#e2c18d">
+        <rect x="72" y="73" width="55" height="45" transform="rotate(31 99 95)"/>
+        <rect x="158" y="21" width="68" height="43" transform="rotate(31 192 42)"/>
+      </g>
+      <path stroke="#67492b" stroke-width="1.5" d="M286 44V16l-4 7m4-7l4 7"/>
+      <g fill="#382815" font-family="system-ui,sans-serif" font-size="12" font-weight="600">
+        <text x="281" y="58">${t("С","N")}</text>
+        <text x="230" y="23" text-anchor="middle">${t("Восточная","Eastern")}</text>
+        <text x="54" y="142">${t("Западная","Western")}</text>
+        <text x="133" y="68" transform="rotate(27 133 68)" text-anchor="middle">${t("дорога","road")}</text>
+      </g></svg>`;
+    const cap=document.createElement("figcaption");
+    cap.textContent=t("По рис. 1 у Чура. Схема без масштаба. Обе башни показаны одной меткой.","After Çur, fig. 1. Not to scale. One marker covers both towers.");
+    figure.append(cap);
+    return figure;
+  }
   function append(body,site,ru) {
     const id=site.id;
     const box=document.createElement("div");
@@ -288,7 +380,11 @@ const BODRUM_GUIDE = (() => {
       sector.onclick=()=>openPlan(ru,2);
       box.append(button,sector);
     }
-    for(const [r,e,url] of resources[id]||[]) box.append(link(ru?r:e,url));
+    if(id==="termera-watch") box.append(towerDiagram(ru));
+    appendPdfs(box,site,ru);
+    for(const [r,e,url] of resources[id]||[]) {
+      if(!papers.has(baseUrl(url))) box.append(link(ru?r:e,url));
+    }
     if(box.childElementCount) body.querySelector(".popup-title").after(box);
     const img=body.querySelector("img.popup-img");
     const photo=ATLAS.images[id];
@@ -315,5 +411,5 @@ const BODRUM_GUIDE = (() => {
       links.prepend(trail);
     }
   }
-  return {append,articles,resources,trails,features,west,gallery,openPlan,openAsar};
+  return {append,sitePdfs,papers,sizeLabel,articles,resources,trails,features,west,gallery,openPlan,openAsar};
 })();

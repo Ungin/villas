@@ -86,7 +86,9 @@ const BODRUM_ARCH = (() => {
   }
   // Keep previously shared links working.
   const westHash="#termera-west", valleyHash="#termera-valley";
-  const planLink=()=>[westHash,valleyHash].includes(location.hash);
+  const burialHash="#termera-necropolis", towersHash="#termera-towers";
+  const valleyKeys=TERMERA_PLAN.filter(key=>!TERMERA_HILL.includes(key) && !TERMERA_BURIALS.includes(key));
+  const planLink=()=>[westHash,valleyHash,burialHash,towersHash].includes(location.hash);
   function openWest() {
     if(!relevant("south",visibleSites()).length) return;
     history.replaceState(null,"",westHash);
@@ -109,11 +111,21 @@ const BODRUM_ARCH = (() => {
     active=area;
     folded=false;
     render();
-    const hill=active==="south" && !id && relevant(active,visibleSites()).some(s=>TERMERA_HILL.includes(s.id));
-    const valley=TERMERA_PLAN.filter(key=>!TERMERA_HILL.includes(key));
-    const showValley=active==="south" && !id && location.hash===valleyHash &&
-      visibleSites().some(s=>valley.includes(s.id));
-    centre(id,showValley?valley:hill?TERMERA_HILL:null);
+    if(active!=="south" || id) return centre(id);
+    const available=new Set(relevant(active,visibleSites()).map(s=>s.id));
+    if(location.hash===towersHash && available.has("termera-watch")) {
+      map.setView(SITE_BY_ID["termera-watch"].coords,17,{animate:false});
+      // Re-rendering the panel removes the clicked control. Finish the click
+      // before Leaflet opens the popup and the shared engine updates its hash.
+      requestAnimationFrame(()=>{
+        if(active!=="south" || location.hash!==towersHash) return;
+        select("termera-watch",{pan:false});
+        if(state.selectedId==="termera-watch") history.replaceState(null,"",towersHash);
+      });
+      return;
+    }
+    const subset=location.hash===valleyHash?valleyKeys:location.hash===burialHash?TERMERA_BURIALS:TERMERA_HILL;
+    centre(null,subset.some(key=>available.has(key))?subset:null);
   }
   function exit(restore=true) {
     if(!active) return;
@@ -137,7 +149,7 @@ const BODRUM_ARCH = (() => {
     if(active==="south") {
       for(const s of relevant(active,visibleSites())) {
         if(s.precision!=="area") continue;
-        L.circle(s.coords,{radius:TERMERA_HILL.includes(s.id)?55:100,color:"#ffdd90",
+        L.circle(s.coords,{radius:TERMERA_BURIALS.includes(s.id)?200:TERMERA_HILL.includes(s.id)?55:100,color:"#ffdd90",
           weight:1.6,dashArray:"4 5",fillOpacity:.08,interactive:false}).addTo(ink);
       }
       return;
@@ -208,7 +220,7 @@ const BODRUM_ARCH = (() => {
       a.href=url;a.className="bd-source";a.target="_blank";a.rel="noopener noreferrer";
     }
     function action(txt,fn) {
-      const b=add("button",txt);b.type="button";b.className="bd-action";b.onclick=fn;
+      const b=add("button",txt);b.type="button";b.className="bd-action";b.onclick=e=>{e.stopPropagation();fn();};
     }
     const phase=state.eras.size===1?[...state.eras][0]:null;
     if(active==="hal") {
@@ -263,17 +275,28 @@ const BODRUM_ARCH = (() => {
     } else if(active==="south") {
       el(".bd-panel").classList.add("bd-west-panel");
       add("strong",t("Термера · план экспедиции","Termera · survey map")).className="bd-west-title";
-      add("p",t("Пунктиром показаны примерные участки по плану 2011 года. Возможна ошибка в десятки метров и больше.","Dashed circles mark approximate areas from the 2011 survey. Allow for errors of tens of metres or more."));
-      const hill=sites.filter(s=>TERMERA_HILL.includes(s.id));
-      const valley=sites.filter(s=>!TERMERA_HILL.includes(s.id));
-      for(const [items,label] of [[hill,t("Акрополь","Acropolis")],[valley,t("Долина к Аспату","Aspat valley")]]) {
-        if(items.length) action(label+" · "+items.length,()=>{
+      add("p",t("Пунктиром показаны примерные участки по планам 2011 и 2012 годов. Возможна ошибка в десятки метров и больше.","Dashed circles mark approximate areas from the 2011 and 2012 surveys. Allow for errors of tens of metres or more."));
+      for(const [keys,hash,label] of [
+        [TERMERA_HILL,westHash,t("Акрополь","Acropolis")],
+        [valleyKeys,valleyHash,t("Долина к Аспату","Aspat valley")],
+        [TERMERA_BURIALS,burialHash,t("Секторы некрополя","Burial areas")]
+      ]) {
+        const count=sites.filter(s=>keys.includes(s.id)).length;
+        if(count) action(label+" · "+count,()=>{
           map.closePopup();
-          history.replaceState(null,"",items===hill?westHash:valleyHash);
-          centre(null,items.map(s=>s.id));
+          history.replaceState(null,"",hash);
+          centre(null,keys);
         });
       }
-      source(t("Оригинал · с. 264 · PDF 149 МБ","Original · p. 264 · 149 MB PDF"),BODRUM_REFS.termeraPlan[1]);
+      if(sites.some(s=>s.id==="termera-watch")) action(t("Две башни · схема","Two towers · sketch"),()=>{
+        history.replaceState(null,"",towersHash);
+        open("south");
+      });
+      for(const [key,label] of [["termeraTowers",t("План 2012 · рис. 1","2012 plan · fig. 1")],
+                               ["termeraPlan",t("План 2011 · с. 264","2011 plan · p. 264")]]) {
+        const url=BODRUM_REFS[key][1], pdf=BODRUM_GUIDE.papers.get(url.split("#")[0]);
+        source(label+" · PDF "+BODRUM_GUIDE.sizeLabel(pdf.bytes,state.lang==="ru"),url);
+      }
       add("p",t("Ещё шесть описаний по секторам. Точные места в отчётах не указаны.","Six more field notes by sector. Exact locations are unpublished."));
       for(const [id,ru,en,dr,de,ref,url] of BODRUM_GUIDE.west) {
         if(id==="west-bend" || id==="valley-platforms")
@@ -305,6 +328,8 @@ const BODRUM_ARCH = (() => {
     quick.onchange=()=>{
       const id=quick.value;
       if(!id) return;
+      if(active==="south" && planLink()) history.replaceState(null,"",id==="termera-watch"?towersHash:
+        TERMERA_HILL.includes(id)?westHash:TERMERA_BURIALS.includes(id)?burialHash:valleyHash);
       folded=true;render();
       map.setView(SITE_BY_ID[id].coords,17,{animate:false});
       select(id,{pan:false});

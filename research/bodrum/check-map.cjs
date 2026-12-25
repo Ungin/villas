@@ -140,16 +140,34 @@ for(const visible of [atlas.sites,...atlas.periods.map(p=>atlas.sites.filter(s=>
   }
 }
 const termera=vm.runInContext("TERMERA_SECTORS",context);
-assert.equal(termera.length,9);
+assert.equal(termera.length,12);
 for(const row of termera) {
   const s=atlas.sites.find(x=>x.id===row.id);
   assert(s.precision==="area" && !s.localizationCertain && s.access==="unknown");
-  assert(s.mainPeriod==="undated" && s.bibliography.some(r=>r.url.endsWith("#page=265")));
+  assert(s.mainPeriod==="undated" && s.bibliography.some(r=>r.url.endsWith(s.type==="necropolis"?"#page=4":"#page=265")));
   assert(westStage.claims.some(c=>c.subject===row.id));
 }
-assert.equal(partition(atlas.sites,17,null).singles.filter(s=>s.id.startsWith("termera-")).length,9);
+assert.equal(partition(atlas.sites,17,null).singles.filter(s=>s.id.startsWith("termera-")).length,12);
+const urls=new Set();
+let cards=0;
+for(const site of atlas.sites) {
+  const expected=new Set([...site.links,...site.bibliography,...(guide.resources[site.id]||[])]
+    .map(a=>(a.url||a[2]).split("#")[0]).filter(u=>/\.pdf(?:[?]|$)|\/download\/article-file\//i.test(u)));
+  const files=guide.sitePdfs(site);
+  if(files.length) cards++;
+  assert.equal(files.length,expected.size,site.id);
+  for(const f of files) {
+    assert(expected.delete(f.url) && f.title && Number.isSafeInteger(f.bytes) && f.bytes>0,site.id);
+    assert(f.links.every(row=>row[2].split("#")[0]===f.url));
+    for(const ru of [true,false]) assert(guide.sizeLabel(f.bytes,ru).endsWith(ru?"Б":"B"));
+    urls.add(f.url);
+  }
+}
+assert.equal(urls.size,guide.papers.size);
+assert.equal(guide.sitePdfs(atlas.sites.find(s=>s.id==="termera-watch"))[0].bytes,1242483);
+console.log("PDF ·",urls.size,"documents on",cards,"cards · unique, sized, shortest first");
 const overview=partition(atlas.sites,12,null);
-for(const [name,n] of [["Минд",10],["Галикарнас",10],["Педаса",5],["Термера",11]])
+for(const [name,n] of [["Минд",10],["Галикарнас",10],["Педаса",5],["Термера",14]])
   assert.equal(overview.groups.find(g=>g.rule.name.ru===name)?.sites.length,n);
 assert.equal(new Set(atlas.sites.map(s=>s.coords.join(","))).size,ids.size,"Duplicate coordinates");
 assert.equal(new Set(atlas.sites.map(s=>s.name.ru)).size,ids.size,"Duplicate names");

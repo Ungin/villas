@@ -70,3 +70,14 @@
 @media(min-width:740px) and (min-height:880px) {
   #bd-arch .bd-west-panel {max-height:calc(100dvh - 270px);scrollbar-width:thin}
 }
+
+/* PDF size is visible before the reader follows any page link. */
+.bd-resources .bd-papers,.bd-towers {width:100%;margin:3px 0;min-width:0}
+.bd-papers>div {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;padding:8px 0;border-top:1px solid #a7895e66}
+.bd-papers strong {font:600 12px/1.4 Inter,sans-serif;color:#47371f}
+.bd-papers small,.bd-towers figcaption {display:block;color:#65563f;font:11px/1.45 Inter,sans-serif}
+.bd-papers a:not(.bd-download) {flex-basis:100%;padding:3px 0}
+.bd-resources a.bd-download {display:inline-flex;align-items:center;background:#255a55;color:#fff;padding:7px 10px;border-radius:7px;text-decoration:none;white-space:nowrap}
+.bd-resources a.bd-download:hover,.bd-resources a.bd-download:focus-visible {background:#153d39;text-decoration:underline}
+.bd-towers svg {display:block;width:100%;max-height:155px;background:#f6edda;border-radius:8px}
+.bd-towers figcaption {margin-top:5px}

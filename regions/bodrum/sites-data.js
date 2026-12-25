@@ -67,6 +67,7 @@ const BODRUM_SITES = [
 
 // Keep the source of each map position separate from the evidence for its history.
 const BODRUM_REFS = {
+  termeraTowers:["M. Çur · Amisos 10/19 · 2025 · pp. 304–305, fig. 1","https://dergipark.org.tr/en/download/article-file/4940595#page=4"],
   termeraPlan:["Diler, Gümüş & Eryılmaz · AST 30/1, pp. 255–258, 264 · Harita 2","https://ukaas.ktb.gov.tr/Eklenti/7328%2C30arastirma1.pdf#page=265"],
   aspatView:["Ş. Çakmak · Strobilos · 2","https://dergipark.org.tr/tr/download/article-file/152404#page=3"],
   islandPaint:["M. Andaloro · AST 15/1 · 185–186, figs. 8, 14","https://ukaas.ktb.gov.tr/TR-389974/arastirma-sonuclari-toplantisi.html"],
@@ -238,28 +239,48 @@ const TERMERA_SECTORS = [
   {id:"termera-ridge", type:"terrace", coords:[36.9964,27.3035],
     name:["Террасы южной гряды","Southern ridge terraces","Güney sırtı tarım terasları"],
     lead:["Вторая большая группа террас лежит по пути из Термеры к Аспату.","A second large group of terraces lies along the valley towards Aspat."],
-    story:["На южной половине плана полосы кладки тянутся по диагонали. Восточнее показана усадьба с круглой оградой. Близость двух объектов сама по себе не доказывает, что ими пользовались одновременно.","Rows of walls run diagonally across the southern half of the plan. A farmstead with a round enclosure lies to the east. Proximity alone cannot establish that both were in use at the same time."]},
+    story:["По данным экспедиции, отдельные южные террасы достигают 100 м в длину. Восточнее показана усадьба с круглой оградой. Близость двух объектов сама по себе не доказывает, что ими пользовались одновременно.","Individual terraces on the southern slopes reach 100 m in length, according to the survey. A farmstead with a round enclosure lies to the east. Proximity alone cannot establish that both were in use at the same time."]},
   {id:"termera-farm", type:"building", coords:[36.9965,27.3064],
     name:["Усадьба с круглой оградой","Round enclosure farm","Çiftlik evi"],
     lead:["Крупное кольцо к востоку от террас подписано на плане как усадьба.","The large ring east of the terraces is labelled as a farmstead."],
     story:["В долине исследователи различали простые загоны из сухой кладки и дворы, к которым примыкали одна или две комнаты. На плане эта усадьба отмечена отдельно от второй, расположенной ближе к Аспату. Фото в отчёте показывает пример хозяйственной постройки в округе.","The survey distinguishes simple dry-stone pens from enclosures with one or two rooms attached. This farm is plotted separately from the second one closer to Aspat. The report photograph illustrates a farm structure in the district."]},
   {id:"termera-watch", type:"tower", coords:[36.9934,27.3094],
-    name:["Башня на пути к Аспату","Aspat valley tower","Kule"],
-    lead:["Кладка башни напомнила исследователям стены Асарлыка.","The tower’s masonry reminded the survey team of the walls on Asarlık hill."],
-    story:["Башня стояла в южной части долины. По предположению экспедиции, отсюда наблюдали за дорогой между Термерой и Аспатом. Другая башня защищала поворот стены на самом акрополе.","The tower stood in the southern part of the valley. The survey team suggests it guarded the road between Termera and Aspat. A different tower reinforced the bend in the wall on the hill itself."]},
+    name:["Две башни на пути к Аспату","Twin towers on the Aspat road","Termera kuleleri"],
+    lead:["Дорога к морю проходила между двумя башнями. С гряды можно было наблюдать и за акрополем, и за Аспатом.","The road to the sea ran between two towers. The ridge offered views towards both the acropolis and Aspat."],
+    story:["На ранней карте стоит одна подпись Kule. На детальном плане видны две отдельные постройки по сторонам дороги. У восточной башни северная стена сложена в два ряда и имеет толщину около 70 см. Мазлум Чур связывает башни с железным веком по сходству кладки с городскими стенами.","An early map has a single Kule label. The detailed plan shows two separate structures flanking the road. The east tower has a double-faced north wall about 70 cm thick. Mazlum Çur proposes an Iron Age date based on similarities with the city walls."]},
   {id:"termera-far", type:"building", coords:[36.9927,27.3107],
     name:["Южная усадьба","Southern farmstead","Güney çiftlik evi"],
-    lead:["Вторая усадьба отмечена к юго-востоку от башни.","The second farmstead is marked southeast of the tower."],
-    story:["На плане ищите нижнюю из двух подписей Çiftlik Evi. По масштабной линейке от башни до усадьбы около 140 метров по прямой. Размеры помещений и время строительства по этой схеме определить нельзя.","Look for the lower of the two Çiftlik Evi labels. The scale bar puts the farm roughly 140 metres from the tower in a straight line. The drawing does not establish the room sizes or construction date."]}
+    lead:["Вторая усадьба отмечена к юго-востоку от участка с башнями.","The second farmstead is marked southeast of the tower site."],
+    story:["На плане ищите нижнюю из двух подписей Çiftlik Evi. По масштабной линейке от башни до усадьбы около 140 метров по прямой. Размеры помещений и время строительства по этой схеме определить нельзя.","Look for the lower of the two Çiftlik Evi labels. The scale bar puts the farm roughly 140 metres from the tower in a straight line. The drawing does not establish the room sizes or construction date."]},
+  // Broad labels on the 2012 map. Keep only generalised sector centres.
+  {id:"termera-sw",type:"necropolis",coords:[37.004,27.292],
+    name:["Юго-западный некрополь","Southwest necropolis","Güneybatı Nekropol"],
+    lead:["Группа к западу от акрополя отделена от южных участков некрополя.","A group west of the acropolis stands apart from the southern burial areas."],
+    story:["В левом верхнем углу карты 2012 года ищите подпись Güneybatı Nekropol. Ниже неё видны ряды террас. Подпись относится ко всему участку. Она не позволяет установить, какая из гробниц описана в старых отчётах.","Look for Güneybatı Nekropol at the upper left of the 2012 map. Rows of terraces appear below the label. It covers the entire area and cannot identify individual tombs from earlier reports."]},
+  {id:"termera-s",type:"necropolis",coords:[36.999,27.305],
+    name:["Южный некрополь","Southern necropolis","Güney Nekropol"],
+    lead:["Древняя дорога к Аспату проходила мимо погребальных платформ.","The ancient road to Aspat passed a series of burial platforms."],
+    story:["В отчёте описаны каменные платформы вдоль долины. Их длинные стороны часто ориентированы с севера на юг. На более поздней карте участок между холмом и южными террасами подписан Güney Nekropol.","The survey records stone platforms along the valley, often with their long sides aligned north to south. The later map labels the area between the hill and the southern terraces Güney Nekropol."]},
+  {id:"termera-se",type:"necropolis",coords:[37.000,27.313],
+    name:["Юго-восточный некрополь","Southeast necropolis","Güneydoğu Nekropol"],
+    lead:["К востоку от дороги на Аспат нанесена ещё одна группа погребений.","A separate burial area lies east of the road towards Aspat."],
+    story:["На плане 2012 года подпись Güneydoğu Nekropol тянется вдоль соседней гряды. Сравните её с южным участком у дороги. Схема показывает, как далеко за укрепления выходил некрополь Асарлыка.","The 2012 map places Güneydoğu Nekropol along the neighbouring ridge. Compare it with the southern group beside the road to see how far the Asarlık burial grounds extended beyond the walls."]}
 ];
 const TERMERA_HILL = ["termera","asarlik-necropolis","termera-bend","termera-south","termera-upper","termera-near"];
 const TERMERA_PLAN = ["termera","asarlik-necropolis",...TERMERA_SECTORS.map(s=>s.id)];
+const TERMERA_BURIALS=TERMERA_SECTORS.filter(s=>s.type==="necropolis").map(s=>s.id);
 for (const site of TERMERA_SECTORS) {
+  const burial=site.type==="necropolis", towers=site.type==="tower";
   addBodrumSite({...site,area:"south",precision:"area",periods:["undated"],
     place:["Термера · долина к Аспату","Termera · Aspat valley"],
     score:site.type==="terrace"?2:3,
-    dating:["Время строительства не установлено","Construction date unknown"],
-    note:["По плану экспедиции, возможна ошибка в десятки метров и более. Доступ не подтверждён.",
+    dating:burial?["Датировка участка не уточнена","Sector chronology unresolved"]:
+      towers?["Железный век по оценке Чура, фаза не установлена","Iron Age proposed by Çur, phase uncertain"]:
+      ["Время строительства не установлено","Construction date unknown"],
+    note:burial?["Условный центр сектора. Границы не определены. Доступ не подтверждён.",
+      "Generalised sector centre. Boundaries unknown. Public access unconfirmed."]:["По плану экспедиции, возможна ошибка в десятки метров и более. Доступ не подтверждён.",
       "Survey plan estimate. Positions may be off by tens of metres or more. Access unconfirmed."],
-    position:["Harita 2 · AST 30/1",BODRUM_REFS.termeraPlan[1]],refs:["termeraPlan"],dossier:"research/bodrum/termera.md"});
+    position:burial?["Termera 2012 · Fig. 1",BODRUM_REFS.termeraTowers[1]]:["Harita 2 · AST 30/1",BODRUM_REFS.termeraPlan[1]],
+    refs:towers||site.id==="termera-s"?["termeraTowers","termeraPlan"]:burial?["termeraTowers"]:["termeraPlan"],
+    dossier:"research/bodrum/termera.md"});
 }

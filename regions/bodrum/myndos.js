@@ -11,7 +11,7 @@ Object.assign(BODRUM_REFS,{
   myndosSurvey:["M. Şahin · AST 23/1 · 174–180",MYNDOS_PDF.survey+"#page=14"],
   apse:["M. Şahin · KST 28/1 · 563–567",MYNDOS_PDF.apse+"#page=15"],
   island:["M. Şahin et al. · KST 32/1 · 154–168",MYNDOS_PDF.island+"#page=20"],
-  ramp:["M. Şahin et al. · KST 33/1 · 342–343","https://arkeoloji.uludag.edu.tr/documents/mustafa/KST-AST%20pdf/2010%20Y%C4%B1l%C4%B1%20Myndos%20Kaz%C4%B1s%C4%B1%20-33.%20Kaz%C4%B1%20Sonu%C3%A7lar%C4%B1%20Toplant%C4%B1s%C4%B1%20-1.cilt.pdf#page=10"],
+  ramp:["M. Şahin et al. · KST 33/1 · 342–343","https://uludag.edu.tr/dosyalar/arkeoloji/mustafa/KST-AST%20pdf/2010_yili_myndos_kazisi_33_kazi_sonuclari_toplantisi_1cilt.pdf#page=11"],
   mosaic:["D. Şahin & Y. S. Şener · JMR 8 · 141–166",MYNDOS_PDF.mosaic],
   ports:["M. Şahin · TINA 1 · 64–69 · figs. 1–6",MYNDOS_PDF.ports],
   east:["S. Gündüz · 2008 · Myndos Limanı","https://tezara.org/theses/231169"],
