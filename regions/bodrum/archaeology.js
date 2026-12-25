@@ -83,7 +83,18 @@ const BODRUM_ARCH = (() => {
     const shift=Math.floor(Math.min(required,space));
     if(shift>0) map.panBy([0,-shift],{animate:false});
   }
+  // Stable public view. It uses only the two existing gazetteer references.
+  const westHash="#termera-west";
+  function openWest() {
+    if(!relevant("south",visibleSites()).length) return;
+    open("south");
+    if(location.hash!==westHash) history.replaceState(null,"",westHash);
+  }
+  function clearWestLink() {
+    if(location.hash===westHash) history.replaceState(null,"",location.pathname+location.search);
+  }
   function open(area="hal",id) {
+    if(area!=="south") clearWestLink();
     if(!projects.includes(area)) return;
     if(!active) {
       bookmark={base:currentBase,centre:map.getCenter(),zoom:map.getZoom()};
@@ -102,6 +113,7 @@ const BODRUM_ARCH = (() => {
     if(!active) return;
     map.closePopup();
     active="";
+    clearWestLink();
     restoreEras();
     ink.clearLayers();
     scale.remove();
@@ -144,7 +156,18 @@ const BODRUM_ARCH = (() => {
         open(projects.includes(area)?area:"hal");
       };
     };
-    if(!active) return start(title);
+    if(!active) {
+      start(title);
+      if(relevant("south",visibleSites()).length) {
+        const west=document.createElement("button");
+        west.type="button";
+        west.className="bd-discover";
+        west.textContent=t("Термера · 6 находок","Termera · 6 discoveries");
+        west.onclick=openWest;
+        panel.append(west);
+      }
+      return;
+    }
     if(folded) return start((active==="hal"?t("Схема","Sketch"):title)+" · "+BODRUM_AREAS[active][state.lang]);
     const options=projects.map(key=>'<option value="'+key+'">'+BODRUM_AREAS[key][state.lang]+'</option>').join("");
     panel.innerHTML=`<div class="bd-panel"><header><strong>${title}</strong>
@@ -223,9 +246,25 @@ const BODRUM_ARCH = (() => {
       source(t("Координатная сетка · рис. 1","Coordinate grid · fig. 1"),BODRUM_REFS.halReport[1]);
       if(rows.length) source(t("План укреплений · SDU","Fortifications · SDU"),BODRUM_REFS.halWall[1]);
       else source(t("Памятники по эпохам · SDU","Sites by period · SDU"),BODRUM_REFS.halPlan[1]);
+    } else if(active==="south") {
+      el(".bd-panel").classList.add("bd-west-panel");
+      add("strong",t("Термера · 6 находок","Termera · 6 discoveries")).className="bd-west-title";
+      add("p",t("На спутнике отмечены акрополь и некрополь. Для находок ниже известен только сектор.","The map marks the acropolis and necropolis. The finds below are located by sector only."));
+      for(const [id,ru,en,dr,de,ref,url] of BODRUM_GUIDE.west) {
+        if(id==="west-bend" || id==="valley-platforms")
+          add("h3",id==="west-bend"?t("Западный склон","West slope"):t("Долина к северо-западу","Northwest valley"));
+        const item=add("details",""), heading=document.createElement("summary");
+        item.name="termera-find";
+        heading.textContent=t(ru,en);
+        const a=document.createElement("a");
+        a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=ref+" ↗";
+        item.append(heading,t(dr,de)," ",a);
+      }
+      action(t("Сравнить размеры","Compare dimensions"),()=>BODRUM_GUIDE.openPlan(state.lang==="ru",2));
+      action(t("План гробницы A","Tomb A plan"),()=>BODRUM_GUIDE.openPlan(state.lang==="ru",1));
+      source(t("Фото стен, ворот и гробниц","Walls, gate and tombs · photos"),BODRUM_GUIDE.gallery);
     } else {
       add("p",t("Каталожные точки на спутнике. Детали плана показаны отдельно, без привязки к GPS.","Gazetteer markers on imagery. Plan details are shown separately without GPS registration."));
-      if(active==="south") action(t("Акрополь и гробница A","Acropolis and Tomb A"),()=>BODRUM_GUIDE.openPlan(state.lang==="ru",false));
       if(active==="myndos") action(t("Раскопки на острове Асар","Asar Island excavations"),()=>BODRUM_GUIDE.openAsar(state.lang==="ru"));
       if(active==="pedasa") {
         action(t("Сравнить T79 и T46","Compare T79 and T46"),comparePedasa);
@@ -273,5 +312,10 @@ const BODRUM_ARCH = (() => {
   new MutationObserver(render).observe(document.getElementById("site-list"),{childList:true});
   map.on("popupopen",()=>{if(active&&!folded){folded=true;render(false);}});
   render();
+  if(location.hash===westHash) openWest();
+  window.addEventListener("hashchange",()=>{
+    if(location.hash===westHash) openWest();
+    else if(active==="south") exit();
+  });
   return {open,exit,get area(){return active;}};
 })();

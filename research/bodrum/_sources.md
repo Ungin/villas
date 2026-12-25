@@ -221,6 +221,26 @@ Bodrum Belediyesi. [Gümüşlük (Karakaya) 1950–1960](https://www.bodrum.bel.
 
 [Istanbul University, коллекция AVESIS, документ 47164283-5162-4fd2-a938-d7f0d50b118e](https://abis-files.istanbul.edu.tr/avesis/47164283-5162-4fd2-a938-d7f0d50b118e). фото 3.6 и подпись, PDF с. 178. Временная подписанная ссылка не сохранялась. Для карточки использован открытый фоторепортаж Anadolu.
 
+## Термера · запад и северо-запад
+
+### diler-ast28
+
+A. Diler et al. Bodrum Yarımadası … Yüzey Araştırmaları 2009. AST 28/3, с. 195, Termera. Прочитан фрагмент оригинала на сервере Минкульта Турции. Постоянную ссылку на том ещё нужно найти. [Пересказ в муниципальном отчёте](https://www.bodrum.bel.tr/upload/dosyalar/Plan_Arastirma_Aciklama_Raporu-2023-11-03_0930.pdf#page=20). Скальные гробницы в нижней части юго-западного склона.
+
+### diler-ast30
+
+A. Diler, Ş. Gümüş, N. S. Eryılmaz. [Bodrum Yarımadası … Yüzey Araştırmaları 2011](https://www.academia.edu/40305146/BODRUM_YARIMADASI_LELEG_YERLE%C5%9E%C4%B0MLER%C4%B0_ADALAR_ASPAT_STROBILOS_K%C4%B0SSEB%C3%9CK%C3%9C_ANASTASIOUPOLIS_DAMLIBO%C4%9EAZ_HYDAI_SED%C4%B0R_ADASI_KEDREAI_Y%C3%9CZEY_ARA%C5%9ETIRMALARI_2011). AST 30/1, Çorum, 2013. С. 255–257, западная стена, башня и террасы. Подписи Harita 2, Resim 1–5 и Çizim 1–2. В библиографиях встречается год конференции 2012.
+
+### boyraz-2024
+
+Arzu Boyraz. [Karia ve Lykia Bölgelerinde Erken ve Orta Demir Çağı](https://gcris.pau.edu.tr/bitstream/11499/59480/1/10573391.pdf#page=122). Pamukkale Üniversitesi, 2024. С. 112–114, рис. 56 ссылается на Harita 2. Повтор плана не считать независимой съёмкой.
+
+### bodrum-plan-2023
+
+[Bodrum Belediyesi · Plan Araştırma Açıklama Raporu](https://www.bodrum.bel.tr/upload/dosyalar/Plan_Arastirma_Aciklama_Raporu-2023-11-03_0930.pdf#page=20), раздел Termera. Описание западных укреплений повторяет отчёт экспедиции.
+
+Повторное чтение diler-2014 и diler-2019 учтено в этапе. Вне счётчика научных работ — [фотографии Carian Monuments](https://www.carianmonuments.com/tr/termera/) и [фотографии на маршруте Wikiloc](https://www.wikiloc.com/hiking-trails/bodrum-turgutreis-mandira-koyu-termera-asar-kale-akcaalan-dag-rotasi-158056899). Ссылки для сравнения типов кладки, без переноса путевых точек.
+
 ## Очередь чтения
 
 #### Полуостров и район Ялыкавака

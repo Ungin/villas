@@ -3,6 +3,9 @@
 const BODRUM_GUIDE = (() => {
   const diler = "https://www.academia.edu/42482721/EARLY_IRON_AGE_TERMERA_ASARLIK_";
   const carstens = "https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/Turkey/Halicarnassus-Carstens2011.pdf#page=";
+  const wallSurvey = "https://www.academia.edu/40305146/BODRUM_YARIMADASI_LELEG_YERLE%C5%9E%C4%B0MLER%C4%B0_ADALAR_ASPAT_STROBILOS_K%C4%B0SSEB%C3%9CK%C3%9C_ANASTASIOUPOLIS_DAMLIBO%C4%9EAZ_HYDAI_SED%C4%B0R_ADASI_KEDREAI_Y%C3%9CZEY_ARA%C5%9ETIRMALARI_2011";
+  const valleySurvey = "https://www.academia.edu/40305229/BODRUM_YARIMADASI_LELEG_YERLE%C5%9E%C4%B0MLER%C4%B0_ADALAR_ASPAT_STROBILOS_K%C4%B0SSEB%C3%9CK%C3%9C_ANASTASIOUPOLIS_DAMLIBO%C4%9EAZ_HYDAI_SED%C4%B0R_ADASI_KEDREAI_Y%C3%9CZEY_ARA%C5%9ETIRMALARI_2012";
+  const gallery = "https://www.carianmonuments.com/tr/termera/";
   const dock = BODRUM_REFS.dock[1]+"#page=";
   const trails = {
     gurece:"https://tr.wikiloc.com/gezi-yuruyus-rotalari/telmissos-kenti-karakol-yapisi-gurece-169424139",
@@ -61,11 +64,16 @@ const BODRUM_GUIDE = (() => {
     "myndos-church":[cityPlan],
     termera:[
       ["План акрополя · с. 528, рис. 8","Acropolis plan · p. 528, fig. 8",diler],
-      ["Фото ворот · рис. 2","Gate photograph · fig. 2",carstens+4]
+      ["Фото ворот · рис. 2","Gate photograph · fig. 2",carstens+4],
+      ["Стены и ворота · фотографии","Walls and gate · photos",gallery],
+      ["План местности и фото цистерны · Harita 2, Resim 1","Map and cistern photo · Harita 2, Resim 1",wallSurvey]
     ],
     "asarlik-necropolis":[
       ["Обмер Патона · план и разрез A","Paton · plan and section of A",carstens+5],
-      ["Фото погребальной камеры · рис. 3","Chamber photograph · fig. 3",carstens+4]
+      ["Фото погребальной камеры · рис. 3","Chamber photograph · fig. 3",carstens+4],
+      ["Фото камеры со скатным перекрытием · Т. Бильгин","Pitched-roof chamber · T. Bilgin","https://www.carianmonuments.com/wp-content/uploads/2026/07/Termera7_TB2026.jpg"],
+      ["Фотографии некрополя · Carian Monuments","Necropolis photos · Carian Monuments",gallery],
+      ["Чалылык · фото и чертёж 2","Çalılık · photo and drawing 2",valleySurvey]
     ],
     "geris-burgaztepe":[["План · AST 33/1, с. 164, Harita 2","Plan · AST 33/1, p. 164, Harita 2",BODRUM_REFS.geris[1]]],
     "geris-press":[["Фото установки · рис. 55","Oil press · fig. 55",BODRUM_REFS.presses[1]]],
@@ -79,16 +87,38 @@ const BODRUM_GUIDE = (() => {
     ["Главные ворота","Main gate","Юго-западная стена и вид от входа.","Southwest wall and the view from the entrance.","Diler 2019 · 527–528 · fig. 6–7",diler],
     ["Скальная гробница","Rock-cut tomb","К северу от главных ворот, совсем рядом с ними.","Just north of the main gate.","Diler 2019 · 528 · fig. 9",diler],
     ["Южная терраса","Southern terrace","Укрепление на южной стороне акрополя.","Fortification on the south side of the acropolis.","Diler 2019 · 527 · fig. 5",diler],
-    ["Цистерна","Cistern","На площадке вершины. Стенами расширили вырубленную в скале ёмкость.","On the summit terrace. Additional walls enlarged the rock-cut tank.","AST 37/3 · 369",BODRUM_REFS.survey[1]],
+    ["Цистерна","Cistern","На вершине, внутри укреплений. Размеры изнутри 19 × 6 м. Скальные борта дополнены кладкой, на стенах уцелели слои штукатурки.","Inside the summit walls. The tank measures 19 × 6 m internally. Masonry supplements the rock walls and layers of plaster survive.","AST 30/1 · 255 · Resim 1",wallSurvey],
     ["Камерная гробница","Chamber tomb","Верхняя часть западного склона акрополя.","High on the west slope of the acropolis.","Diler 2019 · 529 · fig. 10",diler],
-    ["Круглая гробница","Round tomb","Урочище Чалылык, около 500 м к западу от акрополя. Вход обращён на северо-восток.","Çalılık, about 500 m west of the acropolis. The entrance faces northeast.","AST 31/2 · 421–422",BODRUM_REFS.tel[1]]
+    ["Круглая гробница","Round tomb","Урочище Чалылык, около 500 м к западу от акрополя. Вход обращён на северо-восток.","Çalılık, about 500 m west of the acropolis. The entrance faces northeast.","AST 31/2 · 421–422",valleySurvey]
+  ];
+  // Linked to stage 7. Neither the two hill features nor the four valley
+  // records have surveyed coordinates in our data. Do not generate pins.
+  const west = [
+    ["west-bend","Башня у поворота стены","Tower at the bend",
+      "Там, где западная стена поворачивает к северу, угол укрепляла башня. Отдельные отрезки стены уцелели на высоту от 1 до 2,5 м.",
+      "A tower reinforced the corner where the west wall turns north. Sections of the wall survive to a height of 1 to 2.5 m.","AST 30/1 · 255–256",wallSurvey],
+    ["west-terraces","Ступени западного склона","Terraces on the west slope",
+      "Часть стен, вероятно, удерживала площадки под дома. На крутых участках сама крепостная стена служила опорой для террасы.",
+      "Some walls likely supported building plots. On steep slopes the fortification itself also held back the terrace.","AST 30/1 · 255–256",wallSurvey],
+    ["valley-platforms","Шесть погребальных платформ","Six burial platforms",
+      "Среди олив сохранились каменные ряды и плиты. Остатки платформ имеют размеры от 6 до 8 м по одной стороне и от 8 до 10 м по другой. Число погребений по ним определить нельзя.",
+      "Stone courses and cover slabs survive among the olive trees. The remains measure 6–8 m by 8–10 m. The number of individual burials is unknown.","AST 31/2 · 421–422",valleySurvey],
+    ["valley-press","Маслодавильня в скале","Rock-cut oil press",
+      "От площадки пресса уклон ведёт к первой чаше. Короткий канал соединяет её со второй. Ещё одна, более мелкая чаша вырублена отдельно с северной стороны.",
+      "A sloping press bed leads to the first basin. A short channel joins it to the second. A shallower third basin lies separately to the north.","AST 31/2 · 422",valleySurvey],
+    ["valley-room","Постройка из андезита","Andesite structure",
+      "Блоки очерчивают прямоугольник 4,5 × 2,5 м. С северной стороны кладка продолжается примерно на 6,2 м к западу. Назначение постройки не установлено.",
+      "Blocks form a 4.5 × 2.5 m rectangle. Masonry extends about 6.2 m west along the north side. The function remains uncertain.","AST 31/2 · 422",valleySurvey],
+    ["valley-building","Здание с двумя помещениями","Two-room building",
+      "На невысоком холме к северу от фермы видны два соседних помещения. Западная стена тянется на 15,6 м. Местами сохранилось три ряда кладки.",
+      "Two adjoining rooms survive on a low hill north of a farm. The west wall is 15.6 m long. Up to three courses still stand.","AST 31/2 · 422",valleySurvey]
   ];
   function link(label,url) {
     const a=document.createElement("a");
     a.textContent=label+" ↗"; a.href=url; a.target="_blank"; a.rel="noopener noreferrer";
     return a;
   }
-  function openPlan(ru,tomb) {
+  function openPlan(ru,tab=0) {
     const dialog=document.createElement("dialog");
     dialog.className="bd-plans";
     dialog.setAttribute("aria-labelledby","bd-heading");
@@ -96,7 +126,7 @@ const BODRUM_GUIDE = (() => {
     dialog.innerHTML=`
       <header><div><small>TERMERA · ASARLIK</small><h2 id="bd-heading">${t("Акрополь и некрополь","Acropolis and necropolis")}</h2></div>
       <button type="button" aria-label="${t("Закрыть","Close")}">×</button></header>
-      <nav><button type="button">${t("Ориентиры","Landmarks")} · 6</button><button type="button">${t("Гробница A","Tomb A")}</button></nav>
+      <nav><button type="button">${t("Ориентиры","Landmarks")}</button><button type="button">${t("Гробница A","Tomb A")}</button><button type="button">${t("Запад и СЗ","West & NW")}</button></nav>
       <section><p>${t("Положение объектов дано относительно холма и ворот. Номера рисунков ведут к публикациям.","Locations are relative to the hill and gate. Figure references link to the publications.")}</p></section>
       <section><p>${t("Вид сверху по обмеру У. Патона 1887 года. Размеры переведены из футов и дюймов.","Plan based on W. Paton’s 1887 survey. Dimensions converted from feet and inches.")}</p>
       <svg viewBox="0 0 360 173" role="img" aria-label="${t("План гробницы A. Камера слева, коридор справа.","Plan of Tomb A. Chamber on the left, passage on the right.")}">
@@ -111,12 +141,49 @@ const BODRUM_GUIDE = (() => {
         </g>
       </svg><p>${t("Коридор был перекрыт плитами. Стены камеры сходились кверху, а две крупные плиты закрывали оставшийся проём. Положение гробницы A на местности точно не установлено.","Slabs roofed the passage. The chamber walls narrowed towards the top, leaving an opening spanned by two large slabs. The exact location of Tomb A remains uncertain.")}</p></section>`;
     const [land,plan]=dialog.querySelectorAll("section");
+    const sector=document.createElement("section");
+    sector.innerHTML=`<p>${t("Два ориентира на склоне и четыре записи из долины к Акчаалану. Известен сектор, точные координаты не установлены.","Two hillside features and four records from the valley towards Akçaalan. Only the sectors are known.")}</p>`;
+    // 10 SVG units per metre. Only measured lengths are compared.
+    sector.insertAdjacentHTML("beforeend",`
+      <svg viewBox="0 0 340 152" role="img" aria-label="${t("Сравнение длин в метрах","Lengths in metres")}">
+        <g font-size="12" fill="#382e21">
+          <text x="14" y="20">${t("Цистерна внутри","Cistern interior")}</text>
+          <text x="14" y="59">${t("Западная стена здания","West wall of the building")}</text>
+          <text x="14" y="98">${t("Постройка из андезита","Andesite structure")}</text>
+          <g font-weight="bold" text-anchor="end">
+            <text x="324" y="20">${t("19 м","19 m")}</text>
+            <text x="324" y="59">${t("15,6 м","15.6 m")}</text>
+            <text x="324" y="98">${t("4,5 м","4.5 m")}</text>
+          </g>
+          <rect x="14" y="27" width="190" height="8" rx="2" fill="#245750"/>
+          <rect x="14" y="66" width="156" height="8" rx="2" fill="#916331"/>
+          <rect x="14" y="105" width="45" height="8" rx="2" fill="#916331"/>
+          <path d="M14 126v6h50v-6m-25 2v4" stroke="#382e21" fill="none" stroke-width="1.5"/>
+          <text x="72" y="136">${t("5 м","5 m")}</text>
+        </g>
+      </svg>
+      <p>${t("Длины показаны в одном масштабе. Цистерна на вершине приведена для сравнения.","Lengths share one scale. The summit cistern is included for comparison.")}</p>`);
+    sector.append(link(t("Обмер цистерны · с. 255","Cistern dimensions · p. 255"),wallSurvey));
+    dialog.append(sector);
+    for(const [id,r,e,dr,de,ref,url] of west) {
+      if(id==="west-bend" || id==="valley-platforms") {
+        const title=document.createElement("h3");
+        title.textContent=id==="west-bend"?t("Западный склон","West slope"):t("Долина к северо-западу","Northwest valley");
+        sector.append(title);
+      }
+      const item=document.createElement("details"), label=document.createElement("summary");
+      label.textContent=t(r,e);
+      item.open=id==="west-bend" || id==="valley-platforms";
+      item.append(label,t(dr,de)," ",link(ref,url));
+      sector.append(item);
+    }
     const tabs=dialog.querySelectorAll("nav button");
-    const show=second=>{
-      land.hidden=second; plan.hidden=!second;
-      tabs.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===Number(second))));
+    const show=index=>{
+      [land,plan,sector].forEach((panel,i)=>panel.hidden=i!==index);
+      tabs.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===index)));
+      dialog.scrollTop=0;
     };
-    tabs.forEach((b,i)=>b.onclick=()=>show(i===1));
+    tabs.forEach((b,i)=>b.onclick=()=>show(i));
     land.append(link(t("План акрополя · с. 528, рис. 8","Acropolis plan · p. 528, fig. 8"),diler));
     for(const [r,e,dr,de,ref,url] of features) {
       const row=document.createElement("article"), title=document.createElement("strong");
@@ -125,7 +192,7 @@ const BODRUM_GUIDE = (() => {
       land.append(row);
     }
     plan.append(link(t("Оригинал · план и разрез","Original · plan and section"),carstens+5));
-    show(tomb);
+    show(Number(tab));
     dialog.querySelector("header button").onclick=()=>dialog.close();
     dialog.onclose=()=>dialog.remove();
     document.body.append(dialog); dialog.showModal();
@@ -205,9 +272,13 @@ const BODRUM_GUIDE = (() => {
     if (id==="termera" || id==="asarlik-necropolis") {
       const button=document.createElement("button");
       button.type="button";
-      button.textContent=ru?"План гробницы A и 6 ориентиров":"Tomb A plan and 6 landmarks";
-      button.onclick=()=>openPlan(ru,true);
-      box.append(button);
+      button.textContent=ru?"Ориентиры и план гробницы A":"Landmarks and Tomb A plan";
+      button.onclick=()=>openPlan(ru,id==="asarlik-necropolis"?1:0);
+      const sector=document.createElement("button");
+      sector.type="button";
+      sector.textContent=ru?"Западный склон и долина":"West slope and valley";
+      sector.onclick=()=>openPlan(ru,2);
+      box.append(button,sector);
     }
     for(const [r,e,url] of resources[id]||[]) box.append(link(ru?r:e,url));
     if(box.childElementCount) body.querySelector(".popup-title").after(box);
@@ -236,5 +307,5 @@ const BODRUM_GUIDE = (() => {
       links.prepend(trail);
     }
   }
-  return {append,articles,resources,trails,features,openPlan,openAsar};
+  return {append,articles,resources,trails,features,west,gallery,openPlan,openAsar};
 })();

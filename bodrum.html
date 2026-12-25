@@ -63,6 +63,11 @@
     .bd-island {position:relative}
     .bd-island button {position:absolute; transform:translate(-50%,-50%); width:34px; height:34px; border-radius:50%; padding:0; color:#fff; background:#47321f; border:2px solid #fff5d9; box-shadow:0 2px 6px #190e0944}
     .bd-island button[aria-pressed=true] {outline:3px solid #d09a37}
+    .bd-plans h3 {font:700 13px Inter,sans-serif; color:#23544e; margin:16px 0 5px; text-transform:uppercase; letter-spacing:.7px}
+    .bd-plans details {border-top:1px solid #ddceb1; padding:8px 0}
+    .bd-plans summary {font-weight:600; cursor:pointer}
+    .bd-plans details[open] summary {margin-bottom:5px}
+    @media (max-width:465px) {.bd-plans nav {margin-inline:10px} .bd-plans nav button {padding:9px 3px; font-size:12px}}
     .bd-plans footer {font-size:12px; margin-top:12px; color:#725530}
     .popup-loc a {color:inherit; text-underline-offset:2px}
     .bd-related {display:flex; gap:6px; margin:9px 0; flex-wrap:wrap}
@@ -75,7 +80,7 @@
       #bodrum-sites button {gap:3px; font-size:11px; white-space:nowrap; padding:9px 5px}
     }
   </style>
-  <link rel="stylesheet" href="regions/bodrum/archaeology.css?v=35">
+  <link rel="stylesheet" href="regions/bodrum/archaeology.css?v=37">
 </head>
 <body class="map-page" data-page="psites" data-region="bodrum">
   <header class="site-nav">
@@ -166,17 +171,17 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="regions/bodrum/periods.js?v=35"></script>
-  <script src="regions/bodrum/sites-data.js?v=35"></script>
-  <script src="regions/bodrum/myndos.js?v=35"></script>
-  <script src="regions/bodrum/east.js?v=35"></script>
-  <script src="regions/bodrum/images.js?v=35"></script>
-  <script src="regions/bodrum/region.js?v=35"></script>
+  <script src="regions/bodrum/periods.js?v=37"></script>
+  <script src="regions/bodrum/sites-data.js?v=37"></script>
+  <script src="regions/bodrum/myndos.js?v=37"></script>
+  <script src="regions/bodrum/east.js?v=37"></script>
+  <script src="regions/bodrum/images.js?v=37"></script>
+  <script src="regions/bodrum/region.js?v=37"></script>
   <script src="nav.js?v=28"></script>
   <script src="pontus.js?v=28"></script>
-  <script src="regions/bodrum/guide.js?v=35"></script>
-  <script src="regions/bodrum/groups.js?v=35"></script>
-  <script src="regions/bodrum/map.js?v=35"></script>
-  <script src="regions/bodrum/archaeology.js?v=35"></script>
+  <script src="regions/bodrum/guide.js?v=37"></script>
+  <script src="regions/bodrum/groups.js?v=37"></script>
+  <script src="regions/bodrum/map.js?v=37"></script>
+  <script src="regions/bodrum/archaeology.js?v=37"></script>
 </body>
 </html>

@@ -54,10 +54,14 @@ for (const photo of Object.values(atlas.images)) {
   checkText(photo.caption.en);
 }
 for (const url of Object.values(guide.trails)) checkUrl(url);
-for (const row of [...Object.values(guide.resources).flat(),...guide.features]) {
+for (const row of [...Object.values(guide.resources).flat(),...guide.features,...guide.west]) {
   row.slice(0,-1).forEach(checkText);
   checkUrl(row.at(-1));
 }
+const westStage=JSON.parse(read("research/bodrum/checkpoint.json")).stages.find(s=>s.id===7);
+assert.equal(guide.west.length,6);
+assert.deepEqual(Array.from(guide.west,row=>row[0]),westStage.claims.filter(c=>!ids.has(c.subject)).map(c=>c.subject));
+assert(guide.west.every(([key])=>!ids.has(key)),"Sector records must not become pins without a surveyed position");
 const sources = read("research/bodrum/_sources.md");
 for (const [label,title,url] of atlas.reading) {
   checkText(title);
@@ -67,7 +71,7 @@ for (const lang of ["ru","en"]) {
   for (const period of atlas.periods) checkText(period.blurb[lang]);
   Object.values(atlas.timelineText[lang]).forEach(checkText);
 }
-console.log("Bodrum · RU/EN ·",ids.size,"sites ·",Object.keys(atlas.images).length,"landscapes ·",guide.features.length,"landmarks");
+console.log("Bodrum · RU/EN ·",ids.size,"sites ·",Object.keys(atlas.images).length,"landscapes ·",guide.features.length,"landmarks ·",guide.west.length,"west sector records");
 
 // Independently compare five symbols on the report grid to catalogue pins.
 // Neither the catalogue nor a printed symbol gives a surveyed ground control point.

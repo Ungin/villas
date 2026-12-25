@@ -8,7 +8,7 @@ const sources = read("_sources.md").split(/^## /m).flatMap(section => section.sp
 const catalogue = new Set(sources.filter(s => /\]\(https?:\/\//.test(s)).map(s => s.split("\n")[0]));
 assert.equal(catalogue.size, sources.length, "Повтор идентификатора или нет ссылки в библиографии");
 assert.equal(limit, 10, "Утверждённый лимит на этап — 10 работ");
-assert.equal(stages.length, 6);
+assert(stages.length >= 7, "Нужны шесть базовых этапов и проверка окрестностей Термеры");
 const current = stages.findIndex(s => s.status !== "reviewed");
 console.log("Бодрум ·", updated);
 for (const [i, stage] of stages.entries()) {
