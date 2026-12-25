@@ -25,6 +25,8 @@ body.atlas-page{height:auto;min-height:100%;background:var(--paper);color:var(--
 .chapter:nth-child(2) svg{background:#6d4d69;color:#ffdeb1}
 .chapter:nth-child(3) svg{background:#a95233;color:#ffdeb1}
 .chapter:nth-child(4) svg{background:#365561;color:#f7ce8f}
+.chapter:nth-child(5) svg{background:#50653c;color:#fff1bd}
+.chapter:nth-child(6) svg{background:#225d74;color:#c9eff4}
 .chapter strong{font:600 24px Georgia,serif;margin-right:10px}
 .chapter small{font:600 13px Inter,system-ui,sans-serif;color:#86502e;white-space:nowrap}
 .chapter p{font-size:15px;line-height:1.55;color:#455956;margin:8px 0 0}

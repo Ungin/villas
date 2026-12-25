@@ -107,6 +107,8 @@ const ILCards = (() => {
       const instructions={
         apPark:tr("Национальный парк Аполлония. Перед поездкой проверьте часы работы и доступ к тропам.","Apollonia National Park. Check hours and trail access before visiting."),
         restricted:tr("Закрытая территория за пределами паркового маршрута.","Restricted area outside the park route."),
+        reserve:tr("Метка у плотины. Для посещения заповедника проверьте часы работы и условия входа на сайте Управления парков.","The pin marks the dam. Check visiting hours and admission on the parks authority website before going."),
+        removed:tr("На месте винодельни ничего не сохранилось. На вкладке «Археология» доступны план и фотографии раскопок.","The winepress no longer survives. See the Archaeology tab for the plan and excavation photographs."),
         excavation:tr("Участок археологических работ. Сохранность на поверхности и доступ не подтверждены.","Fieldwork location. Access and visible remains are unconfirmed."),
         area:tr("Показан район находки. Точное место раскопа не установлено.","General find area. The precise dig location is unconfirmed."),
         sea:tr("Подводная разведка. Находки сделаны в море.","Underwater survey area. The finds were made offshore."),
@@ -118,6 +120,7 @@ const ILCards = (() => {
       visit='<div class="popup-access">'+instructions[p.accessKind]+'</div>';
       if(p.accessKind==="apPark")visit+=reference(["appark"],lang)+
         link("https://waze.com/ul?q=Apollonia%20National%20Park",tr("Найти парк в Waze","Find the park in Waze"),"il-map",tr("По названию парка","By park name"));
+      if(p.accessKind==="reserve")visit+=reference(["tanpark"],lang)+reference(["tanparkhe"],lang);
       if(p.accessKind==="garden")visit+=reference(["kspark"],lang);
       if(p.accessKind==="trail")visit+=reference([p.section==="poleg"?"tpolm":"samres"],lang);
     }else if(p){
@@ -143,6 +146,8 @@ const ILCards = (() => {
       const children=IL.places.filter(s=>s.overview===p.id && !neighbours.has(s.id));
       if(children.length)nearby+='<details class="il-near"><summary>'+tr("Рядом","Nearby")+" · "+children.length+"</summary>"+
         children.map(s=>jump(s.id,s.name[lang])).join("")+"</details>";
+      if(IL.inZone(site,"hefer"))nearby+='<a class="il-focus" data-il-focus="hefer" href="sites.html?lang='+esc(lang)+'#hefer">'+tr("Долина Хефер крупным планом","Zoom to Emek Hefer")+" →</a>";
+      if(IL.inZone(site,"waterworks"))nearby+='<a class="il-focus" data-il-focus="waterworks" href="sites.html?lang='+esc(lang)+'#waterworks">'+tr("Вода Кесарии · вся подборка","Water for Caesarea · all sites")+" →</a>";
       if(IL.inZone(site,"kfar-saba"))nearby+='<a class="il-focus" data-il-focus="kfar-saba" href="sites.html?lang='+esc(lang)+'#kfar-saba">'+tr("Кфар-Сава крупным планом","Zoom to Kfar Saba")+" →</a>";
       if(IL.inZone(site,"ibreika"))nearby+='<a class="il-focus" data-il-focus="ibreika" href="sites.html?lang='+esc(lang)+'#ibreika">'+tr("Ибрейка крупным планом","Zoom to Ibreika")+" →</a>";
     }

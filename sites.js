@@ -127,7 +127,7 @@ function eraChipsHtml(site) {
 function popupHtml(site) {
   const lang=state.lang;
   const entry=ILGuide.entry(site);
-  const meta=`<div class="il-access ${entry.access}">${esc(ILGuide.name("access",entry.access,lang))} · ${esc(ILGuide.name("level",entry.level,lang))}</div>
+  const meta=`<div class="il-access ${entry.access}">${esc(ILGuide.accessLabel(site,lang))} · ${esc(ILGuide.name("level",entry.level,lang))}</div>
     <div class="popup-period">${esc(site.periodText[lang])}</div>
     <div class="popup-eras">${eraChipsHtml(site)}</div>
     <p class="popup-viewnote">${esc(site.highlight[lang])}</p>`;
@@ -200,10 +200,10 @@ function renderList(vis) {
   const nearby=s=>area && IL.inZone(s,area);
   const count=document.getElementById("count");
   count.textContent=t().shown(vis.length,ARCH_SITES.length);
-  if(area==="netanya" || area==="kfar-saba"){
+  if(["netanya","kfar-saba","hefer","waterworks"].includes(area)){
     const n=vis.filter(nearby).length;
-    const cityName=IL.zones[area][state.lang];
-    count.textContent=`${cityName} · ${n}   /   ${state.lang==="ru"?"Весь атлас":"Full atlas"} · ${vis.length}`;
+    const areaName=IL.zones[area][state.lang];
+    count.textContent=`${areaName} · ${n}   /   ${state.lang==="ru"?"Весь атлас":"Full atlas"} · ${vis.length}`;
   }
   list.innerHTML = "";
 
@@ -231,7 +231,7 @@ function renderList(vis) {
 
     const meta = [
       PERIOD_BY_ID[site.mainPeriod].name[state.lang],
-      ILGuide.name("access",ILGuide.entry(site).access,state.lang),
+      ILGuide.accessLabel(site,state.lang),
       site.region === "west_bank" ? t().westBankBadge : ""
     ].filter(Boolean).join(" · ");
 

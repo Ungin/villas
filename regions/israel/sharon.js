@@ -1,4 +1,4 @@
-// Sharon, Israel · through 1000 CE. Provenance and ITM calibration in research/israel/IL-04.md, IL-05.md, IL-06.md and IL-07.md.
+// Sharon, Israel · through 1000 CE. Provenance and ITM calibration in research/israel/IL-04.md, IL-05.md, IL-06.md, IL-07.md and IL-08.md.
 const IL_SHARON = {
   sources: {
     "appark": {
@@ -522,6 +522,112 @@ const IL_SHARON = {
       },
       "url": "https://kfar-saba-museum.org/wp-content/uploads/2026/01/%D7%92%D7%9F-%D7%90%D7%A8%D7%9B%D7%99%D7%90%D7%95%D7%9C%D7%95%D7%92%D7%99-%D7%AA%D7%A6%D7%90.jpg",
       "citation": "מוזאון כפר סבא, תל כפר סבא, תצלום אוויר.",
+      "access": "web"
+    },
+    "mikroad": {
+      "title": {
+        "ru": "Михморет · раскоп у морской школы",
+        "en": "Mikhmoret · excavation at the maritime school"
+      },
+      "url": "https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=1771",
+      "access": "web",
+      "citation": "D. Masarwa, Mikhmoret. Hadashot Arkheologiyot 123 (2011), A-6056."
+    },
+    "maab": {
+      "title": {
+        "ru": "Маабарот · Хирбет-Мадд-эд-Дейр",
+        "en": "Ma‘abarot · Kh. Madd ed-Deir"
+      },
+      "url": "https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=25671",
+      "access": "web",
+      "citation": "Y. Elisha, Ma‘abarot, Kh. Madd ed-Deir. Hadashot Arkheologiyot 131 (2019), A-7641."
+    },
+    "ishqaf": {
+      "title": {
+        "ru": "Тель-Ишкаф · клеймо и винодельня",
+        "en": "Tel Ishqaf · stamp and winepress"
+      },
+      "url": "https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=826",
+      "access": "web",
+      "citation": "O. Segal, Tel Ishqaf. Hadashot Arkheologiyot 120 (2008), A-3861."
+    },
+    "ganh": {
+      "title": {
+        "ru": "Ган-Хефер · публикация архивных материалов",
+        "en": "Gan Hefer · excavation archive revisited"
+      },
+      "url": "https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=25771",
+      "access": "web",
+      "citation": "R. Bar-Nathan & E. Yannai, Gan Ḥefer (Beit Yitzḥak-Sha‘ar Ḥefer). Hadashot Arkheologiyot 132 (2020), 45/1950."
+    },
+    "yanuv": {
+      "title": {
+        "ru": "Янув · публикация архивных материалов",
+        "en": "Yanuv · excavation archive revisited"
+      },
+      "url": "https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=25793",
+      "access": "web",
+      "citation": "R. Bar-Nathan & E. Yannai, Yanuv. Hadashot Arkheologiyot 132 (2020), 2/1961."
+    },
+    "kyolive": {
+      "title": {
+        "ru": "Кфар-Йона · маслодавильня",
+        "en": "Kfar Yona · olive press"
+      },
+      "url": "https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=1139",
+      "access": "web",
+      "citation": "D. Masarwa, Khirbat Birkat Umm el-‘Idham. Hadashot Arkheologiyot 121 (2009), A-4850."
+    },
+    "kyfire": {
+      "title": {
+        "ru": "Кфар-Йона · три слоя застройки",
+        "en": "Kfar Yona · three occupation layers"
+      },
+      "url": "https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=5444",
+      "access": "web",
+      "citation": "Y. Elisha, Khirbat Birkat Umm el-‘Idham. Hadashot Arkheologiyot 125 (2013), A-6261."
+    },
+    "orpool": {
+      "title": {
+        "ru": "Ор-Акива · северная промзона",
+        "en": "Or ‘Aqiva · northern industrial zone"
+      },
+      "url": "https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=2047",
+      "access": "web",
+      "citation": "E. Oren, Or ‘Aqiva, Northern Industrial Zone. Hadashot Arkheologiyot 124 (2012), A-6200."
+    },
+    "jisrpipe": {
+      "title": {
+        "ru": "Джиср-эз-Зарка · стена под трубой",
+        "en": "Jisr ez-Zarqa · pipe support"
+      },
+      "url": "https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=1512",
+      "access": "web",
+      "citation": "A. Massarwa, Jisr ez-Zarqa. Hadashot Arkheologiyot 122 (2010), A-5561."
+    },
+    "tandam": {
+      "title": {
+        "ru": "Плотина Нахаль-Таниним · аннотация IAA",
+        "en": "The Naḥal Tanninim Dam · IAA abstract"
+      },
+      "url": "https://publications.iaa.org.il/cornerstone/vol13/iss1/8/",
+      "citation": "U. ‘Ad & ‘A. Sa‘id, The Naḥal Tanninim Dam. Cornerstone 13 (2024), art. 8. DOI 10.70967/2790-7155.1126.",
+      "access": "web"
+    },
+    "tanpark": {
+      "title": {
+        "ru": "Заповедник Нахаль-Таниним · часы и бронирование (англ.)",
+        "en": "Taninim Stream Nature Reserve · hours and booking"
+      },
+      "url": "https://en.parks.org.il/reserve-park/taninim-stream-nature-reserve/",
+      "access": "web"
+    },
+    "tanparkhe": {
+      "title": {
+        "ru": "Нахаль-Таниним · информация на иврите",
+        "en": "Taninim Stream Nature Reserve · Hebrew"
+      },
+      "url": "https://www.parks.org.il/reserve-park/%D7%A9%D7%9E%D7%95%D7%A8%D7%AA-%D7%98%D7%91%D7%A2-%D7%A0%D7%97%D7%9C-%D7%AA%D7%A0%D7%99%D7%A0%D7%99%D7%9D/",
       "access": "web"
     }
   },
@@ -2012,6 +2118,181 @@ const IL_SHARON = {
       accessKind: "excavation",
       approx: true,
       figures: [{"url":"https://hadashot.iaa.org.il/Images/8803-3.jpg","n":3,"ru":"Мозаичный пол винодельни","en":"Mosaic floor of the winepress"},{"url":"https://hadashot.iaa.org.il/Images/8803-2.jpg","n":2,"ru":"Отстойники, чан и печь на плане","en":"Basins, vat and kiln on the plan"},{"url":"https://hadashot.iaa.org.il/Images/8803-5.jpg","n":5,"ru":"Центральный столб печи","en":"Central pillar of the kiln"}]
+    },
+    {
+      section: "hefer",
+      id: "mikhmoret-road",
+      name: {"ru":"Михморет · дорога к гавани","en":"Mikhmoret · harbour road"},
+      aliases: ["Михморет","Михморетская гавань","Мевоот Ям","מכמורת","מבואות ים","Michmoret","Mikhmoret","Mevoot Yam","Mevo’ot Yam","L104","L107","L109","L120"],
+      coords: [32.402237,34.867872],
+      periods: ["hellenistic","babylonian-persian"],
+      periodText: {"ru":"Персидский период и эллинизм","en":"Persian and Hellenistic periods"},
+      highlight: {"ru":"Ракушки между двумя слоями камня","en":"Shells between two layers of stone"},
+      desc: {"ru":"На территории морской школы нашли два слоя песчаника. Между ними лежала бурая земля с черепками и ракушками. По мнению археологов, так укрепили основание дороги вдоль гавани. Среди находок оказалась аттическая тарелка для рыбы.","en":"At the maritime school, two layers of sandstone were separated by brown soil full of shells and potsherds. The excavator suggests they formed the bed of a road running along the harbour. The finds included an Attic fish plate."},
+      detail: {"ru":"В углу квадрата A2 сохранилось полтора метра водостока персидского времени. Часть канала вырубили в скале, часть выложили из тёсаных камней. На плане видно, где он плавно поворачивает на запад. Выход к морю пока не прослежен.","en":"A metre and a half of a Persian-period drain survives in a corner of Square A2. Part was cut into bedrock and part lined with dressed stones. The plan shows a gentle turn to the west. Its outlet at the sea has yet to be traced."},
+      references: [["mikroad","I–II · A1–A4"]],
+      locator: {"catalog":"IAA","number":"A-6056 · I–II · A1–A4","url":"https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=1771","grid":[187792,700973],"method":"range"},
+      accessKind: "excavation",
+      approx: true,
+      figures: [{"url":"https://hadashot.iaa.org.il/Images/6056-2.jpg","n":2,"ru":"Верхний слой камней","en":"Upper layer of stones"},{"url":"https://hadashot.iaa.org.il/Images/6056-5.jpg","n":5,"ru":"Изгиб водостока L120","en":"Bend in drain L120"},{"url":"https://hadashot.iaa.org.il/Images/6056-4.jpg","n":4,"ru":"Тарелка для рыбы под номером 1","en":"Fish plate at no. 1"},{"url":"https://hadashot.iaa.org.il/Images/6056-1.jpg","n":1,"ru":"План и разрезы A1 и A2","en":"Plan and sections of A1 and A2"}],
+      related: "tel-mikhmoret"
+    },
+    {
+      section: "hefer",
+      id: "maabarot-reservoir",
+      name: {"ru":"Маабарот · цистерна под сводом","en":"Ma‘abarot · vaulted reservoir"},
+      aliases: ["Маабарот","מעברות","Maabarot","Maabaroth","Madd ed-Deir","Мадд эд Дейр","L105","резервуар","cistern"],
+      coords: [32.362448,34.905822],
+      periods: ["byzantine"],
+      periodText: {"ru":"Предположительно византийское время","en":"Probably Byzantine"},
+      highlight: {"ru":"Черепок в штукатурке подсказал дату","en":"A potsherd in the plaster gives a clue"},
+      desc: {"ru":"В скале под кибуцем Маабарот вырубили резервуар размером пять на девять метров и глубиной почти четыре метра. Стенки покрыли двумя слоями штукатурки. В нижнем слое оказался край византийского сосуда.","en":"A reservoir cut into the sandstone at Kibbutz Ma‘abarot measures five by nine metres and is nearly four metres deep. Two coats of plaster lined its walls. The lower coat held the rim of a Byzantine vessel."},
+      detail: {"ru":"Черепки добавляли в штукатурку, чтобы она лучше держалась и пропускала меньше воды. Дата резервуара L105 остаётся предположительной. Сравните свод на старом снимке кибуца и его основание на фотографии раскопа.","en":"Potsherds helped the plaster adhere and keep water in. The date of reservoir L105 remains tentative. Compare the vault in the kibbutz archive photograph with its surviving base in the excavation photograph."},
+      references: [["maab","L105"]],
+      locator: {"catalog":"IAA","number":"A-7641 · L105","url":"https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=25671","grid":[191350,696550],"method":"reference"},
+      accessKind: "excavation",
+      approx: true,
+      figures: [{"url":"https://hadashot.iaa.org.il/Images/7641-5.jpg","n":5,"ru":"Свод до обрушения · архив кибуца","en":"Vault before collapse · kibbutz archive"},{"url":"https://hadashot.iaa.org.il/Images/7641-4.jpg","n":4,"ru":"Резервуар при раскопках","en":"Reservoir during excavation"},{"url":"https://hadashot.iaa.org.il/Images/7641-2.jpg","n":2,"ru":"План и разрез","en":"Plan and section"}]
+    },
+    {
+      section: "hefer",
+      id: "tel-ishqaf",
+      name: {"ru":"Тель-Ишкаф · амфора из Италии","en":"Tel Ishqaf · an amphora from Italy"},
+      aliases: ["Ишкаф","Тель Ишкаф","Ханиэль","Ханиель","Бургата","חניאל","תל אשקף","תל אישקף","בורגתה","Haniel","Hanniel","Hanni’el","Burgata","HERACL","Лаций","Latium","L108","L126","L128","амфора","винодельня","winepress"],
+      coords: [32.337766,34.959755],
+      periods: ["roman","byzantine"],
+      periodText: {"ru":"Ранний Рим · винодельня VI–VII веков","en":"Early Roman · winepress of the 6th–7th centuries"},
+      highlight: {"ru":"Шесть латинских букв под полом","en":"Six Latin letters beneath a floor"},
+      desc: {"ru":"Под полом у мошава Ханиэль нашли обломки привозной посуды. На дне одной из амфор уцелело клеймо HERACL. Такие оттиски делали в Лации, в центральной Италии, на рубеже нашей эры.","en":"Imported pottery lay beneath a floor near Haniel. Look at the underside of the amphora base to make out the stamp HERACL. It came from Latium in central Italy around the turn of the era."},
+      detail: {"ru":"Клеймо из-под пола L108 датируют концом I века до н. э. — серединой I века н. э. Южнее, в квадрате A1, нашли винодельню с белой мозаикой и ступенчатым отстойником. Винодельня появилась на несколько столетий позже амфоры. Общая метка охватывает оба раскопа.","en":"The stamp beneath floor L108 dates from the late first century BCE to the mid-first century CE. To the south, Square A1 contained a winepress with a white mosaic and a stepped settling pit. The two finds are centuries apart. One marker covers both areas."},
+      references: [["ishqaf","A5 · A1"]],
+      locator: {"catalog":"IAA","number":"A-3861 · A5 · A1","url":"https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=826","grid":[196420,693800],"method":"reference"},
+      accessKind: "excavation",
+      approx: true,
+      figures: [{"url":"https://hadashot.iaa.org.il/Images/3861-5.jpg","n":5,"ru":"Клеймо HERACL крупным планом","en":"Close-up of the HERACL stamp"},{"url":"https://hadashot.iaa.org.il/Images/3861-4.jpg","n":4,"ru":"Дно амфоры с клеймом","en":"Stamped amphora base"},{"url":"https://hadashot.iaa.org.il/Images/3861-2.jpg","n":2,"ru":"На плане A5 сверху, винодельня A1 справа внизу","en":"A5 at the top, winepress A1 at lower right"}]
+    },
+    {
+      section: "hefer",
+      id: "gan-hefer-winepress",
+      name: {"ru":"Ган-Хефер · винодельня во дворе","en":"Gan Hefer · courtyard winepress"},
+      aliases: ["Ган Хефер","Бейт Ицхак","Бейт Ицхак Шаар Хефер","Шаар Хефер","בית יצחק","שער חפר","גן חפר","Beit Yitzhak","Beit Yitzchak","Shaar Hefer","Gan Hefer","W10","W20","גת"],
+      coords: [32.340324,34.892617],
+      periods: ["byzantine","early-islamic"],
+      periodText: {"ru":"Вероятно, Византия или ранний ислам","en":"Probably Byzantine or Early Islamic"},
+      highlight: {"ru":"Зачем мозаика огибает два углубления?","en":"Why does the mosaic wrap around two openings?"},
+      desc: {"ru":"В углу большого двора в нынешнем Бейт-Ицхаке стояла небольшая винодельня. Крупные белые камни мозаики аккуратно огибают чан и отстойник. По этой детали археологи поняли, что пол и обе ёмкости устраивали вместе.","en":"A small winepress stood in the corner of a large courtyard in present-day Beit Yitzhak. The large white mosaic stones follow the edges of a vat and a settling pit. That detail told archaeologists the floor and both basins were built together."},
+      detail: {"ru":"Оштукатуренный желоб соединял обе ёмкости. На старых снимках рядом видна круглая кладка, возможно основание печи. Раскопки прервала непогода. Вещи не сохранились, поэтому датировка основана на полевых записях и сравнении с другими памятниками.","en":"A plastered channel joined the two basins. The round structure nearby in the archive photographs may be an oven base. Bad weather stopped the dig. No finds survived, so the proposed date relies on field records and comparisons with other sites."},
+      references: [["ganh","W10 · W20"]],
+      locator: {"catalog":"IAA","number":"45/1950 · W10 · W20","url":"https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=25771","grid":[190100,694100],"method":"reference"},
+      accessKind: "excavation",
+      approx: true,
+      figures: [{"url":"https://hadashot.iaa.org.il/Images/45-5.jpg","n":5,"ru":"Винодельня в угловой комнате","en":"Winepress in the corner room"},{"url":"https://hadashot.iaa.org.il/Images/45-6.jpg","n":6,"ru":"Круглая кладка","en":"Circular structure"},{"url":"https://hadashot.iaa.org.il/Images/45-4.jpg","n":4,"ru":"Раскоп зимой 1950–1951 годов","en":"Excavation in the winter of 1950–51"},{"url":"https://hadashot.iaa.org.il/Images/45-2.jpg","n":2,"ru":"Двор и комнаты на плане","en":"Courtyard and rooms in plan"}]
+    },
+    {
+      section: "east",
+      id: "yanuv-winepress",
+      name: {"ru":"Янув · исчезнувшая винодельня","en":"Yanuv · a lost winepress"},
+      aliases: ["Янув","Янов","ינוב","גת","Yanuv","Yanov","винный пресс","отстойник","мозаика","mosaic"],
+      coords: [32.308893,34.951125],
+      periods: ["byzantine"],
+      periodText: {"ru":"Византийское время · VI век","en":"Byzantine · 6th century"},
+      highlight: {"ru":"Две ступени на дно круглого чана","en":"Two steps down into a round vat"},
+      desc: {"ru":"В 1961 году перед строительством школы в Януве нашли винодельню. На снимках видны прямоугольная ёмкость и круглый чан. На дно чана вели две ступени. Мозаикой выложили даже маленькое углубление в центре.","en":"A 1961 dig before construction of a school in Yanuv revealed a winepress. The photographs show a rectangular basin beside a round vat. Two steps led to the bottom of the vat. Even the little hollow at its centre was paved with mosaic."},
+      detail: {"ru":"Верхняя часть винодельни разрушилась ещё до раскопок. Сок мог поступать сначала в прямоугольную ёмкость для очистки или сразу в обе. Каналы не сохранились. После раскопок сооружение разобрали.","en":"The upper part of the press was already gone when excavations began. The juice may have gone first to the rectangular basin for filtering or directly into both vessels. No channels survived. The structure was removed after the dig."},
+      references: [["yanuv"]],
+      locator: {"catalog":"IAA","number":"2/1961","url":"https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=25793","grid":[195600,690600],"method":"reference"},
+      accessKind: "removed",
+      approx: true,
+      figures: [{"url":"https://hadashot.iaa.org.il/Images/2-1961-3.jpg","n":3,"ru":"Прямоугольная ёмкость и круглый чан","en":"Rectangular basin and round vat"},{"url":"https://hadashot.iaa.org.il/Images/2-1961-5.jpg","n":5,"ru":"Ступени и мозаичное дно","en":"Steps and mosaic floor"},{"url":"https://hadashot.iaa.org.il/Images/2-1961-2.jpg","n":2,"ru":"План и разрезы винодельни","en":"Winepress plan and sections"}],
+      related: "tel-shevah-winepress"
+    },
+    {
+      section: "east",
+      id: "kfar-yona-olive",
+      name: {"ru":"Кфар-Йона · маслодавильня","en":"Kfar Yona · olive press"},
+      aliases: ["Кфар Йона","Кфар Иона","כפר יונה","Kfar Yona","Kfar Yonah","Kefar Yona","Birkat Umm el-Idham","Биркат Умм эль Идхам","оливки","оливковое масло","olive oil","בית בד","L121","L113","L106","W111"],
+      coords: [32.319604,34.941538],
+      periods: ["byzantine","early-islamic"],
+      periodText: {"ru":"Византия и ранний ислам","en":"Byzantine and Early Islamic"},
+      highlight: {"ru":"Как распознать пресс, если чаши уже нет?","en":"How do you spot a missing olive mill?"},
+      desc: {"ru":"В истёртом каменном полу осталась выемка от чаши, в которой дробили оливки. Сразу за ней нашли приёмный чан. Через отверстия в его бортике внутрь стекало масло.","en":"A hollow in the worn stone floor marks the position of a missing basin used to crush olives. Right beside it was a collecting vat. Holes cut through the rim let the oil run in."},
+      detail: {"ru":"На плане выемка обозначена L121, а чан к северу от неё — L113. Рядом стояла комната, от которой сохранился один ряд камней. Судя по керамике и стеклу, здесь работали и после окончания византийского периода.","en":"On the plan, L121 marks the hollow and L113 the vat to its north. A single course of stone survives from a nearby room. The pottery and glass suggest that work here continued beyond the Byzantine period."},
+      references: [["kyolive","L121, L113"]],
+      locator: {"catalog":"IAA","number":"A-4850 · L121, L113","url":"https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=1139","grid":[194700,691790],"method":"range"},
+      accessKind: "excavation",
+      approx: true,
+      figures: [{"url":"https://hadashot.iaa.org.il/Images/4850-2.jpg","n":2,"ru":"Каменный пол L106","en":"Stone pavement L106"},{"url":"https://hadashot.iaa.org.il/Images/4850-1.jpg","n":1,"ru":"Выемка и приёмный чан на плане","en":"Basin imprint and vat on the plan"},{"url":"https://hadashot.iaa.org.il/Images/4850-7.jpg","n":7,"ru":"Кувшин с пола L106","en":"Jar found on floor L106"}],
+      related: "kfar-yona-fire"
+    },
+    {
+      section: "east",
+      id: "kfar-yona-fire",
+      name: {"ru":"Кфар-Йона · следы пожара","en":"Kfar Yona · traces of fire"},
+      aliases: ["Кфар Йона","Кфар Иона","כפר יונה","Kfar Yona","Kfar Yonah","Kefar Yona","Birkat Umm el-Idham","Биркат Умм эль Идхам","слой гари","угли","burnt layer","аббасиды","омейяды","Umayyad","Abbasid","L105","L126","W106","IAA 140901"],
+      coords: [32.319208,34.941762],
+      periods: ["byzantine","early-islamic"],
+      periodText: {"ru":"VII–IX века","en":"7th–9th centuries"},
+      highlight: {"ru":"Каменный пол поверх старой стены","en":"A stone floor laid over an older wall"},
+      desc: {"ru":"Внизу — стены византийского здания. Над ними остался слой гари, а выше археологи нашли пол нового дома. Его уложили прямо поверх стены прежней постройки.","en":"The walls of a Byzantine building lie at the bottom of this excavation. A burnt layer covers the ruins. Above it the archaeologists found the floor of a new building, laid straight across an old wall."},
+      detail: {"ru":"Горелый слой L105 связывают со временем Омейядов. Светильники и посуда из верхнего слоя относятся к VIII–IX векам. Крошечный фрагмент цветной мозаики нашли на поверхности. Версия о монастыре пока остаётся гипотезой.","en":"The excavator attributes the burnt layer L105 to the Umayyad period. Lamps and pottery from the upper layer date to the eighth and ninth centuries. A small fragment of coloured mosaic came from the surface. The suggestion that a monastery stood here remains tentative."},
+      references: [["kyfire","III–I · L105, L126"]],
+      locator: {"catalog":"IAA","number":"A-6261 · III–I · L105, L126","url":"https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=5444","grid":[194721,691746],"method":"range"},
+      accessKind: "excavation",
+      approx: true,
+      figures: [{"url":"https://hadashot.iaa.org.il/Images/6261-5.jpg","n":5,"ru":"Слой гари L105","en":"Burnt layer L105"},{"url":"https://hadashot.iaa.org.il/Images/6261-6.jpg","n":6,"ru":"Поздний пол L126","en":"Later floor L126"},{"url":"https://hadashot.iaa.org.il/Images/6261-2.jpg","n":2,"ru":"Стены и уровни пола","en":"Walls and floors in section"}],
+      related: "kfar-yona-olive"
+    },
+    {
+      section: "waterworks",
+      id: "or-akiva-reservoir",
+      name: {"ru":"Ор-Акива · розовая штукатурка","en":"Or Akiva · pink plaster"},
+      aliases: ["Ор Акива","Ор-Акива","Or Akiva","Or Aqiva","Or Akiba","אור עקיבא","цистерна","резервуар","водоём","W114","L113","водохранилище","reservoir"],
+      coords: [32.518523,34.917759],
+      periods: ["byzantine","roman"],
+      periodText: {"ru":"Поздний Рим или Византия","en":"Late Roman or Byzantine"},
+      highlight: {"ru":"Что стало с резервуаром, когда упала стена?","en":"What happened when the wall gave way?"},
+      desc: {"ru":"В северной промзоне Ор-Акивы нашли прямоугольную постройку с укреплёнными углами. Три стены изнутри покрыты розовой штукатуркой, четвёртая — серой. Вероятно, здесь хранили воду.","en":"In the northern industrial zone of Or Akiva, excavators uncovered a rectangular structure with reinforced corners. Pink plaster covers the inside of three walls. The fourth is grey. The structure probably held water."},
+      detail: {"ru":"Под оштукатуренным полом L113 лежали мелкие камни, а под ними — крупные блоки песчаника. Когда стена W114 обрушилась наружу, ёмкость, возможно, превратили в печь. На рисунке 5 видно, как легли камни.","en":"Beneath plaster floor L113, small stones rested on large sandstone blocks. After wall W114 fell outwards, the basin may have been reused as a furnace. Figure 5 shows how the stones fell."},
+      references: [["orpool","W114 · L113"]],
+      locator: {"catalog":"IAA","number":"A-6200 · W114 · L113","url":"https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=2047","grid":[192520,713855],"method":"range"},
+      accessKind: "excavation",
+      approx: true,
+      figures: [{"url":"https://hadashot.iaa.org.il/Images/6200-5.jpg","n":5,"ru":"Обвал стены W114","en":"Collapsed wall W114"},{"url":"https://hadashot.iaa.org.il/Images/6200-4.jpg","n":4,"ru":"Слои под полом L113","en":"Layers under floor L113"},{"url":"https://hadashot.iaa.org.il/Images/6200-2.jpg","n":2,"ru":"План и разрез","en":"Plan and section"}]
+    },
+    {
+      section: "waterworks",
+      id: "jisr-pipe",
+      name: {"ru":"Джиср-эз-Зарка · глиняный водовод","en":"Jisr az-Zarqa · a terracotta water pipe"},
+      aliases: ["Джиср аз Зарка","Джиср эз Зарка","Jisr ez Zarqa","Jisr az Zarqa","ג׳סר א זרקא","גסר א זרקא","جسر الزرقاء","W10","Тель Таниним","Tel Tanninim","Верхний акведук","high-level aqueduct"],
+      coords: [32.534534,34.908415],
+      periods: ["byzantine"],
+      periodText: {"ru":"Византийское время","en":"Byzantine"},
+      highlight: {"ru":"Зачем посреди песка сложили стену?","en":"Why build a wall in the sand?"},
+      desc: {"ru":"На пляжном песке сохранились три ряда каменной кладки. Рядом лежали обломки глиняной трубы. Археологи считают, что её проложили по верху стены, чтобы отвести воду от Верхнего акведука Кесарии.","en":"Three courses of masonry survived on beach sand. Fragments of a clay pipe lay beside them. The excavator suggests the wall carried the pipe as it branched off Caesarea’s High-level Aqueduct."},
+      detail: {"ru":"Исследовали четыре метра стены W10. Тёсаные камни скрепляли серым раствором с ракушками. Возможно, по трубе вода шла к Тель-Таниниму. Пункт назначения пока не подтверждён.","en":"The excavation exposed four metres of wall W10. Grey mortar mixed with shells held the dressed stones together. Tel Tanninim is the proposed destination of the pipeline, although its endpoint is uncertain."},
+      references: [["jisrpipe","W10"]],
+      locator: {"catalog":"IAA","number":"A-5561 · W10","url":"https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=1512","grid":[191647,715633],"method":"range"},
+      accessKind: "excavation",
+      approx: true,
+      figures: [{"url":"https://hadashot.iaa.org.il/Images/5561-2.jpg","n":2,"ru":"Кладка стены W10","en":"Masonry of wall W10"},{"url":"https://hadashot.iaa.org.il/Images/5561-1.jpg","n":1,"ru":"Направление стены на плане","en":"Alignment of the wall"}],
+      related: "caesarea-high-aqueduct"
+    },
+    {
+      section: "waterworks",
+      id: "taninim-dam",
+      name: {"ru":"Нахаль-Таниним · плотина и мельницы","en":"Nahal Taninim · dam and mills"},
+      aliases: ["Нахаль Таниним","Таниним","Танинимская плотина","Нахаль Ада","Крокодиловая река","Нижний акведук","Нахал Таниним","Nahal Taninim","Nahal Tanninim","Taninim Stream","Low-level aqueduct","נחל תנינים","טחנות קמח","סכר","מגלש","נחל עדה"],
+      coords: [32.548731,34.91499],
+      periods: ["byzantine"],
+      periodText: {"ru":"Плотина · вторая половина IV века","en":"Dam · second half of the 4th century"},
+      highlight: {"ru":"Как заставить воду течь до Кесарии?","en":"How did water reach Caesarea?"},
+      desc: {"ru":"У арок плотины попробуйте представить озеро площадью шесть квадратных километров. Вода в нём стояла достаточно высоко, чтобы самотёком идти на юг к Кесарии по Нижнему акведуку. Тот же напор вращал жернова мельниц.","en":"Standing by the arches, picture a lake covering six square kilometres. The dam raised its water high enough to flow south by gravity along the Low-level Aqueduct to Caesarea. The same head of water powered flour mills."},
+      detail: {"ru":"Плотина длиной 193 метра перекрыла проход двух ручьёв в гряде песчаника. С севера озеро удерживала вторая плотина. К юго-западу от первой археологи насчитали шесть древних мельниц с двенадцатью парами жерновов. Видимые сегодня сооружения неоднократно перестраивали.","en":"A 193-metre dam closed a gap cut by two streams through a sandstone ridge. A second dam held back the lake to the north. Southwest of the first dam, archaeologists identified six ancient mills with twelve pairs of millstones. The structures visible today have been rebuilt several times."},
+      references: [["tandam"]],
+      locator: {"catalog":"Amud Anan","number":"P693817","url":"https://amudanan.co.il/w/P693817"},
+      photo: {"url":"https://commons.wikimedia.org/wiki/File:%D7%94%D7%A1%D7%9B%D7%A8_%D7%91%D7%A0%D7%97%D7%9C_%D7%AA%D7%A0%D7%99%D7%A0%D7%99%D7%9D.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","author":"הארי פוטר 73","label":{"ru":"Арки плотины в заповеднике Нахаль-Таниним","en":"Arches of the dam in Taninim Stream Nature Reserve"}},
+      accessKind: "reserve",
+      related: "caesarea-lower-aqueduct"
     }
   ]
 };

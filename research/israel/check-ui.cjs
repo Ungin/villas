@@ -74,7 +74,7 @@ async function load(page,params,width){
      assert(all(".site-card").length<42);
    }
    click("#reset-atlas");click("#sidebar-close");
-   assert.equal(all(".site-card").length,arch?139:42);
+   assert.equal(all(".site-card").length,arch?149:42);
    await new Promise(r=>setTimeout(r,50));unchanged("reset and close");
    map.off("movestart zoomstart",track);
    one(".il-home").click();
@@ -88,17 +88,17 @@ async function load(page,params,width){
    one("#filter-toggle").click();
    assert(one("#sidebar").classList.contains("open")&&!one("#options").hidden);
    assert.equal(one('[data-filter=type] [data-value=mosaic]').getAttribute("aria-pressed"),"true");
-   one("#reset-atlas").click();assert.equal(all(".site-card").length,139);
+   one("#reset-atlas").click();assert.equal(all(".site-card").length,149);
    console.log("Atlas selection on the map, reset OK");
  }else if(page==="sites.html" && params.endsWith("#visit")){
-   assert.equal(all(".site-card").length,52);assert.equal(one("[data-visit]").getAttribute("aria-pressed"),"true");
-   one("#reset-atlas").click();assert.equal(w.location.hash,"");assert.equal(all(".site-card").length,139);
+   assert.equal(all(".site-card").length,53);assert.equal(one("[data-visit]").getAttribute("aria-pressed"),"true");
+   one("#reset-atlas").click();assert.equal(w.location.hash,"");assert.equal(all(".site-card").length,149);
    console.log("Trip preset + reset OK");
  }else if(page==="sites.html"){
-  assert.equal(all('.site-card').length,139);
+  assert.equal(all('.site-card').length,149);
   assert.equal(all('.pf-row').length,14);
-  assert.equal(one('.pf-row[data-id="byzantine"] .pf-count').textContent,'93');
-  if(['#sharon','#kfar-saba','#ibreika','#netanya'].includes(w.location.hash)){
+  assert.equal(one('.pf-row[data-id="byzantine"] .pf-count').textContent,'102');
+  if(['#sharon','#hefer','#waterworks','#kfar-saba','#ibreika','#netanya'].includes(w.location.hash)){
    assert.equal(run('state.areaHash'),w.location.hash);
    assert(run('map.getZoom()')>=10);
    assert(one('[data-id="masada"]'));
@@ -114,10 +114,10 @@ async function load(page,params,width){
      assert(!one('img[src*="cartocdn"]'));
    }
    const action=(group,value)=>one('[data-filter="'+group+'"] [data-value="'+value+'"]').click();
-   assert.equal(run("markerLayer.getLayers().length")+all(".il-bundle span").reduce((sum,n)=>sum+Number(n.textContent),0),139);
+   assert.equal(run("markerLayer.getLayers().length")+all(".il-bundle span").reduce((sum,n)=>sum+Number(n.textContent),0),149);
    const z=run("map.getZoom()");run("const cluster=Object.values(map._layers).find(l=>l.options?.icon?.options.className==='il-bundle');cluster.fire('click')");
    assert(run("map.getZoom()")>z);one(".il-home").click();
-   one("#trip-toggle").click();assert.equal(count(),52);
+   one("#trip-toggle").click();assert.equal(count(),53);
    one("#filter-toggle").click();
    assert(one("#sidebar").classList.contains("open")&&!one("#options").hidden);
    assert.notEqual(d.activeElement,one("#search"));
@@ -125,19 +125,19 @@ async function load(page,params,width){
    one("#sidebar-close").click();assert(!one("#sidebar").classList.contains("open"));
    one("#sidebar-toggle").click();assert(one("#options").hidden);
    one("#refine").click();assert(!one("#options").hidden);
-   action("type","mosaic");assert(count()>0&&count()<52);
+   action("type","mosaic");assert(count()>0&&count()<53);
    assert(one('.site-card[data-id="netanya-mosaic"]'));assert(!one('.site-card[data-id="kiryat-nordau"]'));
    action("level","local");assert(one('.site-card[data-id="netanya-mosaic"]'));
    const q=one('#search');q.value='נתניה';q.dispatchEvent(new w.Event("input"));assert.equal(count(),1);
    action("access","sea");assert.equal(count(),0);
-   one("#reset-atlas").click();assert.equal(count(),139);assert(one("#options").hidden);
+   one("#reset-atlas").click();assert.equal(count(),149);assert(one("#options").hidden);
    one("#refine").click();action('access','sea');assert.equal(count(),2);
    one('#f-unesco').click();assert.equal(count(),0);
-   one('#reset-atlas').click();assert.equal(count(),139);
+   one('#reset-atlas').click();assert.equal(count(),149);
    one("#order").value="alpha";one('#order').dispatchEvent(new w.Event("change"));
    assert(run('state.guide.order==="alpha"'));
    one(".il-home").click();
-   one(".atlas-feature").click();assert.equal(w.location.hash,"#netanya");assert.equal(count(),139);
+   one(".atlas-feature").click();assert.equal(w.location.hash,"#netanya");assert.equal(count(),149);
    assert.equal(one(".site-card").dataset.id,"netanya-mosaic");
    one(".atlas-feature").click();assert.equal(w.location.hash,"#site=netanya-mosaic");
    let url; w.navigator.clipboard={writeText:async x=>{url=x}};
@@ -155,7 +155,7 @@ async function load(page,params,width){
    await new Promise(r=>setTimeout(r,370));assert.equal(count(),9);assert(run("map.getZoom()")>z);
    q.dispatchEvent(new w.KeyboardEvent("keydown",{key:"Enter"}));
    assert(!one("#sidebar").classList.contains("open"));
-   console.log("Filters, 139 markers, search, zoom, 9 stops, share, return and clear OK",width);
+   console.log("Filters, 149 markers, search, zoom, 9 stops, share, return and clear OK",width);
   }else if(params.endsWith('#sharon')){
    assert.equal(one('#search').value,'');
    one('#sidebar-toggle').click();
@@ -170,11 +170,49 @@ async function load(page,params,width){
    one('.leaflet-popup-close-button').click();
    assert.equal(w.location.hash,'#sharon');
    q.value=ru?'Ибрейка':'Ibreika';q.dispatchEvent(new w.Event("input"));assert.equal(all('.site-card').length,18);
-   q.value='';q.dispatchEvent(new w.Event("input"));assert.equal(all('.site-card').length,139);
+   q.value='';q.dispatchEvent(new w.Event("input"));assert.equal(all('.site-card').length,149);
    one('#pf-none').click();assert.equal(all('.site-card').length,0);
-   one('.pf-row[data-id="byzantine"]').click();assert.equal(all('.site-card').length,93);
-   one('#pf-all').click();assert.equal(all('.site-card').length,139);
+   one('.pf-row[data-id="byzantine"]').click();assert.equal(all('.site-card').length,102);
+   one('#pf-all').click();assert.equal(all('.site-card').length,149);
    console.log('Sharon zoom, search, era counts and reset OK',one('#count').textContent);
+  }else if(params.endsWith('#hefer')){
+   assert(one("#count").textContent.includes("· 8 "));
+   const q=one("#search");
+   const search=s=>{q.value=s;q.dispatchEvent(new w.Event("input"));return all(".site-card").length};
+   assert.equal(search("HERACL"),1);
+   one('[data-id="tel-ishqaf"]').click();
+   assert(one(".il-figure").href.endsWith("3861-5.jpg"));
+   one(".leaflet-popup-close-button").click();
+   assert.equal(search("A-6056"),1);
+   one('[data-id="mikhmoret-road"]').click();
+   one('[data-il-id="tel-mikhmoret"]').click();
+   assert.equal(w.location.hash,"#site=tel-mikhmoret");
+   one('a[data-il-focus="hefer"]').click();
+   assert.equal(w.location.hash,"#hefer");
+   assert.equal(search("ינוב"),1);
+   one('[data-id="yanuv-winepress"]').click();
+   assert(one(".il-access").textContent.includes(ru?"Только в архиве":"Archive only"));
+   assert(!one(".il-map"));
+   one(".leaflet-popup-close-button").click();
+   assert.equal(search("כפר יונה"),2);
+   one('[data-id="kfar-yona-olive"]').click();
+   one('[data-il-id="kfar-yona-fire"]').click();
+   assert.equal(w.location.hash,"#site=kfar-yona-fire");
+   console.log("Emek Hefer, harbour, archive and Kfar Yona OK",width);
+  }else if(params.endsWith('#waterworks')){
+   assert(one("#count").textContent.includes("· 5 "));
+   assert.equal(one(".site-card").dataset.id,"taninim-dam");
+   one('[data-id="taninim-dam"]').click();
+   assert(one(".il-credit").textContent.includes("CC BY-SA 4.0"));
+   assert(one('a[href*="taninim-stream-nature-reserve"]'));
+   one('[data-il-id="caesarea-lower-aqueduct"]').click();
+   assert.equal(w.location.hash,"#site=caesarea-lower-aqueduct");
+   one('a[data-il-focus="waterworks"]').click();
+   assert.equal(w.location.hash,"#waterworks");
+   one('[data-id="jisr-pipe"]').click();
+   one('[data-il-id="caesarea-high-aqueduct"]').click();
+   assert.equal(w.location.hash,"#site=caesarea-high-aqueduct");
+   console.log("Dam, aqueducts and water collection OK",width);
   }else if(params.endsWith('#kfar-saba')){
    assert.equal(one(".site-card").dataset.id,"kfar-saba-garden");
    assert(all(".site-card").slice(0,6).every(el=>el.dataset.id.startsWith("kfar-saba-")));
@@ -200,7 +238,7 @@ async function load(page,params,width){
    await checkFilterView();
   }else if(params.endsWith('#ibreika')){
 
-   assert.equal(all('.site-card').length,139);
+   assert.equal(all('.site-card').length,149);
    assert(one('[data-id="eyal-bronze-a"]'));
    let q=one('#search');
    function search(s){q.value=s;q.dispatchEvent(new w.Event("input"));return all('.site-card').length;}
@@ -215,7 +253,7 @@ async function load(page,params,width){
    assert.equal(one('a.il-focus').dataset.ilFocus,'ibreika');
    one('a.il-focus').click();
    assert.equal(w.location.hash,'#ibreika');
-   assert.equal(all('.site-card').length,139);
+   assert.equal(all('.site-card').length,149);
    one('[data-id="ibreika-pebbles"]').click();
    one('[data-il-panel="research"]').click();
    assert.equal(all('.il-plan circle').length,3);
@@ -227,7 +265,7 @@ async function load(page,params,width){
    console.log('Ibreika',width,ru?'ru':'en','permit search, all excavations, sketch and return OK');
   }else if(params.endsWith('#netanya')){
 
-   assert.equal(all('.site-card').length,139);
+   assert.equal(all('.site-card').length,149);
    const q=one('#search');q.value='A-4093';q.dispatchEvent(new w.Event("input"));
    assert.equal(all('.site-card').length,1);
    one('[data-id="kiryat-nordau"]').click();
@@ -235,7 +273,7 @@ async function load(page,params,width){
    one('.il-jump[data-il-id="netanya-mosaic"]').click();
    assert.equal(w.location.hash,'#site=netanya-mosaic');
    assert.equal(q.value,'');
-   assert.equal(all('.site-card').length,139);
+   assert.equal(all('.site-card').length,149);
    one('[data-il-panel="research"]').click();
    assert(one('.il-detail').textContent.includes('1472-2013'));
    assert(one('a[href*="s=9002"]'));
@@ -248,7 +286,7 @@ async function load(page,params,width){
    assert(!one('.il-map'));
    console.log('Tel Afar direct OK');
   }else{
-   assert.equal(all('.site-card').length,139);
+   assert.equal(all('.site-card').length,149);
    assert.equal(all('.il-plan circle').length,2);
    console.log('Direct link',one('.popup-title').textContent,one('#count').textContent);
   }
@@ -268,7 +306,7 @@ async function load(page,params,width){
    assert(!one("#map")&&!one('script[src*="app.js"]'));
    assert(one(".start a").href.includes('sites.html?lang='+(ru?'ru':'en')));
    assert(one(".start a:last-child").href.endsWith('#visit'));
-   assert.equal(all(".chapter").length,4);
+   assert.equal(all(".chapter").length,6);
    for(const a of all(".chapter")){
      const key=new URL(a.href).hash.slice(1);
      assert.equal(parseInt(a.querySelector("small").textContent,10),run("ARCH_SITES.filter(s=>IL.inZone(s,"+JSON.stringify(key)+")).length"));
@@ -287,7 +325,7 @@ async function load(page,params,width){
    one("#home-era").value="byzantine";one("#home-era").dispatchEvent(new w.Event("change"));
    assert(one("#show-results").href.includes("era=byzantine"));
    choose("level","detail");assert(!one("#show-results").hasAttribute("href"));
-   one("#clear-options").click();assert(one("#show-results").textContent.endsWith("· 139"));
+   one("#clear-options").click();assert(one("#show-results").textContent.endsWith("· 149"));
    one("#dismiss-filters").click();assert(!one("#atlas-options").open);
    assert(one('.chapter').href.endsWith("#netanya"));
    assert(one('.nav-tabs [data-nav=villas]').href.includes("villas.html"));
@@ -302,7 +340,7 @@ async function load(page,params,width){
 }
 (async()=>{
  for(let [lang,width] of [['ru',384],['en',1280]]){
-  for(const [page,hash] of [['sites.html','#sharon'],['sites.html','#kfar-saba'],['sites.html','#ibreika'],['sites.html','#netanya'],['sites.html','#site=tel-afar-basilica'],['villas.html','#ibreika-villa'],['index.html',''],['sites.html',''],['sites.html','#visit'],['sites.html','&access=visit&level=local&type=mosaic'],['sites.html','#site=bet-eliezer-pool'],['timeline.html','']])await load(page,'?lang='+lang+'&vr='+release+hash,width);
+  for(const [page,hash] of [['sites.html','#sharon'],['sites.html','#hefer'],['sites.html','#waterworks'],['sites.html','#kfar-saba'],['sites.html','#ibreika'],['sites.html','#netanya'],['sites.html','#site=tel-afar-basilica'],['villas.html','#ibreika-villa'],['index.html',''],['sites.html',''],['sites.html','#visit'],['sites.html','&access=visit&level=local&type=mosaic'],['sites.html','#site=bet-eliezer-pool'],['timeline.html','']])await load(page,'?lang='+lang+'&vr='+release+hash,width);
  }
  console.log('All UI flows passed')
 })().catch(e=>{console.error(e);process.exit(1)});
