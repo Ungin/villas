@@ -1,0 +1,66 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const {execFileSync} = require("node:child_process");
+const fs = require("node:fs");
+const path = require("node:path");
+const {missing} = require("../engine/localization.cjs");
+const profiles = require("../regions/profiles.json");
+const root = path.resolve(__dirname, "..");
+
+function validate(plan, id, main, files) {
+  assert.match(id, /^[a-z][a-z0-9-]+$/);
+  assert.equal(plan.id, id);
+  assert.match(plan.base, /^[0-9a-f]{40}$/);
+  assert.equal(plan.base, main, "Stale plan: refresh the base and rerun tests");
+  for (const key of ["owner","goal","problem","solution","model","bibliography","interpretations","ui","rollback"])
+    assert(typeof plan[key] === "string" && plan[key].trim(), key);
+  for (const key of ["regions","components","files","risks","tests"]) {
+    const values = plan[key];
+    assert(Array.isArray(values) && values.length && values.every(x => typeof x === "string" && x.trim()), key);
+    assert.equal(new Set(values).size, values.length, key);
+  }
+  for (const region of plan.regions) {
+    assert(Object.hasOwn(profiles, region), region);
+    assert.deepEqual(missing(profiles[region], plan.public[region]), [], "Patch notes: " + region);
+  }
+  const ids = ["added","changed","removed"].flatMap(key => {
+    const values = plan.objects[key];
+    assert(Array.isArray(values) && values.every(x => typeof x === "string" && x.trim()), key);
+    return values;
+  });
+  assert.equal(new Set(ids).size, ids.length, "Overlapping object changes");
+  assert(files.includes("changes/" + id + ".json"), "Missing current proposal");
+  assert.deepEqual(files.filter(file => !plan.files.includes(file)), [], "File outside proposed scope");
+  return plan.files.filter(file => !files.includes(file));
+}
+
+function overlaps(a, b) {
+  const intersect = (x, y) => x.filter(item => y.includes(item));
+  const ids = p => Object.values(p.objects).flat();
+  return {files: intersect(a.files, b.files), objects: intersect(ids(a), ids(b))};
+}
+
+function git(...args) {
+  return execFileSync("git", args, {cwd:root, encoding:"utf8", maxBuffer:16*1024*1024});
+}
+
+if (require.main === module) {
+  const [id, ...others] = process.argv.slice(2);
+  assert.match(id ?? "", /^[a-z][a-z0-9-]+$/, "Usage: node scripts/check-change.cjs <id> [other-plan.json ...]");
+  const plan = JSON.parse(fs.readFileSync(path.join(root, "changes", id + ".json"), "utf8"));
+  const main = git("rev-parse", "--verify", "origin/main").trim();
+  git("merge-base", "--is-ancestor", main, "HEAD");
+  assert.equal(git("status", "--porcelain").trim(), "", "Check a clean commit");
+  const files = git("diff", "--name-only", "-z", "--no-renames", main, "HEAD").split("\0").filter(Boolean);
+  const unused = validate(plan, id, main, files);
+  for (const other of others) {
+    const conflicts = overlaps(plan, JSON.parse(fs.readFileSync(other, "utf8")));
+    assert.deepEqual(conflicts, {files:[], objects:[]}, "Concurrent scope: " + JSON.stringify(conflicts));
+  }
+  console.log(JSON.stringify({id, main, head:git("rev-parse","HEAD").trim(), files, unused, compared:others.length}));
+  const {check, gitBase} = require("./check-locales.cjs");
+  check(gitBase(main));
+}
+
+module.exports = {validate, overlaps};

@@ -1,0 +1,116 @@
+{
+  "id": "atlas-001",
+  "base": "94a466f88b38192f240b5508b679349f60abadb8",
+  "owner": "architecture",
+  "goal": "Единая система Agent Skills, управление PR и общая библиотека каталога публикаций до выделения Израиля.",
+  "problem": "Разные входы дают несовместимые инструкции. Доступ к тексту, разрешение на копирование и научная ссылка смешаны.",
+  "solution": "Один корень правил, проверки документации и области PR, независимое от UI ядро публикаций и региональные адаптеры. Языки задаются профилем региона, для новых текстов требуется полный комплект переводов. AGENTS.md маршрутизирует задачи в канонические пакеты Agent Skills. Проверка очереди сверяет области PR.",
+  "regions": [
+    "israel",
+    "bodrum",
+    "pontus"
+  ],
+  "components": [
+    "governance",
+    "research-docs",
+    "publications",
+    "tests",
+    "localization",
+    "ci",
+    "agent-skills",
+    "pr-coordination"
+  ],
+  "files": [
+    "changes/atlas-001.json",
+    "AGENTS.md",
+    "CLAUDE.md",
+    ".claude/agents/researcher.md",
+    "README.md",
+    "ARCHITECTURE.md",
+    "docs/decisions/0001-atlas.md",
+    "docs/pontus/05-RESEARCH-LIBRARY.md",
+    "docs/pontus/README.md",
+    "research/pontus/_hora-doborka.md",
+    "research/pontus/_index.md",
+    "research/bodrum/_index.md",
+    "research/israel/README.md",
+    "research/israel/IL-09.md",
+    "research/israel/UI-v63.md",
+    "package.json",
+    "scripts/check-change.cjs",
+    "scripts/publications.cjs",
+    "scripts/atlas-adapters.cjs",
+    "engine/publications/catalogue.cjs",
+    "engine/publications/access.cjs",
+    "tests/governance.test.cjs",
+    "tests/publications.test.cjs",
+    "tests/adapters.test.cjs",
+    "regions/profiles.json",
+    "engine/localization.cjs",
+    "scripts/check-locales.cjs",
+    "tests/locales.test.cjs",
+    "research/israel/IL-03.md",
+    "research/israel/IL-04.md",
+    "research/bodrum/review.md",
+    ".github/workflows/atlas-pr.yml",
+    "engine/publications/index.cjs",
+    "engine/publications/metadata.cjs",
+    "engine/publications/cache.cjs",
+    "scripts/pdf-cache.cjs",
+    "tests/library.test.cjs",
+    ".agents/skills/atlas-governance/SKILL.md",
+    ".agents/skills/atlas-localization/SKILL.md",
+    ".agents/skills/atlas-research/SKILL.md",
+    ".agents/skills/atlas-publications/SKILL.md",
+    ".agents/skills/atlas-editorial/SKILL.md",
+    ".agents/skills/atlas-ui/SKILL.md",
+    ".agents/skills/atlas-development/SKILL.md",
+    ".agents/skills/atlas-monetization/SKILL.md",
+    "tests/skills.test.cjs",
+    "scripts/check-queue.cjs",
+    "tests/queue.test.cjs",
+    "docs/decisions/0002-agent-skills.md"
+  ],
+  "model": "Проекция источников, вариантов, ресурсов, цитирований и решения о кэшировании. Существующие ID и схема записи на диск сохранены. Региональные профили с обязательными языками и направлением письма. Локальный кеш вне дерева проекта, типизированные ссылки, метаданные языка, размера, лицензии, DOI и разметка иллюстраций.",
+  "objects": {
+    "added": [],
+    "changed": [],
+    "removed": []
+  },
+  "bibliography": "Чтение трёх форматов без изменения оригиналов и без скачивания PDF.",
+  "interpretations": "Без научных изменений.",
+  "ui": "Без изменений сайта, навигации и версии.",
+  "risks": [
+    "Потеря локатора при объединении ссылок",
+    "Ошибочное разрешение на копирование",
+    "Регрессия региональных проверок",
+    "Старые пробелы в переводах, включая иврит и турецкий",
+    "Копирование материалов с неподходящими правами и неверное отождествление иллюстрации с публикацией."
+  ],
+  "tests": [
+    "Контроль ссылок, полномочий и состава diff",
+    "Политика доступа и проверка байтов на фикстурах",
+    "Сверка регионов, npm test и полная матрица",
+    "Контроль исходных локализуемых полей относительно базы и регистрация нового профиля",
+    "Запуск проверок PR в GitHub Actions при наличии прав на workflow. Без публикации и браузера.",
+    "Импорт, повторное чтение и удаление локальной копии PDF на синтетических данных, порча, отказ и истечение разрешения, привязка иллюстраций.",
+    "Валидация пакетов Agent Skills эталонным валидатором, проверка ссылок и пересечений открытых PR."
+  ],
+  "rollback": "Закрыть PR до слияния. После слияния вернуть diff отдельным revert PR. Миграций и изменений сайта нет. Вне проекта каждая локальная копия удаляется отдельной командой purge по SHA-256.",
+  "public": {
+    "israel": {
+      "ru": "Подготовка общего каталога источников и проверки переводов. Содержание карт не изменяется.",
+      "en": "Preparing a shared source catalogue and translation checks. Map content is unchanged.",
+      "he": "הכנת קטלוג מקורות משותף ובדיקות לתרגומים. תוכן המפות לא השתנה."
+    },
+    "bodrum": {
+      "tr": "Ortak kaynak kataloğu ve çeviri kontrolleri hazırlanıyor. Harita içeriği değişmedi.",
+      "en": "Preparing a shared source catalogue and translation checks. Map content is unchanged.",
+      "ru": "Подготовка общего каталога источников и проверки переводов. Содержание карт не изменяется."
+    },
+    "pontus": {
+      "en": "Preparing a shared source catalogue and translation checks. Map content is unchanged.",
+      "ru": "Подготовка общего каталога источников и проверки переводов. Содержание карт не изменяется."
+    }
+  }
+}
