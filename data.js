@@ -708,11 +708,12 @@ const SITES = [
       ru: "С морских стен над старой гаванью виден весь Хайфский залив до Хайфы и горы Кармель."
     },
     desc: {
-      en: "Ancient Akko became the Roman Colonia Claudia Ptolemais, a harbor city of more than 20,000 under Hadrian, where the apostle Paul landed on his way to Jerusalem. The Romans built the breakwater beneath today's picturesque port.",
-      ru: "Древний Акко стал римской колонией Клавдия Птолемаидой — портовым городом, где при Адриане жило более 20 тысяч человек и куда по пути в Иерусалим причаливал апостол Павел. Римляне построили мол под нынешней живописной гаванью."
+      en: "By the sea wall of the Old City, divers traced the edge of a Hellenistic quay. The harbour also served ships in the Roman period. The Akko collection follows the city from the ancient mound to the coast.",
+      ru: "У морской стены Старого города водолазы проследили край эллинистического причала. Гавань принимала суда и в римское время. В коллекции Акко можно проследить путь города от древнего холма к морю."
     },
     links: [
-      { label: "Wikipedia (EN)", url: "https://en.wikipedia.org/wiki/Acre,_Israel" }
+      { label: "Sharvit et al. · HA-ESI 135 (2023)", url: "https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=26387", role: "report" },
+      { label: "Galili et al. · JICA 5 (2010)", url: "https://doi.org/10.1080/15564891003664487", role: "study" }
     ],
     imageFile: "Acre_-_Akko_6_-_the_fishing_port_(6658890981).jpg"
   },

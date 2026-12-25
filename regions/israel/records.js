@@ -10,6 +10,13 @@ const ILRecords=(()=>{
   };
   // ID, editorial level, subject, topic tags. Keep rows for duplicate detection.
   const rows=[
+    ["akko-tel","major","site","town","craft","water"],
+    ["akko-piers","local","structure","town","find"],
+    ["akko-stamps","detail","find","find"],
+    ["akko-quay","major","structure","water","monument"],
+    ["akko-heracles","local","structure","monument","find"],
+    ["akko-zemer","detail","sector","sacred","find","town"],
+    ["akko-floor","local","sector","mosaic","town","water"],
     ["nahal-mearot","major","site","find"],
     ["shaar-hagolan","local","site","town","find"],
     ["tel-dan","major","site","town"],
@@ -177,14 +184,14 @@ const ILRecords=(()=>{
     photo:["Иллюстрации","Images"]
   };
   const sources={
-    report:`east water rish1 lnet2 lnet lupp nhef ifsharPlan ngad lzera n1 n2 a2 a1 h1 hef caqua
+    report:`akDig akPits akPiers akJars akQuay akLion akZemer akFloor east water rish1 lnet2 lnet lupp nhef ifsharPlan ngad lzera n1 n2 a2 a1 h1 hef caqua
       polegsouth even afarfloor hvat hwall hpool tzabar burin ibreika ibwest ibeast ibpit ibnw ibdoor
       jal dror shevah qedumim ksmor kseast nyamin matan mikroad maab ishqaf ganh yanuv kyolive kyfire orpool jisrpipe`,
-    study:"pool porath birds afarch afartowers ibyannai ib2021 tandam jalDating jalTools",
+    study:"akSmith akCoast akGeo akSea akGlass pool porath birds afarch afartowers ibyannai ib2021 tandam jalDating jalTools",
     review:"mithras",
-    archive:"nvil bmik",
+    archive:"akArchive nvil bmik",
     panel:"stmosa",
-    guide:"inpa cdc syn vaults appark tpolm pola nymosa gcoast kspark tanpark tanparkhe",
+    guide:"akWalk inpa cdc syn vaults appark tpolm pola nymosa gcoast kspark tanpark tanparkhe",
     plan:"plan",
     register:"unesco ceap",
     news:"nvilnews nchurch",

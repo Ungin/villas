@@ -304,7 +304,9 @@ const ILMap = (() => {
           e.stopPropagation();
           const next=a.dataset.ilId;
           if(!visible().some(s=>s.id===next)){
-            state.q="";document.getElementById("search").value="";
+            if(!IL.inZone({id:next},"akko") && state.areaHash==="#akko")state.areaHash="";
+            state.q=state.areaHash==="#akko"?IL.zones.akko[state.lang]:"";
+            document.getElementById("search").value=state.q;
             state.unescoOnly=false;document.getElementById("f-unesco").checked=false;
             state.eras=new Set(PERIODS.map(p=>p.id));
             state.guide=ILGuide.defaults();

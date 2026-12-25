@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru" data-release="59">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Акко · Археологический атлас Израиля</title>
+  <meta name="description" content="От Тель-Акко до затопленного причала Птолемаиды. Семь археологических карточек, планы раскопок и библиография.">
+  <meta property="og:title" content="Акко · От холма к морю">
+  <meta property="og:description" content="Где стояли корабли и как менялся город. Находки Акко с планами, фотографиями и первоисточниками.">
+  <meta property="og:image" content="https://villae-romanae.com/regions/israel/acre-2012.jpg">
+  <meta property="og:url" content="https://villae-romanae.com/akko.html">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏛️</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css?v=59">
+  <link rel="stylesheet" href="regions/israel/navigation.css?v=59">
+  <link rel="stylesheet" href="regions/israel/akko.css?v=59">
+  <script defer src="release.js?v=59"></script>
+</head>
+<body class="akko-page" data-page="atlas">
+  <header class="site-nav">
+    <a class="nav-logo" href="index.html" aria-label="Villae Romanae"><svg class="atlas-seal" width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m2 12 16-9 16 9H2ZM5 15h26M4 30h28M1 33h34M8 17v11m6-11v11m8-11v11m6-11v11"/><circle cx="18" cy="8.5" r="1" fill="currentColor"/></svg><span>VILLAE&nbsp;ROMANAE</span></a>
+    <button class="nav-burger" id="nav-burger" aria-label="Menu" aria-haspopup="true">☰</button>
+    <nav class="nav-tabs">
+      <a href="index.html" data-nav="atlas" data-i18n-nav="atlas">Атлас</a>
+      <a href="sites.html" data-nav="sites" data-i18n-nav="sites">Карта объектов</a>
+      <a href="timeline.html" data-nav="timeline" data-i18n-nav="timeline">Эпохи</a>
+      <a href="villas.html" data-nav="villas" data-i18n-nav="villas">Топ римских вилл</a>
+    </nav>
+    <button class="nav-about" data-i18n-nav="about"></button>
+    <div class="nav-lang lang-switch" role="group" aria-label="Language">
+      <button class="lang-btn" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <main id="collection">
+    <section class="ak-hero">
+      <img src="regions/israel/acre-2012.jpg" width="960" height="654" alt="" fetchpriority="high">
+      <div class="ak-intro">
+        <div class="ak-eyebrow"><a data-page-link href="index.html" data-en="Israel atlas">Атлас Израиля</a> <i></i> <bdi lang="he">עכו</bdi></div>
+        <h1 data-en="Akko">Акко</h1>
+        <p data-en="How did the harbour move from the foot of a mound to the rocky tip of the Old City?">Как гавань переместилась от подножия холма к скалистому мысу Старого города?</p>
+        <a class="ak-primary" data-page-link href="sites.html#akko">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m3 4 6-2 6 3 6-2v16l-6 2-6-3-6 2Zm6-2v16m6-13v16"/></svg>
+          <span data-en="Akko on the map">Акко на карте</span> <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <a class="ak-credit" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_Acre_1.jpg">© israeltourism · 2012 · CC BY-SA 2.0 ↗</a>
+    </section>
+    <nav class="ak-switch" aria-label="Акко / Akko">
+      <a href="#places"><span data-en="Finds">Находки</span> <small id="n-sites">7</small></a>
+      <a href="#bibliography"><span data-en="Bibliography">Библиография</span> <small id="n-papers">14</small></a>
+      <button id="ak-print" type="button" title="Печать" aria-label="Печать">
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zm10-3h2"/></svg>
+        <span data-en="Print">Печать</span>
+      </button>
+    </nav>
+    <section class="ak-layout" id="places">
+      <aside class="ak-side">
+        <div id="ak-plan"></div>
+        <div class="ak-visit">
+          <h2 data-en="Start on the mound">Начните с холма</h2>
+          <p data-en="Follow the 2 km trail to the southern overlook. Look towards the Na‘aman valley. Sediment cores place a former anchorage near the foot of the mound.">На двухкилометровой тропе выйдите к южной смотровой площадке. Посмотрите в сторону долины Наамана. Судя по кернам, у подножия холма когда-то стояли суда.</p>
+          <p data-en="The quay is underwater. For the five urban digs, use the plans. Visible remains and public access are unconfirmed.">Причал под водой. Остальные пять городских раскопов лучше изучать по планам. Сохранность на поверхности и доступ к ним не подтверждены.</p>
+          <a id="ak-trail" target="_blank" rel="noopener" href="https://www.kkl.org.il/travel/trips/2918/" data-en="KKL trail and access updates · Hebrew ↗">Маршрут и условия ККЛ · иврит ↗</a>
+        </div>
+      </aside>
+      <div id="ak-cards"></div>
+    </section>
+    <section id="bibliography" class="ak-layout" hidden>
+      <aside class="ak-side">
+        <h2 data-en="Reading the sources">Как читать источники</h2>
+        <p data-en="The field reports describe the excavations. Studies interpret the evidence. Each entry links back to the relevant finds.">Полевые отчёты описывают раскопки, исследования объясняют находки. Из каждой записи можно вернуться к связанным карточкам.</p>
+        <p data-en="The travel guide is listed separately. Where only the abstract was used, the note says so.">Путеводитель вынесен отдельно. Если использована только аннотация, это указано в примечании.</p>
+        <a id="ak-ris" download="akko.ris" class="ak-primary"><span data-en="Download RIS">Скачать RIS</span> <span aria-hidden="true">↓</span></a>
+        <small data-en="For Zotero, EndNote and other reference managers">Для Zotero, EndNote и других менеджеров библиографии</small>
+      </aside>
+      <div id="ak-biblio"></div>
+    </section>
+    <footer class="ak-end"><a data-page-link href="index.html" data-en="← Back to the atlas">← К атласу</a><a href="#collection" data-en="Back to top ↑">Наверх ↑</a>
+      <small><a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_Acre_1.jpg">Aerial view of Acre 1</a> · israeltourism · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> · <span data-en="Cropped for display">Кадрирование при показе</span></small>
+    </footer>
+    <noscript><p><a href="sites.html#akko">Акко на карте</a> · <a href="https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=26307">Отчёт о раскопках Тель-Акко</a></p></noscript>
+  </main>
+  <script src="nav.js?v=59"></script>
+  <script src="regions/israel/navigation.js?v=59"></script>
+  <script src="regions/israel/akko.js?v=59"></script>
+  <script src="regions/israel/collection.js?v=59"></script>
+</body>
+</html>

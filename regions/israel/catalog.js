@@ -1,8 +1,8 @@
 // Maintain the original collections and address formats. A place can feature in both.
 const IL = (() => {
   const {hub} = IL_CAESAREA;
-  const places = [...IL_CAESAREA.places,...IL_SHARON.places];
-  const sources = {...IL_CAESAREA.sources,...IL_SHARON.sources};
+  const places = [...IL_CAESAREA.places,...IL_SHARON.places,...IL_AKKO.places];
+  const sources = {...IL_CAESAREA.sources,...IL_SHARON.sources,...IL_AKKO.sources};
   const byId = new Map(places.map(p => [p.id,p]));
   // Index works, not URLs. A shared report is a reading link, never a claim
   // that two records represent the same excavation, site or observation.
@@ -23,6 +23,7 @@ const IL = (() => {
     return matches;
   }
   const zones = {
+    akko:{ru:"Акко",en:"Akko",aliases:["Акко","Ако","Акка","Акра","Akko","Acco","Acre","Akka","عكا","עכו"]},
     sharon:{ru:"Шарон · побережье и равнина",en:"Sharon · coast and plain",aliases:["Шарон","Sharon","שרון","השרון"]},
     apollonia:{ru:"Аполлония — Арсуф",en:"Apollonia–Arsuf",aliases:byId.get("apollonia-arsuf").aliases},
     poleg:{ru:"Шфаим, Полег и Эвен-Йехуда",en:"Shefayim, Poleg and Even Yehuda",aliases:["Полег","Poleg","פולג"]},
@@ -39,7 +40,7 @@ const IL = (() => {
   function inZone(site,key){
     if(!key)return true;
     const p=byId.get(site.id);
-    if(key==="sharon")return !!p;
+    if(key==="sharon")return !!p && p.section!=="akko";
     // Include both existing aqueducts in the regional water collection without duplicating pins.
     if(key==="waterworks" && (site.id==="caesarea-high-aqueduct" || site.id==="caesarea-lower-aqueduct"))return true;
     // The early Bronze Age areas on the same pipeline belong to a separate site.
@@ -67,6 +68,8 @@ const IL = (() => {
     .replace(/[·–—-]/g," ").replace(/\s+/g," ").trim();
   const zoneForQuery = new Map(Object.entries(zones).flatMap(([key,z]) =>
     z.aliases.map(alias=>[normalize(alias),key])));
+  // Transcribed stamps need token boundaries. HERACL is not a search for Heracles.
+  const stamps=new Set(["heracl"]);
   const index = new WeakMap();
   const group = site => inZone(site,"caesarea");
   function matches(site,query,extra) {
@@ -78,17 +81,19 @@ const IL = (() => {
       const body=[site.name,site.desc,site.highlight,site.periodText,site.period,site.viewNote]
         .flatMap(obj=>Object.values(obj||{}));
       if(p){
-        body.push(...zones.sharon.aliases,...zones[section(p)].aliases,...p.aliases,p.locator?.number,
+        if(inZone(site,"sharon"))body.push(...zones.sharon.aliases);
+        body.push(...zones[section(p)].aliases,...p.aliases,p.locator?.number,
           p.sector,...Object.values(p.detail||{}),...(p.figures||[]).flatMap(f=>[f.ru,f.en]));
         for(const key of works(p)){
-          const doi=sources[key].citation?.match(/\b10\.\d{4,9}\/\S+/)?.[0];
+          const doi=sources[key].doi||sources[key].citation?.match(/\b10\.\d{4,9}\/\S+/)?.[0];
+          if(sources[key].authors)body.push(...sources[key].authors);
           if(doi)body.push(doi.replace(/\.$/,""));
         }
       }
       index.set(site,normalize(body.join(" ")));
     }
     const text = index.get(site)+" "+normalize(extra||"");
-    return q.split(" ").every(w=>/^[abgs]\d{2,5}(?:\/\d+)?$/.test(w)
+    return q.split(" ").every(w=>stamps.has(w)||/^[abgs]\d{2,5}(?:\/\d+)?$/.test(w)
       ? new RegExp("\\b"+w+"\\b").test(text) : text.includes(w));
   }
   function hash(raw) {

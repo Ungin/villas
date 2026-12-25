@@ -6,7 +6,7 @@
     let id;
     try{id=decodeURIComponent(hash.slice(1))}catch{return ""}
     if(oldVillas.has(id))return "villas.html";
-    if(/^(?:site=[a-z0-9-]+|period=[a-z0-9-]+|visit|sharon|netanya|caesarea|apollonia|east|poleg|hefer|waterworks|hadera|ibreika|kfar-saba)$/.test(id))return "sites.html";
+    if(/^(?:site=[a-z0-9-]+|period=[a-z0-9-]+|visit|akko|sharon|netanya|caesarea|apollonia|east|poleg|hefer|waterworks|hadera|ibreika|kfar-saba)$/.test(id))return "sites.html";
     return "";
   }
   function follow(){
