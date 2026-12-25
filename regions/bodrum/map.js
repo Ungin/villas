@@ -180,6 +180,11 @@
     }
     const loc = body.querySelector(".popup-loc") || document.createElement("div");
     loc.className="popup-loc";
+    // Area estimates are unsuitable for turn-by-turn navigation.
+    if(TERMERA_SECTORS.some(row=>row.id===s.id)) {
+      body.querySelectorAll(".popup-link.nav").forEach(link=>link.remove());
+      access.textContent=s.accessNote[state.lang];
+    }
     const level = s.precision || "catalogue";
     const labels = {
       area:["Район памятника","Site area"], catalogue:["Ориентир из каталога","Gazetteer reference"],

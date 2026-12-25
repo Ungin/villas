@@ -229,7 +229,7 @@ A. Diler et al. Bodrum Yarımadası … Yüzey Araştırmaları 2009. AST 28/3, 
 
 ### diler-ast30
 
-A. Diler, Ş. Gümüş, N. S. Eryılmaz. [Bodrum Yarımadası … Yüzey Araştırmaları 2011](https://www.academia.edu/40305146/BODRUM_YARIMADASI_LELEG_YERLE%C5%9E%C4%B0MLER%C4%B0_ADALAR_ASPAT_STROBILOS_K%C4%B0SSEB%C3%9CK%C3%9C_ANASTASIOUPOLIS_DAMLIBO%C4%9EAZ_HYDAI_SED%C4%B0R_ADASI_KEDREAI_Y%C3%9CZEY_ARA%C5%9ETIRMALARI_2011). AST 30/1, Çorum, 2013. С. 255–257, западная стена, башня и террасы. Подписи Harita 2, Resim 1–5 и Çizim 1–2. В библиографиях встречается год конференции 2012.
+A. Diler, Ş. Gümüş, N. S. Eryılmaz. [Bodrum Yarımadası … Yüzey Araştırmaları 2011](https://www.academia.edu/40305146/BODRUM_YARIMADASI_LELEG_YERLE%C5%9E%C4%B0MLER%C4%B0_ADALAR_ASPAT_STROBILOS_K%C4%B0SSEB%C3%9CK%C3%9C_ANASTASIOUPOLIS_DAMLIBO%C4%9EAZ_HYDAI_SED%C4%B0R_ADASI_KEDREAI_Y%C3%9CZEY_ARA%C5%9ETIRMALARI_2011). AST 30/1, Çorum, 2013. С. 255–258, стены, башня, террасы и усадьбы. [Оригинал, Harita 2, с. 264](https://ukaas.ktb.gov.tr/Eklenti/7328%2C30arastirma1.pdf#page=265). Фото Resim 1–5 на с. 266–268. В библиографиях встречается год конференции 2012.
 
 ### boyraz-2024
 
@@ -237,7 +237,7 @@ Arzu Boyraz. [Karia ve Lykia Bölgelerinde Erken ve Orta Demir Çağı](https://
 
 ### bodrum-plan-2023
 
-[Bodrum Belediyesi · Plan Araştırma Açıklama Raporu](https://www.bodrum.bel.tr/upload/dosyalar/Plan_Arastirma_Aciklama_Raporu-2023-11-03_0930.pdf#page=20), раздел Termera. Описание западных укреплений повторяет отчёт экспедиции.
+[Bodrum Belediyesi · Plan Araştırma Açıklama Raporu](https://www.bodrum.bel.tr/upload/dosyalar/Plan_Arastirma_Aciklama_Raporu-2023-11-03_0930.pdf#page=20), раздел Termera. Описание западных укреплений повторяет отчёт экспедиции. [Муниципальные листы 1∶1000](https://www.bodrum.bel.tr/upload/dosyalar/Paftalar-2023-11-03_0932.pdf) использованы для проверки охвата. Оба PDF с картами получены 25.12.2026, хранятся локально. Лицензия на переиздание не подтверждена.
 
 Повторное чтение diler-2014 и diler-2019 учтено в этапе. Вне счётчика научных работ — [фотографии Carian Monuments](https://www.carianmonuments.com/tr/termera/) и [фотографии на маршруте Wikiloc](https://www.wikiloc.com/hiking-trails/bodrum-turgutreis-mandira-koyu-termera-asar-kale-akcaalan-dag-rotasi-158056899). Ссылки для сравнения типов кладки, без переноса путевых точек.
 

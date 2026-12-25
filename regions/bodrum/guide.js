@@ -18,6 +18,7 @@ const BODRUM_GUIDE = (() => {
     peynircicegi:"https://tr.wikiloc.com/gezi-yuruyus-rotalari/52-basamakli-kilise-peynircicegi-magarasi-68247519"
   };
   const articles = {
+    ...Object.fromEntries(TERMERA_SECTORS.map(s=>[s.id,"Termera"])),
     ...Object.fromEntries(BODRUM_SITES.filter(s=>s.area==="pedasa").map(s=>[s.id,"Pedasa"])),
     ...Object.fromEntries(BODRUM_SITES.filter(s=>s.area==="hal").map(s=>[s.id,"Halicarnassus"])),
     "hal-mausoleum":"Mausoleum at Halicarnassus", "hal-zephyrion":"Bodrum Castle",
@@ -33,7 +34,14 @@ const BODRUM_GUIDE = (() => {
   const cityPlan = ["План Минда и цистерна · с. 179","City and cistern plans · p. 179",BODRUM_REFS.myndosSurvey[1]];
   const halMap=["Карта раскопок · рис. 1","Excavation map · fig. 1",BODRUM_REFS.halReport[1]];
   const burial=["Камера T1 и фотография T79 · рис. 37–38","T1 plan and T79 photo · figs 37–38",BODRUM_REFS.pedasaWest[1]];
+  const astPage = page=>BODRUM_REFS.termeraPlan[1].split("#")[0]+"#page="+page;
+  const areaPlan=["Карта экспедиции · с. 264, внизу · PDF 149 МБ","Survey map · bottom of p. 264 · 149 MB PDF",astPage(265)];
   const resources = {
+    ...Object.fromEntries(TERMERA_SECTORS.map(s=>[s.id,[areaPlan,
+      s.type==="wall" ? ["Укрепления Асарлыка · фото 2","Asarlık fortifications · photo 2",astPage(267)] :
+      s.type==="tower" ? ["Описание башни · с. 258","Tower description · p. 258",astPage(259)] :
+        ["Хозяйственные постройки в округе · фото 5","Farm structures in the district · photo 5",astPage(269)]
+    ] ])),
     aspat:[["Фото холма с запада · рис. 2","Hill from the west · fig. 2",BODRUM_REFS.aspatView[1]]],
     gurece:[["Фото с маршрута к башне","Photos on the trail to the tower",trails.gurece]],
     "madnasa-rock-tombs":[["Фото окрестностей Маднасы","Landscape photos around Madnasa",trails["madnasa-rock-tombs"]]],
@@ -62,13 +70,13 @@ const BODRUM_GUIDE = (() => {
     "myndos-apse":[["План и разрез апсиды · с. 567","Apse plan and section · p. 567",BODRUM_REFS.apse[1]],["Фото · рис. 6","Photograph · fig. 6",MYNDOS_PDF.mosaic+"#page=5"]],
     "myndos-north":[["Расположение некрополей · с. 114, рис. 3","Cemeteries · p. 114, fig. 3",BODRUM_REFS.graves[1]]],
     "myndos-church":[cityPlan],
-    termera:[
+    termera:[areaPlan,
       ["План акрополя · с. 528, рис. 8","Acropolis plan · p. 528, fig. 8",diler],
       ["Фото ворот · рис. 2","Gate photograph · fig. 2",carstens+4],
       ["Стены и ворота · фотографии","Walls and gate · photos",gallery],
       ["План местности и фото цистерны · Harita 2, Resim 1","Map and cistern photo · Harita 2, Resim 1",wallSurvey]
     ],
-    "asarlik-necropolis":[
+    "asarlik-necropolis":[areaPlan,
       ["Обмер Патона · план и разрез A","Paton · plan and section of A",carstens+5],
       ["Фото погребальной камеры · рис. 3","Chamber photograph · fig. 3",carstens+4],
       ["Фото камеры со скатным перекрытием · Т. Бильгин","Pitched-roof chamber · T. Bilgin","https://www.carianmonuments.com/wp-content/uploads/2026/07/Termera7_TB2026.jpg"],

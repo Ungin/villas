@@ -139,8 +139,17 @@ for(const visible of [atlas.sites,...atlas.periods.map(p=>atlas.sites.filter(s=>
     if(z===19) assert.equal(groups.length,0);
   }
 }
+const termera=vm.runInContext("TERMERA_SECTORS",context);
+assert.equal(termera.length,9);
+for(const row of termera) {
+  const s=atlas.sites.find(x=>x.id===row.id);
+  assert(s.precision==="area" && !s.localizationCertain && s.access==="unknown");
+  assert(s.mainPeriod==="undated" && s.bibliography.some(r=>r.url.endsWith("#page=265")));
+  assert(westStage.claims.some(c=>c.subject===row.id));
+}
+assert.equal(partition(atlas.sites,17,null).singles.filter(s=>s.id.startsWith("termera-")).length,9);
 const overview=partition(atlas.sites,12,null);
-for(const [name,n] of [["Минд",10],["Галикарнас",10],["Педаса",5],["Термера · акрополь",2]])
+for(const [name,n] of [["Минд",10],["Галикарнас",10],["Педаса",5],["Термера",11]])
   assert.equal(overview.groups.find(g=>g.rule.name.ru===name)?.sites.length,n);
 assert.equal(new Set(atlas.sites.map(s=>s.coords.join(","))).size,ids.size,"Duplicate coordinates");
 assert.equal(new Set(atlas.sites.map(s=>s.name.ru)).size,ids.size,"Duplicate names");

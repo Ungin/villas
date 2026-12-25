@@ -5,7 +5,7 @@ const ATLAS = {
   periods: BODRUM_PERIODS,
   sites: BODRUM_SITES,
   images: typeof BODRUM_IMAGES === "undefined" ? {} : BODRUM_IMAGES,
-  shapes: { temple:"tri", fountain:"tri", city: "circle", spring:"tri", building:"square", wreck:"diamond", settlement: "circle", harbor: "circle", fortress: "square", necropolis: "diamond", tomb: "diamond", sanctuary: "tri", cave: "circle", press: "tri", quarry: "tri" },
+  shapes: { wall:"square", terrace:"square", tower:"square", temple:"tri", fountain:"tri", city: "circle", spring:"tri", building:"square", wreck:"diamond", settlement: "circle", harbor: "circle", fortress: "square", necropolis: "diamond", tomb: "diamond", sanctuary: "tri", cave: "circle", press: "tri", quarry: "tri" },
   mapText: {
     ru: {
       regionName: "Бодрум и Ялыкавак",
@@ -15,7 +15,7 @@ const ATLAS = {
       subtitle: "От курганов Педасы до улиц Галикарнаса. Нажмите на название со счётчиком, чтобы рассмотреть отдельные памятники.",
       reading: "Эпохи и литература", searchPh: "Поиск по названию, включая турецкое",
       shapeCircle: "Поселение · гавань · пещера", shapeTri: "Святыни · мастерские",
-      shapeSquare:"Крепости · здания", typeName: {temple:"святилище",fountain:"источник",tomb:"гробница",city:"город",spring:"святой источник",building:"здание",wreck:"кораблекрушение",fortress:"крепость",settlement:"поселение",necropolis:"некрополь",harbor:"гавань",cave:"пещера",quarry:"каменоломня",press:"маслодавильня",sanctuary:"церковь"}, shapeDiamond: "Гробницы · некрополи · кораблекрушения",
+      shapeSquare:"Крепости · здания", typeName: {wall:"укрепления",terrace:"земледельческие террасы",tower:"башня",temple:"святилище",fountain:"источник",tomb:"гробница",city:"город",spring:"святой источник",building:"здание",wreck:"кораблекрушение",fortress:"крепость",settlement:"поселение",necropolis:"некрополь",harbor:"гавань",cave:"пещера",quarry:"каменоломня",press:"маслодавильня",sanctuary:"церковь"}, shapeDiamond: "Гробницы · некрополи · кораблекрушения",
       sources: "Карта полуострова Бодрум · Esri, CARTO, OpenStreetMap.",
       waiting: "Идёт сбор данных", waitingList: "Пока можно изучить рельеф и спутниковые снимки."
     },
@@ -27,7 +27,7 @@ const ATLAS = {
       subtitle: "From the tombs of Pedasa to the streets of Halicarnassus. Select a place name with a count to explore its sites.",
       reading: "Periods and reading list", searchPh: "Search by name, including Turkish",
       shapeCircle: "Settlement · harbour · cave", shapeTri: "Worship · industry",
-      shapeSquare:"Forts · buildings", typeName: {temple:"sanctuary",fountain:"fountain",tomb:"tomb",city:"city",spring:"holy well",building:"building",wreck:"shipwreck",fortress:"fortress",settlement:"settlement",necropolis:"necropolis",harbor:"harbour",cave:"cave",quarry:"quarry",press:"olive press",sanctuary:"church"}, shapeDiamond: "Tombs · wrecks",
+      shapeSquare:"Forts · buildings", typeName: {wall:"fortifications",terrace:"agricultural terraces",tower:"tower",temple:"sanctuary",fountain:"fountain",tomb:"tomb",city:"city",spring:"holy well",building:"building",wreck:"shipwreck",fortress:"fortress",settlement:"settlement",necropolis:"necropolis",harbor:"harbour",cave:"cave",quarry:"quarry",press:"olive press",sanctuary:"church"}, shapeDiamond: "Tombs · wrecks",
       sources: "Bodrum Peninsula · Esri, CARTO, OpenStreetMap.",
       waiting: "Research in progress", waitingList: "Explore the terrain and satellite imagery while we check the first sites."
     }

@@ -1,4 +1,4 @@
-// Coordinates are published gazetteer references, not visitor entrances.
+// Gazetteer references and approximate survey areas. Visitor entrances are not inferred.
 "use strict";
 const BODRUM_SITES = [
   {
@@ -67,6 +67,7 @@ const BODRUM_SITES = [
 
 // Keep the source of each map position separate from the evidence for its history.
 const BODRUM_REFS = {
+  termeraPlan:["Diler, Gümüş & Eryılmaz · AST 30/1, pp. 255–258, 264 · Harita 2","https://ukaas.ktb.gov.tr/Eklenti/7328%2C30arastirma1.pdf#page=265"],
   aspatView:["Ş. Çakmak · Strobilos · 2","https://dergipark.org.tr/tr/download/article-file/152404#page=3"],
   islandPaint:["M. Andaloro · AST 15/1 · 185–186, figs. 8, 14","https://ukaas.ktb.gov.tr/TR-389974/arastirma-sonuclari-toplantisi.html"],
   holyWell:["M. İhtiyar · IJSI 13/2 · 2020","https://dergipark.org.tr/en/pub/ijsi/article/837739"],
@@ -210,3 +211,55 @@ addBodrumSite({
   note:["Остров. Высадка и доступ к церкви не проверены.","Island site. Landing and church access are unverified."],
   position:26525,refs:["basilica","islandPaint"]
 });
+
+// Harita 2 (AST 30/1, p. 264). Approximate sector centres only.
+// Pixel readings, scale and hold-out checks are in research/bodrum/termera.md.
+const TERMERA_SECTORS = [
+  {id:"termera-bend", type:"wall", coords:[37.0038,27.2961],
+    name:["Западный изгиб стены","West wall bend","Batı suru"],
+    lead:["Здесь линия укреплений поворачивает к северу.","Here the circuit turns north."],
+    story:["На плане это западный край укреплённого холма. Экспедиция описывает башню на повороте и участки кладки высотой от одного до двух с половиной метров. Метка охватывает изгиб стены. Место самой башни внутри участка ещё предстоит установить.","The survey records a tower at the turn and stretches of masonry one to two and a half metres high. The marker covers the western bend of the circuit. The tower’s footprint within it remains uncertain."]},
+  {id:"termera-south", type:"wall", coords:[37.0030,27.2975],
+    name:["Южная стена","South wall","Güney suru"],
+    lead:["По нижнему краю холма проходила стена с одним из главных входов в город.","One of the main entrances opened through the lower wall on the south side of the hill."],
+    story:["На плане сохранившиеся отрезки складываются в ломаную линию. К востоку от ворот стена поднималась к следующему поясу укреплений. Метка показывает участок стены, точное положение прохода по этому плану определить трудно.","Surviving stretches form a broken line on the plan. East of the gate the wall climbed to the next circuit. The marker shows the wall sector. The drawing does not locate the passage precisely."]},
+  {id:"termera-upper", type:"wall", coords:[37.0038,27.2992],
+    name:["Второй пояс укреплений","Second circuit","İkinci sur hattı"],
+    lead:["Под вершиной стена служила ещё и опорой для террасы.","Below the summit a defensive wall also supported a terrace."],
+    story:["К юго-востоку от внутренней крепости прослеживается ещё одна линия кладки. На террасе исследователи заметили фундаменты зданий. Во многих местах от самой стены сохранилось только основание.","A second line of masonry runs southeast of the inner fort. The survey recorded building foundations on the terrace. Only the base of the wall survives in many places."]},
+  {id:"termera-near", type:"terrace", coords:[37.0027,27.2993],
+    name:["Террасы у подножия","Foothill terraces","Asarlık tarım terasları"],
+    lead:["Сразу за укреплениями видны первые ряды земледельческих террас на плане экспедиции.","The survey plan shows the first rows of farming terraces just outside the walls."],
+    story:["На этом участке короткие линии идут веером у подножия холма. Археологи подписали их Tarım Terasları. На западном склоне у похожих стен могла быть другая задача — поддерживать площадки под здания.","Short lines fan out at the foot of the hill. The survey labels this group Tarım Terasları. Similar walls on the western slope may instead have supported building plots."]},
+  {id:"termera-east", type:"terrace", coords:[37.0031,27.3029],
+    name:["Восточные террасы","Eastern terraces","Doğu tarım terasları"],
+    lead:["Дальше к востоку ряды террас меняют направление.","Farther east the rows of terraces change direction."],
+    story:["На плане хорошо различимы группы почти параллельных стенок. В центре участка они идут поперёк склона короткими рядами. По форме стенок нельзя определить, что здесь выращивали.","The plan shows several groups of nearly parallel walls. Short rows cross the slope near the centre. Their shape alone cannot tell us which crops grew here."]},
+  {id:"termera-ridge", type:"terrace", coords:[36.9964,27.3035],
+    name:["Террасы южной гряды","Southern ridge terraces","Güney sırtı tarım terasları"],
+    lead:["Вторая большая группа террас лежит по пути из Термеры к Аспату.","A second large group of terraces lies along the valley towards Aspat."],
+    story:["На южной половине плана полосы кладки тянутся по диагонали. Восточнее показана усадьба с круглой оградой. Близость двух объектов сама по себе не доказывает, что ими пользовались одновременно.","Rows of walls run diagonally across the southern half of the plan. A farmstead with a round enclosure lies to the east. Proximity alone cannot establish that both were in use at the same time."]},
+  {id:"termera-farm", type:"building", coords:[36.9965,27.3064],
+    name:["Усадьба с круглой оградой","Round enclosure farm","Çiftlik evi"],
+    lead:["Крупное кольцо к востоку от террас подписано на плане как усадьба.","The large ring east of the terraces is labelled as a farmstead."],
+    story:["В долине исследователи различали простые загоны из сухой кладки и дворы, к которым примыкали одна или две комнаты. На плане эта усадьба отмечена отдельно от второй, расположенной ближе к Аспату. Фото в отчёте показывает пример хозяйственной постройки в округе.","The survey distinguishes simple dry-stone pens from enclosures with one or two rooms attached. This farm is plotted separately from the second one closer to Aspat. The report photograph illustrates a farm structure in the district."]},
+  {id:"termera-watch", type:"tower", coords:[36.9934,27.3094],
+    name:["Башня на пути к Аспату","Aspat valley tower","Kule"],
+    lead:["Кладка башни напомнила исследователям стены Асарлыка.","The tower’s masonry reminded the survey team of the walls on Asarlık hill."],
+    story:["Башня стояла в южной части долины. По предположению экспедиции, отсюда наблюдали за дорогой между Термерой и Аспатом. Другая башня защищала поворот стены на самом акрополе.","The tower stood in the southern part of the valley. The survey team suggests it guarded the road between Termera and Aspat. A different tower reinforced the bend in the wall on the hill itself."]},
+  {id:"termera-far", type:"building", coords:[36.9927,27.3107],
+    name:["Южная усадьба","Southern farmstead","Güney çiftlik evi"],
+    lead:["Вторая усадьба отмечена к юго-востоку от башни.","The second farmstead is marked southeast of the tower."],
+    story:["На плане ищите нижнюю из двух подписей Çiftlik Evi. По масштабной линейке от башни до усадьбы около 140 метров по прямой. Размеры помещений и время строительства по этой схеме определить нельзя.","Look for the lower of the two Çiftlik Evi labels. The scale bar puts the farm roughly 140 metres from the tower in a straight line. The drawing does not establish the room sizes or construction date."]}
+];
+const TERMERA_HILL = ["termera","asarlik-necropolis","termera-bend","termera-south","termera-upper","termera-near"];
+const TERMERA_PLAN = ["termera","asarlik-necropolis",...TERMERA_SECTORS.map(s=>s.id)];
+for (const site of TERMERA_SECTORS) {
+  addBodrumSite({...site,area:"south",precision:"area",periods:["undated"],
+    place:["Термера · долина к Аспату","Termera · Aspat valley"],
+    score:site.type==="terrace"?2:3,
+    dating:["Время строительства не установлено","Construction date unknown"],
+    note:["По плану экспедиции, возможна ошибка в десятки метров и более. Доступ не подтверждён.",
+      "Survey plan estimate. Positions may be off by tens of metres or more. Access unconfirmed."],
+    position:["Harita 2 · AST 30/1",BODRUM_REFS.termeraPlan[1]],refs:["termeraPlan"],dossier:"research/bodrum/termera.md"});
+}

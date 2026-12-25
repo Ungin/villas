@@ -891,7 +891,7 @@
         {
           "work": "diler-ast30",
           "scope": "excerpt",
-          "locator": "AST 30/1, с. 255–257, подписи Harita 2 и Resim 1–5",
+          "locator": "AST 30/1, с. 255–258, план Harita 2 на с. 264, фото 1–5 на с. 266–268",
           "basis": "ast30-termera"
         },
         {
@@ -908,7 +908,7 @@
         {
           "work": "bodrum-plan-2023",
           "scope": "excerpt",
-          "locator": "описание Termera, участки стен и башня",
+          "locator": "описание Termera, участки стен и башня · дополнительно просмотрена разбивка 22 муниципальных листов, без привязки отдельных стен",
           "basis": "ast30-termera"
         },
         {
@@ -986,13 +986,121 @@
             "diler-ast30"
           ],
           "qualifier": "внутренние размеры, не внешний контур"
+        },
+        {
+          "subject": "termera-bend",
+          "field": "sectorOnHarita2",
+          "value": [
+            72,
+            290
+          ],
+          "evidence": [
+            "diler-ast30"
+          ],
+          "qualifier": "Западный изгиб стены · центр участка на рисунке, без GPS"
+        },
+        {
+          "subject": "termera-south",
+          "field": "sectorOnHarita2",
+          "value": [
+            133,
+            331
+          ],
+          "evidence": [
+            "diler-ast30"
+          ],
+          "qualifier": "Южная стена · центр участка на рисунке, без GPS"
+        },
+        {
+          "subject": "termera-upper",
+          "field": "sectorOnHarita2",
+          "value": [
+            207,
+            290
+          ],
+          "evidence": [
+            "diler-ast30"
+          ],
+          "qualifier": "Второй пояс укреплений · центр участка на рисунке, без GPS"
+        },
+        {
+          "subject": "termera-near",
+          "field": "sectorOnHarita2",
+          "value": [
+            211,
+            346
+          ],
+          "evidence": [
+            "diler-ast30"
+          ],
+          "qualifier": "Террасы у подножия · центр участка на рисунке, без GPS"
+        },
+        {
+          "subject": "termera-east",
+          "field": "sectorOnHarita2",
+          "value": [
+            365,
+            328
+          ],
+          "evidence": [
+            "diler-ast30"
+          ],
+          "qualifier": "Восточные террасы · центр участка на рисунке, без GPS"
+        },
+        {
+          "subject": "termera-ridge",
+          "field": "sectorOnHarita2",
+          "value": [
+            393,
+            685
+          ],
+          "evidence": [
+            "diler-ast30"
+          ],
+          "qualifier": "Террасы южной гряды · центр участка на рисунке, без GPS"
+        },
+        {
+          "subject": "termera-farm",
+          "field": "sectorOnHarita2",
+          "value": [
+            517,
+            684
+          ],
+          "evidence": [
+            "diler-ast30"
+          ],
+          "qualifier": "Усадьба с круглой оградой · центр участка на рисунке, без GPS"
+        },
+        {
+          "subject": "termera-watch",
+          "field": "sectorOnHarita2",
+          "value": [
+            644,
+            851
+          ],
+          "evidence": [
+            "diler-ast30"
+          ],
+          "qualifier": "Башня на пути к Аспату · центр участка на рисунке, без GPS"
+        },
+        {
+          "subject": "termera-far",
+          "field": "sectorOnHarita2",
+          "value": [
+            702,
+            889
+          ],
+          "evidence": [
+            "diler-ast30"
+          ],
+          "qualifier": "Южная усадьба · центр участка на рисунке, без GPS"
         }
       ],
       "open": [
-        "Нет визуально проверенной привязки Harita 2 к современной основе. Не определять координаты по описанию.",
+        "Нет геодезической проверки плана. На южном участке особенно велика неопределённость. Для хронологии отдельных объектов нужны независимые данные.",
         "Рассматривать раздельно скальное сооружение, камеру со скатным перекрытием и проход с плоскими плитами."
       ],
-      "next": "Сверить оригинал Harita 2 (AST 30/1) с рис. 8 Дилера и топосъёмкой Бентера. Проверить масштаб, север, опорные и независимые контрольные точки. Сначала оценить ошибку."
+      "next": "Сопоставить второй пояс и южный вход с рис. 8 Дилера и топосъёмкой Бентера. Найти независимые ориентиры у двух усадеб. Уточнять сектора без дублирования меток."
     }
   ]
 }

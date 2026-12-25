@@ -26,7 +26,7 @@ const BODRUM_ARCH = (() => {
   const hidden=new Set();
   const t=(ru,en)=>state.lang==="ru"?ru:en;
   const relevant=(area,sites)=>sites.filter(s=>s.area===area &&
-    (area!=="south" || ["termera","asarlik-necropolis"].includes(s.id)));
+    (area!=="south" || TERMERA_PLAN.includes(s.id)));
   let active="", bookmark=null, folded=false, opacity=85;
   // This selector drives the same era filter as the sidebar. Preserve a
   // prior custom selection and never undo a subsequent manual sidebar edit.
@@ -59,8 +59,8 @@ const BODRUM_ARCH = (() => {
     document.getElementById("map").classList.toggle("map-base-sat",key==="sat");
     renderBasemapControl();
   }
-  function centre(id) {
-    const matches=relevant(active,visibleSites());
+  function centre(id,subset) {
+    const matches=relevant(active,visibleSites()).filter(s=>!subset || subset.includes(s.id));
     if(!matches.length) return;
     const points=matches.map(s=>s.coords);
     if(active==="hal" && state.eras.has("classical") && matches.some(s=>s.id==="hal-myndos"))
@@ -74,6 +74,7 @@ const BODRUM_ARCH = (() => {
     if(!side && size.y>below+220) opts.paddingTopLeft[1]=below;
     if(target) map.setView(target.coords,16,{animate:false});
     else map.fitBounds(points,opts);
+    if(active==="south" && side && !target) return;
     // Leave room for labels reaching into the panel on portrait displays.
     const pins=(target?[target]:matches).map(s=>map.latLngToContainerPoint(s.coords));
     const near=pins.filter(p=>p.x+185>controlBox.left-bounds.left);
@@ -83,15 +84,16 @@ const BODRUM_ARCH = (() => {
     const shift=Math.floor(Math.min(required,space));
     if(shift>0) map.panBy([0,-shift],{animate:false});
   }
-  // Stable public view. It uses only the two existing gazetteer references.
-  const westHash="#termera-west";
+  // Keep previously shared links working.
+  const westHash="#termera-west", valleyHash="#termera-valley";
+  const planLink=()=>[westHash,valleyHash].includes(location.hash);
   function openWest() {
     if(!relevant("south",visibleSites()).length) return;
+    history.replaceState(null,"",westHash);
     open("south");
-    if(location.hash!==westHash) history.replaceState(null,"",westHash);
   }
   function clearWestLink() {
-    if(location.hash===westHash) history.replaceState(null,"",location.pathname+location.search);
+    if(planLink()) history.replaceState(null,"",location.pathname+location.search);
   }
   function open(area="hal",id) {
     if(area!=="south") clearWestLink();
@@ -107,7 +109,11 @@ const BODRUM_ARCH = (() => {
     active=area;
     folded=false;
     render();
-    centre(id);
+    const hill=active==="south" && !id && relevant(active,visibleSites()).some(s=>TERMERA_HILL.includes(s.id));
+    const valley=TERMERA_PLAN.filter(key=>!TERMERA_HILL.includes(key));
+    const showValley=active==="south" && !id && location.hash===valleyHash &&
+      visibleSites().some(s=>valley.includes(s.id));
+    centre(id,showValley?valley:hill?TERMERA_HILL:null);
   }
   function exit(restore=true) {
     if(!active) return;
@@ -128,6 +134,14 @@ const BODRUM_ARCH = (() => {
   }
   function draw() {
     ink.clearLayers();
+    if(active==="south") {
+      for(const s of relevant(active,visibleSites())) {
+        if(s.precision!=="area") continue;
+        L.circle(s.coords,{radius:TERMERA_HILL.includes(s.id)?55:100,color:"#ffdd90",
+          weight:1.6,dashArray:"4 5",fillOpacity:.08,interactive:false}).addTo(ink);
+      }
+      return;
+    }
     if(active!=="hal" || !opacity) return;
     const alpha=opacity/100;
     for(const row of traces()) {
@@ -162,7 +176,7 @@ const BODRUM_ARCH = (() => {
         const west=document.createElement("button");
         west.type="button";
         west.className="bd-discover";
-        west.textContent=t("Термера · 6 находок","Termera · 6 discoveries");
+        west.textContent=t("Термера · план экспедиции","Termera · survey map");
         west.onclick=openWest;
         panel.append(west);
       }
@@ -248,8 +262,19 @@ const BODRUM_ARCH = (() => {
       else source(t("Памятники по эпохам · SDU","Sites by period · SDU"),BODRUM_REFS.halPlan[1]);
     } else if(active==="south") {
       el(".bd-panel").classList.add("bd-west-panel");
-      add("strong",t("Термера · 6 находок","Termera · 6 discoveries")).className="bd-west-title";
-      add("p",t("На спутнике отмечены акрополь и некрополь. Для находок ниже известен только сектор.","The map marks the acropolis and necropolis. The finds below are located by sector only."));
+      add("strong",t("Термера · план экспедиции","Termera · survey map")).className="bd-west-title";
+      add("p",t("Пунктиром показаны примерные участки по плану 2011 года. Возможна ошибка в десятки метров и больше.","Dashed circles mark approximate areas from the 2011 survey. Allow for errors of tens of metres or more."));
+      const hill=sites.filter(s=>TERMERA_HILL.includes(s.id));
+      const valley=sites.filter(s=>!TERMERA_HILL.includes(s.id));
+      for(const [items,label] of [[hill,t("Акрополь","Acropolis")],[valley,t("Долина к Аспату","Aspat valley")]]) {
+        if(items.length) action(label+" · "+items.length,()=>{
+          map.closePopup();
+          history.replaceState(null,"",items===hill?westHash:valleyHash);
+          centre(null,items.map(s=>s.id));
+        });
+      }
+      source(t("Оригинал · с. 264 · PDF 149 МБ","Original · p. 264 · 149 MB PDF"),BODRUM_REFS.termeraPlan[1]);
+      add("p",t("Ещё шесть описаний по секторам. Точные места в отчётах не указаны.","Six more field notes by sector. Exact locations are unpublished."));
       for(const [id,ru,en,dr,de,ref,url] of BODRUM_GUIDE.west) {
         if(id==="west-bend" || id==="valley-platforms")
           add("h3",id==="west-bend"?t("Западный склон","West slope"):t("Долина к северо-западу","Northwest valley"));
@@ -276,6 +301,7 @@ const BODRUM_ARCH = (() => {
     quick.setAttribute("aria-label",t("Объект на плане","Site on plan"));
     quick.add(new Option(t("К объекту","Go to site")+" · "+sites.length,""));
     for(const s of sites) quick.add(new Option(s.name[state.lang],s.id));
+    if(active==="south") box.querySelector(".bd-west-title").after(quick);
     quick.onchange=()=>{
       const id=quick.value;
       if(!id) return;
@@ -312,9 +338,9 @@ const BODRUM_ARCH = (() => {
   new MutationObserver(render).observe(document.getElementById("site-list"),{childList:true});
   map.on("popupopen",()=>{if(active&&!folded){folded=true;render(false);}});
   render();
-  if(location.hash===westHash) openWest();
+  if(planLink()) open("south");
   window.addEventListener("hashchange",()=>{
-    if(location.hash===westHash) openWest();
+    if(planLink()) open("south");
     else if(active==="south") exit();
   });
   return {open,exit,get area(){return active;}};
