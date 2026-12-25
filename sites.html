@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Карта объектов — VILLAE ROMANAE</title>
-  <meta name="description" content="Археологические объекты Израиля, открытые для посещения, с фильтром по эпохам">
+  <meta name="description" content="Археологическая карта Израиля с фильтром по эпохам и подробным планом Кесарии">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏛️</text></svg>">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="styles.css?v=20">
+  <link rel="stylesheet" href="regions/israel/map.css?v=44">
 </head>
 <body class="map-page" data-page="sites">
   <header class="site-nav">
@@ -38,7 +39,8 @@
       </header>
 
       <section class="sb-controls">
-        <input id="search" type="search" autocomplete="off">
+        <input id="search" type="search" autocomplete="off" aria-label="Поиск / Search">
+        <button type="button" id="il-caesarea" data-i18n="caesarea"></button>
         <label class="chk wb-chk">
           <input type="checkbox" id="f-wb" checked>
           <span class="chk-mark wb-mark">✓</span>
@@ -80,6 +82,10 @@
   <script src="periods.js?v=20"></script>
   <script src="sites-data.js?v=20"></script>
   <script src="nav.js?v=20"></script>
-  <script src="sites.js?v=20"></script>
+  <script src="regions/israel/caesarea.js?v=44"></script>
+  <script src="regions/israel/catalog.js?v=44"></script>
+  <script src="regions/israel/cards.js?v=44"></script>
+  <script src="regions/israel/map.js?v=44"></script>
+  <script src="sites.js?v=44"></script>
 </body>
 </html>

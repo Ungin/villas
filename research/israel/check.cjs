@@ -1,0 +1,154 @@
+// Run with Node 18+ from any directory. Read-only, no dependencies or network.
+// Tests the shipped data, pure UI fragments and chronology. Leaflet needs a browser.
+const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
+const assert = require('node:assert/strict');
+const read = f => fs.readFileSync(path.resolve(__dirname, '../..', f), 'utf8');
+const source = ['periods.js','data.js','sites-data.js','regions/israel/caesarea.js','regions/israel/catalog.js','regions/israel/cards.js'].map(read).join('\n');
+function execute(lang, code, globals = {}) {
+  const ctx = vm.createContext({ localStorage:{getItem:()=>lang}, window:{addEventListener(){}}, location:{hash:''}, ...globals });
+  const run = s => vm.runInContext(s,ctx,{timeout:3000});
+  run(source); run(code);
+  return run;
+}
+const rows = execute('ru','')('({ villas:SITES, sites:ARCH_SITES, periods:PERIODS })');
+const {villas,sites,periods} = rows;
+const ids = list => list.map(s=>s.id);
+const same = (x,y) => String(x.coords) === String(y.coords);
+const meters = ([lat,lon],[y,x]) => Math.round(111195*Math.hypot(lat-y,(lon-x)*Math.cos((lat+y)*Math.PI/360)));
+const report = {collections:{},crosswalk:[],timeline:[],regressions:[],rendered:0};
+function part(file, start, end) {
+  const s = file.indexOf(start), e = file.indexOf(end,s+1);
+  assert(s>=0 && e>s,'Update extraction for '+start);
+  return file.slice(s,e);
+}
+function checkMap(group, js, arch) {
+  const data = rows[group], src=read(js);
+  assert.equal(new Set(ids(data)).size,data.length);
+  const links=data.flatMap(s=>s.links);
+  for(const l of links) assert(['http:','https:'].includes(new URL(l.url).protocol));
+  for(const s of data) {
+    assert(s.coords.length===2 && s.coords.every((n,i)=>Number.isFinite(n)&&Math.abs(n)<=[90,180][i]));
+    if (arch) {
+      assert(s.periods.includes(s.mainPeriod),s.id);
+      assert(s.periods.every(p=>ids(periods).includes(p)),s.id);
+    } else assert(Number.isInteger(s.view) && s.view>=1 && s.view<=5,s.id);
+  }
+  const info = report.collections[group] = {
+    rows:data.length, links:links.length,
+    wikiOnly:ids(data.filter(s=>!s.id.startsWith('caesarea-') && s.links.length && s.links.every(l=>new URL(l.url).hostname.endsWith('.wikipedia.org')))),
+    missingImage:ids(data.filter(s=>!s.imageFile)), wb:data.filter(s=>s.region==='west_bank').length,
+    sameCoords:ids(data.filter((s,i)=>data.slice(0,i).some(t=>same(s,t)))),
+    unesco:data.filter(s=>s.unesco||s.unescoTentative).length,search:{}
+  };
+  const code = src.slice(0,src.indexOf('/* ---------- map ---------- */'))+
+    (arch?part(src,'function parseHash()', '/* ---------- init'):part(src,'function shapeOf(', 'function makeMarker('))+
+    part(src,'/* ---------- popup ---------- */','/* ---------- selection')+
+    part(src,'function visibleSites()', 'function applyFilters(');
+  for (const lang of ['ru','en']) {
+    const run=execute(lang,code,{atlas:{isResearch:()=>false}});
+    assert.equal(run('visibleSites().length'),data.length);
+    const markup=run('visibleSites().map(popupHtml)');
+    markup.forEach((html,i)=>{
+      const item=data[i];
+      assert(html.includes('popup-title') && html.includes(run('esc('+JSON.stringify(item.name[lang])+')')),item.id);
+      assert(!html.includes('undefined')&&!html.includes('NaN'),item.id);
+      assert.equal(html.includes('popup-warn'),item.region==='west_bank');
+      assert.equal(html.includes('<img '),Boolean(item.imageFile));
+      for(const link of item.links) if (!item.id.startsWith('caesarea-') || !link.url.includes('parks.org.il'))
+        assert(html.includes(run('esc('+JSON.stringify(link.url)+')')),item.id);
+      assert(!html.includes('navigate=yes') && !html.includes('/maps/dir/'));
+      for(const [,href] of html.matchAll(/href="([^"]+)"/g))
+        assert.equal(new URL(href.replaceAll('&amp;','&'),'https://villae-romanae.com/').protocol,'https:',item.id);
+      if (item.id.startsWith('caesarea-')) {
+        assert(html.includes('il-credit')&&(html.includes('il-source')||html.includes('il-pdf')),item.id);
+        assert(html.includes('data-il-content="research"'),item.id);
+      }
+      report.rendered++;
+    });
+    assert.equal(run('state.unescoOnly=true; visibleSites().length'),info.unesco);
+    assert.equal(run('state.unescoOnly=false; state.westBank=false; visibleSites().length'),data.length-info.wb);
+    run('state.westBank=true');
+    if(lang==='ru') for (const q of ['Кесария','Кейсария','קיסריה','Caesarea']) {
+      info.search[q]=run('state.q='+JSON.stringify(q)+'; visibleSites().map(s=>s.id)');
+    }
+    if(lang==='ru') for (const matches of Object.values(info.search)){
+      assert.equal(matches.length,arch?13:3);
+      assert(matches.every(id=>id.startsWith('caesarea-')));
+    }
+    run("state.q=''");
+    if (arch) {
+      for(const s of data) for(const hash of ['#'+s.id,'#site='+s.id]) {
+        assert.equal(run("pendingSelect=null;location.hash="+JSON.stringify(hash)+";parseHash();pendingSelect"),s.id);
+      }
+      for(const p of periods) {
+        const n=run('location.hash='+JSON.stringify('#period='+p.id)+';parseHash();visibleSites().length');
+        assert.equal(n,data.filter(s=>s.periods.includes(p.id)).length);
+      }
+    } else {
+      for(const level of [1,2,3,4,5]) assert.equal(run('state.minView='+level+';visibleSites().length'),data.filter(s=>s.view>=level).length);
+    }
+    if (lang==='ru') {
+      run("location.hash='#%E0%A4%A'");
+      try {run(arch?'parseHash()':part(src,'const hashId =','if (hashId'))}
+      catch(e){if(e.name!=='URIError') throw e; report.regressions.push(js+' malformed hash: URIError')}
+    }
+  }
+}
+checkMap('villas','app.js',false);
+checkMap('sites','sites.js',true);
+for (const a of villas) for(const b of sites) if(same(a,b)||a.id===b.id) {
+  report.crosswalk.push({villa:a.id,site:b.id,meters:meters(a.coords,b.coords),sameId:a.id===b.id,sameCoords:same(a,b)});
+}
+for (const lang of ['ru','en']) {
+  const elements={}, articles=[];
+  const document={documentElement:{},getElementById:id=>elements[id]??={appendChild:el=>articles.push(el)},
+    createElement:()=>({style:{setProperty(){}}})};
+  const run=execute(lang,read('timeline.js'),{document});
+  assert.equal(articles.length,periods.length);
+  if(/пятнадцать тысячелетий|fifteen millennia/i.test(elements['tl-intro'].textContent)&&periods[0].start < -15000)
+    report.regressions.push('timeline intro '+lang+' vs '+periods[0].start);
+  for(const [i,p] of periods.entries()){
+    const html=articles[i].innerHTML;
+    assert(html.includes('#period='+p.id));
+    const main=sites.filter(s=>s.mainPeriod===p.id);
+    const shown=Array.from(html.matchAll(/#site=([\w-]+)/g),m=>m[1]);
+    assert.equal(shown.length,Math.min(main.length,run('MAX_SITES')));
+    assert(shown.every(id=>ids(main).includes(id)));
+    const map=sites.filter(s=>s.periods.includes(p.id)).length;
+    assert(html.includes(' · '+map+' →'),p.id);
+    if(lang==='ru') report.timeline.push({period:p.id,main:main.length,shown:shown.length,map});
+  }
+}
+const run = execute('ru','');
+const d=run("IL_CAESAREA");
+assert.equal(d.places.length,13);
+for(const src of Object.values(d.sources))assert.equal(new URL(src.url).protocol,'https:');
+for(const p of d.places){
+  assert.equal(p.parent,p.id===d.hub?null:d.hub);
+  assert(p.references.every(([id])=>d.sources[id]));
+  assert(p.photo.author && p.photo.license && new URL(p.photo.url).hostname==='commons.wikimedia.org');
+  assert(meters(p.coords,d.places[0].coords)<2500);
+  for(const row of [...villas,...sites].filter(r=>r.id===p.id))assert(same(row,p));
+  assert(sites.some(s=>s.id===p.id));
+}
+for(const [zoom,n] of [[10,1],[14,1],[15,12],[17,12]]){
+  assert.equal(run('IL.displayed(ARCH_SITES,'+zoom+',null).filter(IL.group).length'),n);
+}
+assert.equal(run('IL.displayed(ARCH_SITES.filter(s=>s.id==="caesarea-synagogue"),9,null).length'),1);
+assert.equal(run('IL.displayed(ARCH_SITES,17,IL.hub).filter(IL.group).length'),13);
+assert.equal(run('IL.hash("#%E0%A4%A")'),"");
+assert.equal(run('IL.heritage(ARCH_SITES.find(s=>s.id===IL.hub)).list'),"tentativelists");
+assert.equal(run('SITES.filter(s=>s.unescoTentative).length'),5);
+for (const [set,other,arch] of [[sites,villas,true],[villas,sites,false]]) for(const row of set){
+  const target=run('IL.counterpart('+JSON.stringify(row.id)+','+arch+')');
+  if(target)assert(other.some(s=>s.id===target),target);
+}
+assert.equal(report.regressions.length,0);
+report.pilot={places:d.places.length,works:Object.values(d.sources).filter(s=>s.citation).length};
+if(process.argv.includes('--json')) console.log(JSON.stringify(report,null,2));
+else {
+  for(const [k,o] of Object.entries(report.collections)) console.log(k,o.rows,'links',o.links,'only Wikipedia',o.wikiOnly.length,'no photo',o.missingImage.length,'UNESCO incl. tentative',o.unesco,'WB',o.wb,'same coordinates',o.sameCoords.length,'search',o.search);
+  console.log('Rendered',report.rendered,'popups. Shared by id',report.crosswalk.filter(s=>s.sameId).length,'by coords',report.crosswalk.filter(s=>s.sameCoords).length);
+  console.table(report.timeline);
+  console.log('Known issues (non-fatal)',report.regressions,report.pilot||'');
+}

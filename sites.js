@@ -1,4 +1,4 @@
-// VILLAE ROMANAE — sites map. Archaeological sites of Israel open to visitors,
+// VILLAE ROMANAE — sites map. Archaeological sites of Israel,
 // colored by their headline era (mainPeriod) and filterable by period.
 // Depends on periods.js (PERIODS, PERIOD_BY_ID, PERIOD_COLOR, PERIOD_INDEX)
 // and sites-data.js (ARCH_SITES). Language is synced via nav.js (vr:langchange).
@@ -7,7 +7,8 @@
 /* ---------- i18n ---------- */
 const I18N = {
   ru: {
-    subtitle: "Археологические объекты Израиля, открытые для посещения, — от каменного века до крестоносцев. Цвет точки = главная эпоха объекта.",
+    subtitle: "Археология Израиля от каменного века до крестоносцев. Цвет обозначает главную эпоху.",
+    caesarea: "Кесария крупным планом →",
     searchPh: "Поиск: Мегиддо, Кесария, набатеи…",
     westBank: "включая Западный берег",
     unescoFilter: "только ЮНЕСКО ★",
@@ -16,7 +17,7 @@ const I18N = {
     clearEras: "Сброс",
     shown: (n, total) => `Показано: ${n} из ${total}`,
     empty: "Ничего не нашлось для выбранных эпох.",
-    sources: "Данные: Wikipedia · Israel Nature & Parks Authority · UNESCO. Карта: Esri, CARTO, OpenStreetMap.",
+    sources: "Данные: Wikipedia · Vici · HMDB · Israel Nature & Parks Authority · UNESCO. Карта: Esri, CARTO, OpenStreetMap.",
     periodLabel: "Период",
     accessLabel: "Как посетить",
     route: "Маршрут",
@@ -28,7 +29,8 @@ const I18N = {
     wbWarnText: "Страховка проката тут не действует, а въезд в зону A опасен."
   },
   en: {
-    subtitle: "Archaeological sites of Israel open to visitors — from the Stone Age to the Crusaders. A marker's color is the site's headline era.",
+    subtitle: "Archaeology of Israel from the Stone Age to the Crusaders. Colour indicates the main period.",
+    caesarea: "Explore Caesarea →",
     searchPh: "Search: Megiddo, Caesarea, Nabataean…",
     westBank: "include the West Bank",
     unescoFilter: "UNESCO only ★",
@@ -37,7 +39,7 @@ const I18N = {
     clearEras: "Clear",
     shown: (n, total) => `Showing ${n} of ${total}`,
     empty: "Nothing matches the selected eras.",
-    sources: "Data: Wikipedia · Israel Nature & Parks Authority · UNESCO. Map: Esri, CARTO, OpenStreetMap.",
+    sources: "Data: Wikipedia · Vici · HMDB · Israel Nature & Parks Authority · UNESCO. Map: Esri, CARTO, OpenStreetMap.",
     periodLabel: "Period",
     accessLabel: "How to visit",
     route: "Directions",
@@ -68,54 +70,7 @@ const t = () => I18N[state.lang];
 /* ---------- map ---------- */
 const map = L.map("map", { zoomControl: true, worldCopyJump: false });
 
-const BASEMAPS = {
-  topo: L.tileLayer(
-    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
-    { maxZoom: 19, attribution: "Tiles © Esri — Esri, USGS, NOAA" }
-  ),
-  sat: L.tileLayer(
-    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-    { maxZoom: 19, attribution: "Tiles © Esri — Maxar, Earthstar Geographics" }
-  ),
-  light: L.tileLayer(
-    "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-    { maxZoom: 20, subdomains: "abcd", attribution: "© OpenStreetMap · © CARTO" }
-  )
-};
-
-let currentBase = "topo";
-BASEMAPS[currentBase].addTo(map);
-map.fitBounds(L.latLngBounds(ARCH_SITES.map(s => s.coords)).pad(0.06));
-
-const BasemapControl = L.Control.extend({
-  options: { position: "topright" },
-  onAdd() {
-    const div = L.DomUtil.create("div", "basemap-control");
-    div.id = "basemap-control";
-    L.DomEvent.disableClickPropagation(div);
-    return div;
-  }
-});
-map.addControl(new BasemapControl());
-
-function renderBasemapControl() {
-  const div = document.getElementById("basemap-control");
-  div.innerHTML = "";
-  for (const key of ["topo", "sat", "light"]) {
-    const btn = document.createElement("button");
-    btn.className = "basemap-btn" + (key === currentBase ? " active" : "");
-    btn.textContent = t().basemaps[key];
-    btn.onclick = () => {
-      if (key === currentBase) return;
-      map.removeLayer(BASEMAPS[currentBase]);
-      currentBase = key;
-      document.getElementById("map").classList.toggle("map-base-sat", key === "sat");
-      BASEMAPS[key].addTo(map);
-      renderBasemapControl();
-    };
-    div.appendChild(btn);
-  }
-}
+const renderBasemapControl = ILMap.basemaps(map,ARCH_SITES,t);
 
 /* ---------- markers ---------- */
 const markers = {};
@@ -131,7 +86,7 @@ function makeMarker(site) {
   });
   // Popup bound once (content fn re-renders on open); selection follows Leaflet's open/close
   // events so marker taps toggle reliably on touch (iOS).
-  m.bindPopup(() => popupHtml(site), { maxWidth: 340, minWidth: 320, autoPanPadding: [25, 25] });
+  m.bindPopup(() => popupHtml(site), { maxWidth: 340, minWidth: 288, autoPanPadding: [25, 25] });
   m.on("popupopen", () => onPopupOpen(site.id));
   m.on("popupclose", () => onPopupClose(site.id));
   return m;
@@ -155,7 +110,8 @@ function bindTooltips() {
     const m = markers[site.id];
     m.unbindTooltip();
     if (isLabelSite(site)) {
-      m.bindTooltip(site.name[state.lang], { permanent: true, direction: "right", offset: [10, 0], className: "map-label", interactive: false });
+      const left=["caesarea-promontory-palace","caesarea-governor-baths","caesarea-harbour","caesarea-public-baths","caesarea-birds-mosaic","caesarea-eastern-hippodrome"].includes(site.id);
+      m.bindTooltip(site.name[state.lang], { permanent: true, direction:left?"left":"right", offset: [left?-10:10, 0], className: "map-label", interactive: false });
     } else {
       m.bindTooltip(site.name[state.lang], { direction: "top", offset: [0, -6], opacity: 0.95 });
     }
@@ -166,34 +122,12 @@ function bindTooltips() {
 /* Label declutter: show permanent labels where they fit, hide collisions (priority first). */
 function scheduleDeclutter() { declutterLabels(); }
 function declutterLabels() {
-  const items = [];
-  for (const site of ARCH_SITES) {
-    if (!isLabelSite(site)) continue;
-    const m = markers[site.id];
-    if (!markerLayer.hasLayer(m)) continue;
-    const tt = m.getTooltip();
-    const el = tt && tt.getElement();
-    if (!el) continue;
-    el.style.display = "";
-    items.push({ site, el });
-  }
-  items.sort((a, b) =>
-    ((b.site.id === state.selectedId) - (a.site.id === state.selectedId)) ||
-    ((ARCH_LABEL_PRIO[b.site.id] || 0) - (ARCH_LABEL_PRIO[a.site.id] || 0))
-  );
-  const kept = [];
-  const PAD = 3;
-  for (const it of items) {
-    const r = it.el.getBoundingClientRect();
-    if (!r.width) continue;
-    const clash = kept.some(k => r.left - PAD < k.right && r.right + PAD > k.left && r.top - PAD < k.bottom && r.bottom + PAD > k.top);
-    if (clash) it.el.style.display = "none";
-    else kept.push({ left: r.left - PAD, top: r.top - PAD, right: r.right + PAD, bottom: r.bottom + PAD });
-  }
+  ILMap.labels(ARCH_SITES,markers,markerLayer,state.selectedId,s=>ARCH_LABEL_PRIO[s.id] || 0);
 }
 
 for (const site of ARCH_SITES) markers[site.id] = makeMarker(site);
-map.on("zoomend moveend", scheduleDeclutter);
+const atlas = ILMap.install({map, data:ARCH_SITES, markers, layer:markerLayer, state, arch:true,
+  visible:visibleSites, refresh:applyLang, declutter:scheduleDeclutter, select});
 
 /* ---------- popup ---------- */
 const esc = s => String(s)
@@ -212,46 +146,11 @@ function eraChipsHtml(site) {
 }
 
 function popupHtml(site) {
-  const L8 = t();
-  const [lat, lng] = site.coords;
-
-  const img = site.imageFile
-    ? `<div class="popup-img"><img loading="lazy"
-         src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(site.imageFile)}?width=560"
-         alt="${esc(site.name[state.lang])}"
-         onerror="this.closest('.popup-img').style.display='none'"></div>`
-    : "";
-
-  const badges = [
-    site.unesco ? `<span class="badge b-unesco">🏛 ${L8.unescoBadge}</span>` : "",
-    site.region === "west_bank" ? `<span class="badge b-wb">${L8.westBankBadge}</span>` : ""
-  ].join("");
-
-  const wbWarn = site.region === "west_bank"
-    ? `<div class="popup-warn"><strong>${L8.wbWarnTitle}</strong><span>${L8.wbWarnText}</span></div>`
-    : "";
-
-  const links = site.links.map(l =>
-    `<a class="popup-link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`
-  ).join("");
-
-  const nav =
-    `<a class="popup-link nav" href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}" target="_blank" rel="noopener">🧭 ${L8.route}</a>` +
-    `<a class="popup-link nav" href="https://waze.com/ul?ll=${lat},${lng}&navigate=yes" target="_blank" rel="noopener">🚗 ${L8.waze}</a>`;
-
-  return `${img}<div class="popup-body">
-    <h3 class="popup-title">${esc(site.name[state.lang])}</h3>
-    ${site.name.he ? `<div class="popup-he" dir="rtl">${esc(site.name.he)}</div>` : ""}
-    ${badges ? `<div class="popup-badges">${badges}</div>` : ""}
-    ${wbWarn}
-    <div class="popup-period">⏳ ${esc(site.periodText[state.lang])}</div>
+  const lang=state.lang;
+  const meta=`<div class="popup-period">${esc(site.periodText[lang])}</div>
     <div class="popup-eras">${eraChipsHtml(site)}</div>
-    <p class="popup-viewnote">${esc(site.highlight[state.lang])}</p>
-    <p class="popup-desc">${esc(site.desc[state.lang])}</p>
-    <div class="popup-access">${esc(site.access[state.lang])}</div>
-    <div class="popup-links">${links}${nav}</div>
-    <div class="popup-coords">${lat.toFixed(4)}, ${lng.toFixed(4)}</div>
-  </div>`;
+    <p class="popup-viewnote">${esc(site.highlight[lang])}</p>`;
+  return ILCards.card(site,lang,true,t(),meta,atlas.isResearch());
 }
 
 /* ---------- selection ---------- */
@@ -276,6 +175,7 @@ function onPopupOpen(id) {
   }
   history.replaceState(null, "", "#site=" + id);
   if (window.innerWidth <= 880) document.getElementById("sidebar").classList.remove("open");
+  atlas.attach(id);
 }
 
 function onPopupClose(id) {
@@ -283,6 +183,7 @@ function onPopupClose(id) {
   highlightMarker(id, false);
   document.querySelectorAll(`.site-card[data-id="${id}"]`).forEach(el => el.classList.remove("selected"));
   state.selectedId = null;
+  atlas.sync();
   history.replaceState(null, "", location.pathname + location.search);
 }
 
@@ -293,18 +194,7 @@ function clearSelection() {
 
 // Programmatic open from a list card / deep-link. Marker taps open via Leaflet's own toggle.
 function select(id, { pan = true } = {}) {
-  const site = ARCH_SITES.find(s => s.id === id);
-  if (!site) return;
-  const m = markers[id];
-  if (pan) {
-    let opened = false;
-    const open = () => { if (!opened) { opened = true; m.openPopup(); } };
-    map.flyTo(site.coords, Math.max(map.getZoom(), 12), { duration: 0.8 });
-    map.once("moveend", open);
-    setTimeout(open, 900); // fallback if the map doesn't actually move
-  } else {
-    m.openPopup();
-  }
+  atlas.open(id,pan);
 }
 
 /* ---------- filtering ---------- */
@@ -314,35 +204,16 @@ function visibleSites() {
     if (!s.periods.some(p => state.eras.has(p))) return false;
     if (!state.westBank && s.region === "west_bank") return false;
     if (state.unescoOnly && !s.unesco) return false;
-    if (q) {
-      const hay = [
-        s.name.en, s.name.ru, s.name.he || "",
-        s.desc[state.lang], s.highlight[state.lang], s.periodText[state.lang]
-      ].join(" ").toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
+    if (q && !IL.matches(s,q)) return false;
     return true;
   });
 }
 
 function applyFilters() {
   const vis = visibleSites();
-  const visIds = new Set(vis.map(s => s.id));
-
-  for (const site of ARCH_SITES) {
-    const m = markers[site.id];
-    const shouldShow = visIds.has(site.id);
-    const isShown = markerLayer.hasLayer(m);
-    if (shouldShow && !isShown) markerLayer.addLayer(m);
-    if (!shouldShow && isShown) {
-      if (state.selectedId === site.id) map.closePopup(); // → popupclose cleans up selection
-      markerLayer.removeLayer(m);
-    }
-  }
-
+  atlas.redraw(vis);
   document.getElementById("count").textContent = t().shown(vis.length, ARCH_SITES.length);
   renderList(vis);
-  scheduleDeclutter();
 }
 
 /* ---------- list ---------- */
@@ -377,6 +248,9 @@ function renderList(vis) {
       </div>
       ${site.unesco ? '<span class="card-stars" title="UNESCO" style="color:var(--gold-bright)">★</span>' : ""}`;
 
+    card.tabIndex = 0;
+    card.setAttribute("role","button");
+    card.onkeydown = e => { if (e.key==="Enter" || e.key===" ") { e.preventDefault(); select(site.id); } };
     card.onclick = () => select(site.id);
     list.appendChild(card);
   }
@@ -427,7 +301,8 @@ function applyLang() {
     const site = ARCH_SITES.find(s => s.id === state.selectedId);
     const m = markers[state.selectedId];
     if (site && m && m.getPopup() && m.getPopup().isOpen()) {
-      m.getPopup().setContent(popupHtml(site));
+      m.getPopup().setContent(() => popupHtml(site));
+      atlas.attach(site.id);
     }
   }
 }
@@ -468,7 +343,7 @@ window.addEventListener("vr:langchange", e => { state.lang = e.detail.lang; appl
 
 /* ---------- hash deep-link ---------- */
 function parseHash() {
-  const h = decodeURIComponent(location.hash.slice(1));
+  const h = IL.hash(location.hash);
   if (!h) return;
   if (h.startsWith("period=")) {
     const id = h.slice(7);
@@ -485,7 +360,9 @@ function parseHash() {
 parseHash();
 applyLang();
 
-if (pendingSelect) {
+if (IL.hash(location.hash)==="caesarea") {
+  atlas.focus();
+} else if (pendingSelect) {
   setTimeout(() => select(pendingSelect), 350);
 } else if (state.eras.size < PERIODS.length && state.eras.size > 0) {
   const vis = visibleSites();

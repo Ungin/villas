@@ -5,21 +5,19 @@
 const TL_I18N = {
   ru: {
     title: "Хронология древнего Израиля",
-    intro: "От первых каменных орудий на горе Кармель до арабских халифов — пятнадцать тысячелетий культур, царств и империй на узкой полосе земли между морем и пустыней. Каждая эпоха окрашена своим цветом — те же цвета ждут вас на карте объектов.",
+    intro: "От палеолита до ранних халифатов. В каждой эпохе собраны знаковые места. Карта покажет все памятники со следами этого периода.",
     note: "Шкала намеренно не линейная: каменный век длился сотни тысяч лет, а поздние эпохи — века. Будь масштаб честным, всё, кроме палеолита, схлопнулось бы в точку.",
     cultures: "Культуры и державы",
     sites: "Знаковые объекты",
     onMap: "Показать на карте",
-    more: n => `ещё ${n} →`
   },
   en: {
     title: "Chronology of Ancient Israel",
-    intro: "From the first stone tools on Mount Carmel to the Arab caliphs — fifteen millennia of cultures, kingdoms and empires on a narrow strip of land between sea and desert. Each era has its own color — the same colors await you on the sites map.",
+    intro: "From the Palaeolithic to the early caliphates. Each period features selected sites. The map includes all places with evidence of that period.",
     note: "The scale is deliberately non-linear: the Stone Age lasted hundreds of thousands of years while later eras span centuries. An honest scale would collapse everything but the Paleolithic into a dot.",
     cultures: "Cultures & powers",
     sites: "Notable sites",
     onMap: "Show on map",
-    more: n => `+${n} more →`
   }
 };
 
@@ -37,7 +35,7 @@ function renderTimeline() {
   document.documentElement.lang = lg;
 
   document.getElementById("tl-title").textContent = L.title;
-  document.getElementById("tl-intro").textContent = L.intro;
+  document.getElementById("tl-intro").textContent = `${PERIODS[0].dateText[lg].split(" – ")[0]} — ${PERIODS[PERIODS.length-1].end}. ${L.intro}`;
   document.getElementById("tl-note").textContent = L.note;
 
   const stream = document.getElementById("tl-stream");
@@ -46,7 +44,7 @@ function renderTimeline() {
   for (const p of PERIODS) {
     const sites = ARCH_SITES.filter(s => s.mainPeriod === p.id);
     const shown = sites.slice(0, MAX_SITES);
-    const extra = sites.length - shown.length;
+    const total = ARCH_SITES.filter(s => s.periods.includes(p.id)).length;
 
     const chips = (p.cultures[lg] || [])
       .map(c => `<span class="tl-chip">${esc(c)}</span>`).join("");
@@ -55,12 +53,8 @@ function renderTimeline() {
       .map(s => `<a class="tl-site-link" href="sites.html#site=${s.id}">${esc(s.name[lg])}</a>`)
       .join("");
 
-    const moreLink = extra > 0
-      ? `<a class="tl-site-link" href="sites.html#period=${p.id}">${L.more(extra)}</a>`
-      : "";
-
     const sitesRow = sites.length
-      ? `<div class="tl-sites"><span class="tl-sites-label">${L.sites}:</span> ${siteLinks}${moreLink}</div>`
+      ? `<div class="tl-sites"><span class="tl-sites-label">${L.sites}:</span> ${siteLinks}</div>`
       : "";
 
     const art = document.createElement("article");
@@ -74,7 +68,7 @@ function renderTimeline() {
         <div class="tl-cultures">${chips}</div>
         <p class="tl-blurb">${esc(p.blurb[lg])}</p>
         ${sitesRow}
-        <a class="tl-map-btn" href="sites.html#period=${p.id}">${L.onMap} →</a>
+        <a class="tl-map-btn" href="sites.html#period=${p.id}">${L.onMap} · ${total} →</a>
       </div>`;
     stream.appendChild(art);
   }

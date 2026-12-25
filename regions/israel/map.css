@@ -1,0 +1,71 @@
+/* Loaded only on the Israel maps. The map stays interactive above the mobile sheet. */
+#il-caesarea{display:block;width:100%;border:1px solid #957142;border-radius:9px;background:#463620;color:#fff0c8;padding:9px 10px;margin:0;font:600 13px/1.35 Inter,system-ui,sans-serif;cursor:pointer}
+#il-caesarea:hover{background:#63502a}
+#map .il-card{font:14px/1.48 Inter,system-ui,sans-serif;color:#342b1e}
+#map .il-card .leaflet-popup-content-wrapper{padding:0;overflow:hidden}
+#map .il-card .leaflet-popup-content{width:340px!important;margin:0}
+#map .il-card .popup-body{height:min(60vh,560px);max-height:none;display:flex;flex-direction:column;overflow:hidden;background:#fbf7ee;padding:0}
+#map .il-card .popup-title{font:700 18px/1.3 Inter,system-ui,sans-serif;padding:14px 48px 8px 16px;margin:0;overflow-wrap:anywhere}
+#map .il-card .leaflet-popup-close-button{display:grid;place-items:center;position:absolute;right:1px;top:1px;width:44px;height:44px;font-size:26px;color:#403723;text-decoration:none}
+#map .il-card .leaflet-popup-close-button span{display:grid;place-items:center;background:#ede5d7;border-radius:50%;width:32px;height:32px}
+.il-tabs{display:flex;flex:none;gap:10px;border-bottom:1px solid #d8cdb9;margin:0 16px}
+.il-tabs button{appearance:none;cursor:pointer;flex:1;min-height:41px;padding:6px 3px;font:600 14px/1.3 Inter,system-ui,sans-serif;background:none;border:0;border-bottom:3px solid transparent;color:#695a41}
+.il-tabs [aria-pressed=true]{color:#174e46;border-color:#246459}
+#map .il-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c8baa3 transparent;padding:12px 16px 18px;overflow-wrap:anywhere}
+#map .il-card [hidden]{display:none!important}
+.il-card .popup-img{height:150px;border-radius:9px;margin:4px 0 5px}
+.il-card .popup-he{margin:0 0 6px}
+.il-card .popup-badges{margin:0 0 8px}
+.il-card .badge{white-space:normal;line-height:1.35}
+.il-card .il-credit{font-size:12px;margin:5px 0 10px;color:#554930}
+#map .il-credit a{color:#60502e;text-underline-offset:2px}
+#map .il-card .popup-desc,#map .il-card .popup-viewnote,#map .il-card .il-detail{font-size:14px;line-height:1.52;margin:0 0 12px;color:#362f23}
+#map .il-card .popup-period{font-weight:600;font-size:13px;color:#714b15;margin:5px 0 7px}
+.il-card .popup-access{font-size:13px;margin-top:10px}
+#map .il-card .il-link,#map .il-card .il-jump,#map .il-card .il-focus{display:block;text-decoration:none;font:600 14px/1.4 Inter,system-ui,sans-serif;color:#4a3519;background:#efe6d2;border:1px solid #ddcba9;border-radius:10px;margin:8px 0 0;padding:11px 12px;min-height:44px}
+#map .il-card .il-jump{background:transparent;border-color:#c3b28d}
+#map .il-card .il-pdf,#map .il-card .il-focus{background:#18574d;color:#fff;border-color:#18574d}
+#map .il-card .il-locked{background:#8c2937;color:white;border-color:#8c2937}
+#map .il-card .il-source{background:#dceee8;border-color:#bad7ce;color:#163f36}
+#map .il-card .il-map{background:#e3ebf0;border-color:#c6d1dd;color:#213e56}
+#map .il-link small{display:block;margin-top:4px;font:500 12.5px/1.4 Inter,system-ui,sans-serif;color:inherit;letter-spacing:normal}
+#map .il-card a:hover{text-decoration:underline;text-underline-offset:3px}
+#map .il-near summary{padding:12px 0 7px;cursor:pointer;color:#1b5448;font-weight:600}
+.il-coords{font-variant-numeric:tabular-nums;color:#63563e;font-size:13px;margin-top:14px}
+.il-card :focus-visible,.site-card:focus-visible{outline:3px solid #bc8d31;outline-offset:-2px}
+.il-pane{pointer-events:none}
+@media(max-width:880px){
+  #map{--il-height:60%}
+  #map .il-pane{top:auto;bottom:0;width:100%;height:var(--il-height);z-index:1100}
+  #map .il-pane .il-card{transform:none!important;left:0!important;bottom:0!important;right:0;margin:0;width:100%;height:100%;pointer-events:auto;border-radius:18px 18px 0 0;box-shadow:0 -5px 24px #32211838}
+  #map .il-pane .leaflet-popup-content-wrapper{width:100%;height:100%;border-radius:inherit;box-shadow:none}
+  #map .il-pane .leaflet-popup-content,#map .il-pane .popup-body{width:100%!important;height:100%;margin:0}
+  #map .il-pane .leaflet-popup-tip-container{display:none}
+  #map .il-scroll{padding:12px 17px calc(22px + env(safe-area-inset-bottom));touch-action:pan-y pinch-zoom}
+  #map .il-tabs button{min-height:44px}
+  #map .il-card .popup-img{height:clamp(110px,20vh,200px)}
+  #map.il-reading .leaflet-top,#map.il-reading .map-label,#app:has(#map.il-reading) ~ #sidebar-toggle{display:none!important}
+  #map.il-reading .leaflet-bottom{bottom:var(--il-height)}
+  #map.il-reading .leaflet-control-attribution{font-size:10px;max-width:100vw}
+}
+@media(max-width:880px) and (max-height:510px) and (orientation:landscape){
+  #map{--il-height:74%}
+  #map .il-card .popup-title{font-size:16px;padding-block:10px 3px}
+  #map .il-tabs button{min-height:36px}
+}
+@media(max-width:660px){
+  .site-nav .nav-about,.site-nav .nav-lang{display:none}
+  .site-nav .nav-tabs{flex:1;justify-content:space-evenly}
+  .site-nav .nav-tabs a{font-size:clamp(12px,3.65vw,15px);padding:10px 6px}
+}
+@media(max-width:355px){.site-nav .nav-logo{display:none}#sidebar-toggle{padding-inline:9px;gap:4px;font-size:13px}}
+/* Keep the result list reachable on short desktop screens. */
+@media(min-width:881px){
+  #sidebar{overflow-y:auto}
+  #sidebar>*{flex-shrink:0}
+  #site-list{min-height:145px}
+}
+@media(max-width:880px){
+  #search{font-size:16px}
+  #il-caesarea{min-height:44px}
+}
