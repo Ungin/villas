@@ -277,3 +277,9 @@ Mazlum Çur (2025). [Karia Bölgesinde Maussollos Döneminde Kent Girişlerinde 
 - [Bulut 2018](https://dergipark.org.tr/tr/download/article-file/1726362#page=7) · 532992 байта, 25 страниц. Стр. 7 и 9, рис. 1–2, формы фаянсовых сосудов из святилища Афины.
 - [Özer 2018](https://dergipark.org.tr/tr/download/article-file/1726336#page=4) · 754532 байта, 21 страница. Стр. 4, рис. 1, общая карта округи Педасы. Отдельные платформы не отождествлены с акрополем или T1. [Условия TÜBA-AR](https://dergipark.org.tr/en/pub/tubaar/page/11506).
 - [Mokrišová 2023](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/60E86FCD9E0ED8D08A6B97B3CD9E800E/S0066154623000042a.pdf/who-were-the-lelegians-interrogating-affiliations-boundaries-and-difference-in-ancient-caria.pdf#page=9) · 1944629 байт, 29 страниц. Стр. 9–11, рис. 5–7. Рис. 5 основан на обмерах Патона. Рис. 6 и 7 основаны на иллюстрациях Дилера. Не считать их независимыми привязками. Лицензия текста указана на первой странице.
+
+## Проверка географии связанных публикаций
+
+### benter-2010
+
+Mathias Benter. [Hydas. Bozburun Yarımadasında Müstahkem Bir Yerleşim Yeri](https://doi.org/10.37879/belleten.2010.659). Belleten 74/271 (2010), 659–672. [С. 659, начало и прим. 1](https://www.belleten.gov.tr/eng/full-text-pdf/124/tur#page=1). [Страница журнала](https://dergipark.org.tr/tr/pub/ttkbelleten/article/692188). В прим. 550 у Boyraz стоит 2011. Годы полевых работ, фамилия и страница совпадают с публикацией 2010 года. План 2002 года относится к Hydas / Hygassos на Бозбуруне. Для Термеры не использовать.
