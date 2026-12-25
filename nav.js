@@ -72,6 +72,21 @@
     location.href = u.toString();
   }
 
+  const compactNav = window.matchMedia("(max-width:660px)");
+  function updateTabs() {
+    const lang = getLang();
+    const short = lang==="ru"
+      ? {villas:"Виллы", timeline:"Эпохи", sites:"Объекты"}
+      : {villas:"Villas", timeline:"Timeline", sites:"Sites"};
+    for (const tab of document.querySelectorAll(".nav-tabs a[data-nav]")) {
+      const key = tab.dataset.nav;
+      const label = NAV_I18N[lang][key];
+      if (!label) continue;
+      tab.setAttribute("aria-label", label);
+      tab.textContent = compactNav.matches ? short[key] || label : label;
+    }
+  }
+
   function applyNav() {
     const lang = getLang();
     document.querySelectorAll("[data-i18n-nav]").forEach(el => {
@@ -85,6 +100,7 @@
     document.querySelectorAll(".nav-tabs a").forEach(a =>
       a.classList.toggle("active", a.dataset.nav === page)
     );
+    if (currentRegion()==="israel") updateTabs();
     updateRegion(lang);
     updateAbout(lang);
     updateMenu(lang, page);
@@ -268,6 +284,7 @@
 
     document.addEventListener("keydown", e => { if (e.key === "Escape") { closeAbout(); closeMenu(); } });
 
+    if (currentRegion()==="israel") compactNav.addEventListener("change",updateTabs);
     wireSidebar();
     applyNav();
   }

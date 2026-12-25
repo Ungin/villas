@@ -1,0 +1,15 @@
+/* Shared by Israel's two maps and timeline. Menu contains full names and languages. */
+@media (max-width:660px){
+  .site-nav{gap:6px;padding:0 9px;overflow:visible}
+  .site-nav .nav-about,.site-nav .nav-lang{display:none}
+  .site-nav .nav-burger{width:44px;height:44px}
+  .site-nav .nav-tabs{flex:1 1 auto;min-width:0;gap:3px;justify-content:space-evenly}
+  .site-nav .nav-tabs a{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:0;flex:1 1 auto;padding:0 5px;font-size:clamp(13px,3.7vw,15px)}
+}
+@media (max-width:374px){
+  .site-nav .nav-logo{display:none}
+  .site-nav{gap:4px;padding:0 6px}
+}
+@media (max-width:320px){
+  .site-nav .nav-tabs a{font-size:12px;padding-inline:3px}
+}

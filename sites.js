@@ -111,7 +111,7 @@ function bindTooltips() {
     m.unbindTooltip();
     if (isLabelSite(site)) {
       const left=["netanya-iron-anchors","umm-khalid-roman-villa","netanya-anchors","netanya-mosaic","tel-poleg","arsuf-citadel","tel-mikhmoret","caesarea-promontory-palace","caesarea-governor-baths","caesarea-harbour","caesarea-public-baths","caesarea-birds-mosaic","caesarea-eastern-hippodrome"].includes(site.id);
-      m.bindTooltip(site.name[state.lang], { permanent: true, direction:left?"left":"right", offset: [left?-10:10, 0], className: "map-label", interactive: false });
+      m.bindTooltip(site.name[state.lang], { permanent: true, direction:"right", offset: [ILMap.labelGap, 0], className: left?"map-label prefer-left":"map-label", interactive: false });
     } else {
       m.bindTooltip(site.name[state.lang], { direction: "top", offset: [0, -6], opacity: 0.95 });
     }
@@ -122,7 +122,7 @@ function bindTooltips() {
 /* Label declutter: show permanent labels where they fit, hide collisions (priority first). */
 function scheduleDeclutter() { declutterLabels(); }
 function declutterLabels() {
-  ILMap.labels(ARCH_SITES,markers,markerLayer,state.selectedId,s=>ARCH_LABEL_PRIO[s.id] || 0);
+  ILMap.labels(map,state.lang,ARCH_SITES,markers,markerLayer,state.selectedId,s=>ARCH_LABEL_PRIO[s.id] || 0);
 }
 
 for (const site of ARCH_SITES) markers[site.id] = makeMarker(site);

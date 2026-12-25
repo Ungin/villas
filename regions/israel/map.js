@@ -52,25 +52,69 @@ const ILMap = (() => {
     return renderBasemapControl;
   }
 
-  function labels(data,markers,layer,selected,priority){
-    const kept=[];
+  // Anchor each tooltip to the right. Flipping with a margin leaves Leaflet's
+  // positioning transform intact, including during zoom animations.
+  const labelGap=14;
+  const overviewNames={
+    "caesarea-maritima":["Кесария","Caesarea"],
+    "apollonia-arsuf":["Аполлония","Apollonia"],
+    "apollonia-roman-villa":["Вилла Аполлонии","Apollonia villa"],
+    "netanya-mosaic":["Нетания · мозаика","Netanya mosaic"],
+    "netanya-anchors":["Каменные якоря","Stone anchors"],
+    "netanya-iron-anchors":["Железные якоря","Iron anchors"],
+    "umm-khalid-roman-villa":["Вилла Умм-Халида","Umm Khalid villa"]
+  };
+  function labelText(site,lang,zoom){
+    const full=site.name[lang];
+    if(zoom>=14)return full;
+    return overviewNames[site.id]?.[lang==="ru"?0:1] || full.split(" · ")[0];
+  }
+  function placeLabel(x,y,w,h,leftFirst,bounds,blocks){
+    for(const left of [leftFirst,!leftFirst]){
+      const l=left?x-labelGap-w:x+labelGap, t=y-h/2;
+      const rect={left:l,right:l+w,top:t,bottom:t+h};
+      if(l<bounds.left+3 || rect.right>bounds.right-3 ||
+         t<bounds.top+3 || rect.bottom>bounds.bottom-3)continue;
+      if(blocks.some(b=>l<b.right+3 && rect.right>b.left-3 && t<b.bottom+3 && rect.bottom>b.top-3))continue;
+      return {rect,shift:left?-w-2*labelGap:0};
+    }
+    return null;
+  }
+  function labels(map,lang,data,markers,layer,selected,priority){
     const items=[];
     for(const site of data){
       const m=markers[site.id];
       if(!layer.hasLayer(m))continue;
       const el=m.getTooltip()?.getElement();
-      if(!el)continue;
-      el.style.display="";
+      if(!el || !el.classList.contains("map-label"))continue;
+      const title=labelText(site,lang,map.getZoom());
+      if(el.textContent!==title)el.textContent=title;
       items.push({site,el});
+    }
+    if(!items.length)return;
+    const viewport=map.getContainer(),bounds=viewport.getBoundingClientRect();
+    const blocks=[];
+    for(const el of [...viewport.querySelectorAll(".leaflet-control"),document.getElementById("sidebar-toggle")]){
+      const r=el?.getBoundingClientRect();
+      if(r?.width && r.height)blocks.push(r);
+    }
+    // Read geometry before writing any margins to avoid repeated forced layout.
+    for(const item of items){
+      const pt=map.latLngToContainerPoint(item.site.coords);
+      const x=bounds.left+pt.x, y=bounds.top+pt.y;
+      const {width,height}=item.el.getBoundingClientRect();
+      Object.assign(item,{x,y,width,height});
+      blocks.push({left:x-10,right:x+10,top:y-10,bottom:y+10});
     }
     const score=s=>s.id===selected?100:IL.hubZoom.has(s.id)?50:priority(s);
     items.sort((a,b)=>score(b.site)-score(a.site));
-    for(const {el} of items){
-      const r=el.getBoundingClientRect();
-      if(!r.width)continue;
-      if(kept.some(k=>r.left<k.right+6 && r.right>k.left-6 && r.top<k.bottom+6 && r.bottom>k.top-6))
-        el.style.display="none";
-      else kept.push(r);
+    for(const {el,x,y,width,height} of items){
+      const pos=width && height && placeLabel(x,y,width,height,el.classList.contains("prefer-left"),bounds,blocks);
+      el.style.visibility=pos?"visible":"hidden";
+      if(pos){
+        el.style.marginLeft=pos.shift+"px";
+        blocks.push(pos.rect);
+      }
     }
   }
 
@@ -207,7 +251,8 @@ const ILMap = (() => {
       panel();sync();
     }
     small.addEventListener("change",configure);
-    map.on("resize",sync);
+    map.on("resize",()=>{sync();declutter()});
+    document.fonts?.ready.then(declutter);
     map.on("zoomend",()=>redraw());
     map.on("moveend",declutter);
     map.on("popupclose",()=>requestAnimationFrame(()=>redraw()));
@@ -216,5 +261,5 @@ const ILMap = (() => {
     configure();
     return {regions,redraw,focus,open,attach,sync,isResearch:()=>research};
   }
-  return {basemaps,labels,install};
+  return {basemaps,labelGap,labels,install};
 })();

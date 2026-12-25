@@ -138,6 +138,54 @@ for (const lang of ['ru','en']) {
   }
 }
 const run = execute('ru','');
+
+/* A Leaflet pane may have no intrinsic width. The previous wrapping rule
+   reduced every Russian label to a single letter per line on Android. */
+const labelRule=read('regions/israel/map.css').match(/#map \.leaflet-tooltip\.map-label\s*\{([^}]+)\}/)?.[1]||'';
+for(const rule of ['width:max-content','white-space:nowrap','overflow-wrap:normal','word-break:normal'])
+  assert(labelRule.includes(rule),rule);
+const sandbox={IL:run('IL'),document:{getElementById:()=>null}};
+const labelMap=vm.runInNewContext(read('regions/israel/map.js')+'\nILMap',sandbox);
+const sample=sites.filter(s=>['caesarea-maritima','apollonia-arsuf','netanya-anchors','netanya-iron-anchors'].includes(s.id));
+function labelScenario(width,lang){
+  const positions={
+    "caesarea-maritima":{x:width-32,y:120},"apollonia-arsuf":{x:30,y:355},
+    "netanya-anchors":{x:120,y:210},"netanya-iron-anchors":{x:132,y:218}
+  };
+  const rectByCoords=new Map(sample.map(s=>[s.coords,positions[s.id]]));
+  const elements={},markerSet={};
+  for(const site of sample){
+    const el=elements[site.id]={style:{},classList:{contains:k=>k==='map-label'},
+      getBoundingClientRect(){return {width:Math.min(this.textContent.length*8,width*.44),height:16}}};
+    markerSet[site.id]={getTooltip:()=>({getElement:()=>el})};
+  }
+  const map={
+    getZoom:()=>10,latLngToContainerPoint:c=>rectByCoords.get(c),
+    getContainer:()=>({getBoundingClientRect:()=>({top:0,left:0,bottom:520,right:width}),querySelectorAll:()=>[]})
+  };
+  const draw=()=>labelMap.labels(map,lang,sample,markerSet,{hasLayer:()=>true},null,()=>1);
+  draw();
+  assert.equal(elements['caesarea-maritima'].textContent,lang==='ru'?'Кесария':'Caesarea');
+  assert.equal(elements['apollonia-arsuf'].textContent,lang==='ru'?'Аполлония':'Apollonia');
+  assert.equal(elements['caesarea-maritima'].style.visibility,'visible');
+  assert.equal(elements['apollonia-arsuf'].style.visibility,'visible');
+  assert(parseFloat(elements['caesarea-maritima'].style.marginLeft)<0);
+  assert.equal(elements['apollonia-arsuf'].style.marginLeft,'0px');
+  const boxes=[];
+  for(const [id,el] of Object.entries(elements)){
+    if(el.style.visibility!=='visible')continue;
+    const {x,y}=positions[id],l=x+labelMap.labelGap+parseFloat(el.style.marginLeft),r=l+el.getBoundingClientRect().width;
+    assert(l>=0 && r<=width,id);
+    assert(boxes.every(b=>Math.abs(b.y-y)>16 || r<b.l || l>b.r),id);
+    assert(Object.values(positions).every(p=>Math.abs(p.y-y)>18 || r<p.x-10 || l>p.x+10),id);
+    boxes.push({l,r,y});
+  }
+  positions['caesarea-maritima'].x=20;map.getZoom=()=>16;
+  draw();
+  assert.equal(elements['caesarea-maritima'].style.marginLeft,'0px');
+  assert.equal(elements['caesarea-maritima'].textContent,sample.find(s=>s.id==='caesarea-maritima').name[lang]);
+}
+for(const width of [320,354,360,390,430,1280])for(const lang of ['ru','en'])labelScenario(width,lang);
 const coast=run("IL_SHARON");
 assert.equal(coast.places.length,22);
 for(const p of coast.places){
