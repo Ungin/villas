@@ -23,7 +23,7 @@
 
 [Термера · западный склон и долина](termera.md). Сверено 7/10 работ, включая два повторных чтения. Шесть дополнительных описаний по секторам. По оригиналу Harita 2 добавлены девять примерных участков. Геодезическая сверка остаётся открытой.
 
-[Термера · западный склон и долина](https://villae-romanae.com/bodrum.html?lang=ru&v=39#termera-west) открывается сразу на спутнике. [Долина к Аспату](https://villae-romanae.com/bodrum.html?lang=ru&v=39#termera-valley) показывает южное продолжение. [Секторы некрополя](https://villae-romanae.com/bodrum.html?lang=ru&v=39#termera-necropolis) и [башни](https://villae-romanae.com/bodrum.html?lang=ru&v=39#termera-towers) открываются отдельно. Карта v39 содержит 52 места и 24 иллюстрации Commons. Иерархия подписей находится в [groups.js](../../regions/bodrum/groups.js). Данные этапов 4–5 находятся в [east.js](../../regions/bodrum/east.js). Археологический режим доступен на карте Бодрума. Проверка координатной сетки входит в `node research/bodrum/check-map.cjs`.
+[Термера · западный склон и долина](https://villae-romanae.com/bodrum.html?lang=ru&v=40#termera-west) открывается сразу на спутнике. [Долина к Аспату](https://villae-romanae.com/bodrum.html?lang=ru&v=40#termera-valley) показывает южное продолжение. [Секторы некрополя](https://villae-romanae.com/bodrum.html?lang=ru&v=40#termera-necropolis) и [башни](https://villae-romanae.com/bodrum.html?lang=ru&v=40#termera-towers) открываются отдельно. Карта v39 содержит 52 места и 24 иллюстрации Commons. Иерархия подписей находится в [groups.js](../../regions/bodrum/groups.js). Данные этапов 4–5 находятся в [east.js](../../regions/bodrum/east.js). Археологический режим доступен на карте Бодрума. Проверка координатной сетки входит в `node research/bodrum/check-map.cjs`.
 
 [Стартовая библиография](_sources.md) · [Эпохи](../../regions/bodrum/periods.js) · [Реестр для карты](../../regions/bodrum/sites-data.js)
 
@@ -43,3 +43,7 @@
 Для повторного чтения сохранять DOI или стабильную страницу, точное место в работе и собственную краткую выжимку. При наличии локальной копии записать версию, лицензию и дату получения. Загружать в публичный репозиторий только материалы с проверенными условиями распространения. Всё попавшее в Git, включая поля с подчёркиванием, доступно читателям публичного репозитория.
 
 Перед обновлением карты выполнить `node research/bodrum/check-map.cjs`. Проверка охватывает координаты, источники, языковые версии, подписи к иллюстрациям и отсутствие вопросительных знаков в основном тексте.
+
+## Доступ к публикациям · 25 декабря 2026
+
+[Реестр PDF](../../regions/bodrum/publications.js) содержит адреса, размеры, число страниц, SHA-256 и сведения о правах. Проверка из корня проекта — `node research/bodrum/check-map.cjs`. [Основания для пометок](_sources.md#access-40).

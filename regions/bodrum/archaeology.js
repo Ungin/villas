@@ -168,6 +168,7 @@ const BODRUM_ARCH = (() => {
         const source=BODRUM_REFS[row.source];
         mark.bindPopup('<b>'+title+'</b><br>'+t("Схематичная привязка, IV век до н. э.","Approximate position, 4th century BC")+
           '<br><a target="_blank" rel="noopener noreferrer" href="'+source[1]+'">'+source[0]+' ↗</a>');
+        mark.on("popupopen",e=>BODRUM_PUBLICATIONS.annotate(e.popup.getElement(),state.lang==="ru"));
       }
     }
   }
@@ -294,8 +295,7 @@ const BODRUM_ARCH = (() => {
       });
       for(const [key,label] of [["termeraTowers",t("План 2012 · рис. 1","2012 plan · fig. 1")],
                                ["termeraPlan",t("План 2011 · с. 264","2011 plan · p. 264")]]) {
-        const url=BODRUM_REFS[key][1], pdf=BODRUM_GUIDE.papers.get(url.split("#")[0]);
-        source(label+" · PDF "+BODRUM_GUIDE.sizeLabel(pdf.bytes,state.lang==="ru"),url);
+        source(label,BODRUM_REFS[key][1]);
       }
       add("p",t("Ещё шесть описаний по секторам. Точные места в отчётах не указаны.","Six more field notes by sector. Exact locations are unpublished."));
       for(const [id,ru,en,dr,de,ref,url] of BODRUM_GUIDE.west) {
@@ -320,6 +320,7 @@ const BODRUM_ARCH = (() => {
         source(t("План T1 и фото T79","T1 plan and T79 photo"),BODRUM_REFS.pedasaWest[1]);
       }
     }
+    BODRUM_PUBLICATIONS.annotate(box,state.lang==="ru");
     const quick=add("select","");
     quick.setAttribute("aria-label",t("Объект на плане","Site on plan"));
     quick.add(new Option(t("К объекту","Go to site")+" · "+sites.length,""));
@@ -358,6 +359,7 @@ const BODRUM_ARCH = (() => {
       <footer><a href="${BODRUM_REFS.pedasa2018[1]}" target="_blank" rel="noopener noreferrer">Ş. Gümüş · KST 41/1 · 39–41 ↗</a></footer></section>`;
     dialog.querySelector("button").onclick=()=>dialog.close();
     dialog.onclose=()=>dialog.remove();
+    BODRUM_PUBLICATIONS.annotate(dialog,state.lang==="ru");
     document.body.append(dialog);dialog.showModal();
   }
   new MutationObserver(render).observe(document.getElementById("site-list"),{childList:true});

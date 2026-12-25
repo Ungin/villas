@@ -6,7 +6,7 @@ const vm = require("node:vm");
 const root = path.resolve(__dirname, "../..");
 const read = name => fs.readFileSync(path.join(root, name), "utf8");
 const context = vm.createContext({});
-for (const file of ["periods", "sites-data", "myndos", "east", "images", "region", "guide"]) {
+for (const file of ["periods", "sites-data", "myndos", "east", "images", "region", "publications", "guide"]) {
   vm.runInContext(read("regions/bodrum/" + file + ".js"), context, {filename:file});
 }
 const {atlas, guide, areas, connections} = vm.runInContext(
@@ -110,8 +110,8 @@ for(const page of ["bodrum.html","bodrum-timeline.html"]) {
   const files=[...read(page).matchAll(/src="regions\/bodrum\/([\w-]+)\.js\?v=(\d+)"/g)];
   assert.equal(new Set(files.map(m=>m[2])).size,1);
   assert.deepEqual(files.map(m=>m[1]),page==="bodrum.html"?
-    ["periods","sites-data","myndos","east","images","region","guide","groups","map","archaeology"]:
-    ["periods","sites-data","myndos","east","region"]);
+    ["periods","sites-data","myndos","east","images","region","publications","guide","groups","map","archaeology"]:
+    ["periods","sites-data","myndos","east","region","publications"]);
 }
 
 vm.runInContext(read("regions/bodrum/groups.js"),context);
@@ -172,3 +172,39 @@ for(const [name,n] of [["Минд",10],["Галикарнас",10],["Педас�
 assert.equal(new Set(atlas.sites.map(s=>s.coords.join(","))).size,ids.size,"Duplicate coordinates");
 assert.equal(new Set(atlas.sites.map(s=>s.name.ru)).size,ids.size,"Duplicate names");
 console.log("Named groups · 10 zooms, every era, selection, images and article links OK");
+
+// Check all publication surfaces offline, including page anchors and access before clicking.
+const publications=vm.runInContext("BODRUM_PUBLICATIONS",context);
+const publicationLinks=new Set([
+  ...atlas.reading.map(r=>r[2]),
+  ...atlas.sites.flatMap(site=>[...site.bibliography,...site.links].map(r=>r.url)),
+  ...Object.values(guide.resources).flat().map(r=>r[2])
+]);
+const locked=new Set();
+for(const url of publicationLinks) {
+  for(const ru of [true,false]) {
+    const {kind,label}=publications.describe(url,ru);
+    checkText(label);
+    if(kind==="locked") {
+      assert(url.includes("cambridge.org/") && url.includes("/abs/"));
+      assert(label.includes(ru?"Закрыто":"Restricted"));
+      locked.add(url);
+    }
+    if(/\.pdf\b|\/download\/article-file\//i.test(url)) assert.equal(kind,"pdf",url);
+    if(kind==="pdf") {
+      const file=guide.papers.get(publications.baseUrl(url));
+      assert(label.includes(guide.sizeLabel(file.bytes,ru)) && label.includes(new URL(url).hostname.replace(/^www\./,"")));
+      assert(Number.isInteger(file.pages) && file.pages>0);
+      assert.match(file.sha256,/^[a-f0-9]{64}$/);
+      const rights=publications.rightsInfo(file,ru);
+      checkText(rights.label);
+      if(rights.url) checkUrl(rights.url);
+    }
+  }
+}
+assert.equal(locked.size,3);
+assert.equal(publications.describe("https://doi.org/10.1017/S0066154623000042",true).kind,"open");
+assert.equal(publications.describe("https://www.academia.edu/42482721",true).kind,"account");
+assert.equal(publications.describe("https://doi.org/10.0000/unverified",true).kind,"web");
+assert.equal(new Set([...guide.papers.values()].map(f=>f.sha256)).size,guide.papers.size);
+console.log("Access ·",locked.size,"restricted editions · bilingual PDF, rights and source labels OK");

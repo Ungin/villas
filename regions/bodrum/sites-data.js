@@ -19,8 +19,8 @@ const BODRUM_SITES = [
     links: [{label: "ToposText", url: "https://topostext.org/place/370273UTer"}, {label:"Vici · 28650",url:"https://vici.org/vici/28650/"}],
     bibliography: [
       {type:"modern",ref:"Diler, Gümüş & Topaloğlu · AST 37/3, 2019, p. 369 · Termera (Asarkale)",url:"https://www.academia.edu/44777619"},
-      {type:"modern",ref:"Paton · Excavations in Caria, 1887, p. 64",url:"https://doi.org/10.2307/623451"},
-      {type:"modern",ref:"Foss · Strobilos and Related Sites, 1988, n. 58",url:"https://doi.org/10.2307/3642848"},
+      {type:"modern",ref:"Paton · Excavations in Caria, 1887, p. 64",url:"https://www.cambridge.org/core/journals/journal-of-hellenic-studies/article/abs/excavations-in-caria/43F391D304D08D98D6CED9D3E8DB4C6F"},
+      {type:"modern",ref:"Foss · Strobilos and Related Sites, 1988, n. 58",url:"https://www.cambridge.org/core/journals/anatolian-studies/article/abs/strobilos-and-related-sites/60FB758A65E30FECB275C7DBFC5B5BF5"},
       {type:"modern",ref:"Güner · Turgutreis Kasabası’nın Coğrafyası, 2013, p. 255",url:"https://www.bodrum.bel.tr/upload/basili_kaynaklar/1_Turgut_Reis_Turk_Denizcilik_Tarihi_Sempozyumu.pdf#page=255"}
     ],
     _libRef:"research/bodrum/termera.md", _verified:"2026-12-25", _confidence:"medium"
@@ -84,7 +84,7 @@ const BODRUM_REFS = {
   tel: ["Diler et al. · AST 31/2, pp. 419–420", "https://www.academia.edu/40305229"],
   guner: ["Güner · 2013, Turgutreis, pp. 255–257", "https://www.bodrum.bel.tr/upload/basili_kaynaklar/1_Turgut_Reis_Turk_Denizcilik_Tarihi_Sempozyumu.pdf#page=255"],
   myndos: ["Bodrum Belediyesi · Myndos / Bozdağ", "https://www.bodrum.bel.tr/leleg_uygarligi.php?id=27"],
-  foss: ["Foss · 1988, Strobilos, n. 58", "https://doi.org/10.2307/3642848"]
+  foss: ["Foss · 1988, Strobilos, n. 58", "https://www.cambridge.org/core/journals/anatolian-studies/article/abs/strobilos-and-related-sites/60FB758A65E30FECB275C7DBFC5B5BF5"]
 };
 const BODRUM_AREAS = {
   south: {ru:"Термера",en:"Termera"},

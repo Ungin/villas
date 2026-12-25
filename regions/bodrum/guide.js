@@ -207,6 +207,7 @@ const BODRUM_GUIDE = (() => {
     show(Number(tab));
     dialog.querySelector("header button").onclick=()=>dialog.close();
     dialog.onclose=()=>dialog.remove();
+    annotate(dialog,ru);
     document.body.append(dialog); dialog.showModal();
   }
   // Local survey frame only. The grid on the printed plan does not provide a GPS transform.
@@ -254,6 +255,7 @@ const BODRUM_GUIDE = (() => {
         const heading=document.createElement("strong");
         heading.textContent=(i+1)+" · "+title;
         panel.replaceChildren(heading,desc," ",link(label,url));
+        annotate(panel,ru);
       };
       surface.append(b);
       return b;
@@ -261,38 +263,10 @@ const BODRUM_GUIDE = (() => {
     buttons[0].click();
     dialog.querySelector("header button").onclick=()=>dialog.close();
     dialog.onclose=()=>dialog.remove();
+    annotate(dialog,ru);
     document.body.append(dialog); dialog.showModal();
   }
-  // Sizes in bytes from the publisher files, checked 2026-12-25.
-  // Different page anchors point into a single download.
-  const baseUrl=url=>url.split("#")[0];
-  const papers=new Map([
-    [BODRUM_REFS.guner[1],39747192,"Güner · Turgutreis 2013"],
-    [astPage(265),156433093,"Diler et al. · AST 30/1"],
-    [carstens,6645640,"Carstens · 2011"],
-    [BODRUM_REFS.dock[1],867873,"Dumankaya · 2015"],
-    [BODRUM_REFS.aspatView[1],978226,"Çakmak · Strobilos"],
-    [BODRUM_REFS.cave[1],10911086,"Diler · AST 20/2"],
-    [MYNDOS_PDF.survey,419295,"Şahin · AST 23/1"],
-    [MYNDOS_PDF.ports,788772,"Şahin · TINA 1"],
-    [MYNDOS_PDF.mosaic,1457706,"Şahin & Şener · JMR 8"],
-    [MYNDOS_PDF.island,1064330,"Şahin et al. · KST 32/1"],
-    [BODRUM_REFS.ramp[1],853673,"Şahin et al. · KST 33/1"],
-    [MYNDOS_PDF.apse,805474,"Şahin · KST 28/1"],
-    ["https://dergipark.org.tr/en/download/article-file/1437910",5596650,"İhtiyar · IJSI 13/2"],
-    [BODRUM_REFS.graves[1],7077987,"Gündüz & Kırlı Özer · 2019"],
-    [PEDASA_PDF,11211977,"Diler et al. · Pedasa 2021"],
-    [BODRUM_REFS.pedasa2016[1],13366224,"Pedasa · ANMED 15"],
-    [BODRUM_REFS.halTheatre[1],13202875,"Bodrum Antik Tiyatrosu"],
-    [HAL_REPORT,2401747,"SDU · Halikarnassos 2023"],
-    [BODRUM_REFS.termeraTowers[1],1242483,"Çur · Amisos 2025"]
-  ].map(([url,bytes,title])=>[baseUrl(url),{bytes,title}]));
-  function sizeLabel(bytes,ru) {
-    const small=bytes<1048576;
-    const n=bytes/(small?1024:1048576);
-    const unit=small?(ru?"КБ":"KB"):(ru?"МБ":"MB");
-    return n.toLocaleString(ru?"ru-RU":"en-US",{maximumFractionDigits:n<100?1:0})+" "+unit;
-  }
+  const {baseUrl,papers,sizeLabel,describe,rightsInfo,annotate}=BODRUM_PUBLICATIONS;
   function sitePdfs(site) {
     const files=new Map();
     const add=(url,row)=>{
@@ -317,14 +291,21 @@ const BODRUM_GUIDE = (() => {
       const label=(ru?"Скачать PDF":"Download PDF")+" · "+sizeLabel(file.bytes,ru);
       const a=link(label,file.url);
       a.className="bd-download";
-      a.download="";
-      a.setAttribute("aria-label",label+" · "+file.title);
-      block.append(title,a);
+      const info=describe(file.url,ru), rights=rightsInfo(file,ru);
+      if(info.local) a.download="";
+      const note=document.createElement("small");
+      note.className="bd-file-origin";
+      note.textContent=(ru?"Прямая ссылка":"Direct link")+" · "+info.origin+" · "+file.pages+(ru?" стр.":" pp.");
+      a.setAttribute("aria-label",label+" · "+file.title+" · "+note.textContent);
+      const terms=rights.url?link(rights.label,rights.url):document.createElement("small");
+      if(!rights.url) terms.textContent=rights.label;
+      terms.className="bd-rights";
+      block.append(title,a,note,terms);
       for(const [r,e,url] of file.links) block.append(link(ru?r:e,url));
       group.append(block);
     }
     const hint=document.createElement("small");
-    hint.textContent=ru?"Если файл открылся в браузере, нажмите значок скачивания в просмотрщике.":"If the file opens in your browser, use the viewer’s download icon.";
+    hint.textContent=ru?"Размер указан для всего PDF. Если он откроется в браузере, нажмите значок скачивания.":"Sizes cover the entire PDF. If it opens in your browser, use the viewer’s download icon.";
     group.append(hint);
     box.append(group);
   }
@@ -410,6 +391,7 @@ const BODRUM_GUIDE = (() => {
       trail.className="popup-link";
       links.prepend(trail);
     }
+    annotate(body,ru);
   }
   return {append,sitePdfs,papers,sizeLabel,articles,resources,trails,features,west,gallery,openPlan,openAsar};
 })();

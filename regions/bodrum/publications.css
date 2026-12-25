@@ -1,0 +1,17 @@
+/* Access labels belong to their link. No extra tap is needed to reveal a paywall. */
+.bd-access {
+  display:block; width:fit-content; max-width:100%; margin:4px 0 3px;
+  padding:3px 7px; border-radius:5px; box-sizing:border-box; white-space:normal;
+  background:#eee6d7; color:#4a3c28; overflow-wrap:anywhere;
+  font:500 11.5px/1.42 Inter,system-ui,sans-serif; text-align:left; letter-spacing:normal;
+}
+.bd-access-locked {color:#8d1721;background:#ffe4e2;border:1px solid #e79896;font-weight:700}
+.bd-access-pdf,.bd-access-open,.bd-access-via {background:#dff1e9;color:#164d43}
+.bd-access-account,.bd-access-record {background:#fff0d0;color:#674512}
+a[data-bd-access] {white-space:normal;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
+.popup-links a[data-bd-access] {display:block}
+.bd-papers .bd-file-origin,.bd-resources .bd-papers .bd-rights {
+  flex-basis:100%;overflow-wrap:anywhere;font:500 11.5px/1.4 Inter,system-ui,sans-serif;
+}
+.bd-papers .bd-file-origin {color:#21564e}
+.bd-resources .bd-papers a.bd-rights {padding:0}
