@@ -146,6 +146,34 @@ for(const rule of ['width:max-content','white-space:nowrap','overflow-wrap:norma
   assert(labelRule.includes(rule),rule);
 const sandbox={IL:run('IL'),document:{getElementById:()=>null}};
 const labelMap=vm.runInNewContext(read('regions/israel/map.js')+'\nILMap',sandbox);
+// A search hides the related marker. Refreshing the list replaces the popup
+// content and Leaflet can no longer recognise the detached link as a popup click.
+function filteredJump(zone,term,from,to){
+  const controls={search:{value:term},"il-region":{},"f-unesco":{}};
+  const link={dataset:{ilId:to}};
+  const popup={options:{},isOpen:()=>false,getElement:()=>({
+    querySelector:()=>null,querySelectorAll:q=>q==="[data-il-id]"?[link]:[]
+  })};
+  const context={IL:sandbox.IL,PERIODS:periods,
+    document:{getElementById:id=>controls[id]},
+    window:{matchMedia:()=>({matches:false,addEventListener(){}})}};
+  const mapUI=vm.runInNewContext(read("regions/israel/map.js")+"\nILMap",context);
+  const state={zone,q:term};
+  const map={getContainer:()=>({classList:{toggle(){}}}),createPane:()=>({classList:{add(){}}}),on(){}};
+  const events=[];
+  const visible=()=>sites.filter(s=>context.IL.inZone(s,state.zone)&&context.IL.matches(s,state.q));
+  const atlas=mapUI.install({map,data:sites,state,arch:true,markers:{[from]:{getPopup:()=>popup}},
+    visible,refresh:()=>events.push("refresh"),select:id=>events.push(id)});
+  assert.deepEqual(Array.from(visible(),s=>s.id),[from]);
+  atlas.attach(from);
+  link.onclick({preventDefault:()=>events.push("prevent"),stopPropagation:()=>events.push("stop")});
+  assert.deepEqual(events,["prevent","stop","refresh",to]);
+  assert.equal(controls.search.value,"");
+  assert.equal(state.zone,zone);
+  assert(visible().some(s=>s.id===to));
+}
+filteredJump("netanya","A-4093","kiryat-nordau","netanya-mosaic");
+filteredJump("ibreika","B-255","ibreika-dinars","ibreika-press-bed");
 const sample=sites.filter(s=>['caesarea-maritima','apollonia-arsuf','netanya-anchors','netanya-iron-anchors'].includes(s.id));
 function labelScenario(width,lang){
   const positions={

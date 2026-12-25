@@ -75,7 +75,7 @@ python3 -m http.server 8137
 Корень ветки `main` обслуживает [villae-romanae.com](https://villae-romanae.com/). Перед следующей публикацией укажите целое число больше текущего выпуска. Один коммит должен включать изменённые файлы, все страницы и `release.json`.
 
 ```sh
-node scripts/release.cjs 50
+node scripts/release.cjs 51
 node scripts/check-release.cjs
 node research/israel/check.cjs
 ```

@@ -264,10 +264,12 @@ const ILMap = (() => {
       el.querySelectorAll("[data-il-panel]").forEach(b=>b.onclick=()=>{research=b.dataset.ilPanel==="research";panel()});
       if(arch){
         const btn=el.querySelector("[data-il-focus]");
-        if(btn)btn.onclick=e=>{e.preventDefault();focus(btn.dataset.ilFocus,true)};
+        if(btn)btn.onclick=e=>{e.preventDefault();e.stopPropagation();focus(btn.dataset.ilFocus,true)};
         el.querySelectorAll("[data-il-id]").forEach(a=>a.onclick=e=>{
-          // A filtered-out relative may still be visited via its canonical deep link.
+          // Refresh can detach this link before the click reaches Leaflet.
+          // Otherwise the map treats it as a background click and closes the new card.
           e.preventDefault();
+          e.stopPropagation();
           const next=a.dataset.ilId;
           if(!visible().some(s=>s.id===next)){
             state.q="";document.getElementById("search").value="";
