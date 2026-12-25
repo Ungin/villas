@@ -1,0 +1,23 @@
+{
+  "israel": {
+    "locales": {
+      "ru": "ltr",
+      "en": "ltr",
+      "he": "rtl"
+    },
+    "lastYearCE": 1000
+  },
+  "bodrum": {
+    "locales": {
+      "tr": "ltr",
+      "en": "ltr",
+      "ru": "ltr"
+    }
+  },
+  "pontus": {
+    "locales": {
+      "en": "ltr",
+      "ru": "ltr"
+    }
+  }
+}
