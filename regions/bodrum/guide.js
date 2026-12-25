@@ -1,6 +1,9 @@
 // Editorial resources for each location. References to a parent place are labelled by name.
 "use strict";
 const BODRUM_GUIDE = (() => {
+  const articlePdf=(id,page)=>BODRUM_PUBLICATIONS.journalFiles.get(id)+"#page="+page;
+  const tombO="https://dergipark.org.tr/en/pub/collan/article/919736";
+  const caria="https://doi.org/10.1017/S0066154623000042";
   const diler = "https://www.academia.edu/42482721/EARLY_IRON_AGE_TERMERA_ASARLIK_";
   const carstens = "https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/Turkey/Halicarnassus-Carstens2011.pdf#page=";
   const wallSurvey = "https://www.academia.edu/40305146/BODRUM_YARIMADASI_LELEG_YERLE%C5%9E%C4%B0MLER%C4%B0_ADALAR_ASPAT_STROBILOS_K%C4%B0SSEB%C3%9CK%C3%9C_ANASTASIOUPOLIS_DAMLIBO%C4%9EAZ_HYDAI_SED%C4%B0R_ADASI_KEDREAI_Y%C3%9CZEY_ARA%C5%9ETIRMALARI_2011";
@@ -46,9 +49,14 @@ const BODRUM_GUIDE = (() => {
     aspat:[["Фото холма с запада · рис. 2","Hill from the west · fig. 2",BODRUM_REFS.aspatView[1]]],
     gurece:[["Фото с маршрута к башне","Photos on the trail to the tower",trails.gurece]],
     "madnasa-rock-tombs":[["Фото окрестностей Маднасы","Landscape photos around Madnasa",trails["madnasa-rock-tombs"]]],
-    "pedasa-acropolis":[["План укреплений · рис. 16","Acropolis plan · fig. 16",BODRUM_REFS.pedasa[1]],
+    "pedasa-acropolis":[
+      ["Окрестности Педасы · карта курганов и платформ, рис. 1","Pedasa hinterland · map of tumuli and platforms, fig. 1",articlePdf("https://dergipark.org.tr/tr/pub/tubaar/article/925515",4)],
+      ["План укреплений · рис. 16","Acropolis plan · fig. 16",BODRUM_REFS.pedasa[1]],
       ["Башни и южные ворота · рис. 18","Towers and south gate · fig. 18",PEDASA_PDF+"#page=57"]],
-    "pedasa-athena":[["Сторожевое здание · рис. 19","Guardhouse · fig. 19",PEDASA_PDF+"#page=57"]],
+    "pedasa-athena":[
+      ["Фаянсовые вазы · рис. 1","Faience vases · fig. 1",articlePdf(BODRUM_REFS.pedasaAthena[1],7)],
+      ["Сосуды и чаша · рис. 2","Vessels and bowl · fig. 2",articlePdf(BODRUM_REFS.pedasaAthena[1],9)],
+      ["Сторожевое здание · рис. 19","Guardhouse · fig. 19",PEDASA_PDF+"#page=57"]],
     "pedasa-t1":[burial],"pedasa-t79":[burial],
     "pedasa-t46":[["Отчёт раскопок · с. 41","Excavation report · p. 41",BODRUM_REFS.pedasa2018[1]]],
     "hal-myndos":[["Стены и ворота · рис. 1–2","Defences and gate · figs 1–2",BODRUM_REFS.halWall[1]]],
@@ -78,6 +86,11 @@ const BODRUM_GUIDE = (() => {
       ["План местности и фото цистерны · Harita 2, Resim 1","Map and cistern photo · Harita 2, Resim 1",wallSurvey]
     ],
     "asarlik-necropolis":[areaPlan,sectorsPlan,
+      ["Асарлык на карте · рис. 1–2","Asarlık on the map · figs. 1–2",articlePdf(tombO,3)],
+      ["Платформы и находки из гробницы O · рис. 3–4","Platforms and finds from Tomb O · figs. 3–4",articlePdf(tombO,5)],
+      ["Гробница A · план по Патону, рис. 5","Tomb A · plan after Paton, fig. 5",articlePdf(caria,9)],
+      ["Круглая платформа · рис. 6","Circular platform · fig. 6",articlePdf(caria,10)],
+      ["Прямоугольная платформа · рис. 7","Rectangular platform · fig. 7",articlePdf(caria,11)],
       ["Обмер Патона · план и разрез A","Paton · plan and section of A",carstens+5],
       ["Фото погребальной камеры · рис. 3","Chamber photograph · fig. 3",carstens+4],
       ["Фото камеры со скатным перекрытием · Т. Бильгин","Pitched-roof chamber · T. Bilgin","https://www.carianmonuments.com/wp-content/uploads/2026/07/Termera7_TB2026.jpg"],
@@ -307,6 +320,12 @@ const BODRUM_GUIDE = (() => {
     const hint=document.createElement("small");
     hint.textContent=ru?"Размер указан для всего PDF. Если он откроется в браузере, нажмите значок скачивания.":"Sizes cover the entire PDF. If it opens in your browser, use the viewer’s download icon.";
     group.append(hint);
+    const library=document.createElement("a");
+    library.href="bodrum-timeline.html?lang="+(ru?"ru":"en")+"&pdf=1&v=41#reading";
+    library.className="bd-library-link";
+    library.textContent=(ru?"Все PDF Бодрума":"All Bodrum PDFs")+" · "+papers.size+" ↗";
+    library.target="_blank"; library.rel="noopener noreferrer";
+    group.append(library);
     box.append(group);
   }
   function towerDiagram(ru) {

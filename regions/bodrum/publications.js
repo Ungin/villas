@@ -5,12 +5,15 @@ const BODRUM_PUBLICATIONS = (() => {
   const checked="2026-12-25";
   const baseUrl=url=>url.split("#")[0];
   const rules={
+    collan:["CC BY-NC 4.0","https://dergipark.org.tr/en/pub/collan/page/20505"],
+    tubaar:["CC BY-NC-ND 4.0","https://dergipark.org.tr/en/pub/tubaar/page/11506"],
     ijegeo:["CC BY-NC 4.0","https://dergipark.org.tr/en/pub/ijegeo/page/6329"],
     bitig:["CC BY-NC-SA 4.0","https://dergipark.org.tr/en/pub/bitigefd/page/14529"],
     amisos:["CC BY-NC 4.0","https://dergipark.org.tr/en/pub/amisos/page/11033"],
     ijsi:["CC BY-NC 4.0","https://dergipark.org.tr/tr/pub/ijsi/writing-rules"]
   };
   const notices={
+    mokrisova:["Лицензия статьи · CC BY-NC 4.0","Article licence · CC BY-NC 4.0","https://creativecommons.org/licenses/by-nc/4.0/"],
     tina:["Для копирования нужно согласие TINA · PDF, с. 3","Reproduction requires TINA consent · PDF p. 3"],
     akmed:["© Koç University AKMED","© Koç University AKMED"],
     nilufer:["Права на издание у Nilüfer Belediyesi","Publication rights held by Nilüfer Belediyesi"],
@@ -18,6 +21,14 @@ const BODRUM_PUBLICATIONS = (() => {
     unknown:["Лицензия не подтверждена","Licence unverified"]
   };
   const papers=new Map([
+    ["https://dergipark.org.tr/en/download/article-file/1715235",
+      "Özer & Şimşek Özer · Asarlık 2017",420441,24,"collan","2596f9c0c54d4e54b31610a84927756ff976f9cc3e13ebde1b6c861426d9156b"],
+    ["https://dergipark.org.tr/tr/download/article-file/1726362",
+      "Bulut · Pedasa 2018",532992,25,"tubaar","99cd82fb26438592baaa2b1b39788eab91bacc0d1e3cbdf931f3d7236f107af7"],
+    ["https://dergipark.org.tr/tr/download/article-file/1726336",
+      "Özer · Pedasa 2018",754532,21,"tubaar","127b1a2cacc8a7eab1529ed06014d950b3ae9612890feb5d7c7323dc8a7a6e3d"],
+    ["https://www.cambridge.org/core/services/aop-cambridge-core/content/view/60E86FCD9E0ED8D08A6B97B3CD9E800E/S0066154623000042a.pdf/who-were-the-lelegians-interrogating-affiliations-boundaries-and-difference-in-ancient-caria.pdf",
+      "Mokrišová · Caria 2023",1944629,29,"mokrisova","d6838db4efc640284b07eecbe96af5fbeb0481b76a6b3d8361d226b4e3acb52c"],
     ["https://www.bodrum.bel.tr/upload/basili_kaynaklar/1_Turgut_Reis_Turk_Denizcilik_Tarihi_Sempozyumu.pdf",
       "Güner · Turgutreis 2013",39747192,296,"unknown","8b9f7d49112c3276317614c8a1c05546afd3ec92b1a7c92751fa586c5be2c179"],
     ["https://ukaas.ktb.gov.tr/Eklenti/7328%2C30arastirma1.pdf",
@@ -68,11 +79,12 @@ const BODRUM_PUBLICATIONS = (() => {
     "https://www.cambridge.org/core/journals/anatolian-studies/article/abs/strobilos-and-related-sites/60FB758A65E30FECB275C7DBFC5B5BF5",
     "https://www.cambridge.org/core/journals/annual-of-the-british-school-at-athens/article/abs/halicarnassus-peninsula/1FB77F034D962FE5BC356F9168898532"
   ]);
-  const viaJournal=new Set([
-    "https://dergipark.org.tr/en/pub/collan/article/919736",
-    "https://dergipark.org.tr/tr/pub/tubaar/article/925515",
-    "https://dergipark.org.tr/tr/pub/tubaar/article/925540",
-    "https://dergipark.org.tr/en/pub/ijsi/article/837739"
+  const journalFiles=new Map([
+    ["https://dergipark.org.tr/en/pub/collan/article/919736","https://dergipark.org.tr/en/download/article-file/1715235"],
+    ["https://dergipark.org.tr/tr/pub/tubaar/article/925540","https://dergipark.org.tr/tr/download/article-file/1726362"],
+    ["https://dergipark.org.tr/tr/pub/tubaar/article/925515","https://dergipark.org.tr/tr/download/article-file/1726336"],
+    ["https://dergipark.org.tr/en/pub/ijsi/article/837739","https://dergipark.org.tr/en/download/article-file/1437910"],
+    ["https://doi.org/10.1017/S0066154623000042","https://www.cambridge.org/core/services/aop-cambridge-core/content/view/60E86FCD9E0ED8D08A6B97B3CD9E800E/S0066154623000042a.pdf/who-were-the-lelegians-interrogating-affiliations-boundaries-and-difference-in-ancient-caria.pdf"]
   ]);
   const host=url=>url.split("/")[2].replace(/^www\./,"");
   function describe(url,ru) {
@@ -85,11 +97,11 @@ const BODRUM_PUBLICATIONS = (() => {
     }
     const unknown=t("размер неизвестен","size unknown");
     if(restricted.has(key)) return {kind:"locked",label:t("🔒 Закрыто на Cambridge Core · нужен доступ","🔒 Restricted on Cambridge Core · access required")+" · "+unknown};
-    if(key==="https://doi.org/10.1017/S0066154623000042")
-      return {kind:"open",label:t("Открытая статья на Cambridge Core","Open article on Cambridge Core")+" · CC BY-NC 4.0 · "+unknown};
-    if(viaJournal.has(key)) {
-      const related=key.endsWith("/837739") && papers.get("https://dergipark.org.tr/en/download/article-file/1437910");
-      return {kind:"via",label:t("Скачать PDF со страницы DergiPark","Download PDF via DergiPark")+" · "+(related?sizeLabel(related.bytes,ru):unknown)};
+    if(journalFiles.has(key)) {
+      const size=sizeLabel(papers.get(journalFiles.get(key)).bytes,ru);
+      if(key.startsWith("https://doi.org/"))
+        return {kind:"open",label:t("Открытая статья на Cambridge Core","Open article on Cambridge Core")+" · CC BY-NC 4.0 · "+size};
+      return {kind:"via",label:t("Скачать PDF со страницы DergiPark","Download PDF via DergiPark")+" · "+size};
     }
     if(/^https:\/\/(www\.)?academia\.edu\//.test(key))
       return {kind:"account",label:t("Страница Academia.edu · может потребоваться вход","Academia.edu page · sign-in may be needed")+" · "+unknown};
@@ -117,5 +129,30 @@ const BODRUM_PUBLICATIONS = (() => {
       a.append(badge);
     }
   }
-  return {checked,baseUrl,papers,sizeLabel,describe,rightsInfo,annotate};
+  function renderLibrary(root,ru) {
+    const list=document.createElement("details"), summary=document.createElement("summary");
+    list.className="bd-library";
+    summary.textContent=(ru?"Все PDF Бодрума":"All Bodrum PDFs")+" · "+papers.size;
+    list.append(summary);
+    const note=document.createElement("p");
+    note.textContent=ru?"Прямые ссылки на внешние сайты, от меньших файлов к большим. Размер указан за весь документ. Условия журнала могут отличаться от лицензии конкретного выпуска.":
+      "Direct external links, smallest files first. Sizes are for complete documents. Journal policies may differ from the terms of an individual issue.";
+    list.append(note);
+    for(const [url,file] of [...papers].sort((a,b)=>a[1].bytes-b[1].bytes)) {
+      const row=document.createElement("div"), a=document.createElement("a");
+      a.target="_blank"; a.rel="noopener noreferrer"; a.href=url;
+      a.textContent=file.title+" · PDF "+sizeLabel(file.bytes,ru)+" ↗";
+      const info=rightsInfo(file,ru), rights=document.createElement(info.url?"a":"small");
+      if(info.url) {
+        rights.target="_blank"; rights.rel="noopener noreferrer"; rights.href=info.url;
+      }
+      rights.textContent=info.label;
+      const desc=document.createElement("small");
+      desc.append(host(url)+" · "+file.pages+(ru?" стр. · ":" pp. · "),rights);
+      row.append(a,desc);
+      list.append(row);
+    }
+    root.querySelector("h2").after(list);
+  }
+  return {checked,baseUrl,papers,sizeLabel,describe,rightsInfo,annotate,renderLibrary,journalFiles};
 })();

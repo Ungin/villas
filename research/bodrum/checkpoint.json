@@ -26,8 +26,8 @@
         },
         {
           "work": "ozer-2017",
-          "scope": "abstract",
-          "locator": "аннотация, Tomb O"
+          "scope": "excerpt",
+          "locator": "аннотация, PDF с. 3 и 5, рис. 1–4"
         },
         {
           "work": "eryilmaz-2019",
@@ -532,13 +532,13 @@
         },
         {
           "work": "bulut-athena",
-          "scope": "abstract",
-          "locator": "английская аннотация"
+          "scope": "excerpt",
+          "locator": "английская аннотация, PDF с. 7 и 9, рис. 1–2"
         },
         {
           "work": "ozer-platforms",
-          "scope": "abstract",
-          "locator": "турецкая аннотация"
+          "scope": "excerpt",
+          "locator": "турецкая аннотация, PDF с. 4, рис. 1, карта окрестностей Педасы"
         },
         {
           "work": "bulut-sivricam",

@@ -15,3 +15,9 @@ a[data-bd-access] {white-space:normal;overflow-wrap:anywhere;max-width:100%;box-
 }
 .bd-papers .bd-file-origin {color:#21564e}
 .bd-resources .bd-papers a.bd-rights {padding:0}
+.bd-library {margin:12px 0;padding:12px 15px;border:1px solid #a7895e88;border-radius:10px}
+.bd-library summary {cursor:pointer;font-weight:600;color:var(--gold-bright)}
+.bd-library>div {padding:9px 0;border-top:1px solid #a7895e55;font-size:14px;overflow-wrap:anywhere}
+.bd-library p,.bd-library small {font:400 12px/1.55 Inter,system-ui,sans-serif;color:var(--text-dim)}
+.bd-library>div>small {display:block;margin-top:3px}
+.bd-papers .bd-library-link {display:inline-block;margin-top:5px}

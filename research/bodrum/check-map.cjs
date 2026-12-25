@@ -208,3 +208,13 @@ assert.equal(publications.describe("https://www.academia.edu/42482721",true).kin
 assert.equal(publications.describe("https://doi.org/10.0000/unverified",true).kind,"web");
 assert.equal(new Set([...guide.papers.values()].map(f=>f.sha256)).size,guide.papers.size);
 console.log("Access ·",locked.size,"restricted editions · bilingual PDF, rights and source labels OK");
+for (const [article,pdf] of publications.journalFiles) {
+  assert(sources.includes(article),article);
+  assert(guide.papers.has(pdf),pdf);
+  for(const ru of [true,false]) assert(publications.describe(article,ru).label.includes(guide.sizeLabel(guide.papers.get(pdf).bytes,ru)));
+}
+for(const url of publicationLinks) {
+  const page=url.match(/#page=(\d+)$/);
+  const file=guide.papers.get(publications.baseUrl(url));
+  if(file && page) assert(+page[1]>=1 && +page[1]<=file.pages,url);
+}

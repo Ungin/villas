@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css?v=28">
-  <link rel="stylesheet" href="regions/bodrum/publications.css?v=40">
+  <link rel="stylesheet" href="regions/bodrum/publications.css?v=41">
 </head>
 <body data-page="ptimeline" data-region="bodrum">
   <header class="site-nav">
@@ -41,17 +41,20 @@
     <section class="tl-horizon" id="reading"></section>
   </main>
 
-  <script src="regions/bodrum/periods.js?v=40"></script>
-  <script src="regions/bodrum/sites-data.js?v=40"></script>
-  <script src="regions/bodrum/myndos.js?v=40"></script>
-  <script src="regions/bodrum/east.js?v=40"></script>
-  <script src="regions/bodrum/region.js?v=40"></script>
+  <script src="regions/bodrum/periods.js?v=41"></script>
+  <script src="regions/bodrum/sites-data.js?v=41"></script>
+  <script src="regions/bodrum/myndos.js?v=41"></script>
+  <script src="regions/bodrum/east.js?v=41"></script>
+  <script src="regions/bodrum/region.js?v=41"></script>
   <script src="nav.js?v=28"></script>
   <script src="pontus-timeline.js?v=28"></script>
-  <script src="regions/bodrum/publications.js?v=40"></script>
+  <script src="regions/bodrum/publications.js?v=41"></script>
   <script>
     function markReading() {
-      BODRUM_PUBLICATIONS.annotate(document.getElementById("reading"),document.documentElement.lang==="ru",true);
+      const reading=document.getElementById("reading"), ru=document.documentElement.lang==="ru";
+      BODRUM_PUBLICATIONS.annotate(reading.querySelector("ol"),ru,true);
+      BODRUM_PUBLICATIONS.renderLibrary(reading,ru);
+      if(new URLSearchParams(location.search).get("pdf")==="1") reading.querySelector(".bd-library").open=true;
     }
     markReading();
     window.addEventListener("vr:langchange",markReading);
