@@ -1,0 +1,44 @@
+{
+  "updated": "2026-12-25",
+  "workLimitPerStage": 10,
+  "stages": [
+    {
+      "id": 1,
+      "area": "Асарлык / Термера",
+      "status": "reviewed",
+      "reviews": [
+        {"work": "carstens-2011", "scope": "excerpt", "locator": "с. 484–486, рис. 3–4", "basis": "paton-1887-fig3"},
+        {"work": "diler-2019", "scope": "excerpt", "locator": "прим. 18, 20 и заключение"},
+        {"work": "mokrisova-2023", "scope": "excerpt", "locator": "рис. 5–7 и обсуждение инвентаря", "basis": "paton-1887-fig3"},
+        {"work": "ozer-2017", "scope": "abstract", "locator": "аннотация, Tomb O"}
+      ],
+      "claims": [
+        {"subject": "asarlik-tomb-a", "field": "architecture", "value": "Камера с перекрытым плитами коридором. Два воспроизведения одного плана Патона.", "evidence": ["carstens-2011", "mokrisova-2023"]},
+        {"subject": "asarlik-tomb-o", "field": "finds", "value": "Платформа с урной-пифосом. Находки датированы второй половиной XII века до н. э.", "evidence": ["ozer-2017"]},
+        {"subject": "asarlik-necropolis", "field": "sectors", "value": "Дилер относит раскопки Патона к юго-восточному сектору, Ньютона к западному.", "evidence": ["diler-2019"]}
+      ],
+      "open": ["Сверить западный сектор с обмерным планом. Не переносить даты из O на другие сооружения."],
+      "next": "Возобновить только при появлении плана западного сектора."
+    },
+    {
+      "id": 2,
+      "area": "Ялыкавак / Yalıkavak",
+      "status": "active",
+      "dossier": "geris-burgaztepe.md",
+      "reviews": [
+        {"work": "diler-gumus-2016", "scope": "excerpt", "locator": "AST 33/1, с. 154–155, Harita 2 на с. 164"}
+      ],
+      "claims": [
+        {"subject": "geris", "field": "topography", "value": ["Tilki Tepe", "Burgaz Tepe", "Karain Tepe"], "evidence": ["diler-gumus-2016"]},
+        {"subject": "geris-burgaztepe", "field": "remains", "value": "Башня на террасе и примыкающие укрепления.", "evidence": ["diler-gumus-2016"]},
+        {"subject": "geris-burgaztepe", "field": "northWallTraceM", "value": 250, "qualifier": "approximate, discontinuous", "evidence": ["diler-gumus-2016"]}
+      ],
+      "open": ["Как соотносятся названия Geriş, Burgaz и античные топонимы?", "Какие фазы укреплений датированы находками?", "Нет точной привязки и актуальных сведений о доступе."],
+      "next": "Сопоставить Harita 2 с планом 1950-х. Начать с Bean и Cook (1955), затем Radt (1970). Проверить разные написания Geriş/Gerish/Geris и Yalıkavak/Yalikavak."
+    },
+    {"id": 3, "area": "Гюмюшлюк / Минд", "status": "queued", "reviews": [], "next": "Разграничить город, гавань и некрополь."},
+    {"id": 4, "area": "Педаса", "status": "queued", "reviews": [], "next": "Сопоставить планы укреплений и типы погребений с Асарлыком."},
+    {"id": 5, "area": "Бодрум / Галикарнас", "status": "queued", "reviews": [], "next": "Разделить городские стены, театр и Мавзолей по строительным фазам."},
+    {"id": 6, "area": "Полуостров", "status": "queued", "reviews": [], "next": "Сверить поздние фазы, дубли, точность локализации и сведения о доступе."}
+  ]
+}
