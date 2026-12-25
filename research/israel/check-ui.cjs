@@ -55,7 +55,7 @@ async function load(page,params,width){
      click('[data-filter=access] [data-value=visit]');
      click('[data-filter=type] [data-value=mosaic]');
      click('[data-filter=level] [data-value=local]');
-     assert.equal(all(".site-card").length,4);
+     assert.equal(all(".site-card").length,9);
      click("#pf-none");assert.equal(all(".site-card").length,0);
      click('.pf-row[data-id="byzantine"]');
      click("#pf-all");click("#f-unesco");
@@ -82,7 +82,7 @@ async function load(page,params,width){
    console.log("Stable center and zoom through filters, reset and close OK",page,width);
  }
  if(page==="sites.html" && params.includes("&type=mosaic")){
-   assert.equal(all(".site-card").length,4);
+   assert.equal(all(".site-card").length,9);
    assert.equal(one("#trip-toggle").getAttribute("aria-pressed"),"true");
    assert(!w.location.search.includes("type="));
    one("#filter-toggle").click();
@@ -242,6 +242,8 @@ async function load(page,params,width){
    assert(one('[data-id="eyal-bronze-a"]'));
    let q=one('#search');
    function search(s){q.value=s;q.dispatchEvent(new w.Event("input"));return all('.site-card').length;}
+   assert.equal(search('A-821'),0);
+   assert.equal(search('A-8215'),9);
    assert.equal(search('A-7497'),4);
    assert.equal(search('A-8255'),3);
    assert.equal(search('B-255'),1);
@@ -277,9 +279,33 @@ async function load(page,params,width){
    one('[data-il-panel="research"]').click();
    assert(one('.il-detail').textContent.includes('1472-2013'));
    assert(one('a[href*="s=9002"]'));
+   assert.equal(one('.il-scope').textContent,ru?'Место показа':'Display location');
+   one('.il-evidence summary').click();
+   assert(one('.il-evidence').open && all('.il-evidence a').length===2);
+   assert(!one('.il-scope').closest('.popup-body').querySelector('.il-bibliography-links')); // There is a shared sign, not a shared excavation paper.
    one('.leaflet-popup-close-button').click();
    assert.equal(w.location.hash,'#netanya');
    console.log('Netanya A-4093 → garden and sign OK');
+  }else if(params.includes('#site=eyal-bronze-a')){
+   one('[data-il-panel="research"]').click();
+   one('.il-bibliography-links summary').click();
+   assert.equal(all('.il-bibliography-links li').length,3);
+   assert(one('.il-bibliography-links').open);
+   one('.il-bibliography-links [data-il-id="ibreika-east-c"]').click();
+   assert.equal(w.location.hash,'#site=ibreika-east-c');
+   assert(!one('[data-il-content="research"]').hidden);
+   assert(one('.il-bibliography-links [data-il-id="eyal-bronze-a"]'));
+   assert.equal(all('.il-plan circle').length,2);
+   console.log('One paper, two sites, four records, reciprocal links OK',width);
+  }else if(params.includes('#site=jaljuliya-acheulian')){
+   one('[data-il-panel="research"]').click();
+   assert(!one('.il-evidence').open);
+   one('.il-evidence summary').click();
+   assert(one('.il-evidence').textContent.includes(ru?'Открытый вопрос':'Open question'));
+   assert(one('.il-evidence').textContent.includes('195'));
+   assert.equal(all('.il-evidence a[href*="journals.plos.org"]').length,3);
+   assert.equal(all('.il-source[href*="journals.plos.org"]').length,2);
+   console.log('Jaljulia dates, uncertainty and source links OK',width);
   }else if(params.includes('#site=tel-afar-basilica')){
    assert(one('.popup-title').textContent.includes(ru?'базилика':'basilica'));
    assert(one('.il-locator').textContent.includes(ru?'холма':'hill'));
@@ -321,7 +347,7 @@ async function load(page,params,width){
    assert.equal(result.searchParams.get("access"),"visit");
    assert.equal(result.searchParams.get("type"),"mosaic");
    assert.equal(result.searchParams.get("level"),"local");
-   assert(one("#show-results").textContent.endsWith("· 4"));
+   assert(one("#show-results").textContent.endsWith("· 9"));
    one("#home-era").value="byzantine";one("#home-era").dispatchEvent(new w.Event("change"));
    assert(one("#show-results").href.includes("era=byzantine"));
    choose("level","detail");assert(!one("#show-results").hasAttribute("href"));
@@ -340,7 +366,7 @@ async function load(page,params,width){
 }
 (async()=>{
  for(let [lang,width] of [['ru',384],['en',1280]]){
-  for(const [page,hash] of [['sites.html','#sharon'],['sites.html','#hefer'],['sites.html','#waterworks'],['sites.html','#kfar-saba'],['sites.html','#ibreika'],['sites.html','#netanya'],['sites.html','#site=tel-afar-basilica'],['villas.html','#ibreika-villa'],['index.html',''],['sites.html',''],['sites.html','#visit'],['sites.html','&access=visit&level=local&type=mosaic'],['sites.html','#site=bet-eliezer-pool'],['timeline.html','']])await load(page,'?lang='+lang+'&vr='+release+hash,width);
+  for(const [page,hash] of [['sites.html','#sharon'],['sites.html','#hefer'],['sites.html','#waterworks'],['sites.html','#kfar-saba'],['sites.html','#ibreika'],['sites.html','#netanya'],['sites.html','#site=eyal-bronze-a'],['sites.html','#site=jaljuliya-acheulian'],['sites.html','#site=tel-afar-basilica'],['villas.html','#ibreika-villa'],['index.html',''],['sites.html',''],['sites.html','#visit'],['sites.html','&access=visit&level=local&type=mosaic'],['sites.html','#site=bet-eliezer-pool'],['timeline.html','']])await load(page,'?lang='+lang+'&vr='+release+hash,width);
  }
  console.log('All UI flows passed')
 })().catch(e=>{console.error(e);process.exit(1)});

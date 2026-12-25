@@ -232,3 +232,13 @@ body.map-page{--sidebar-w:clamp(366px,30vw,430px);--hair:#d8ded5;--soft:#e6efeb;
   .il-story button{height:35px}
 }
 @media(prefers-reduced-motion:reduce){#sidebar,.site-card{transition:none}}
+
+/* Provenance stays on the Archaeology tab, with the longer reading lists folded. */
+#map .il-card .il-scope{color:#1b5448;font:600 13px/1.4 Inter,system-ui,sans-serif;margin:3px 0 8px}
+#map .il-card .il-evidence>div{border-left:2px solid #c3b28d;padding-left:11px;margin:6px 0 13px}
+#map .il-card .il-evidence strong{font-size:13px;color:#584423}
+#map .il-card .il-evidence p{font-size:14px;line-height:1.48;margin:3px 0;color:#362f23}
+#map .il-card .il-evidence a{display:flex;align-items:center;min-height:44px;line-height:1.45;font-size:13px;color:#18574d;overflow-wrap:anywhere;text-underline-offset:3px}
+#map .il-bibliography-links ul{margin:0;padding:0;list-style:none}
+#map .il-bibliography-links li{margin:0 0 13px}
+#map .il-bibliography-links small{display:block;color:#625b4a;font-size:12.5px;line-height:1.4;margin-top:4px}

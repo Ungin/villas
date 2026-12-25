@@ -4,6 +4,24 @@ const IL = (() => {
   const places = [...IL_CAESAREA.places,...IL_SHARON.places];
   const sources = {...IL_CAESAREA.sources,...IL_SHARON.sources};
   const byId = new Map(places.map(p => [p.id,p]));
+  // Index works, not URLs. A shared report is a reading link, never a claim
+  // that two records represent the same excavation, site or observation.
+  const works=p=>[...new Set(p.references.map(([key])=>ILRecords.work(key)))];
+  const readers=new Map();
+  for(const p of places)for(const key of works(p)){
+    if(!["report","study"].includes(ILRecords.sourceRole.get(key)))continue;
+    if(!readers.has(key))readers.set(key,[]);
+    readers.get(key).push(p);
+  }
+  function citedTogether(p){
+    const matches=new Map();
+    for(const key of works(p))for(const other of readers.get(key)||[]){
+      if(other===p)continue;
+      if(!matches.has(other))matches.set(other,[]);
+      matches.get(other).push(key);
+    }
+    return matches;
+  }
   const zones = {
     sharon:{ru:"Шарон · побережье и равнина",en:"Sharon · coast and plain",aliases:["Шарон","Sharon","שרון","השרון"]},
     apollonia:{ru:"Аполлония — Арсуф",en:"Apollonia–Arsuf",aliases:byId.get("apollonia-arsuf").aliases},
@@ -42,9 +60,10 @@ const IL = (() => {
   };
   const reverse = Object.fromEntries(Object.entries(existingPairs).map(([a,b])=>[b,a]));
   const counterpart = (id,arch) => arch ? reverse[id] : existingPairs[id];
-  // Keep the permit prefix with its number. "B-255" must not match A-8255.
+  // Bind each permit to its own card. Do not index every permit mentioned
+  // in a shared bibliography entry (e.g. three different permits in kseast).
   const normalize = s => s.toLowerCase().replace(/ё/g,"е")
-    .replace(/\b([ab])[\s–—-]*(\d{3,5})\b/g,"$1$2")
+    .replace(/\b([abgs])[\s‐‑–—-]*(\d{2,5})\b/g,"$1$2")
     .replace(/[·–—-]/g," ").replace(/\s+/g," ").trim();
   const zoneForQuery = new Map(Object.entries(zones).flatMap(([key,z]) =>
     z.aliases.map(alias=>[normalize(alias),key])));
@@ -56,11 +75,21 @@ const IL = (() => {
     if(zoneForQuery.has(q))return inZone(site,zoneForQuery.get(q));
     if(!index.has(site)){
       const p = byId.get(site.id);
-      index.set(site, normalize([site.name,site.desc,site.highlight,site.periodText,site.period,site.viewNote]
-        .flatMap(obj=>Object.values(obj||{})).concat(p ? [...zones.sharon.aliases,...zones[section(p)].aliases,...p.aliases,p.locator?.number,p.sector,...Object.values(p.detail||{}),...(p.figures||[]).flatMap(f=>[f.ru,f.en])] : []).join(" ")));
+      const body=[site.name,site.desc,site.highlight,site.periodText,site.period,site.viewNote]
+        .flatMap(obj=>Object.values(obj||{}));
+      if(p){
+        body.push(...zones.sharon.aliases,...zones[section(p)].aliases,...p.aliases,p.locator?.number,
+          p.sector,...Object.values(p.detail||{}),...(p.figures||[]).flatMap(f=>[f.ru,f.en]));
+        for(const key of works(p)){
+          const doi=sources[key].citation?.match(/\b10\.\d{4,9}\/\S+/)?.[0];
+          if(doi)body.push(doi.replace(/\.$/,""));
+        }
+      }
+      index.set(site,normalize(body.join(" ")));
     }
     const text = index.get(site)+" "+normalize(extra||"");
-    return q.split(" ").every(w=>text.includes(w));
+    return q.split(" ").every(w=>/^[abgs]\d{2,5}(?:\/\d+)?$/.test(w)
+      ? new RegExp("\\b"+w+"\\b").test(text) : text.includes(w));
   }
   function hash(raw) {
     try {return decodeURIComponent(raw.slice(1))} catch {return ""}
@@ -112,5 +141,5 @@ const IL = (() => {
     const root=p.parent||p.overview||p.id;
     return places.filter(q=>q.sector && (q.id===root||q.parent===root||q.overview===root));
   }
-  return {sectors,zones,section,inZone,hubZoom,hub,byId,places,sources,group,matches,heritage,counterpart,hash,displayed};
+  return {sectors,zones,section,inZone,hubZoom,hub,byId,places,sources,works,citedTogether,group,matches,heritage,counterpart,hash,displayed};
 })();

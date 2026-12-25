@@ -406,6 +406,18 @@ const IL_SHARON = {
       "access": "web",
       "citation": "M. Shemer, Jaljuliya. Hadashot Arkheologiyot 131 (2019), A-8000."
     },
+    "jalDating": {
+      "title": {"ru":"Джальджулия · датировка отложений, 2022","en":"Jaljulia · dating the deposits, 2022"},
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0267672",
+      "access": "web",
+      "citation": "M. Shemer et al. (2022). Late Acheulian Jaljulia – Early human occupations in the paleo-landscape of the central coastal plain of Israel. PLOS ONE 17(5), e0267672. DOI 10.1371/journal.pone.0267672."
+    },
+    "jalTools": {
+      "title": {"ru":"Джальджулия · обработка камня на разных участках, 2025","en":"Jaljulia · stone-working across the site, 2025"},
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0338540",
+      "access": "web",
+      "citation": "T. Rosenberg-Yefet et al. (2025). Late Acheulian stone-working by the riverbank. Patterns of continuity and change reflected in Jaljulia lithic assemblages, Israel. PLOS ONE 20(12), e0338540. DOI 10.1371/journal.pone.0338540."
+    },
     "afarch": {
       "title": {
         "ru": "Тель-Афар · план и керамика",
@@ -735,6 +747,13 @@ const IL_SHARON = {
       highlight: {"ru":"Крестообразная купель с мраморными плитами","en":"A cross-shaped font lined with marble"},
       desc: {"ru":"В церкви размером 20 × 15 м шли друг за другом комнаты с цветными мозаиками. В восточной комнате нашли крестообразную купель, а за ней сводчатую гробницу. К северо-западу стояли жилые дома и маслодавильня с мозаичным полом.","en":"Rooms with colourful mosaics formed the central axis of a 20 × 15 m church. The eastern room held a cross-shaped font, with a vaulted tomb beyond. Houses and an olive press with a mosaic floor stood to the northwest."},
       detail: {"ru":"В 2004 году здесь раскрыли 25 м западной стены поселения с воротами. Раскоп A-4093 связывают с возможной остановкой на дороге из Кесарии в Иерусалим. Мост ха-Шалом указывает только район работ. Архив сообщает также о двух полах виллы. Какие комнаты им соответствуют, пока неясно.","en":"In 2004 excavators traced 25 m of the western enclosure wall, including a gateway. A-4093 may have been a stop on the Caesarea–Jerusalem road. HaShalom Bridge locates the district only. The archive also describes two villa floors. Their relationship to the excavated rooms remains uncertain."},
+      relatedLabel: {"ru":"Где сейчас мозаика","en":"Where the mosaic is displayed"},
+      mentions: ["lupp"],
+      evidence: [
+        {"kind":"reported","sources":["lupp"],"ru":"Отчёт о подводной разведке A-4690 упоминает церковь и купель на суше в раскопе A-4093. Плана церкви в нём нет.","en":"The A-4690 underwater survey mentions the church and baptismal installation on land in excavation A-4093. It gives no church plan."},
+        {"kind":"interpretation","sources":["lupp"],"ru":"Автор допускает связь прибрежной стоянки судов с поселением. Назначение поселения как дорожной станции остаётся гипотезой.","en":"The author suggests a connection between a possible anchorage and the settlement. Its use as a way station is a hypothesis."},
+        {"kind":"uncertain","sources":["nvil","stmosa"],"ru":"Стенд указывает, что пол происходит из церкви. Отождествить его с полами виллы на архивных снимках пока нельзя.","en":"The sign identifies a church floor. Its identification with the villa floors in the archive remains unproven."}
+      ],
       references: [["nchurch",""],["lupp","A-4093"],["stmosa","1472-2013"],["nvil",""],["nvilnews",""]],
       locator: {"catalog":"HaShalom Bridge","number":"Netanya","url":"https://vymaps.com/IL/HaShalom-Bridge-367206/"},
       accessKind: "area",
@@ -771,6 +790,11 @@ const IL_SHARON = {
       highlight: {"ru":"Листья плюща на полу церкви","en":"Ivy leaves on a church floor"},
       desc: {"ru":"На одном панно красные и чёрные треугольники и квадраты образуют крест. На другом красные и синие листья плюща обрамляют ромбы и шестиугольники. Пол перенесли из Кирьят-Нордау в северную часть сада.","en":"Red and black triangles and squares form a cross on one panel. On another, red and blue ivy leaves frame lozenges and hexagons. The floor was moved from Kiryat Nordau to the northern part of the garden."},
       detail: {"ru":"Табличка IAA № 1472-2013 относит каменную мозаику к центральному нефу церкви VI века в южной части Кирьят-Нордау. Маркер показывает сад. Связь с двумя полами из раннего сообщения о вилле по-прежнему не установлена.","en":"The plaque, IAA no. 1472-2013, identifies this stone mosaic as the floor of the central aisle of a sixth-century church in Kiryat Nordau South. The marker locates the garden. A link to the two floors in the early villa report remains unproven."},
+      relatedLabel: {"ru":"Откуда привезли мозаику","en":"Where the mosaic came from"},
+      evidence: [
+        {"kind":"reported","sources":["stmosa"],"ru":"На стенде Управления древностей указаны юг Кирьят-Нордау, центральный неф и VI век. 1472-2013 — номер на стенде.","en":"The antiquities authority sign identifies the central aisle, Kiryat Nordau South and the sixth century. The sign gives the number 1472-2013."},
+        {"kind":"reported","sources":["nymosa"],"ru":"Городской путеводитель подтверждает перенос мозаичного пола к Яд ле-Баним. Координата относится к саду.","en":"The city guide describes the transfer of the floor to Yad LaBanim. The coordinates locate the garden."}
+      ],
       references: [["nymosa",""],["stmosa",""]],
       photo: {"url":"https://commons.wikimedia.org/wiki/File:Natania-yad-le-banim-666.jpg","author":"Bukvoed","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
       locator: {"catalog":"© OpenStreetMap · ODbL","number":"W28071696","url":"https://mapcarta.com/W28071696"},
@@ -864,8 +888,13 @@ const IL_SHARON = {
       periodText: {"ru":"Железный век II — эллинизм","en":"Iron Age II to Hellenistic period"},
       highlight: {"ru":"Гавань до строительства Кесарии","en":"A harbour before Caesarea"},
       desc: {"ru":"Естественная бухта служила торговой гаванью особенно активно в персидское и эллинистическое время. Сегодня рядом морская школа Мевоот-Ям.","en":"This sheltered inlet was a busy trading harbour in the Persian and Hellenistic periods. Mevo’ot Yam maritime school is nearby."},
-      detail: {"ru":"С появлением порта Ирода в Кесарии значение этой гавани уменьшилось. Более ранний памятник на побережье — Тель-Гирит севернее бухты.","en":"The harbour declined after Herod built the port of Caesarea. For an earlier coastal settlement see Tel Girit north of the bay."},
-      references: [["bmik",""]],
+      detail: {"ru":"Примерно в ста метрах к востоку от гавани раскопали два слоя камня. По версии Д. Масарвы, это основание эллинистической портовой дороги. На карте место раскопа отмечено отдельно.","en":"Excavators found two layers of stone about 100 metres east of the harbour. D. Masarwa suggested they formed the bedding of a Hellenistic harbour road. The excavation has its own marker."},
+      mentions: ["mikroad"],
+      evidence: [
+        {"kind":"reported","sources":["bmik"],"ru":"Историю бухты излагает архив долины Хефер.","en":"The Emek Hefer archive describes the history of the bay."},
+        {"kind":"interpretation","sources":["mikroad"],"ru":"В отчёте исследована территория морской школы. Возможная дорога на суше не определяет положение причала.","en":"The report covers the maritime school grounds. A possible road on land cannot locate the ancient quay."}
+      ],
+      references: [["bmik",""],["mikroad",""]],
       photo: {"url":"https://commons.wikimedia.org/wiki/File:112018_tel_mikhmoret_PikiWiki_Israel.jpg","author":"סתיו קונשטיק","license":"CC BY 2.5","licenseUrl":"https://creativecommons.org/licenses/by/2.5/"},
       locator: {"catalog":"Amud Anan","number":"P398217","url":"https://amudanan.co.il/w/P398217"},
       accessKind: "unknown",
@@ -1766,6 +1795,7 @@ const IL_SHARON = {
       highlight: {"ru":"Четыре золотых динара и серебряный дирхам","en":"Four gold dinars and a silver dirham"},
       desc: {"ru":"У круглой печи на юге раскопа лежали плиты пола. В рухнувшей на него кладке нашли пять монет. Самая поздняя отчеканена при Харуне ар-Рашиде в 804–805 годах. На севере раскопа история застройки читается прямо в стене бассейна.","en":"In the south of the trench, a round oven stood on a flagstone floor. The collapse over the floor held five coins, the latest struck under Harun al-Rashid in 804–805 CE. Farther north a pool wall preserves the sequence of earlier buildings."},
       detail: {"ru":"В I веке от порога W133 в дом вёл утрамбованный меловой пол L278. Позднее прямо на дверной косяк поставили стену W122 оштукатуренного бассейна L250. На юге монеты связаны с полом L206 и печью L236. Раскоп тянулся через несколько квадратов вдоль одной траншеи.","en":"A packed chalk floor, L278, led in from the first-century threshold at W133. Wall W122 of the later plastered pool L250 sat directly on the doorjamb. The coins in the south belong with floor L206 and oven L236. The marker represents a line of excavation squares."},
+      mentions: ["ibreika","ib2021"],
       references: [["ibdoor","C18–C27"],["ibreika","B-255/2002"],["ib2021","156",4]],
       locator: {"catalog":"IAA","number":"B-255/2002 · C18–C27","url":"https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=433","grid":[196480,678945],"method":"survey"},
       accessKind: "excavation",
@@ -1784,6 +1814,7 @@ const IL_SHARON = {
       highlight: {"ru":"Мозаичный пол у основания пресса","en":"A mosaic pavement at the press"},
       desc: {"ru":"В нижнем из трёх слоёв сохранилась часть основания масляного пресса с мозаичным полом. Раскопки Эли Янная охватили шесть квадратов. По керамике исследователь отнёс начало византийского поселения к VI веку.","en":"Part of an olive press bed with mosaic paving survived in the lowest of three strata. Eli Yannai excavated six squares. Pottery dates the start of the Byzantine settlement here to the sixth century."},
       detail: {"ru":"На сводной карте участок A-2178 расположен восточнее шоссе. Маслодавильню с несколькими помещениями раскопали на противоположной стороне. Ашельское рубило в нижнем слое могло попасть сюда с соседней стоянки.","en":"The excavation map places A-2178 east of the highway. The multi-room oil works were excavated on the opposite side. An Acheulian handaxe in the lowest layer may have come from a nearby prehistoric site."},
+      mentions: ["ibreika","ib2021"],
       references: [["ibyannai","III"],["ibreika","A-2178"],["ib2021","156",4]],
       locator: {"catalog":"IAA","number":"A-2178 · III","url":"https://publications.iaa.org.il/atiqot/vol53/iss1/27/","grid":[196430,678880],"method":"survey"},
       accessKind: "excavation",
@@ -1934,11 +1965,16 @@ const IL_SHARON = {
       aliases: ["Джальджулия","Джальджулие","ג׳לג׳וליה","جلجولية","Jaljulya","Jaljulia","Acheulean","рубила","кремень","ашель","handaxes","flint"],
       coords: [32.150201,34.961105],
       periods: ["paleolithic"],
-      periodText: {"ru":"Поздний ашель · ориентировочно 500–300 тыс. лет назад","en":"Late Acheulian · roughly 500,000–300,000 years ago"},
+      periodText: {"ru":"Поздний ашель · несколько этапов","en":"Late Acheulian · several phases"},
       highlight: {"ru":"Сотни ручных рубил в древней пойме","en":"Hundreds of handaxes on a former floodplain"},
       desc: {"ru":"На краю равнины река замедляла течение у песчаных холмов. В пойме скапливалась кремнёвая галька, из которой люди, вероятно, делали орудия. Сохранились сотни рубил и даже крошечные сколы от обработки камня.","en":"At the edge of the plain a river slowed near sandy hills. Flint pebbles accumulated on its floodplain, probably providing raw material for tools. Hundreds of handaxes survived, along with tiny chips from knapping."},
-      detail: {"ru":"На участке B сколы почти не окатаны, а в C поверхность кремня заметно стёрта. В D на глубине 4,2 м нашли кости животных. В G пять слоёв с находками перемежались оранжевым песком. Предварительная датировка дана по отчёту 2019 года. Ориентир общий для шести участков.","en":"Chips in B show little abrasion, while flints in C are noticeably worn. D yielded animal bones at 4.2 m depth. In G orange sand separated five archaeological layers. The estimate follows the preliminary 2019 report. One marker covers all six areas."},
-      references: [["jal","A–E, G"]],
+      detail: {"ru":"В отчёте 2019 года всю стоянку предварительно датировали временем около 500–300 тысяч лет назад. Позднее выяснилось, что люди возвращались к реке в разные эпохи. Отложения с находками на участках D и C древнее, чем на участке B. На участке G между пятью слоями с орудиями лежал оранжевый песок.","en":"The 2019 report provisionally placed the site at about 500,000–300,000 years ago. Later work suggests that people returned to the river at different times. The deposits with finds in D and C are older than those in B. In G, orange sand separated five horizons with tools."},
+      evidence: [
+        {"kind":"reported","sources":["jalDating"],"ru":"Возраст отложений по участкам в тысячах лет, приблизительно. D — 513–417, C — 444–428, B — 367–316. Для B результаты нескольких методов согласуются.","en":"Approximate ages of the deposits in thousands of years. D, 513–417. C, 444–428. B, 367–316. Several methods agree in B."},
+        {"kind":"uncertain","sources":["jalDating","jalTools"],"ru":"Для отложений между слоями с орудиями на участке G получили даты вплоть до 195 тысяч лет назад. Самые молодые значения расходятся со стратиграфией. В статье 2025 года приведены те же измерения.","en":"Sediments between tool-bearing horizons in G gave ages as young as 195,000 years. The youngest results conflict with the stratigraphy. The 2025 paper cites the same dating work."},
+        {"kind":"reported","sources":["jal"],"ru":"В 2017 году по разрешению A-8000 исследовали шесть участков. В отчёте для них дана одна координата.","en":"The 2017 excavation under A-8000 covered six areas. The report gives one map reference for the group."}
+      ],
+      references: [["jal","A–E, G"],["jalDating",""],["jalTools",""]],
       locator: {"catalog":"IAA","number":"A-8000 · A–E, G","url":"https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=25687","grid":[196500,673000],"method":"reference"},
       accessKind: "excavation",
       approx: true,
@@ -2130,6 +2166,7 @@ const IL_SHARON = {
       highlight: {"ru":"Ракушки между двумя слоями камня","en":"Shells between two layers of stone"},
       desc: {"ru":"На территории морской школы нашли два слоя песчаника. Между ними лежала бурая земля с черепками и ракушками. По мнению археологов, так укрепили основание дороги вдоль гавани. Среди находок оказалась аттическая тарелка для рыбы.","en":"At the maritime school, two layers of sandstone were separated by brown soil full of shells and potsherds. The excavator suggests they formed the bed of a road running along the harbour. The finds included an Attic fish plate."},
       detail: {"ru":"В углу квадрата A2 сохранилось полтора метра водостока персидского времени. Часть канала вырубили в скале, часть выложили из тёсаных камней. На плане видно, где он плавно поворачивает на запад. Выход к морю пока не прослежен.","en":"A metre and a half of a Persian-period drain survives in a corner of Square A2. Part was cut into bedrock and part lined with dressed stones. The plan shows a gentle turn to the west. Its outlet at the sea has yet to be traced."},
+      relatedLabel: {"ru":"Гавань к западу от раскопа","en":"Harbour west of the excavation"},
       references: [["mikroad","I–II · A1–A4"]],
       locator: {"catalog":"IAA","number":"A-6056 · I–II · A1–A4","url":"https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=1771","grid":[187792,700973],"method":"range"},
       accessKind: "excavation",

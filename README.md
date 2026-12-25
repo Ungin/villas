@@ -52,7 +52,9 @@ python3 -m http.server 8137
 
 ## Как добавить объект (карта объектов)
 
-В `sites-data.js` добавь объект в массив `ARCH_SITES`:
+Сначала проверьте [правила отбора и источники](research/israel/IL-09.md). Для каждой карточки укажите в `regions/israel/records.js` уровень, предмет описания и тематические теги. Записи Шарона добавляйте в `regions/israel/sharon.js` с привязкой к публикации. В основной массив их переносит `catalog.js`.
+
+Для базовой коллекции в `sites-data.js` используется массив `ARCH_SITES`.
 
 ```js
 {
@@ -79,10 +81,12 @@ python3 -m http.server 8137
 Корень ветки `main` обслуживает [villae-romanae.com](https://villae-romanae.com/). Перед следующей публикацией укажите целое число больше текущего выпуска. Один коммит должен включать изменённые файлы, страницы выпуска и `release.json`.
 
 ```sh
-node scripts/release.cjs 58 --israel
+node scripts/release.cjs 59 --israel
 node scripts/check-release.cjs
 node research/israel/check.cjs
 ```
+
+Перед сменой версии скрипт выпуска запускает проверку каталога. Команда `node research/israel/check.cjs --json` выводит также очередь проверки источников в поле `audit`.
 
 Для проверки интерфейса с Leaflet 1.9.4 и jsdom 26.1.0 запустите `node research/israel/check-ui.cjs` с этими модулями в пути поиска Node. Проверка работает без сети.
 

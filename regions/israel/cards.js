@@ -4,17 +4,19 @@ const ILCards = (() => {
   const link=(url,label,kind="",hint="")=>`<a class="il-link ${kind}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗${hint?'<small>'+esc(hint)+'</small>':""}</a>`;
   const jump=(id,name)=>`<a class="il-jump" data-il-id="${esc(id)}" href="sites.html#site=${esc(id)}">${esc(name)} →</a>`;
   const formatBytes=(bytes,lang)=>new Intl.NumberFormat(lang,{maximumFractionDigits:1}).format(bytes/1048576)+(lang==="ru"?" МБ":" MB");
-  function reference([key,locator,page],lang){
+  function reference([key,locator,page],lang,mention=false){
     const ru=lang==="ru", src=IL.sources[key];
-    const label=src.title[lang]+(locator?" · "+(key==="pool"?(ru?"с. ":"p. "):["birds","ngad","lupp","rish1"].includes(key)?(ru?"рис. ":"fig. "):"")+locator:"");
+    const role=ILRecords.roles[ILRecords.sourceRole.get(key)][ru?0:1];
+    const hint=role+(mention?(ru?" · упоминание в тексте":" · contextual mention"):"");
+    const figure=["birds","ngad","lupp","rish1"].includes(key) && !mention;
+    const label=src.title[lang]+(locator?" · "+(key==="pool"?(ru?"с. ":"p. "):figure?(ru?"рис. ":"fig. "):"")+locator:"");
     if(src.access==="pdf"){
-      const hint=ru?"Прямой PDF · внешний сайт":"Direct PDF · external site";
       const size=src.sizeBytes?formatBytes(src.sizeBytes,lang):(ru?"размер неизвестен":"size unknown");
-      return link(src.url+"#page="+page,label,"il-pdf",hint+" · "+size);
+      return link(src.url+"#page="+page,label,"il-pdf",hint+" · PDF · "+size);
     }
     return src.access==="restricted" ?
-      link(src.url,label,"il-locked",ru?"Открыта выдержка · для полного текста нужен доступ":"Excerpt available · full text requires access") :
-      link(src.url,label,"il-source",ru?"Внешняя страница":"External page");
+      link(src.url,label,"il-locked",hint+(ru?" · доступна выдержка, полный текст ограничен":" · excerpt available, full text restricted")) :
+      link(src.url,label,"il-source",hint);
   }
   // A missing or blocked cross-origin HEAD must not stop navigation or trigger a PDF download.
   const sizeCache=new Map();
@@ -25,9 +27,39 @@ const ILCards = (() => {
         .then(r=>r.ok && /application\/pdf/i.test(r.headers.get("Content-Type")||"")?Number(r.headers.get("Content-Length")):0)
         .catch(()=>0));
       sizeCache.get(url).then(n=>{
-        if(n>0 && el.isConnected)el.querySelector("small").textContent=(lang==="ru"?"Прямой PDF · внешний сайт · ":"Direct PDF · external site · ")+formatBytes(n,lang);
+        if(n>0 && el.isConnected){
+          const hint=el.querySelector("small");
+          hint.textContent=hint.textContent.replace(/[^·]+$/," "+formatBytes(n,lang));
+        }
       });
     });
+  }
+  const kinds={
+    reported:["По источнику","Reported"],
+    interpretation:["Интерпретация","Interpretation"],
+    uncertain:["Открытый вопрос","Open question"]
+  };
+  function evidence(p,lang){
+    if(!p?.evidence)return "";
+    const ru=lang==="ru";
+    const items=p.evidence.map(item=>{
+      const citations=item.sources.map(key=>{
+        const src=IL.sources[key];
+        return `<a href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">${esc(src.title[lang])} ↗</a>`;
+      }).join("");
+      return `<div><strong>${kinds[item.kind][ru?0:1]}</strong><p>${esc(item[lang])}</p>${citations}</div>`;
+    }).join("");
+    return `<details class="il-near il-evidence"><summary>${ru?"Что говорят источники":"What the sources say"}</summary>${items}</details>`;
+  }
+  function reading(p,lang){
+    if(!p)return "";
+    const others=IL.citedTogether(p);
+    if(!others.size)return "";
+    const items=[...others].map(([other,keys])=>{
+      const titles=keys.map(key=>IL.sources[key].title[lang]);
+      return `<li>${jump(other.id,other.name[lang])}<small>${esc(titles.join(" · "))}</small></li>`;
+    }).join("");
+    return `<details class="il-near il-bibliography-links"><summary>${lang==="ru"?"В тех же публикациях":"In the same publications"} · ${others.size}</summary><ul>${items}</ul></details>`;
   }
   // North up, one scale on both axes. Derive the sketch from the same positions
   // as Leaflet. Link to the excavation drawing for walls and excavation limits.
@@ -85,8 +117,11 @@ const ILCards = (() => {
       loc.catalog==="HMDB"?tr("Положение стенда","Interpretive panel location"):
       loc.contributors?loc.contributors.join(", ")+tr(" и участники · метаданные CC0"," and contributors · metadata CC0"):
       tr("Картографический ориентир","Map reference")):"";
-    const links=site.links.filter(l=>!p || !l.url.includes("parks.org.il")).map(l=>link(l.url,l.label)).join("");
-    const researchLinks=p?p.references.map(r=>reference(r,lang)).join(""):"";
+    const links=site.links.filter(l=>!p || !l.url.includes("parks.org.il")).map(l=>link(l.url,l.label,"",
+      l.role?ILRecords.roles[l.role][ru?0:1]:
+      l.url.includes("wikipedia.org/")?tr("Энциклопедия","Encyclopedia"):
+      l.url.includes("whc.unesco.org/")?tr("Реестр ЮНЕСКО","UNESCO register"):"")).join("");
+    const researchLinks=p?p.references.map(r=>reference(r,lang,p.mentions?.includes(r[0]))).join(""):"";
     const grid=loc?.grid?'<div class="il-locator">'+esc(loc.catalog||"IAA")+' · '+esc(loc.number)+'<br>ITM · '+loc.grid.join(" / ")+' (EPSG:2039)</div>':"";
     const approx=p?.approx?tr("Ориентир · ","Approximate · "):"";
     const method=loc?.method==="overlay"?tr("Приблизительное совмещение схем IAA, рис. 1 и 3. Возможна погрешность в десятки метров.","Approximate alignment of IAA Figs. 1 and 3. Positions may be off by tens of metres."):
@@ -142,7 +177,7 @@ const ILCards = (() => {
       <details class="il-near"><summary>${tr("Места внутри города","Places in the city")}</summary>${kids.map(k=>jump(k.id,k.name[lang])).join("")}</details>`;
     }else if(p){
       const neighbours=new Set([p.related,p.parent,p.overview].filter(Boolean));
-      nearby=[...neighbours].map(id=>jump(id,IL.byId.get(id).name[lang])).join("");
+      nearby=[...neighbours].map(id=>jump(id,(id===p.related && p.relatedLabel?p.relatedLabel[lang]+" · ":"")+IL.byId.get(id).name[lang])).join("");
       const children=IL.places.filter(s=>s.overview===p.id && !neighbours.has(s.id));
       if(children.length)nearby+='<details class="il-near"><summary>'+tr("Рядом","Nearby")+" · "+children.length+"</summary>"+
         children.map(s=>jump(s.id,s.name[lang])).join("")+"</details>";
@@ -152,9 +187,11 @@ const ILCards = (() => {
       if(IL.inZone(site,"ibreika"))nearby+='<a class="il-focus" data-il-focus="ibreika" href="sites.html?lang='+esc(lang)+'#ibreika">'+tr("Ибрейка крупным планом","Zoom to Ibreika")+" →</a>";
     }
     const shore=p?.shore?link(p.shore.url,tr("Стенд о гавани Себастос","Sebastos harbour panel"),"il-source",p.shore.coords.join(", ")):"";
-    const bibliography=[...new Set(p?.references.map(([key])=>IL.sources[key].citation).filter(Boolean))];
+    const bibliography=p?IL.works(p).map(key=>IL.sources[key].citation).filter(Boolean):[];
     const citations=bibliography.length?`<details class="il-near"><summary>${tr("Библиография","Bibliography")}</summary>${bibliography.map(c=>"<p>"+esc(c)+"</p>").join("")}</details>`:"";
     const science=p?`<p class="il-detail">${esc(p.detail[lang])}</p>`:"";
+    const record=(p||arch) && ILRecords.byId.get(site.id);
+    const scope=record?`<div class="il-scope">${ILRecords.scopes[record.scope][ru?0:1]}</div>`:"";
     const panel=(key,label)=>`<button type="button" data-il-panel="${key}" aria-pressed="${research===(key==="research")}">${label}</button>`;
     return `<div class="popup-body">
       <h3 class="popup-title">${esc(site.name[lang])}</h3>
@@ -170,7 +207,7 @@ const ILCards = (() => {
         ${media}${nearby}${visit}${mapLink}${cross}
       </div>
       <div class="il-scroll" data-il-content="research" ${research?"":"hidden"}>
-        ${science}${sketch(p,lang)}${figures.join("")}${researchLinks}${shore}${origin}${whLink}${links}${citations}${coords}
+        ${scope}${science}${evidence(p,lang)}${sketch(p,lang)}${reading(p,lang)}${figures.join("")}${researchLinks}${shore}${origin}${whLink}${links}${citations}${coords}
       </div>
       <div class="il-story" hidden></div>
     </div>`;

@@ -12,6 +12,13 @@ assert(Number.isSafeInteger(version) && version > 0 && (check || version > prior
        "Use --check or supply a release integer higher than " + prior);
 const pages = scoped ? israelPages : fs.readdirSync(".").filter(p=>p.endsWith(".html") && read(p).includes('src="nav.js'));
 assert(israelPages.every(p=>pages.includes(p)));
+// Reject broken records before changing any release markers or the manifest.
+if(!check) {
+  const result=require("node:child_process").execFileSync(process.execPath,
+    ["research/israel/check.cjs","--json"],{encoding:"utf8",stdio:["ignore","pipe","inherit"]});
+  const {audit,rendered}=JSON.parse(result);
+  console.log("Catalogue verified",rendered,"card renderings,",audit.sharedPairs,"cross-reference pairs");
+}
 const results = new Map();
 for (const file of pages) {
   const src = read(file);

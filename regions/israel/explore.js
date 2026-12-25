@@ -188,7 +188,7 @@ const ILExplore = (() => {
       featureKey=key;
       const caption=inCity && list.length<ids.length
         ? tr("Нетания · найдено ","Netanya · found ")+list.length
-        : tr("Нетания","Netanya")+" · "+ids.length+tr(" мест"," places");
+        : tr("Нетания","Netanya")+" · "+ids.length+tr(" карточек"," entries");
       const headline=inCity?stories.get(list[0])[state.lang==="ru"?0:1]:tr("От мозаики в саду до якорей в море","From a garden mosaic to anchors at sea");
       const href=inCity?link(list[0],state.lang,true):link("",state.lang,true).split("#")[0]+"#netanya";
       feature.innerHTML=`<a class="atlas-feature" href="${href}">${seal}<span>

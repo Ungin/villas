@@ -323,7 +323,10 @@ const ARCH_SITES = [
       en: "Israel's largest Byzantine monastery, on the shore of a dramatic miracle",
       ru: "Крупнейший византийский монастырь Израиля у места евангельского чуда"
     },
-    links: [{ label: "Wikipedia (EN)", url: "https://en.wikipedia.org/wiki/Kursi,_Sea_of_Galilee" }],
+    links: [
+      { label: "INPA · Kursi (PDF)", url: "https://static.parks.org.il/wp-content/uploads/2026/01/kursi.pdf", role: "guide" },
+      { label: "Wikipedia (EN)", url: "https://en.wikipedia.org/wiki/Kursi,_Sea_of_Galilee" }
+    ],
     imageFile: "Kursi0036.JPG"
   },
   {
@@ -610,7 +613,10 @@ const ARCH_SITES = [
       en: "A Byzantine basilica on the road to Emmaus",
       ru: "Византийская базилика на пути в Эммаус"
     },
-    links: [{ label: "Wikipedia (EN)", url: "https://en.wikipedia.org/wiki/Emmaus_Nicopolis" }],
+    links: [
+      { label: "Emmaus-Nicopolis · Rediscovery of Emmaus", url: "https://www.emmaus-nicopolis.org/english/rediscovery-of-emmaus", role: "overview" },
+      { label: "Wikipedia (EN)", url: "https://en.wikipedia.org/wiki/Emmaus_Nicopolis" }
+    ],
     imageFile: "Emmaus_Nicopolis_basilica.JPG"
   },
 
@@ -696,6 +702,7 @@ const ARCH_SITES = [
       ru: "Лучший сохранившийся набатейский город и крупнейший клад Израиля"
     },
     links: [
+      { label: "INPA · Mamshit", url: "https://en.parks.org.il/reserve-park/mamshit-national-park/", role: "guide" },
       { label: "Wikipedia (EN)", url: "https://en.wikipedia.org/wiki/Mampsis" },
       { label: "UNESCO", url: "https://whc.unesco.org/en/list/1107/" }
     ],
@@ -787,6 +794,7 @@ const ARCH_SITES = [
       ru: "Храм возрастом 5500 лет и синагога с обугленным свитком Торы — в оазисе у Мёртвого моря"
     },
     links: [
+      { label: "INPA · En Gedi Antiquities", url: "https://en.parks.org.il/reserve-park/engedi/", role: "guide" },
       { label: "Wikipedia — temple", url: "https://en.wikipedia.org/wiki/Chalcolithic_temple_of_Ein_Gedi" },
       { label: "Wikipedia — synagogue", url: "https://en.wikipedia.org/wiki/Ein_Gedi_synagogue" }
     ],
@@ -1038,6 +1046,9 @@ const ARCH_SITES = [
       en: "One of Israel's largest ancient synagogues, menorah lintels still in place",
       ru: "Одна из крупнейших древних синагог Израиля с менорами на притолоках"
     },
-    links: [{ label: "Wikipedia (EN)", url: "https://en.wikipedia.org/wiki/Eshtemoa_synagogue" }]
+    links: [
+      { label: "Bornblum · Eshtamoa", url: "https://synagogues.kinneret.ac.il/synagogues/eshtamoa/", role: "overview" },
+      { label: "Wikipedia (EN)", url: "https://en.wikipedia.org/wiki/Eshtemoa_synagogue" }
+    ]
   }
 ];

@@ -2,49 +2,6 @@
 // Travel suitability is separate from archaeological scope and from UNESCO status.
 const ILGuide=(()=>{
   const set=ids=>new Set(ids.trim().split(/\s+/));
-  const major=set(`nahal-mearot tel-hazor tel-megiddo beit-shean tzippori beit-shearim
-    caesarea-maritima apollonia-arsuf old-jaffa beit-guvrin-maresha tel-beer-sheva avdat
-    masada city-of-david jerusalem-archaeological-park herodium tel-dan banias`);
-  const local=set(`tel-poleg poleg-cut tel-mikhmoret tel-girit tel-gador tel-zeror netanya-mosaic
-    netanya-anchors netanya-iron-anchors umm-khalid-roman-villa kiryat-nordau ramat-poleg-flint
-    ibreika-villa ibreika-dinars jaljuliya-acheulian hadera-press tel-afar tel-afar-basilica
-    kfar-saba-weight kfar-saba-millstone en-nabi-yamin-coins bnei-dror-winepress tel-shevah-winepress
-    tel-ishqaf gan-hefer-winepress mikhmoret-road kfar-yona-olive maabarot-reservoir
-    apollonia-roman-villa bet-eliezer-pool caesarea-high-aqueduct caesarea-birds-mosaic`);
-  const topics={
-    town:set(`kfar-yona-fire kfar-saba-garden kfar-saba-eshkol kfar-saba-mor kfar-saba-millstone en-nabi-yamin-coins matan-mosaic
-      shaar-hagolan tel-dan tel-hazor tel-megiddo beit-shean tzippori ancient-katzrin gamla
-      achziv tel-dor caesarea-maritima apollonia-arsuf old-jaffa tel-afek-antipatris tel-gezer
-      beit-guvrin-maresha tel-lachish tel-bet-shemesh tel-miqne-ekron ashkelon emmaus-nicopolis
-      tel-arad tel-beer-sheva mamshit haluza shivta avdat ein-gedi qumran city-of-david
-      jerusalem-archaeological-park tel-shiloh sebastia-samaria susya tel-poleg tel-mikhmoret
-      tel-girit tel-zeror apollonia-t apollonia-east hadera-floors hadera-slabs hadera-south hadera-east
-      hadera-threshold tel-hefer-slope bet-eliezer-wall bet-eliezer-bedding kfar-saba-tzabar
-      ibreika-south ibreika-pebbles eyal-bronze-a eyal-bronze-d netanya-agam-3`),
-    monument:set(`khirbet-minya gamla masada mezad-tamar khirbet-qeiyafa herodium alexandrium
-      caesarea-theatre caesarea-promontory-palace caesarea-coastal-hippodrome caesarea-eastern-hippodrome
-      caesarea-birds-mosaic apollonia-roman-villa umm-khalid-roman-villa tel-gador ibreika-villa tel-arad`),
-    mosaic:set(`gan-hefer-winepress tel-ishqaf yanuv-winepress matan-mosaic tel-shevah-winepress netanya-mosaic kiryat-nordau caesarea-birds-mosaic apollonia-u tel-afar ibreika-villa
-      beit-alfa tzippori hamat-tiberias khirbet-minya susya`),
-    sacred:set(`neve-yamin-tombs beit-shearim hamat-tiberias beit-alfa umm-el-kanatir kursi banias emmaus-nicopolis
-      ein-gedi jerusalem-archaeological-park ramla-white-mosque-pool tel-shiloh susya eshtemoa-synagogue
-      caesarea-mithraeum caesarea-temple-platform caesarea-synagogue kiryat-nordau apollonia-k
-      apollonia-p ibreika-b2 ibreika-mausoleum tel-afar-basilica`),
-    craft:set(`taninim-dam gan-hefer-winepress yanuv-winepress kfar-yona-olive tel-ishqaf
-      kfar-saba-garden kfar-saba-millstone bnei-dror-winepress tel-shevah-winepress
-      tel-miqne-ekron tel-bet-shemesh netanya-agam-3 tel-ifshar umm-khalid-quarry apollonia-o
-      apollonia-n apollonia-w hadera-press hadera-winepress bet-eliezer-pool kh-burin ibreika-b2
-      ibreika-wine ibreika-store ibreika-oil ibreika-west-wine ibreika-east-wine ibreika-press-bed
-      ibreika-east-c ramat-poleg-flint`),
-    water:set(`taninim-dam jisr-pipe or-akiva-reservoir maabarot-reservoir mikhmoret-road
-      matan-mosaic tel-dor city-of-david ramla-white-mosque-pool caesarea-harbour caesarea-high-aqueduct
-      caesarea-public-baths caesarea-governor-baths poleg-cut netanya-iron-anchors netanya-anchors
-      tel-mikhmoret apollonia-x hadera-west caesarea-lower-aqueduct bet-eliezer-pool ibreika-road
-      ibreika-dinars ibreika-flint-d`),
-    find:set(`tel-ishqaf kfar-saba-weight en-nabi-yamin-coins nahal-mearot shaar-hagolan qumran nahal-rishpon netanya-iron-anchors netanya-anchors
-      umm-khalid-zvi-alon apollonia-r apollonia-m ramat-poleg-flint even-yehuda-flint kh-burin
-      ibreika-pit ibreika-dinars ibreika-east-b ibreika-flint-c ibreika-flint-d jaljuliya-acheulian`)
-  };
   const labels={
     access:{visit:["Для поездки","Places to visit"],check:["Уточнить доступ","Check access"],
       study:["Доступ не подтверждён","Access unconfirmed"],sea:["Под водой","Underwater"]},
@@ -67,8 +24,7 @@ const ILGuide=(()=>{
   function entry(site){
     if(!cache.has(site)){
       const p=IL.byId.get(site.id), a=access(site,p);
-      const level=major.has(site.id)?"major":(!p || local.has(site.id) || a==="visit")?"local":"detail";
-      const type=Object.keys(topics).filter(k=>topics[k].has(site.id));
+      const {level,type}=ILRecords.byId.get(site.id);
       cache.set(site,{access:a,level,type});
     }
     return cache.get(site);

@@ -3,7 +3,7 @@
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const assert = require('node:assert/strict');
 const read = f => fs.readFileSync(path.resolve(__dirname, '../..', f), 'utf8');
-const source = ['periods.js','data.js','sites-data.js','regions/israel/caesarea.js','regions/israel/sharon.js','regions/israel/catalog.js','regions/israel/cards.js','regions/israel/explore.js','regions/israel/guide.js'].map(read).join('\n');
+const source = ['periods.js','data.js','sites-data.js','regions/israel/caesarea.js','regions/israel/sharon.js','regions/israel/records.js','regions/israel/catalog.js','regions/israel/cards.js','regions/israel/explore.js','regions/israel/guide.js'].map(read).join('\n');
 function execute(lang, code, globals = {}) {
   const ctx = vm.createContext({ localStorage:{getItem:()=>lang}, window:{addEventListener(){}}, location:{hash:''}, ...globals });
   const run = s => vm.runInContext(s,ctx,{timeout:3000});
@@ -187,6 +187,44 @@ for (const lang of ['ru','en']) {
   }
 }
 const run = execute('ru','');
+const audit=require('./audit.cjs');
+const snapshot=()=>execute('ru','')('({IL,ILRecords,ILGuide,ARCH_SITES,IL_CAESAREA,IL_SHARON})');
+const catalogue=snapshot();
+report.audit=audit(catalogue);
+const {IL:atlas}=catalogue;
+const card=id=>atlas.byId.get(id);
+const shared=id=>Array.from(atlas.citedTogether(card(id)).keys(),s=>s.id).sort();
+assert.deepEqual(shared('eyal-bronze-a'),['eyal-bronze-d','ibreika-east-b','ibreika-east-c']);
+assert.deepEqual(shared('kfar-saba-weight'),['en-nabi-yamin-coins','kfar-saba-eshkol']);
+assert.deepEqual(shared('netanya-mosaic'),[]);
+assert.deepEqual(Array.from(atlas.works(card("tel-ifshar"))),["nhef"]);
+assert.equal(atlas.works(card("ibreika-villa")).length,2);
+assert.equal(card("ibreika-villa").references.length,3);
+for(const [q,n] of Object.entries({"A-821":0,"A821":0,"A-825":0,"B-255":1,"A-255":0,
+  "a‑8215":9,"A-8215 C5":2,"A-7497":4,"10.1371/journal.pone.0267672":1,"A-3425":1,"A-3503":1,"A-3513":1})){
+  assert.equal(sites.filter(s=>atlas.matches(s,q)).length,n,q);
+}
+assert.equal(sites.filter(s=>g.entry(s).type.includes("mosaic")).length,32);
+for(const id of ["kfar-saba-garden","kfar-yona-fire","umm-khalid-quarry"])
+  assert(!g.entry(sites.find(s=>s.id===id)).type.includes("mosaic"),id+" replica or loose fragments");
+const changed=snapshot();
+changed.IL.byId.get("ibreika-wine").accessKind="park";
+const edited=changed.ILGuide.entry(changed.ARCH_SITES.find(s=>s.id==="ibreika-wine"));
+assert.equal(edited.access,"visit");
+assert.equal(edited.level,"detail","access must not promote a record");
+// Negative cases run against independent in-memory copies, never production data.
+for(const [error,breakIt] of [
+  [/classification duplicate/,c=>c.ILRecords.rows.push(c.ILRecords.rows[0])],
+  [/scope\/level/,c=>c.ILRecords.byId.get("netanya-mosaic").level=null],
+  [/missing or unknown tag/,c=>c.ILRecords.byId.get("netanya-mosaic").type=[]],
+  [/invalid link/,c=>c.IL.byId.get("netanya-mosaic").related="unknown"],
+  [/unreferenced claim/,c=>c.IL.byId.get("netanya-mosaic").evidence[0].sources=["jal"]],
+  [/ambiguous excavation/,c=>c.IL.byId.get("ibreika-store").locator.number="A-8215 · C5"]
+]){
+  const copy=snapshot();
+  breakIt(copy);
+  assert.throws(()=>audit(copy),error);
+}
 
 /* A Leaflet pane may have no intrinsic width. The previous wrapping rule
    reduced every Russian label to a single letter per line on Android. */
@@ -295,8 +333,8 @@ assert.equal(periods.at(-1).end,1000);
 assert(periods.every(p=>p.end<=1000));
 const late=/крестонос|османск|мамлюк|crusader|ottoman|mamluk|medieval|средневек|1099|1917/i;
 for(const p of [...villas,...sites,...coast.places,...run('IL_CAESAREA.places')]){
-  const {name,period,periodText,desc,detail,highlight,viewNote}=p;
-  assert(!late.test(JSON.stringify({name,period,periodText,desc,detail,highlight,viewNote})),p.id);
+  const {name,period,periodText,desc,detail,highlight,viewNote,evidence}=p;
+  assert(!late.test(JSON.stringify({name,period,periodText,desc,detail,highlight,viewNote,evidence})),p.id);
 }
 for(const id of ["arsuf-citadel","arsuf-east-gate","bayyarat-hannun","umm-khalid","horvat-samara","heftziba-farm"])
   assert(![...villas,...sites].some(p=>p.id===id),id);
@@ -331,8 +369,8 @@ for(const id of ["eyal-bronze-a","eyal-bronze-d"]){
 }
 // Check the visible home totals against the actual catalogue in both languages.
 const total=sites.length, sharon=sites.filter(s=>sandbox.IL.inZone(s,"sharon")).length;
-assert(landing.includes(total+" places · "+periods.length+" eras")&&landing.includes(total+" мест · "+periods.length+" эпох"));
-assert(landing.includes("All "+sharon+" places")&&landing.includes("Все "+sharon+" места"));
+assert(landing.includes(total+" entries · "+periods.length+" eras")&&landing.includes(total+" карточек · "+periods.length+" эпох"));
+assert(landing.includes("All "+sharon+" entries")&&landing.includes("Все "+sharon+" карточки"));
 const il08=new Set(["tandam","jisrpipe","orpool","kyfire","kyolive","yanuv","ganh","ishqaf","maab","mikroad"]);
 const northern=coast.places.filter(p=>il08.has(p.references[0][0]));
 assert.equal(northern.length,10);
@@ -437,5 +475,9 @@ else {
   for(const [k,o] of Object.entries(report.collections)) console.log(k,o.rows,'links',o.links,'only Wikipedia',o.wikiOnly.length,'no photo',o.missingImage.length,'UNESCO incl. tentative',o.unesco,'WB',o.wb,'same coordinates',o.sameCoords.length,'search',o.search);
   console.log('Rendered',report.rendered,'popups. Shared by id',report.crosswalk.filter(s=>s.sameId).length,'by coords',report.crosswalk.filter(s=>s.sameCoords).length);
   console.table(report.timeline);
+  const a=report.audit;
+  console.log("Subjects",a.totals,"Source links",a.sources,"Distinct works",a.works,
+    "Shared records",a.sharedRecords,"Pairs",a.sharedPairs,"Evidence notes",a.notes);
+  console.log("Editorial review queue",a.needsDirectResearchSource.length,"Base records",a.baseRecordsWithoutDossier.length);
   console.log('Sharon', report.sharon, 'Caesarea',report.pilot,'Known issues (non-fatal)',report.regressions);
 }
