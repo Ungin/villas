@@ -2,9 +2,13 @@
   "name": "villae-romanae",
   "private": true,
   "scripts": {
-    "test": "node scripts/check-release.cjs && node research/israel/check.cjs && node research/israel/check-browse.cjs && node research/israel/check-ui.cjs",
+    "test": "node --test tests/*.test.cjs && node scripts/check-locales.cjs --diff && node scripts/check-release.cjs && node research/israel/check.cjs && node research/israel/check-browse.cjs && node research/israel/check-ui.cjs",
     "test:matrix": "ATLAS_MATRIX=full node research/israel/check-ui.cjs",
-    "indexes": "node scripts/israel-indexes.cjs"
+    "indexes": "node scripts/israel-indexes.cjs",
+    "locales": "node scripts/check-locales.cjs",
+    "check:change": "node scripts/check-change.cjs",
+    "publications": "node scripts/publications.cjs",
+    "check:queue": "node scripts/check-queue.cjs"
   },
   "devDependencies": {
     "jsdom": "26.1.0",

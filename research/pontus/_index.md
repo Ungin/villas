@@ -1,5 +1,7 @@
 # research/pontus — реестр объектов (библиотека исследований)
 
+[Исследования](../../AGENTS.md#research) · [Регион](../../AGENTS.md#regions) · [Языки](../../AGENTS.md#locales)
+
 Рабочая база для региона Причерноморье. Сайт показывает выжимку; здесь — полные досье,
 источники, разночтения. Статусы: `todo` · `researched` (собрано) · `published` (вынесено на сайт).
 Формат досье — [docs/pontus/05-RESEARCH-LIBRARY.md](../../docs/pontus/05-RESEARCH-LIBRARY.md).
