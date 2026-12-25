@@ -225,7 +225,10 @@ for(const [z,n] of [[10,1],[17,1],[18,7],[19,7]])
   assert.equal(run('IL.displayed(ARCH_SITES.filter(s=>s.id.startsWith("hadera-")),'+z+',null).length'),n);
 for(const [id,count] of [["hadera-press",7],["apollonia-arsuf",11],["apollonia-w",11],["hadera-floors",7]]){
   const markup=run('ILCards.card(ARCH_SITES.find(s=>s.id==='+JSON.stringify(id)+'),"ru",true,{},"",true)');
-  assert.equal((markup.match(/<circle /g)||[]).length,count,id);
+  const dots=Array.from(markup.matchAll(/<circle cx="(\d+)" cy="(\d+)" r="(\d+)"/g),m=>m.slice(1).map(Number));
+  assert.equal(dots.length,count,id);
+  for(const [i,[x,y,r]] of dots.entries())for(const [a,b,t] of dots.slice(0,i))
+    assert(Math.hypot(x-a,y-b)>=r+t+2,id+' sketch has overlapping targets');
   assert(markup.includes("il-figure"),id);
 }
 for(const term of ["I8202","A-7328","A-6253","L113","A-6826"])
