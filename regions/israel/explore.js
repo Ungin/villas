@@ -73,7 +73,7 @@ const ILExplore = (() => {
     const mobile=matchMedia("(max-width:880px)");
     const tr=(ru,en)=>state.lang==="ru"?ru:en;
     const search=get("search"),options=get("options"),refine=get("refine");
-    const toggle=get("sidebar-toggle"),back=get("sidebar-close");
+    const toggle=get("sidebar-toggle"),filtersButton=get("filter-toggle"),back=get("sidebar-close");
     let dismissed=false,timer,featureKey;
 
     function frame(points,maxZoom=16){
@@ -103,6 +103,7 @@ const ILExplore = (() => {
     function menu(){
       const opened=sidebar.classList.contains("open");
       toggle.setAttribute("aria-expanded",String(opened));
+      filtersButton.setAttribute("aria-expanded",String(opened&&!options.hidden));
       sidebar.inert=mobile.matches&&!opened;
     }
     function position(){
@@ -115,12 +116,20 @@ const ILExplore = (() => {
     function expand(open){
       options.hidden=!open;
       refine.setAttribute("aria-expanded",String(open));
+      menu();
     }
     refine.onclick=()=>expand(options.hidden);
-    toggle.onclick=()=>{
-      sidebar.classList.add("open");menu();sidebar.scrollTop=0;
-      search.focus({preventScroll:true});
-    };
+    function openDrawer(filters){
+      clearTimeout(timer);
+      map.closePopup();
+      sidebar.classList.add("open");
+      expand(filters);
+      sidebar.scrollTop=0;
+      if(filters)refine.focus({preventScroll:true});
+      else search.focus({preventScroll:true});
+    }
+    filtersButton.onclick=()=>openDrawer(true);
+    toggle.onclick=()=>openDrawer(false);
     function close(){
       sidebar.classList.remove("open");
       if(mobile.matches)search.blur();
@@ -169,7 +178,7 @@ const ILExplore = (() => {
       const active=!!state.q.trim()||filters;
       get("reset-atlas").hidden=!active;
       refine.classList.toggle("has-filters",filters);
-      toggle.classList.toggle("has-filters",active);
+      filtersButton.classList.toggle("has-filters",active);
       home.title=tr("Весь Израиль · сбросить фильтры","All Israel · reset filters");
       home.setAttribute("aria-label",home.title);
       back.setAttribute("aria-label",tr("К карте","Back to map"));

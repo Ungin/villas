@@ -8,8 +8,6 @@
 const I18N = {
   ru: {
     visit:"Для поездки", editor:"По значимости", byVisit:"Сначала доступные", byEra:"По эпохе", byName:"По алфавиту",
-    access:"Доступ", level:"Значимость · выбор редакции", type:"Тип объекта", any:"Все",
-    guideNote:"По описаниям в атласе. Перед поездкой проверьте условия входа.",
     heading: "Археология Израиля",
     subtitle: "От каменного века до 1000 года н. э.",
     catalog: "Поиск", toMap: "К карте", reset: "Сбросить", refine: "Фильтры",
@@ -30,8 +28,6 @@ const I18N = {
   },
   en: {
     visit:"Places to visit", editor:"By significance", byVisit:"Easiest to visit", byEra:"By era", byName:"By name",
-    access:"Access", level:"Significance · editor’s picks", type:"Site type", any:"All",
-    guideNote:"Based on catalogue descriptions. Check admission before visiting.",
     heading: "Archaeology of Israel",
     subtitle: "From the Stone Age through 1000 CE",
     catalog: "Search", toMap: "Map", reset: "Reset", refine: "Filters",
@@ -264,43 +260,13 @@ function changeGuide(key,value){
   const nearby=state.areaHash && rows.filter(s=>IL.inZone(s,state.areaHash.slice(1)));
   atlas.frame((nearby?.length?nearby:rows).map(s=>s.coords));
 }
-function renderGuide(){
-  const wrap=document.getElementById("guide-filters");
-  wrap.replaceChildren();
-  for(const [key,labels] of Object.entries(ILGuide.labels)){
-    const group=document.createElement("fieldset");
-    group.dataset.filter=key;
-    group.innerHTML=`<legend>${esc(t()[key])}</legend>`;
-    for(const value of ["",...Object.keys(labels)]){
-      const b=document.createElement("button");
-      b.type="button";b.dataset.value=value;
-      b.textContent=value?ILGuide.name(key,value,state.lang):t().any;
-      b.appendChild(document.createElement("small"));
-      b.onclick=()=>changeGuide(key,state.guide[key]===value?"":value);
-      group.append(b);
-    }
-    wrap.append(group);
-    if(key==="access"){
-      const note=document.createElement("p");note.textContent=t().guideNote;wrap.append(note);
-    }
-  }
-}
 function updateGuide(count){
   const label=state.guide.access==="visit"?t().visit+" · "+count:t().visit;
   document.getElementById("trip-toggle").textContent=label;
   document.getElementById("order").value=state.guide.order;
   for(const b of document.querySelectorAll("[data-visit]"))
     b.setAttribute("aria-pressed",String(state.guide.access==="visit"));
-  for(const group of document.querySelectorAll("[data-filter]")){
-    const key=group.dataset.filter;
-    const rows=visibleSites(key);
-    for(const b of group.querySelectorAll("button")){
-      const value=b.dataset.value;
-      b.setAttribute("aria-pressed",String(value===state.guide[key]));
-      const test={...state.guide,[key]:value};
-      b.querySelector("small").textContent=rows.filter(s=>ILGuide.accepts(s,test)).length;
-    }
-  }
+  ILGuide.counts(state.guide,visibleSites);
 }
 document.querySelectorAll("[data-visit]").forEach(b=>{
   b.onclick=()=>changeGuide("access",state.guide.access==="visit"?"":"visit");
@@ -352,7 +318,7 @@ function applyLang() {
 
   ILMap.bindTooltips(ARCH_SITES,markers,state.lang);
   renderBasemapControl();
-  renderGuide();
+  ILGuide.controls(state.lang,changeGuide);
   renderPeriodFilter();
   applyFilters();
 
@@ -424,6 +390,16 @@ function parseHash() {
 }
 
 /* ---------- init ---------- */
+// Apply a selection from the atlas once. Reset and shared place URLs must stay clean.
+const incoming=new URL(location.href);
+const criteria=["access","level","type","era"];
+if(criteria.some(k=>incoming.searchParams.has(k))){
+  const start=ILGuide.read(incoming.searchParams);
+  state.guide=start.guide;
+  if(start.era)state.eras=new Set([start.era]);
+  criteria.forEach(k=>incoming.searchParams.delete(k));
+  history.replaceState(null,"",incoming.href);
+}
 parseHash();
 applyLang();
 

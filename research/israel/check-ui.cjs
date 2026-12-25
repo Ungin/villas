@@ -11,6 +11,9 @@ async function load(page,params,width){
  const dom=new JSDOM(source,{url:'https://villae-romanae.com/'+page+params,runScripts:"outside-only",pretendToBeVisual:true,virtualConsole:vc});
  const w=dom.window,d=w.document;
  w.SVGSVGElement.prototype.createSVGRect=()=>({});
+ // jsdom lacks modal presentation. Exercise the real dialog handlers and form state.
+ w.HTMLDialogElement.prototype.showModal??=function(){this.open=true};
+ w.HTMLDialogElement.prototype.close??=function(){this.open=false};
  Object.defineProperty(w,"innerWidth",{value:width});
  Object.defineProperty(w,"innerHeight",{value:850});
  w.Element.prototype.scrollIntoView=()=>{};
@@ -31,7 +34,16 @@ async function load(page,params,width){
  assert(one('#nm-about').textContent.includes('v'+release));
  if(width<=660)assert.equal(one('.nav-tabs a').textContent,ru?'Атлас':'Atlas');
  assert(!one('#il-region')); assert(!one('.sb-controls select'));
- if(page==="sites.html" && params.endsWith("#visit")){
+ if(page==="sites.html" && params.includes("&type=mosaic")){
+   assert.equal(all(".site-card").length,4);
+   assert.equal(one("#trip-toggle").getAttribute("aria-pressed"),"true");
+   assert(!w.location.search.includes("type="));
+   one("#filter-toggle").click();
+   assert(one("#sidebar").classList.contains("open")&&!one("#options").hidden);
+   assert.equal(one('[data-filter=type] [data-value=mosaic]').getAttribute("aria-pressed"),"true");
+   one("#reset-atlas").click();assert.equal(all(".site-card").length,129);
+   console.log("Atlas selection on the map, reset OK");
+ }else if(page==="sites.html" && params.endsWith("#visit")){
    assert.equal(all(".site-card").length,51);assert.equal(one("[data-visit]").getAttribute("aria-pressed"),"true");
    one("#reset-atlas").click();assert.equal(w.location.hash,"");assert.equal(all(".site-card").length,129);
    console.log("Trip preset + reset OK");
@@ -59,7 +71,13 @@ async function load(page,params,width){
    const z=run("map.getZoom()");run("const cluster=Object.values(map._layers).find(l=>l.options?.icon?.options.className==='il-bundle');cluster.fire('click')");
    assert(run("map.getZoom()")>z);one(".il-home").click();
    one("#trip-toggle").click();assert.equal(count(),51);
-   one("#sidebar-toggle").click();one("#refine").click();assert(!one("#options").hidden);
+   one("#filter-toggle").click();
+   assert(one("#sidebar").classList.contains("open")&&!one("#options").hidden);
+   assert.notEqual(d.activeElement,one("#search"));
+   assert.equal(one("#filter-toggle").textContent.trim(),ru?"Фильтры":"Filters");
+   one("#sidebar-close").click();assert(!one("#sidebar").classList.contains("open"));
+   one("#sidebar-toggle").click();assert(one("#options").hidden);
+   one("#refine").click();assert(!one("#options").hidden);
    action("type","mosaic");assert(count()>0&&count()<51);
    assert(one('.site-card[data-id="netanya-mosaic"]'));assert(!one('.site-card[data-id="kiryat-nordau"]'));
    action("level","local");assert(one('.site-card[data-id="netanya-mosaic"]'));
@@ -173,11 +191,28 @@ async function load(page,params,width){
    let url; w.navigator.clipboard={writeText:async x=>{url=x}};
    one("[data-share]").click();
    assert(url.includes("villas.html?") && url.endsWith("#ibreika-villa"));
+   one("#filter-toggle").click();assert(!one("#options").hidden);
+   assert(!one("#sidebar").inert && d.activeElement!==one("#search"));
  }else if(page==="index.html"){
    assert(!one("#map")&&!one('script[src*="app.js"]'));
    assert(one(".start a").href.includes('sites.html?lang='+(ru?'ru':'en')));
    assert(one(".start a:last-child").href.endsWith('#visit'));
    assert.equal(all(".chapter").length,3);
+   assert.equal(one("#atlas-filter").textContent.trim(),ru?"Фильтры":"Filters");
+   one("#atlas-filter").click();assert(one("#atlas-options").open);
+   const choose=(group,value)=>one('[data-filter="'+group+'"] [data-value="'+value+'"]').click();
+   choose("access","visit");choose("type","mosaic");choose("level","local");
+   const result=new URL(one("#show-results").href);
+   assert.equal(result.pathname,"/sites.html");
+   assert.equal(result.searchParams.get("access"),"visit");
+   assert.equal(result.searchParams.get("type"),"mosaic");
+   assert.equal(result.searchParams.get("level"),"local");
+   assert(one("#show-results").textContent.endsWith("· 4"));
+   one("#home-era").value="byzantine";one("#home-era").dispatchEvent(new w.Event("change"));
+   assert(one("#show-results").href.includes("era=byzantine"));
+   choose("level","detail");assert(!one("#show-results").hasAttribute("href"));
+   one("#clear-options").click();assert(one("#show-results").textContent.endsWith("· 129"));
+   one("#dismiss-filters").click();assert(!one("#atlas-options").open);
    assert(one('.chapter').href.endsWith("#netanya"));
    assert(one('.nav-tabs [data-nav=villas]').href.includes("villas.html"));
    assert(one('#nav-menu [data-nav=villas]').textContent.includes(ru?'Топ римских вилл':'Top Roman villas'));
@@ -191,7 +226,7 @@ async function load(page,params,width){
 }
 (async()=>{
  for(let [lang,width] of [['ru',384],['en',1280]]){
-  for(const [page,hash] of [['sites.html','#sharon'],['sites.html','#ibreika'],['sites.html','#netanya'],['sites.html','#site=tel-afar-basilica'],['villas.html','#ibreika-villa'],['index.html',''],['sites.html',''],['sites.html','#visit'],['sites.html','#site=bet-eliezer-pool'],['timeline.html','']])await load(page,'?lang='+lang+'&vr='+release+hash,width);
+  for(const [page,hash] of [['sites.html','#sharon'],['sites.html','#ibreika'],['sites.html','#netanya'],['sites.html','#site=tel-afar-basilica'],['villas.html','#ibreika-villa'],['index.html',''],['sites.html',''],['sites.html','#visit'],['sites.html','&access=visit&level=local&type=mosaic'],['sites.html','#site=bet-eliezer-pool'],['timeline.html','']])await load(page,'?lang='+lang+'&vr='+release+hash,width);
  }
  console.log('All UI flows passed')
 })().catch(e=>{console.error(e);process.exit(1)});

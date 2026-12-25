@@ -115,7 +115,7 @@ const ILMap = (() => {
     if(!items.length)return;
     const viewport=map.getContainer(),bounds=viewport.getBoundingClientRect();
     const blocks=[];
-    for(const el of [...viewport.querySelectorAll(".leaflet-control,.il-bundle"),document.getElementById("sidebar-toggle"),document.getElementById("trip-toggle"),document.getElementById("map-feature")]){
+    for(const el of [...viewport.querySelectorAll(".leaflet-control,.il-bundle"),document.getElementById("filter-toggle"),document.getElementById("sidebar-toggle"),document.getElementById("trip-toggle"),document.getElementById("map-feature")]){
       const r=el?.getBoundingClientRect();
       if(r?.width && r.height)blocks.push(r);
     }
