@@ -93,7 +93,7 @@ function makeMarker(site) {
 
 // Permanent on-map labels for the major sites (arch map has no rating → curated priority).
 const ARCH_LABEL_PRIO = {
-  "netanya-mosaic": 5, "umm-khalid": 4, "tel-poleg": 4, "tel-mikhmoret": 4, "tel-gador": 4,
+  "netanya-mosaic": 5, "umm-khalid-roman-villa": 4, "ibreika-villa": 5, "bet-eliezer-pool": 4, "tel-poleg": 4, "tel-mikhmoret": 4, "tel-gador": 4,
   "caesarea-maritima": 5, "masada": 5, "tel-megiddo": 5, "beit-shean": 5, "city-of-david": 5,
   "tel-hazor": 4, "avdat": 4, "beit-guvrin-maresha": 4, "qumran": 4, "herodium": 4,
   "tel-dan": 4, "gamla": 4, "jerusalem-archaeological-park": 4, "tzippori": 4,
@@ -110,7 +110,7 @@ function bindTooltips() {
     const m = markers[site.id];
     m.unbindTooltip();
     if (isLabelSite(site)) {
-      const left=["netanya-iron-anchors","umm-khalid-roman-villa","netanya-anchors","netanya-mosaic","tel-poleg","arsuf-citadel","tel-mikhmoret","caesarea-promontory-palace","caesarea-governor-baths","caesarea-harbour","caesarea-public-baths","caesarea-birds-mosaic","caesarea-eastern-hippodrome"].includes(site.id);
+      const left=["netanya-iron-anchors","umm-khalid-roman-villa","netanya-anchors","netanya-mosaic","tel-poleg","tel-mikhmoret","caesarea-promontory-palace","caesarea-governor-baths","caesarea-harbour","caesarea-public-baths","caesarea-birds-mosaic","caesarea-eastern-hippodrome"].includes(site.id);
       m.bindTooltip(site.name[state.lang], { permanent: true, direction:"right", offset: [ILMap.labelGap, 0], className: left?"map-label prefer-left":"map-label", interactive: false });
     } else {
       m.bindTooltip(site.name[state.lang], { direction: "top", offset: [0, -6], opacity: 0.95 });

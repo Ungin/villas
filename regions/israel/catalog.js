@@ -5,10 +5,11 @@ const IL = (() => {
   const sources = {...IL_CAESAREA.sources,...IL_SHARON.sources};
   const byId = new Map(places.map(p => [p.id,p]));
   const zones = {
-    sharon:{ru:"Шарон · от Аполлонии до Кесарии",en:"Sharon · Apollonia to Caesarea",aliases:["Шарон","Sharon","שרון","השרון"]},
+    sharon:{ru:"Шарон · побережье и равнина",en:"Sharon · coast and plain",aliases:["Шарон","Sharon","שרון","השרון"]},
     apollonia:{ru:"Аполлония — Арсуф",en:"Apollonia–Arsuf",aliases:byId.get("apollonia-arsuf").aliases},
-    poleg:{ru:"Шфаим и Полег",en:"Shefayim and Poleg",aliases:["Полег","Poleg","פולג"]},
+    poleg:{ru:"Шфаим, Полег и Эвен-Йехуда",en:"Shefayim, Poleg and Even Yehuda",aliases:["Полег","Poleg","פולג"]},
     netanya:{ru:"Нетания",en:"Netanya",aliases:["Нетания","Нетанья","Натания","Натанья","Нетании","Netanya","Natanya","נתניה"]},
+    east:{ru:"Восточный Шарон",en:"Eastern Sharon",aliases:["Восточный Шарон","Eastern Sharon","מזרח השרון"]},
     hefer:{ru:"Долина Хефер",en:"Emek Hefer",aliases:["Хефер","Долина Хефер","Emek Hefer","עמק חפר"]},
     hadera:{ru:"Хадера",en:"Hadera",aliases:["Хадера","Hadera","חדרה"]},
     caesarea:{ru:"Кесария",en:"Caesarea",aliases:byId.get(hub).aliases}
@@ -40,7 +41,7 @@ const IL = (() => {
     if(!index.has(site)){
       const p = byId.get(site.id);
       index.set(site, normalize([site.name,site.desc,site.highlight,site.periodText,site.period,site.viewNote]
-        .flatMap(obj=>Object.values(obj||{})).concat(p ? [...zones.sharon.aliases,...zones[section(p)].aliases,...p.aliases,p.locator?.number,p.sector,...Object.values(p.detail||{})] : []).join(" ")));
+        .flatMap(obj=>Object.values(obj||{})).concat(p ? [...zones.sharon.aliases,...zones[section(p)].aliases,...p.aliases,p.locator?.number,p.sector,...Object.values(p.detail||{}),...(p.figures||[]).flatMap(f=>[f.ru,f.en])] : []).join(" ")));
     }
     const text = index.get(site)+" "+normalize(extra||"");
     return q.split(" ").every(w=>text.includes(w));
@@ -61,7 +62,7 @@ const IL = (() => {
       if(!row && !arch && !p.villa)continue;
       if(!row){
         row={id:p.id,region:"coast",links:[]};
-        if(!arch)Object.assign(row,{type:"villa",subtype:"probable-villa",view:null,
+        if(!arch)Object.assign(row,{type:"villa",subtype:p.subtype || "probable-villa",view:null,
           viewNote:{ru:"Панорама с места раскопок не оценена.",en:"The view from the excavation has not been rated."}});
         collection.push(row);
       }

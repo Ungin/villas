@@ -168,7 +168,8 @@
     const t = document.querySelector("#about-overlay .about-title");
     const l = document.querySelector("#about-overlay .about-line");
     const x = document.querySelector("#about-overlay .about-x");
-    if (t) t.textContent = NAV_I18N[lang].aboutTitle;
+    const release = document.documentElement.dataset.release;
+    if (t) t.textContent = NAV_I18N[lang].aboutTitle + (release ? " · v" + release : "");
     if (l) l.textContent = NAV_I18N[lang].aboutLine;
     if (x) x.setAttribute("aria-label", NAV_I18N[lang].aboutClose);
   }
@@ -215,7 +216,8 @@
       a.classList.toggle("active", a.dataset.nav === page);
     });
     const ab = menu.querySelector("#nm-about");
-    if (ab) ab.textContent = NAV_I18N[lang].about;
+    const version = document.documentElement.dataset.release;
+    if (ab) ab.textContent = NAV_I18N[lang].about + (version ? " · v" + version : "");
     const cur = currentRegion();
     menu.querySelectorAll(".nm-region").forEach(b => {
       const txt = b.querySelector("[data-i18n-nav]");

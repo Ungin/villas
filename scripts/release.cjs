@@ -1,0 +1,34 @@
+// node scripts/release.cjs 48    or    node scripts/release.cjs --check
+const fs = require("node:fs"), path = require("node:path"), assert = require("node:assert/strict");
+process.chdir(path.resolve(__dirname, ".."));
+const read = file => fs.readFileSync(file, "utf8");
+const check = process.argv[2] === "--check";
+const prior = fs.existsSync("release.json") ? JSON.parse(read("release.json")).version : 0;
+const version = check ? prior : Number(process.argv[2]);
+assert(Number.isSafeInteger(version) && version > 0 && (check || version > prior),
+       "Use --check or supply a release integer higher than " + prior);
+const pages = fs.readdirSync(".").filter(p=>p.endsWith(".html") && read(p).includes('src="nav.js'));
+assert(pages.includes("index.html") && pages.includes("sites.html") && pages.includes("timeline.html"));
+const results = new Map();
+for (const file of pages) {
+  const src = read(file);
+  let html = src.replace(/<html lang="ru"(?: data-release="\d+")?>/, '<html lang="ru" data-release="'+version+'">');
+  if (!html.includes('src="release.js')) {
+    html = html.replace("</head>", '  <script defer src="release.js"></script>\n</head>');
+  }
+  html = html.replace(/((?:src|href)="[\w.\/-]+\.(?:js|css))(?:\?v=[\d.]+)?"/g,
+    (_,attr) => attr+"?v="+version+'"');
+  assert(html.includes('data-release="'+version+'"') && html.includes('src="release.js?v='+version+'"'),file);
+  assert.equal(html.split('src="release.js').length,2,file);
+  for (const [,asset] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+    if (!/^(?:https?:|data:|\/\/)/.test(asset) && /\.(css|js)(?:\?|$)/.test(asset))
+      assert(asset.endsWith("?v="+version),file+" stale asset "+asset);
+  }
+  if(check)assert(html===src,file+" needs release stamping");
+  results.set(file,html);
+}
+if (!check) {
+  for (const [file,html] of results) fs.writeFileSync(file,html);
+  fs.writeFileSync("release.json", JSON.stringify({version})+"\n");
+}
+console.log("Atlas",version,"·",pages.length,"pages",check?"verified":"stamped");

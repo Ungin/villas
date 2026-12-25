@@ -32,17 +32,17 @@ const PERIODS = [
   },
   {
     id: "epipaleolithic",
-    name: { en: "Epipaleolithic — Natufian", ru: "Эпипалеолит — натуфийская культура", he: "התרבות הנטופית" },
+    name: { en: "Epipaleolithic", ru: "Эпипалеолит", he: "התקופה האפיפלאוליתית" },
     start: -20000, end: -9500,
     dateText: { en: "c. 20,000 – 9,500 BCE", ru: "≈20 000 – 9 500 гг. до н.э." },
     color: "#5aa0a8",
     cultures: {
       en: ["Natufian culture", "Kebaran", "sedentary foragers"],
-      ru: ["натуфийская культура", "кебаран", "осёдлые собиратели"]
+      ru: ["натуфийская культура", "кебарская культура", "осёдлые собиратели"]
     },
     blurb: {
-      en: "Before farming, the Natufians settled down: round semi-subterranean houses, sickles glossed from cutting wild cereals, and the world's first cemeteries with shell-and-bone ornaments. The dog was domesticated here; one famous Natufian grave cradles a woman with a puppy.",
-      ru: "Ещё до земледелия натуфийцы перешли к осёдлости: круглые полуземлянки, серпы с характерным блеском от срезания дикорастущих злаков и первые в мире кладбища с украшениями из раковин и кости. Здесь приручили собаку — в одном знаменитом натуфийском погребении женщина обнимает щенка."
+      en: "Flint bladelets tell us about Kebaran communities in the Sharon. Later, the Natufians settled down: round semi-subterranean houses, sickles glossed from cutting wild cereals, and the world's first cemeteries with shell-and-bone ornaments. The dog was domesticated here; one famous Natufian grave cradles a woman with a puppy.",
+      ru: "О кебарских общинах Шарона рассказывают мелкие кремнёвые пластинки. Позже натуфийцы перешли к осёдлости: круглые полуземлянки, серпы с характерным блеском от срезания дикорастущих злаков и первые в мире кладбища с украшениями из раковин и кости. Здесь приручили собаку — в одном знаменитом натуфийском погребении женщина обнимает щенка."
     }
   },
   {

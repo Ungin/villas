@@ -60,6 +60,11 @@ const ILMap = (() => {
     "apollonia-arsuf":["Аполлония","Apollonia"],
     "apollonia-roman-villa":["Вилла Аполлонии","Apollonia villa"],
     "hadera-press":["Маслодавильня","Oil press"],
+    "hadera-winepress":["Чан винодельни","Winepress vat"],
+    "ibreika-villa":["Вилла Ибрейки","Ibreika villa"],
+    "ibreika-b2":["Ибрейка · B2","Ibreika · B2"],
+    "ibreika-road":["Римская дорога","Roman road"],
+    "bet-eliezer-pool":["Рыбный бассейн","Fish pool"],
     "apollonia-east":["Ноф-Ям","Nof Yam"],
     "netanya-mosaic":["Нетания · мозаика","Netanya mosaic"],
     "netanya-anchors":["Каменные якоря","Stone anchors"],
@@ -174,7 +179,7 @@ const ILMap = (() => {
     function regions(){
       const ru=state.lang==="ru";
       quick.setAttribute("aria-label",ru?"Выбрать район на карте эпох":"Select area on the period map");
-      const first=arch?(ru?"Весь Израиль":"All Israel"):(ru?"Побережье Шарона на карте эпох →":"Sharon on the period map →");
+      const first=arch?(ru?"Весь Израиль":"All Israel"):(ru?"Шарон · все объекты по районам →":"Sharon · explore by area →");
       quick.innerHTML='<option value="">'+first+'</option>'+
         Object.entries(IL.zones).map(([key,z])=>{
           const count=IL.places.filter(p=>IL.inZone(p,key)).length;
@@ -201,7 +206,13 @@ const ILMap = (() => {
     }
     quick.onchange=()=>{
       if(arch)focus(quick.value);
-      else if(quick.value)location.href="sites.html#"+quick.value;
+      else if(quick.value){
+        const dest=new URL("sites.html",location.href);
+        dest.searchParams.set("lang",state.lang);
+        if(document.documentElement.dataset.release)dest.searchParams.set("vr",document.documentElement.dataset.release);
+        dest.hash=quick.value;
+        location.href=dest.href;
+      }
     };
     function open(id,pan){
       const place=byId.get(id),m=markers[id];
@@ -218,7 +229,7 @@ const ILMap = (() => {
         // Resolve group membership synchronously before opening a child popup.
         map.closePopup();
         if(pan){
-          const zoom=target.parent||target.overview?Math.max(map.getZoom(),(target.minZoom||16)+1)
+          const zoom=target.parent||target.overview||target.mark?Math.max(map.getZoom(),(target.minZoom||16)+1)
             : IL.hubZoom.has(id)?14:Math.max(map.getZoom(),14);
           map.setView(place.coords,zoom);
         }

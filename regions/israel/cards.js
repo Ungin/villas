@@ -40,16 +40,16 @@ const ILCards = (() => {
     const xs=xy.map(a=>a[0]),ys=xy.map(a=>a[1]);
     const xmin=Math.min(...xs),ymin=Math.min(...ys);
     const w=Math.max(...xs)-xmin,h=Math.max(...ys)-ymin;
-    const scale=Math.min(262/w,630/h);
-    const width=300,height=Math.round(h*scale)+82,bar=w>150?50:20;
+    const scale=Math.min(262/w,630/h,18);
+    const width=300,height=Math.round(h*scale)+82,bar=[50,20,10,5,2,1].find(n=>n*scale<=138);
     const dots=sectors.map((s,i)=>{
       const x=Math.round((width-w*scale)/2+(xy[i][0]-xmin)*scale),y=Math.round(25+(xy[i][1]-ymin)*scale);
-      const tag=s.sector.split(/[/–]/)[0],active=s.id===p.id;
+      const tag=s.mark||s.sector.split(/[/–]/)[0],active=s.id===p.id;
       return `<a data-il-id="${esc(s.id)}" href="sites.html#site=${esc(s.id)}" aria-label="${esc(s.name[lang])}">
         <circle cx="${x}" cy="${y}" r="14" fill="${active?"#a94921":"#18574d"}" stroke="#fff" stroke-width="2"/>
         <text x="${x}" y="${y+5}" text-anchor="middle" fill="#fff">${esc(tag)}</text></a>`;
     }).join("");
-    const list=sectors.map(s=>jump(s.id,s.name[lang])).join("");
+    const list=sectors.map(s=>jump(s.id,s.mark?s.mark+" · "+s.sector+" · "+s.name[lang]:s.name[lang])).join("");
     return `<details class="il-near il-plan"><summary>${ru?"Схема раскопок":"Excavation sketch"} · ${sectors.length}</summary>
       <p>${ru?"Выберите участок. Метки показывают примерное положение раскопов.":"Select an area. Positions are approximate."}</p>
       <svg viewBox="0 0 300 ${height}" role="group" aria-label="${ru?"Участки с севера на юг":"Areas from north to south"}">
@@ -89,7 +89,8 @@ const ILCards = (() => {
     const researchLinks=p?p.references.map(r=>reference(r,lang)).join(""):"";
     const grid=loc?.grid?'<div class="il-locator">IAA · '+esc(loc.number)+'<br>ITM · '+loc.grid.join(" / ")+' (EPSG:2039)</div>':"";
     const approx=p?.approx?tr("Ориентир · ","Approximate · "):"";
-    const method=loc?.method==="plan"?tr("Ориентир по сетке плана экспедиции","Approximate position read from the excavation grid"):
+    const method=loc?.method==="overlay"?tr("Приблизительное совмещение схем IAA, рис. 1 и 3. Возможна погрешность в десятки метров.","Approximate alignment of IAA Figs. 1 and 3. Positions may be off by tens of metres."):
+      loc?.method==="plan"?tr("Ориентир по сетке плана экспедиции","Approximate position read from the excavation grid"):
       loc?.method==="range"?tr("Середина диапазона координат в отчёте","Midpoint of the published grid range"):"";
     const coords=(method?'<p class="il-locator">'+esc(method)+'</p>':"")+grid+`<div class="il-coords">${approx}${esc(site.coords.join(", "))}</div>`;
     const showMap=!p?.section || (!p.approx && ["apPark","display","trail"].includes(p.accessKind));
