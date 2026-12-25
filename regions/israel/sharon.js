@@ -1,4 +1,4 @@
-// Sharon, Israel · through 1000 CE. Provenance and ITM calibration in research/israel/IL-04.md, IL-05.md and IL-06.md.
+// Sharon, Israel · through 1000 CE. Provenance and ITM calibration in research/israel/IL-04.md, IL-05.md, IL-06.md and IL-07.md.
 const IL_SHARON = {
   sources: {
     "appark": {
@@ -442,6 +442,87 @@ const IL_SHARON = {
       "citation": "E. Haddad & E. Zwiebel (2021). Khirbat Ibreika. Judea and Samaria Research Studies 30(2), 153–188. DOI 10.26351/JSRS/30-2/1.",
       "access": "pdf",
       "sizeBytes": 4467790
+    },
+    "dror": {
+      "title": {
+        "ru": "Бней-Дрор · винодельня",
+        "en": "Bene Deror · winepress"
+      },
+      "url": "https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=26368",
+      "access": "web",
+      "citation": "A. Tamir, Bene Deror. Hadashot Arkheologiyot 135 (2023), A-8892."
+    },
+    "shevah": {
+      "title": {
+        "ru": "Тель-Шевах · винодельня и печь",
+        "en": "Tel Shevaḥ · winepress and kiln"
+      },
+      "url": "https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=26290",
+      "access": "web",
+      "citation": "M. Hater, Tel Shevaḥ. Hadashot Arkheologiyot 135 (2023), A-8803."
+    },
+    "qedumim": {
+      "title": {
+        "ru": "Кфар-Сава · Дерех-Кдумим",
+        "en": "Kefar Sava · Derekh Qedumim"
+      },
+      "url": "https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=25491",
+      "access": "web",
+      "citation": "L. Nadav-Ziv, Kefar Sava, Derekh Qedumim. Hadashot Arkheologiyot 130 (2018), A-7701."
+    },
+    "ksmor": {
+      "title": {
+        "ru": "Кфар-Сава · улица Мор",
+        "en": "Kefar Saba · Mor Street"
+      },
+      "url": "https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=24868",
+      "access": "web",
+      "citation": "V. Eshed, Kefar Saba. Hadashot Arkheologiyot 127 (2015), A-6855."
+    },
+    "kseast": {
+      "title": {
+        "ru": "Восточная Кфар-Сава · раскопки Бирман",
+        "en": "Kefar Sava (East) · Birman excavations"
+      },
+      "url": "https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=358",
+      "access": "web",
+      "citation": "G. Birman, Kefar Sava (East), with A. Lester on the glass weight. Hadashot Arkheologiyot 118 (2006), A-3425, A-3503, A-3513."
+    },
+    "nyamin": {
+      "title": {
+        "ru": "Неве-Ямин · промышленная зона",
+        "en": "Newe Yamin · industrial zone"
+      },
+      "url": "https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=26483",
+      "access": "web",
+      "citation": "E. Oren, Newe Yamin, Industrial Zone. Hadashot Arkheologiyot 136 (2024), A-8747."
+    },
+    "matan": {
+      "title": {
+        "ru": "Матан · здание и высеченные в скале сооружения",
+        "en": "Matan · building and rock-cut installations"
+      },
+      "url": "https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=8491",
+      "access": "web",
+      "citation": "R. Toueg, Matan. Hadashot Arkheologiyot 126 (2014), A-6685."
+    },
+    "kspark": {
+      "title": {
+        "ru": "Музей Кфар-Савы · часы работы и билеты (иврит)",
+        "en": "Kfar Saba Museum · hours and tickets (Hebrew)"
+      },
+      "url": "https://kfar-saba-museum.org/museum-sites/telkfarsaba/",
+      "citation": "מוזאון כפר סבא, תל כפר סבא (הגן הארכיאולוגי).",
+      "access": "web"
+    },
+    "ksair": {
+      "title": {
+        "ru": "Сад с высоты · фото музея Кфар-Савы",
+        "en": "The garden from above · Kfar Saba Museum"
+      },
+      "url": "https://kfar-saba-museum.org/wp-content/uploads/2026/01/%D7%92%D7%9F-%D7%90%D7%A8%D7%9B%D7%99%D7%90%D7%95%D7%9C%D7%95%D7%92%D7%99-%D7%AA%D7%A6%D7%90.jpg",
+      "citation": "מוזאון כפר סבא, תל כפר סבא, תצלום אוויר.",
+      "access": "web"
     }
   },
   places: [
@@ -1289,8 +1370,9 @@ const IL_SHARON = {
     {
       section: "east",
       id: "kfar-saba-tzabar",
+      related: "kfar-saba-garden",
       name: {"ru":"Кфар-Сава · дома на улице ха-Цабар","en":"Kefar Sava · houses on Ha-Tzabar Street"},
-      aliases: ["כפר סבא","הצבר","Кфар Саба","Kfar Saba","Kfar Sava","Givat Eshkol","Гиват Эшколь","W104","E3","E6"],
+      aliases: ["כפר סבא","הצבר","Кфар Саба","Кфар-Сабе","Кфар-Саве","Kefar Saba","Kafr Saba","Kfar Saba","Kfar Sava","Givat Eshkol","Гиват Эшколь","W104","E3","E6"],
       coords: [32.181112,34.937875],
       periods: ["byzantine"],
       periodText: {"ru":"Византийский слой II","en":"Byzantine stratum II"},
@@ -1755,6 +1837,181 @@ const IL_SHARON = {
       accessKind: "excavation",
       approx: true,
       figures: [{"url":"https://hadashot.iaa.org.il/Images/8000-1.jpg","n":1,"ru":"Аэрофотоснимок · вид на восток","en":"Aerial view looking east"},{"url":"https://hadashot.iaa.org.il/Images/8000-2.jpg","n":2,"ru":"A · древний рельеф","en":"A · buried topography"},{"url":"https://hadashot.iaa.org.il/Images/8000-3.jpg","n":3,"ru":"A · скопление находок","en":"A · concentration of finds"},{"url":"https://hadashot.iaa.org.il/Images/8000-4.jpg","n":4,"ru":"C · разрез слоя","en":"C · section through the layer"},{"url":"https://hadashot.iaa.org.il/Images/8000-5.jpg","n":5,"ru":"D · кости животных","en":"D · animal bones"},{"url":"https://hadashot.iaa.org.il/Images/8000-6.jpg","n":6,"ru":"G · разрез","en":"G · section"},{"url":"https://hadashot.iaa.org.il/Images/8000-7.jpg","n":7,"ru":"G · верхний слой","en":"G · upper layer"},{"url":"https://hadashot.iaa.org.il/Images/8000-8.jpg","n":8,"ru":"E · у края поймы","en":"E · floodplain margin"}]
+    },
+    {
+      section: "east",
+      id: "kfar-saba-garden",
+      name: {"ru":"Кфар-Сава · археологический сад","en":"Kfar Saba · archaeological garden"},
+      aliases: ["Кфар-Саба","Кфар Сава","Кфар-Саве","Кфар-Сабе","כפר סבא","Kfar Saba","Kfar Sava","Kefar Saba","Kefar Sava","Kafr Saba","Tel Kfar Saba","Тель Кфар Саба","תל כפר סבא","הגן הארכיאולוגי","דרך קדומים 23","Derech Kdumim","Derekh Qedumim","Гиват Эшколь","Givat Eshkol","оливковое масло","olive oil"],
+      coords: [32.18117,34.937039],
+      periods: ["roman"],
+      periodText: {"ru":"Поселение римского времени · с I века н. э.","en":"Roman settlement · from the 1st century CE"},
+      highlight: {"ru":"Как давили виноград и дробили оливки","en":"How grapes were pressed and olives crushed"},
+      desc: {"ru":"На краю древнего холма можно сравнить винодельню и маслодавильню. В каменной давильне виноград превращали в сусло. Оливки сначала дробили, а потом отжимали из них масло. В саду также воссоздали колодец с водоподъёмным колесом.","en":"On the edge of the ancient mound, compare a winepress with an olive mill. Grapes were trodden to release their juice. Olives had to be crushed before the oil could be pressed out. Look for the reconstructed waterwheel well, too."},
+      detail: {"ru":"На холме нашли шесть слоёв поселения. Самый ранний музей относит к римскому времени. Часть сооружений засыпали для сохранности. Если заметите на мозаике земледельцев и знаки зодиака, это реконструкция византийского пола из монастыря близ Бейт-Шеана.","en":"The museum dates the earliest of six settlement layers to Roman times. Some structures were covered again for protection. The mosaic with farmers and zodiac signs recreates a Byzantine floor from a monastery near Beit She’an."},
+      references: [["kspark"]],
+      locator: {"catalog":"מוזאון כפר סבא","number":"דרך קדומים 23","url":"https://kfar-saba-museum.org/museum-sites/telkfarsaba/"},
+      accessKind: "garden",
+      media: "ksair"
+    },
+    {
+      section: "east",
+      id: "kfar-saba-millstone",
+      name: {"ru":"Кфар-Сава · жернов на Дерех-Кдумим","en":"Kfar Saba · the Qedumim millstone"},
+      aliases: ["Кфар-Саба","Кфар Сава","Кфар-Саве","Кфар-Сабе","כפר סבא","Kfar Saba","Kfar Sava","Kefar Saba","Kefar Sava","Kafr Saba","жернова","олинфская мельница","Olynthian","דרך קדומים","Derech Kdumim","Дерех Кедумим","L144"],
+      coords: [32.181135,34.935829],
+      periods: ["hellenistic","byzantine","early-islamic"],
+      periodText: {"ru":"Эллинизм · Византия · ранний ислам","en":"Hellenistic · Byzantine · Early Islamic"},
+      highlight: {"ru":"Что рассказала посуда под жерновом?","en":"How old is the millstone?"},
+      desc: {"ru":"В небольшом шурфе на улице Дерех-Кдумим археологи нашли жернов олинфской мельницы. Над ним и под ним лежала только эллинистическая керамика. Среди неё узнали часть чаши II века до н. э.","en":"A small test pit on Qedumim Road revealed a millstone from an Olynthian mill. All the pottery immediately above and below it was Hellenistic. One fragment belonged to a bowl from the second century BCE."},
+      detail: {"ru":"Шурф с жерновом обозначен в отчёте как L144. В другом месте сохранился слой с византийской посудой. О том, когда перестали пользоваться большой овальной ямой рядом, судят по обломкам горшка и стеклянного сосуда VII–VIII веков.","en":"The millstone came from probe L144. Elsewhere the team found a layer of Byzantine pottery. A cooking pot and a glass vessel from the seventh or eighth century help date the last use of a large oval pit nearby."},
+      references: [["qedumim","L144 · L113–115, L124"]],
+      locator: {"catalog":"IAA","number":"A-7701 · L144 · L113–115, L124","url":"https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=25491","grid":[194124,676436],"method":"range"},
+      accessKind: "excavation",
+      approx: true,
+      figures: [{"url":"https://hadashot.iaa.org.il/Images/7701-4.jpg","n":4,"ru":"Чаши эллинистического времени","en":"Hellenistic bowls"},{"url":"https://hadashot.iaa.org.il/Images/7701-6.jpg","n":6,"ru":"Слой с византийской керамикой","en":"Layer of Byzantine pottery"},{"url":"https://hadashot.iaa.org.il/Images/7701-10.jpg","n":10,"ru":"Овальная яма","en":"Oval pit"}],
+      related: "kfar-saba-garden"
+    },
+    {
+      section: "east",
+      id: "kfar-saba-mor",
+      name: {"ru":"Кфар-Сава · два пола на улице Мор","en":"Kfar Saba · two floors on Mor Street"},
+      aliases: ["Кфар-Саба","Кфар Сава","Кфар-Саве","Кфар-Сабе","כפר סבא","Kfar Saba","Kfar Sava","Kefar Saba","Kefar Sava","Kafr Saba","Mor Street","רחוב מור","L8","L10","L3"],
+      coords: [32.182183,34.936897],
+      periods: ["early-islamic","byzantine"],
+      periodText: {"ru":"Постройки VII–IX веков · керамика VI–IX веков","en":"Buildings of the 7th–9th centuries · pottery of the 6th–9th centuries"},
+      highlight: {"ru":"Двадцать сантиметров между двумя полами","en":"Twenty centimetres between two floors"},
+      desc: {"ru":"Между камнями нижнего пола осталась тёмная земля. Всего на двадцать сантиметров выше лежит ещё один пол, уже со светлой землёй между камнями. На разрезе видны оба уровня.","en":"Dark earth fills the gaps between the stones of the lower floor. Just twenty centimetres above it lies another floor, this time with pale soil between the stones. Both levels appear in the section drawing."},
+      detail: {"ru":"В квадрате B нижний пол обозначен L8, верхний — L10. В соседнем квадрате A над старым полом заложили фундамент. От него сохранилось всего полтора метра. Это могла быть стена или основание хозяйственного сооружения.","en":"In Square B the lower floor is marked L8 and the upper one L10. In Square A a foundation was laid above an earlier floor. Only a metre and a half survives, too little to distinguish a wall from the base of an installation."},
+      references: [["ksmor","B · L8, L10"]],
+      locator: {"catalog":"IAA","number":"A-6855 · B · L8, L10","url":"https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=24868","grid":[194225,676552],"method":"range"},
+      accessKind: "excavation",
+      approx: true,
+      figures: [{"url":"https://hadashot.iaa.org.il/Images/6855-1.jpg","n":1,"ru":"План и разрез двух полов","en":"Plan and section of the two floors"},{"url":"https://hadashot.iaa.org.il/Images/6855-2.jpg","n":2,"ru":"Чаша из квадрата A","en":"Bowl from Square A"}],
+      related: "kfar-saba-garden"
+    },
+    {
+      section: "east",
+      id: "kfar-saba-weight",
+      name: {"ru":"Кфар-Сава · стеклянная гирька","en":"Kfar Saba · glass weight"},
+      aliases: ["Кфар-Саба","Кфар Сава","Кфар-Саве","Кфар-Сабе","כפר סבא","Kfar Saba","Kfar Sava","Kefar Saba","Kefar Sava","Kafr Saba","Леви Эшколь","Иланот","לוי אשכול","אילנות","Levi Eshkol","Ilanot","Омейяды","Umayyad","динар","dinar","весы","2002-1394","L110"],
+      coords: [32.18127,34.940399],
+      periods: ["early-islamic"],
+      periodText: {"ru":"Омейяды · VII–VIII века","en":"Umayyad · 7th–8th centuries"},
+      highlight: {"ru":"Три строки о честности на кусочке стекла","en":"Three lines about honesty on a piece of glass"},
+      desc: {"ru":"На углу улиц Леви Эшколя и Иланот в круглой печи нашли светло-зелёную гирьку. Её диаметр всего 23 миллиметра. На ней уместились три строки по-арабски с напоминанием о честности при взвешивании.","en":"Archaeologists digging at the corner of Levi Eshkol and Ilanot streets found a pale green glass weight inside a round oven. Just 23 millimetres across, it carries three lines in Arabic reminding its users to weigh honestly."},
+      detail: {"ru":"В слое V печь L110 стояла у края каменного пола. По начертанию букв Айяла Лестер отнесла гирьку ко времени Омейядов. Сейчас она весит 3,89 грамма. Часть стекла отслоилась, поэтому первоначальный вес в один динар остаётся предположением.","en":"Oven L110 stood at the edge of a stone floor in Stratum V. Ayala Lester dated the lettering to the Umayyad period. It now weighs 3.89 grams. Some of the glass has flaked away, so the original value of one dinar remains a hypothesis."},
+      references: [["kseast","A · V · L110"]],
+      locator: {"catalog":"IAA","number":"A-3425 · A · V · L110","url":"https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=358","grid":[194555,676450],"method":"range"},
+      accessKind: "excavation",
+      approx: true,
+      figures: [{"url":"https://hadashot.iaa.org.il/Images/3513-6.jpg","n":6,"ru":"Гирька из печи L110","en":"Glass weight from oven L110"},{"url":"https://hadashot.iaa.org.il/Images/3513-7.jpg","n":7,"ru":"Арабская надпись","en":"Arabic inscription"}],
+      related: "kfar-saba-garden"
+    },
+    {
+      section: "east",
+      id: "kfar-saba-eshkol",
+      name: {"ru":"Кфар-Сава · пол у тротуара","en":"Kfar Saba · a floor by the pavement"},
+      aliases: ["Кфар-Саба","Кфар Сава","Кфар-Саве","Кфар-Сабе","כפר סבא","Kfar Saba","Kfar Sava","Kefar Saba","Kefar Sava","Kafr Saba","Леви Эшколь","לוי אשכול","Levi Eshkol","L300","W1"],
+      coords: [32.180143,34.940243],
+      periods: ["roman","byzantine"],
+      periodText: {"ru":"Поздний Рим и начало Византии · III–IV века","en":"Late Roman and early Byzantine · 3rd–4th centuries"},
+      highlight: {"ru":"Под тротуаром проступил уголок дома","en":"A possible home beneath the sidewalk"},
+      desc: {"ru":"Вдоль тротуара на улице Леви Эшколя открыли небольшой раскоп. На глубине около метра показался ряд камней. В полуметре от стены сохранился кусок мощёного пола, а на нём — край кувшина с длинным горлом.","en":"A narrow excavation along the Levi Eshkol Street sidewalk revealed a course of stones about a metre down. Half a metre from the wall, a patch of stone paving still held the rim of a long-necked jar."},
+      detail: {"ru":"Стена W1 уходила за край раскопа. По черепкам на полу L300 участок датируют III–IV веками. Археологи предполагают, что здесь стоял жилой дом, хотя целиком ни одной комнаты не открыли.","en":"Wall W1 ran beyond the trench. Pottery on floor L300 dates this part of the site to the third or fourth century. The excavators suggest a house, although no complete room was exposed."},
+      references: [["kseast","B · W1, L300"]],
+      locator: {"catalog":"IAA","number":"A-3503 · B · W1, L300","url":"https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=358","grid":[194540,676325],"method":"range"},
+      accessKind: "excavation",
+      approx: true,
+      figures: [{"url":"https://hadashot.iaa.org.il/Images/3513-8.jpg","n":8,"ru":"Стена и пол на плане участка B","en":"Wall and floor in Area B"}],
+      related: "kfar-saba-garden"
+    },
+    {
+      section: "east",
+      id: "en-nabi-yamin-coins",
+      name: {"ru":"Эн-Наби-Ямин · четыре монеты","en":"En-Nabi Yamin · four coins"},
+      aliases: ["Неве Ямин","развязка Неве Ямин","Neve Yamin","Newe Yamin","נווה ימין","נבי ימין","L506","Анастасий I","Юстин I","Justinus","IAA 92561","IAA 92564","IAA 92562","IAA 92563"],
+      coords: [32.178938,34.946343],
+      periods: ["byzantine"],
+      periodText: {"ru":"Византия · VI век","en":"Byzantine · 6th century"},
+      highlight: {"ru":"Как датировать земляной пол по монетам?","en":"How do four coins date a floor?"},
+      desc: {"ru":"Под земляным полом нашли четыре монеты. Две отчеканили при Анастасии I, ещё две при Юстине I. Юстин взошёл на престол в 518 году. Значит, пол над монетами могли утрамбовать только в этом году или позже.","en":"Four coins lay beneath a beaten-earth floor. Two were struck under Anastasius I and two under Justin I. Justin came to the throne in 518, so the floor could only have been laid in that year or later."},
+      detail: {"ru":"В западных квадратах участка C пол L506 примыкал к стене W1 с юга. Монеты дают нижнюю границу датировки. Сколько времени прошло между чеканкой и укладкой пола, неизвестно. Метка обозначает весь участок C.","en":"In the western squares of Area C, floor L506 met the south face of wall W1. The coins give the earliest possible date. We do not know how long they circulated before the floor was laid. The pin covers Area C as a whole."},
+      references: [["kseast","C · L506"]],
+      locator: {"catalog":"IAA","number":"A-3513 · C · L506","url":"https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=358","grid":[195115,676190],"method":"range"},
+      accessKind: "excavation",
+      approx: true,
+      figures: [{"url":"https://hadashot.iaa.org.il/Images/3513-9.jpg","n":9,"ru":"Участок C · пол и стена в разрезе","en":"Area C · floor and wall in section"}],
+      related: "neve-yamin-tombs"
+    },
+    {
+      section: "east",
+      id: "neve-yamin-tombs",
+      name: {"ru":"Неве-Ямин · две гробницы","en":"Neve Yamin · two tombs"},
+      aliases: ["Newe Yamin","Neve Yamin","Неве Ямин","נווה ימין","נוה ימין","склеп","burial chambers","L69","L27","W66","W67"],
+      coords: [32.179931,34.946923],
+      periods: ["byzantine"],
+      periodText: {"ru":"IV–V века","en":"4th–5th centuries"},
+      highlight: {"ru":"Какая из двух гробниц появилась первой?","en":"Which tomb came first?"},
+      desc: {"ru":"По датировке обе гробницы попадают в одни и те же два века. На плане видно, как строители южной гробницы разобрали часть северной ради новой камеры. Так удалось установить очерёдность строительства.","en":"Both tombs date to the same two centuries. Look at the plan where they meet. The builders of the southern tomb cut through part of the northern one to make a new chamber. That gives away which came first."},
+      detail: {"ru":"С юга к порогу подходила мощёная площадка. От свода остались основания. По сторонам центральной камеры видны ниши, входы в которые заложили камнями. Археологи оставили ниши закрытыми. Два сооружения показаны одной меткой на участке A.","en":"A paved yard led to the threshold from the south. Only the springing of the vault survives. Stone blocks sealed the niches along the sides of the main chamber. The excavators left the niches unopened. One marker covers both structures in Area A."},
+      references: [["nyamin","A"]],
+      locator: {"catalog":"IAA","number":"A-8747 · A","url":"https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=26483","grid":[195170,676300],"method":"overviewMap"},
+      accessKind: "excavation",
+      approx: true,
+      figures: [{"url":"https://hadashot.iaa.org.il/Images/8747-3.jpg","n":3,"ru":"Обе гробницы на одном плане","en":"Both tombs on one plan"},{"url":"https://hadashot.iaa.org.il/Images/8747-9.jpg","n":9,"ru":"Мощёный двор L69","en":"Paved yard L69"},{"url":"https://hadashot.iaa.org.il/Images/8747-10.jpg","n":10,"ru":"Основание свода","en":"Base of the vault"},{"url":"https://hadashot.iaa.org.il/Images/8747-2.jpg","n":2,"ru":"Участок A на общей схеме","en":"Area A on the location plan"}],
+      related: "en-nabi-yamin-coins"
+    },
+    {
+      section: "east",
+      id: "matan-mosaic",
+      name: {"ru":"Матан · мозаика над отстойником","en":"Matan · mosaic over a settling pit"},
+      aliases: ["מתן","Mattan","L112","L107","белая мозаика","white tesserae","водостойкая штукатурка","rock-cut basin"],
+      coords: [32.160004,34.976026],
+      periods: ["byzantine"],
+      periodText: {"ru":"Византийское здание · IV–VII века","en":"Byzantine building · 4th–7th centuries"},
+      highlight: {"ru":"Зачем перекладывали белую мозаику?","en":"Why patch a white mosaic?"},
+      desc: {"ru":"Рядом с византийским зданием в скале вырубили квадратную ёмкость. В одном углу оставили небольшое углубление, где собирался осадок. Потом его заделали и поверх заплатки уложили белые кубики мозаики.","en":"Beside a Byzantine building, a square basin was cut into the rock. A hollow in one corner let sediment settle. Someone later filled it in and laid white mosaic cubes over the patch."},
+      detail: {"ru":"На стенках L112 уцелела водостойкая штукатурка. Заделанный отстойник мог означать, что ёмкость стали использовать иначе. В самом здании тоже нашли обломки мозаики. По одной из версий, они упали с верхнего этажа.","en":"Waterproof plaster survives on the walls of L112. Blocking the settling pit may signal a change of use. The building also yielded fragments of mosaic flooring. The excavator suggests these may have fallen from an upper storey."},
+      references: [["matan","L112"]],
+      locator: {"catalog":"IAA","number":"A-6685 · L112","url":"https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=8491","grid":[197910,674084],"method":"range"},
+      accessKind: "excavation",
+      approx: true,
+      figures: [{"url":"https://hadashot.iaa.org.il/Images/6685-12.jpg","n":12,"ru":"Мозаика над заделанным углублением","en":"Mosaic over the blocked pit"},{"url":"https://hadashot.iaa.org.il/Images/6685-11.jpg","n":11,"ru":"Сам отстойник","en":"The settling pit"},{"url":"https://hadashot.iaa.org.il/Images/6685-10.jpg","n":10,"ru":"Ёмкость рядом со зданием","en":"Basin beside the building"},{"url":"https://hadashot.iaa.org.il/Images/6685-1.jpg","n":1,"ru":"План раскопа","en":"Excavation plan"}]
+    },
+    {
+      section: "east",
+      id: "bnei-dror-winepress",
+      name: {"ru":"Бней-Дрор · римская винодельня","en":"Bnei Dror · Roman winepress"},
+      aliases: ["Бней Дрор","Бней-Дрор","Бне Дрор","Bene Deror","Bnei Dror","Bne Dror","בני דרור","L104","L108","גת","давильня"],
+      coords: [32.261783,34.901079],
+      periods: ["roman"],
+      periodText: {"ru":"Римское время · II–III века","en":"Roman · 2nd–3rd centuries"},
+      highlight: {"ru":"Вторая жизнь винного чана","en":"The second life of a wine vat"},
+      desc: {"ru":"Чуть ниже поверхности скрывалась винодельня с квадратной площадкой для давки винограда и круглым чаном диаметром три метра. Когда здесь перестали делать вино, в чан стали сбрасывать битые кувшины, миски и кости животных.","en":"Just below the surface lay a square grape-treading floor and a round vat three metres across. Once winemaking stopped, people used the vat to discard broken jars, bowls and animal bones."},
+      detail: {"ru":"Внутри чана L104 сохранилась ступенька, на дне и стенках — два слоя штукатурки. Глубина чана достигала полутора метров. Место соединения с площадкой L108 разрушено. Как именно туда стекал сок, установить не удалось.","en":"A step survives inside vat L104, with two coats of plaster on the walls and floor. The vat was a metre and a half deep. Damage where it met treading floor L108 obscured the path the juice took into it."},
+      references: [["dror","L108, L104"]],
+      locator: {"catalog":"IAA","number":"A-8892 · L108, L104","url":"https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=26368","grid":[190872,685388],"method":"reference"},
+      accessKind: "excavation",
+      approx: true,
+      figures: [{"url":"https://hadashot.iaa.org.il/Images/8892-3.jpg","n":3,"ru":"Давильня с высоты","en":"Winepress from above"},{"url":"https://hadashot.iaa.org.il/Images/8892-4.jpg","n":4,"ru":"Круглый чан","en":"Round collecting vat"},{"url":"https://hadashot.iaa.org.il/Images/8892-5.jpg","n":5,"ru":"Заполнение чана в разрезе","en":"Section through the vat fill"}]
+    },
+    {
+      section: "east",
+      id: "tel-shevah-winepress",
+      name: {"ru":"Тель-Шевах · винодельня и печь","en":"Tel Shevaḥ · winepress and kiln"},
+      aliases: ["Шевах","Тель Шевах","Тнувот","Тенувот","תל שבח","תנובות","Tel Shevah","Tel Shevach","Tenuvot","Tnuvot","L9","L10","L5","L6","L7","גת"],
+      coords: [32.308307,34.964899],
+      periods: ["roman","byzantine"],
+      periodText: {"ru":"Винодельня I–II веков · печь V–VI веков","en":"Winepress, 1st–2nd centuries · kiln, 5th–6th centuries"},
+      highlight: {"ru":"Гончарная печь прорезала винодельню","en":"A pottery kiln cut through a winepress"},
+      desc: {"ru":"В Тнувот виноград давили на белой мозаике. Сок перетекал из одного отстойника в другой и попадал в глубокий чан. Спустя несколько веков прямо сквозь пол старой винодельни гончары выкопали круглую печь.","en":"At Tenuvot, grapes were trodden on a white mosaic. The juice flowed through two settling basins into a deep vat. Centuries later, potters dug a round kiln through the floor of the old winepress."},
+      detail: {"ru":"На плане проследите путь от L5 к L6 и дальше к чану L7. Позже проход между отстойниками закрыли черепком и розовой штукатуркой. У печи L10 уцелел центральный столб и часть кирпичных арок.","en":"Trace the flow from L5 to L6 and on to vat L7 on the plan. A potsherd and pink plaster were later used to plug the opening between the basins. A central pillar and parts of the brick arches survive in kiln L10."},
+      references: [["shevah","L5–L7, L9, L10"]],
+      locator: {"catalog":"IAA","number":"A-8803 · L5–L7, L9, L10","url":"https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=26290","grid":[196897,690532],"method":"range"},
+      accessKind: "excavation",
+      approx: true,
+      figures: [{"url":"https://hadashot.iaa.org.il/Images/8803-3.jpg","n":3,"ru":"Мозаичный пол винодельни","en":"Mosaic floor of the winepress"},{"url":"https://hadashot.iaa.org.il/Images/8803-2.jpg","n":2,"ru":"Отстойники, чан и печь на плане","en":"Basins, vat and kiln on the plan"},{"url":"https://hadashot.iaa.org.il/Images/8803-5.jpg","n":5,"ru":"Центральный столб печи","en":"Central pillar of the kiln"}]
     }
   ]
 };

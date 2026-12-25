@@ -49,7 +49,7 @@ const ILExplore = (() => {
       const {x,y}=project(site.coords);
       return {x,y,sites:[site]};
     });
-    // Always merge the nearest pair first. At most 129 rows, only on zoom or filter changes.
+    // Always merge the nearest pair first. Recompute only on zoom or filter changes.
     for(;;){
       let best=distance*distance,a,b;
       for(let i=0;i<out.length;i++){

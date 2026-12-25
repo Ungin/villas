@@ -87,12 +87,12 @@ function checkMap(group, js, arch) {
     }
     run("state.q=''");
     if (arch) {
-      for(const [zone,n] of Object.entries({sharon:82,apollonia:13,poleg:4,netanya:9,hefer:4,hadera:15,caesarea:14,east:23,ibreika:18})){
+      for(const [zone,n] of Object.entries({sharon:92,apollonia:13,poleg:4,netanya:9,hefer:4,hadera:15,caesarea:14,east:33,"kfar-saba":6,ibreika:18})){
         assert.equal(run('ARCH_SITES.filter(s=>IL.inZone(s,'+JSON.stringify(zone)+')).length'),n,zone);
         assert.equal(run('state.areaHash="#'+zone+'";visibleSites().length'),data.length,zone);
       }
       run('state.areaHash=""');
-      for(const [term,n] of Object.entries({'Апполония':13,'Шарон':82,'Netanya':9,'Нетанья':9,'נתניה':9,'Арсуф':13,'Хадера':15,'Eastern Sharon':23,'Ибрейка':18,'Kh. Ibreika':18,'אבריכה':18,'A-7497':4,'A-8255':3,'A-4093':1,'1472-2013':1,'A-2178':1,'B-255':1,'B255/2002':1,'A 8255':3,'A-5123':1,'A-4201':1,'A-8000':1,'A-8215':9,'J9':1,'T30':1,'A-8338':2})){
+      for(const [term,n] of Object.entries({'Апполония':13,'Шарон':92,'Netanya':9,'Нетанья':9,'נתניה':9,'Арсуф':13,'Хадера':15,'Eastern Sharon':33,'Кфар-Сава':6,'Кфар Саба':6,'Kfar Saba':6,'Kefar Sava':6,'כפר סבא':6,'Тнувот':1,'בני דרור':1,'A-3425':1,'A-3503':1,'A-3513':1,'A-8747':1,'Ибрейка':18,'Kh. Ibreika':18,'אבריכה':18,'A-7497':4,'A-8255':3,'A-4093':1,'1472-2013':1,'A-2178':1,'B-255':1,'B255/2002':1,'A 8255':3,'A-5123':1,'A-4201':1,'A-8000':1,'A-8215':9,'J9':1,'T30':1,'A-8338':2})){
         assert.equal(run('state.q='+JSON.stringify(term)+';visibleSites().length'),n,term);
       }
       run('state.q=""');
@@ -126,7 +126,7 @@ const legacy=read("regions/israel/atlas.js");
 const dest=vm.runInNewContext(part(legacy,"const oldVillas","  function follow")+"\ndestination");
 for(const v of villas)assert.equal(dest("#"+v.id),"villas.html");
 for(const h of ["","#","#%E0%A4%A","#not-a-place"])assert.equal(dest(h),"");
-for(const h of ["#site=netanya-mosaic","#period=roman","#netanya","#visit"])assert.equal(dest(h),"sites.html");
+for(const h of ["#site=netanya-mosaic","#period=roman","#netanya","#kfar-saba","#visit"])assert.equal(dest(h),"sites.html");
 const guide=execute("ru","")("({ILGuide,ILExplore,IL})");
 const {ILGuide:g,ILExplore:ex}=guide;
 assert.deepEqual(Array.from(ex.ids).sort(),Array.from(ids(sites.filter(s=>guide.IL.inZone(s,"netanya")))).sort());
@@ -138,7 +138,7 @@ for(const s of sites){
   }
   if(row.access==="visit"){
     const regional=guide.IL.byId.get(s.id);
-    assert(s.region!=="west_bank" && (regional?["park","apPark","display"].includes(regional.accessKind):s.access?.ru),s.id);
+    assert(s.region!=="west_bank" && (regional?["park","apPark","display","garden"].includes(regional.accessKind):s.access?.ru),s.id);
   }
 }
 for(const [key,labels] of Object.entries(g.labels)){
@@ -150,7 +150,7 @@ for(const [key,labels] of Object.entries(g.labels)){
   }
   assert.equal(covered.size,sites.length);
 }
-assert.equal(sites.filter(s=>g.entry(s).access==="visit").length,51);
+assert.equal(sites.filter(s=>g.entry(s).access==="visit").length,52);
 assert.deepEqual(Array.from(ids(sites.filter(s=>guide.IL.inZone(s,"netanya") && g.accepts(s,{access:"visit",type:"mosaic",level:"local"})))),["netanya-mosaic"]);
 for(const scale of [100,1000,10000]){
   const pins=ex.groups(sites,([y,x])=>({x:x*scale,y:y*scale}),36);
@@ -259,7 +259,7 @@ function labelScenario(width,lang){
 }
 for(const width of [320,354,360,390,430,1280])for(const lang of ['ru','en'])labelScenario(width,lang);
 const coast=run("IL_SHARON");
-assert.equal(coast.places.length,69);
+assert.equal(coast.places.length,79);
 for(const p of coast.places){
   assert(p.coords[0]>32.14 && p.coords[0]<32.52 && p.coords[1]>34.80 && p.coords[1]<34.99,p.id);
   assert(p.references.length && p.references.every(([id,,n])=>{
@@ -309,7 +309,7 @@ for(const [id,count] of [["hadera-press",7],["apollonia-arsuf",11],["apollonia-w
 }
 for(const term of ["I8202","A-7328","A-6253","L113","A-6826"])
   assert(run("ARCH_SITES.some(s=>IL.matches(s,"+JSON.stringify(term)+"))"),term);
-assert.equal(sites.length,129);
+assert.equal(sites.length,139);
 assert.equal(villas.length,42);
 assert(!villas.some(s=>s.id==="tel-afar-basilica"));
 assert.equal(villas.find(s=>s.id==="ibreika-villa").subtype,"probable-villa");
@@ -322,6 +322,31 @@ assert.equal(ibreika.filter(s=>s.periods.includes("bronze-early")).length,0);
 for(const id of ["eyal-bronze-a","eyal-bronze-d"]){
   assert(sandbox.IL.inZone({id},"east")&&!sandbox.IL.inZone({id},"ibreika"));
 }
+// Check the visible home totals against the actual catalogue in both languages.
+const total=sites.length, sharon=sites.filter(s=>sandbox.IL.inZone(s,"sharon")).length;
+assert(landing.includes(total+" places · "+periods.length+" eras")&&landing.includes(total+" мест · "+periods.length+" эпох"));
+assert(landing.includes("All "+sharon+" places")&&landing.includes("Все "+sharon+" места"));
+const il07=new Set(["kspark","dror","shevah","nyamin","matan","kseast","ksmor","qedumim"]);
+const batch=coast.places.filter(p=>il07.has(p.references[0][0]));
+assert.equal(batch.length,10);
+assert.equal(batch.flatMap(p=>p.figures||[]).length,23);
+for(const p of batch){
+  const site=sites.find(s=>s.id===p.id), visit=p.id==="kfar-saba-garden";
+  assert.equal(g.entry(site).access,visit?"visit":"study",p.id);
+  assert(!p.villa && g.entry(site).type.length,p.id);
+  assert(p.references.every(([key])=>coast.sources[key].citation));
+  if(!visit)assert(p.approx && p.locator.grid && p.figures.length,p.id);
+  for(const lang of ["ru","en"]){
+    const html=run('ILCards.card(ARCH_SITES.find(s=>s.id==='+JSON.stringify(p.id)+'),'+JSON.stringify(lang)+',true,{},"",true)');
+    assert.equal(html.includes("google.com/maps"),visit,p.id);
+    if(visit)assert(html.includes("kfar-saba-museum.org/") && html.includes("23"));
+    else assert(html.includes(p.locator.grid.join(" / ")),p.id);
+  }
+}
+const kfar=sites.filter(s=>sandbox.IL.inZone(s,"kfar-saba"));
+assert.deepEqual(Array.from(kfar.filter(s=>g.accepts(s,{access:"visit",type:"craft",level:"local"})),s=>s.id),["kfar-saba-garden"]);
+assert(!kfar.some(s=>g.entry(s).type.includes("mosaic"))); // A replica at the garden.
+assert(g.entry(sites.find(s=>s.id==="tel-shevah-winepress")).type.includes("mosaic"));
 const il06 = new Set(["afarch","ibdoor","ibeast","ibwest","ibpit","ibnw","ibyannai","jal"]);
 const additions = coast.places.filter(p=>il06.has(p.references[0][0]));
 assert.equal(additions.length,13);

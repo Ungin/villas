@@ -98,7 +98,7 @@ const ILCards = (() => {
       loc?.method==="scaled"?tr("План совмещён с диапазоном координат отчёта по масштабу и северу. Возможна погрешность в десятки метров.","Plan aligned to the published grid range using its scale and north arrow. Positions may be off by tens of metres."):
       loc?.method==="range"?tr("Середина диапазона координат в отчёте","Midpoint of the published grid range"):"";
     const coords=(method?'<p class="il-locator">'+esc(method)+'</p>':"")+grid+`<div class="il-coords">${approx}${esc(site.coords.join(", "))}</div>`;
-    const showMap=!p?.section || (!p.approx && ["apPark","display","trail"].includes(p.accessKind));
+    const showMap=!p?.section || (!p.approx && ["apPark","display","garden","trail"].includes(p.accessKind));
     const mapLink=!showMap?"":link("https://www.google.com/maps/search/?api=1&query="+latlon,tr("Показать на Google Картах","View on Google Maps"),"il-map",
       p?.id==="caesarea-harbour"?tr("Акватория порта","Harbour basin"):tr("Место объекта · без маршрута","Site location · no directions"));
     const entrance=IL.byId.get(IL.hub).entrance;
@@ -110,6 +110,7 @@ const ILCards = (() => {
         excavation:tr("Участок археологических работ. Сохранность на поверхности и доступ не подтверждены.","Fieldwork location. Access and visible remains are unconfirmed."),
         area:tr("Показан район находки. Точное место раскопа не установлено.","General find area. The precise dig location is unconfirmed."),
         sea:tr("Подводная разведка. Находки сделаны в море.","Underwater survey area. The finds were made offshore."),
+        garden:tr("Сад на ул. Дерех-Кдумим, 23. Дни посещения ограничены. Перед поездкой сверьте расписание музея.","The garden is at 23 Derekh Qedumim. Opening days are limited. Check the museum’s schedule before visiting."),
         display:tr("Мозаика выставлена в саду Яд ле-Баним. Метка указывает на сад.","The mosaic is on display in Yad LaBanim Garden. The marker locates the garden."),
         trail:tr("Перед прогулкой сверьте маршрут и доступ к тропам на сайте управления парков.","Check the route and trail availability with the parks authority."),
         unknown:tr("Свободный доступ к памятнику не подтверждён.","Public access to this site is unconfirmed.")
@@ -117,6 +118,7 @@ const ILCards = (() => {
       visit='<div class="popup-access">'+instructions[p.accessKind]+'</div>';
       if(p.accessKind==="apPark")visit+=reference(["appark"],lang)+
         link("https://waze.com/ul?q=Apollonia%20National%20Park",tr("Найти парк в Waze","Find the park in Waze"),"il-map",tr("По названию парка","By park name"));
+      if(p.accessKind==="garden")visit+=reference(["kspark"],lang);
       if(p.accessKind==="trail")visit+=reference([p.section==="poleg"?"tpolm":"samres"],lang);
     }else if(p){
       if(p.accessKind==="park"||p.accessKind==="interior"){
@@ -141,6 +143,7 @@ const ILCards = (() => {
       const children=IL.places.filter(s=>s.overview===p.id && !neighbours.has(s.id));
       if(children.length)nearby+='<details class="il-near"><summary>'+tr("Рядом","Nearby")+" · "+children.length+"</summary>"+
         children.map(s=>jump(s.id,s.name[lang])).join("")+"</details>";
+      if(IL.inZone(site,"kfar-saba"))nearby+='<a class="il-focus" data-il-focus="kfar-saba" href="sites.html?lang='+esc(lang)+'#kfar-saba">'+tr("Кфар-Сава крупным планом","Zoom to Kfar Saba")+" →</a>";
       if(IL.inZone(site,"ibreika"))nearby+='<a class="il-focus" data-il-focus="ibreika" href="sites.html?lang='+esc(lang)+'#ibreika">'+tr("Ибрейка крупным планом","Zoom to Ibreika")+" →</a>";
     }
     const shore=p?.shore?link(p.shore.url,tr("Стенд о гавани Себастос","Sebastos harbour panel"),"il-source",p.shore.coords.join(", ")):"";

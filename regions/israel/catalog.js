@@ -10,6 +10,7 @@ const IL = (() => {
     poleg:{ru:"Шфаим, Полег и Эвен-Йехуда",en:"Shefayim, Poleg and Even Yehuda",aliases:["Полег","Poleg","פולג"]},
     netanya:{ru:"Нетания",en:"Netanya",aliases:["Нетания","Нетанья","Натания","Натанья","Нетании","Netanya","Natanya","נתניה"]},
     east:{ru:"Восточный Шарон",en:"Eastern Sharon",aliases:["Восточный Шарон","Eastern Sharon","מזרח השרון"]},
+    "kfar-saba":{ru:"Кфар-Сава",en:"Kfar Saba",aliases:["Кфар-Сава","Кфар-Саба","Кфар-Саве","Кфар-Сабе","Kfar Saba","Kfar Sava","Kefar Saba","Kefar Sava","Kafr Saba","כפר סבא"]},
     ibreika:{ru:"Ибрейка",en:"Ibreika",aliases:["Ибрейка","Ибрика","Хирбат Ибрейка","Хирбет Ибрейка","Ibreika","Khirbat Ibreika","Kh. Ibreika","אבריכה","אבריקה"]},
     hefer:{ru:"Долина Хефер",en:"Emek Hefer",aliases:["Хефер","Долина Хефер","Emek Hefer","עמק חפר"]},
     hadera:{ru:"Хадера",en:"Hadera",aliases:["Хадера","Hadera","חדרה"]},
@@ -21,6 +22,7 @@ const IL = (() => {
     const p=byId.get(site.id);
     if(key==="sharon")return !!p;
     // The early Bronze Age areas on the same pipeline belong to a separate site.
+    if(key==="kfar-saba")return p?.section==="east" && p.id.startsWith("kfar-saba-");
     if(key==="ibreika")return p?.section==="east" && p.id.startsWith("ibreika-");
     return section(p)===key;
   }

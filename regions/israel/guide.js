@@ -8,9 +8,11 @@ const ILGuide=(()=>{
   const local=set(`tel-poleg poleg-cut tel-mikhmoret tel-girit tel-gador tel-zeror netanya-mosaic
     netanya-anchors netanya-iron-anchors umm-khalid-roman-villa kiryat-nordau ramat-poleg-flint
     ibreika-villa ibreika-dinars jaljuliya-acheulian hadera-press tel-afar tel-afar-basilica
+    kfar-saba-weight kfar-saba-millstone en-nabi-yamin-coins bnei-dror-winepress tel-shevah-winepress
     apollonia-roman-villa bet-eliezer-pool caesarea-high-aqueduct caesarea-birds-mosaic`);
   const topics={
-    town:set(`shaar-hagolan tel-dan tel-hazor tel-megiddo beit-shean tzippori ancient-katzrin gamla
+    town:set(`kfar-saba-garden kfar-saba-eshkol kfar-saba-mor kfar-saba-millstone en-nabi-yamin-coins matan-mosaic
+      shaar-hagolan tel-dan tel-hazor tel-megiddo beit-shean tzippori ancient-katzrin gamla
       achziv tel-dor caesarea-maritima apollonia-arsuf old-jaffa tel-afek-antipatris tel-gezer
       beit-guvrin-maresha tel-lachish tel-bet-shemesh tel-miqne-ekron ashkelon emmaus-nicopolis
       tel-arad tel-beer-sheva mamshit haluza shivta avdat ein-gedi qumran city-of-david
@@ -21,21 +23,22 @@ const ILGuide=(()=>{
     monument:set(`khirbet-minya gamla masada mezad-tamar khirbet-qeiyafa herodium alexandrium
       caesarea-theatre caesarea-promontory-palace caesarea-coastal-hippodrome caesarea-eastern-hippodrome
       caesarea-birds-mosaic apollonia-roman-villa umm-khalid-roman-villa tel-gador ibreika-villa tel-arad`),
-    mosaic:set(`netanya-mosaic kiryat-nordau caesarea-birds-mosaic apollonia-u tel-afar ibreika-villa
+    mosaic:set(`matan-mosaic tel-shevah-winepress netanya-mosaic kiryat-nordau caesarea-birds-mosaic apollonia-u tel-afar ibreika-villa
       beit-alfa tzippori hamat-tiberias khirbet-minya susya`),
-    sacred:set(`beit-shearim hamat-tiberias beit-alfa umm-el-kanatir kursi banias emmaus-nicopolis
+    sacred:set(`neve-yamin-tombs beit-shearim hamat-tiberias beit-alfa umm-el-kanatir kursi banias emmaus-nicopolis
       ein-gedi jerusalem-archaeological-park ramla-white-mosque-pool tel-shiloh susya eshtemoa-synagogue
       caesarea-mithraeum caesarea-temple-platform caesarea-synagogue kiryat-nordau apollonia-k
       apollonia-p ibreika-b2 ibreika-mausoleum tel-afar-basilica`),
-    craft:set(`tel-miqne-ekron tel-bet-shemesh netanya-agam-3 tel-ifshar umm-khalid-quarry apollonia-o
+    craft:set(`kfar-saba-garden kfar-saba-millstone bnei-dror-winepress tel-shevah-winepress
+      tel-miqne-ekron tel-bet-shemesh netanya-agam-3 tel-ifshar umm-khalid-quarry apollonia-o
       apollonia-n apollonia-w hadera-press hadera-winepress bet-eliezer-pool kh-burin ibreika-b2
       ibreika-wine ibreika-store ibreika-oil ibreika-west-wine ibreika-east-wine ibreika-press-bed
       ibreika-east-c ramat-poleg-flint`),
-    water:set(`tel-dor city-of-david ramla-white-mosque-pool caesarea-harbour caesarea-high-aqueduct
+    water:set(`matan-mosaic tel-dor city-of-david ramla-white-mosque-pool caesarea-harbour caesarea-high-aqueduct
       caesarea-public-baths caesarea-governor-baths poleg-cut netanya-iron-anchors netanya-anchors
       tel-mikhmoret apollonia-x hadera-west caesarea-lower-aqueduct bet-eliezer-pool ibreika-road
       ibreika-dinars ibreika-flint-d`),
-    find:set(`nahal-mearot shaar-hagolan qumran nahal-rishpon netanya-iron-anchors netanya-anchors
+    find:set(`kfar-saba-weight en-nabi-yamin-coins nahal-mearot shaar-hagolan qumran nahal-rishpon netanya-iron-anchors netanya-anchors
       umm-khalid-zvi-alon apollonia-r apollonia-m ramat-poleg-flint even-yehuda-flint kh-burin
       ibreika-pit ibreika-dinars ibreika-east-b ibreika-flint-c ibreika-flint-d jaljuliya-acheulian`)
   };
@@ -48,7 +51,7 @@ const ILGuide=(()=>{
       craft:["Ремёсла и винодельни","Crafts & winepresses"],water:["Вода и дороги","Water & roads"],find:["Находки и стоянки","Finds & camps"]}
   };
   const check=set("khirbet-qeiyafa tel-bet-shemesh");
-  const visitKinds=new Set(["park","apPark","display"]);
+  const visitKinds=new Set(["park","apPark","display","garden"]);
   const checkKinds=new Set(["trail","interior"]);
   function access(site,p){
     if(p?.accessKind==="sea")return "sea";

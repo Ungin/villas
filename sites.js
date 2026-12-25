@@ -200,9 +200,10 @@ function renderList(vis) {
   const nearby=s=>area && IL.inZone(s,area);
   const count=document.getElementById("count");
   count.textContent=t().shown(vis.length,ARCH_SITES.length);
-  if(area==="netanya"){
+  if(area==="netanya" || area==="kfar-saba"){
     const n=vis.filter(nearby).length;
-    count.textContent=state.lang==="ru" ? `Нетания · ${n}   /   Весь атлас · ${vis.length}` : `Netanya · ${n}   /   Full atlas · ${vis.length}`;
+    const cityName=IL.zones[area][state.lang];
+    count.textContent=`${cityName} · ${n}   /   ${state.lang==="ru"?"Весь атлас":"Full atlas"} · ${vis.length}`;
   }
   list.innerHTML = "";
 

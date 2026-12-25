@@ -1,12 +1,12 @@
 (() => {
   "use strict";
-  // Freeze the legacy villa URLs here. The landing page needs no map or catalogue download.
+  // Freeze the legacy villa URLs here. The atlas uses the site catalogue and loads no villa map.
   const oldVillas=new Set(`masada-northern-palace herodium-upper-palace dok-fortress alexandrium-sartaba apollonia-roman-villa cypros-fortress hyrcania-fortress ein-feshkha horvat-aqav caesarea-promontory-palace jerusalem-herods-palace-citadel sepphoris-dionysus-house horvat-eleq ein-yael khirbet-el-muraq tel-anafa caesarea-birds-mosaic jericho-winter-palaces banias-agrippa-palace lod-mosaic-villa jerusalem-palatial-mansion caesarea-maritima beit-shean-scythopolis sepphoris-tzippori tiberias-hamat hippos-sussita gamla beit-guvrin-maresha ashkelon akko-ptolemais tel-dor antipatris-tel-afek emmaus-nicopolis jerusalem-aelia-capitolina sebastia-samaria banias-caesarea-philippi magdala avdat mamshit shivta umm-khalid-roman-villa ibreika-villa`.split(" "));
   function destination(hash){
     let id;
     try{id=decodeURIComponent(hash.slice(1))}catch{return ""}
     if(oldVillas.has(id))return "villas.html";
-    if(/^(?:site=[a-z0-9-]+|period=[a-z0-9-]+|visit|sharon|netanya|caesarea|apollonia|east|poleg|hefer|hadera|ibreika)$/.test(id))return "sites.html";
+    if(/^(?:site=[a-z0-9-]+|period=[a-z0-9-]+|visit|sharon|netanya|caesarea|apollonia|east|poleg|hefer|hadera|ibreika|kfar-saba)$/.test(id))return "sites.html";
     return "";
   }
   function follow(){

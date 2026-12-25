@@ -18,18 +18,19 @@ body.atlas-page{height:auto;min-height:100%;background:var(--paper);color:var(--
 .section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px}
 .section-title h2{font:normal clamp(28px,2.5vw,40px)/1.2 Georgia,serif;letter-spacing:-.02em;margin:0}
 .section-title a{font-weight:600;font-size:14px}
-.chapters{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .chapter{display:flex;align-items:flex-start;gap:16px;padding:23px 18px;background:#fffdf8;border-radius:12px;border:1px solid #d6d9cd;transition:border-color .2s,box-shadow .2s}
 .chapter:hover{border-color:var(--jade);box-shadow:0 4px 14px #304c4210}
 .chapter svg{flex:none;width:clamp(64px,5.4vw,88px);border-radius:50%;background:#145954;color:#f5cc85}
-.chapter:nth-child(2) svg{background:#a95233;color:#ffdeb1}
-.chapter:nth-child(3) svg{background:#365561;color:#f7ce8f}
+.chapter:nth-child(2) svg{background:#6d4d69;color:#ffdeb1}
+.chapter:nth-child(3) svg{background:#a95233;color:#ffdeb1}
+.chapter:nth-child(4) svg{background:#365561;color:#f7ce8f}
 .chapter strong{font:600 24px Georgia,serif;margin-right:10px}
 .chapter small{font:600 13px Inter,system-ui,sans-serif;color:#86502e;white-space:nowrap}
 .chapter p{font-size:15px;line-height:1.55;color:#455956;margin:8px 0 0}
 @media(max-width:1100px){
   .front{padding-block:36px}.seascape{right:-5%}
-  .chapter{flex-direction:column;padding:18px}.chapters{gap:14px}
+  .chapter{padding:18px}.chapters{gap:14px}
 }
 @media(min-width:761px) and (max-width:950px){
   .coast{min-height:320px}.seascape{right:-12%}.start{gap:15px;font-size:14px}
