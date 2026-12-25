@@ -150,23 +150,20 @@ const ILExplore = (() => {
     }
     search.addEventListener("input",()=>{
       clearTimeout(timer);
-      timer=setTimeout(()=>{
-        if(search.value.trim())find(false);
-        else if(state.areaHash){
-          const rows=visible().filter(s=>IL.inZone(s,state.areaHash.slice(1)));
-          frame(rows.map(s=>s.coords));
-        }
-        else frame(visible().map(s=>s.coords));
-      },320);
+      if(search.value.trim())timer=setTimeout(()=>find(false),320);
     });
     search.addEventListener("keydown",e=>{
       if(e.key==="Enter" && !e.isComposing){e.preventDefault();find(true)}
     });
-    map.on("popupopen dragstart",()=>clearTimeout(timer));
+    // Filters change the pins in place. A delayed search must not move the map
+    // after the user has chosen a filter or adjusted the view.
+    const cancelFind=()=>clearTimeout(timer);
+    map.on("popupopen dragstart zoomstart",cancelFind);
+    for(const el of [refine,options,...document.querySelectorAll("[data-visit]")])
+      el.addEventListener("click",cancelFind,true);
+    options.addEventListener("change",cancelFind);
     get("reset-atlas").onclick=()=>{
       clearTimeout(timer);reset();expand(false);
-      if(arch && state.areaHash)focus(state.areaHash.slice(1));
-      else frame(data.map(s=>s.coords));
     };
 
     function render(vis){

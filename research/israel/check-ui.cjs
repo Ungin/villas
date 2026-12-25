@@ -34,6 +34,53 @@ async function load(page,params,width){
  assert(one('#nm-about').textContent.includes('v'+release));
  if(width<=660)assert.equal(one('.nav-tabs a').textContent,ru?'Атлас':'Atlas');
  assert(!one('#il-region')); assert(!one('.sb-controls select'));
+ // A visitor pans away from the initial area and narrows the results there.
+ // Even a transient fit followed by a corrective pan would be distracting.
+ async function checkFilterView(){
+   const map=run('map'), arch=page==="sites.html";
+   map.closePopup();
+   map.setView([32.31462,34.84931],15,{animate:false});
+   const view=()=>[map.getCenter().lat,map.getCenter().lng,map.getZoom()];
+   const initial=view();
+   let moves=0;
+   const track=()=>moves++;
+   map.on("movestart zoomstart",track);
+   const unchanged=label=>{
+     assert.deepEqual(view(),initial,page+" "+label);
+     assert.equal(moves,0,page+" moved during "+label);
+   };
+   const click=selector=>{one(selector).click();unchanged(selector)};
+   click("#filter-toggle");
+   if(arch){
+     click('[data-filter=access] [data-value=visit]');
+     click('[data-filter=type] [data-value=mosaic]');
+     click('[data-filter=level] [data-value=local]');
+     assert.equal(all(".site-card").length,4);
+     click("#pf-none");assert.equal(all(".site-card").length,0);
+     click('.pf-row[data-id="byzantine"]');
+     click("#pf-all");click("#f-unesco");
+     click("#reset-atlas");
+     click("#sidebar-close");click("#trip-toggle");click("#trip-toggle");
+     click("#filter-toggle");
+     const q=one("#search");
+     q.value="Kfar Saba";q.dispatchEvent(new w.Event("input"));
+     click('[data-filter=type] [data-value=craft]');
+     assert.equal(all(".site-card").length,2);
+     await new Promise(r=>setTimeout(r,380));unchanged("filter during search");
+     q.value="";q.dispatchEvent(new w.Event("input"));
+     await new Promise(r=>setTimeout(r,380));unchanged("clear search");
+   }else{
+     click("#f-villa");click(".star-btn");click("#f-wb");
+     assert(all(".site-card").length<42);
+   }
+   click("#reset-atlas");click("#sidebar-close");
+   assert.equal(all(".site-card").length,arch?139:42);
+   await new Promise(r=>setTimeout(r,50));unchanged("reset and close");
+   map.off("movestart zoomstart",track);
+   one(".il-home").click();
+   assert(map.getZoom()<initial[2],"Home must still reframe Israel");
+   console.log("Stable center and zoom through filters, reset and close OK",page,width);
+ }
  if(page==="sites.html" && params.includes("&type=mosaic")){
    assert.equal(all(".site-card").length,4);
    assert.equal(one("#trip-toggle").getAttribute("aria-pressed"),"true");
@@ -149,6 +196,8 @@ async function load(page,params,width){
    one('[data-filter="access"] [data-value="visit"]').click();
    assert.equal(all(".site-card").length,1);assert.equal(one(".site-card").dataset.id,"kfar-saba-garden");
    console.log("Kfar Saba, glass weight, garden, museum and travel filter OK",width);
+   one("#reset-atlas").click();
+   await checkFilterView();
   }else if(params.endsWith('#ibreika')){
 
    assert.equal(all('.site-card').length,139);
@@ -214,6 +263,7 @@ async function load(page,params,width){
    assert(url.includes("villas.html?") && url.endsWith("#ibreika-villa"));
    one("#filter-toggle").click();assert(!one("#options").hidden);
    assert(!one("#sidebar").inert && d.activeElement!==one("#search"));
+   await checkFilterView();
  }else if(page==="index.html"){
    assert(!one("#map")&&!one('script[src*="app.js"]'));
    assert(one(".start a").href.includes('sites.html?lang='+(ru?'ru':'en')));

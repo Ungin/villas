@@ -257,9 +257,6 @@ function changeGuide(key,value){
   if(location.hash==="#visit" && state.guide.access!=="visit")
     history.replaceState(null,"",location.pathname+location.search);
   applyFilters();
-  const rows=visibleSites();
-  const nearby=state.areaHash && rows.filter(s=>IL.inZone(s,state.areaHash.slice(1)));
-  atlas.frame((nearby?.length?nearby:rows).map(s=>s.coords));
 }
 function updateGuide(count){
   const label=state.guide.access==="visit"?t().visit+" · "+count:t().visit;
