@@ -9,14 +9,12 @@ const ILMap = (() => {
       sat: L.tileLayer(
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
         { maxZoom: 19, attribution: "Tiles © Esri — Maxar, Earthstar Geographics" }
-      ),
-      light: L.tileLayer(
-        "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-        { maxZoom: 20, subdomains: "abcd", attribution: "© OpenStreetMap · © CARTO" }
       )
     };
 
-    let currentBase = "light";
+    // Light mode restyles only the terrain tiles. No extra provider or API key.
+    BASEMAPS.light=BASEMAPS.topo;
+    let currentBase = "topo";
     BASEMAPS[currentBase].addTo(map);
     map.fitBounds(L.latLngBounds(data.map(s => s.coords)).pad(0.06));
 
@@ -41,10 +39,14 @@ const ILMap = (() => {
         btn.setAttribute("aria-pressed",String(key===currentBase));
         btn.onclick = () => {
           if (key === currentBase) return;
-          map.removeLayer(BASEMAPS[currentBase]);
+          if(BASEMAPS[key]!==BASEMAPS[currentBase]){
+            map.removeLayer(BASEMAPS[currentBase]);
+            BASEMAPS[key].addTo(map);
+          }
           currentBase = key;
-          document.getElementById("map").classList.toggle("map-base-sat", key === "sat");
-          BASEMAPS[key].addTo(map);
+          const viewport=map.getContainer();
+          viewport.classList.toggle("map-base-sat",key==="sat");
+          viewport.classList.toggle("map-base-light",key==="light");
           renderBasemapControl();
         };
         div.appendChild(btn);

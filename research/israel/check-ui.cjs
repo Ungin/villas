@@ -46,6 +46,14 @@ async function load(page,params,width){
   }
   if(!w.location.hash){
    const count=()=>all(".site-card").length;
+   assert.equal(one(".basemap-btn.active").textContent,ru?"Рельеф":"Terrain");
+   for (const i of [2,1,0]){
+     all(".basemap-btn")[i].click();
+     assert.equal(all(".basemap-btn")[i].getAttribute("aria-pressed"),"true");
+     assert.equal(one("#map").classList.contains("map-base-light"),i===2);
+     assert.equal(one("#map").classList.contains("map-base-sat"),i===1);
+     assert(!one('img[src*="cartocdn"]'));
+   }
    const action=(group,value)=>one('[data-filter="'+group+'"] [data-value="'+value+'"]').click();
    assert.equal(run("markerLayer.getLayers().length")+all(".il-bundle span").reduce((sum,n)=>sum+Number(n.textContent),0),129);
    const z=run("map.getZoom()");run("const cluster=Object.values(map._layers).find(l=>l.options?.icon?.options.className==='il-bundle');cluster.fire('click')");

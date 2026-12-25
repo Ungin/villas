@@ -159,6 +159,7 @@ body.map-page{--sidebar-w:clamp(366px,30vw,430px);--hair:#d8ded5;--soft:#e6efeb;
 #sidebar .sb-footer{font-size:11px;color:var(--muted);padding:10px 17px}
 #sidebar .list-empty{color:var(--muted);font-size:14px}
 #map{background:#d7e2e0;isolation:isolate}
+#map.map-base-light .leaflet-tile-pane{filter:saturate(.46) contrast(.84) brightness(1.1)}
 #map .basemap-control,#map .leaflet-control-zoom,#map .il-home{background:#fff;border:1px solid #14372b25;border-radius:10px;overflow:hidden;color:var(--ink);box-shadow:0 2px 8px #183d4236}
 #map .basemap-btn{font-size:13px;color:var(--ink);border-color:var(--hair);min-height:40px}
 #map .basemap-btn.active{background:var(--jade);color:#fff}

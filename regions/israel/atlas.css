@@ -7,7 +7,7 @@ body.atlas-page{height:auto;min-height:100%;background:var(--paper);color:var(--
 .front{padding:52px 0 55px var(--gutter)}
 .kicker{display:flex;align-items:center;gap:14px;text-transform:uppercase;color:#8b4b29;font-size:13px;letter-spacing:.16em;font-weight:700}
 .kicker:before{content:"";width:32px;border-top:2px solid}
-.front h1{font:normal clamp(44px,5vw,79px)/1.04 Georgia,"Times New Roman",serif;letter-spacing:-.036em;max-width:9.6em;margin:22px 0 16px;text-wrap:balance}
+.front h1{color:var(--ink);text-shadow:none;white-space:normal;font:normal clamp(44px,5vw,79px)/1.04 Georgia,"Times New Roman",serif;letter-spacing:-.036em;max-width:9.6em;margin:22px 0 16px;text-wrap:balance}
 .front p{margin:0;color:#455956;font-size:clamp(16px,1.3vw,21px);line-height:1.5}
 .start{display:flex;align-items:center;gap:26px;margin-top:32px;font-weight:600;font-size:16px}
 .start a{display:inline-flex;align-items:center;gap:10px;min-height:52px}

@@ -21,7 +21,7 @@ const I18N = {
     clearEras: "Снять все",
     shown: (n, total) => `Показано ${n} из ${total}`,
     empty: "Ничего не нашлось. Измените запрос или сбросьте фильтры.",
-    sources: "Данные: IAA · Wikipedia · Vici · HMDB · Israel Nature & Parks Authority · UNESCO. Карта: Esri, CARTO, OpenStreetMap.",
+    sources: "Данные: IAA · Wikipedia · Vici · HMDB · Israel Nature & Parks Authority · UNESCO. Карта: Esri.",
     basemaps: { topo: "Рельеф", sat: "Спутник", light: "Светлая" },
     westBankBadge: "Западный берег",
     unescoBadge: "ЮНЕСКО",
@@ -43,7 +43,7 @@ const I18N = {
     clearEras: "Clear",
     shown: (n, total) => `Showing ${n} of ${total}`,
     empty: "No results. Try a different search or reset the filters.",
-    sources: "Data: IAA · Wikipedia · Vici · HMDB · Israel Nature & Parks Authority · UNESCO. Map: Esri, CARTO, OpenStreetMap.",
+    sources: "Data: IAA · Wikipedia · Vici · HMDB · Israel Nature & Parks Authority · UNESCO. Map: Esri.",
     basemaps: { topo: "Terrain", sat: "Satellite", light: "Light" },
     westBankBadge: "West Bank",
     unescoBadge: "UNESCO",
@@ -194,13 +194,20 @@ function applyFilters() {
   const vis = visibleSites();
   atlas.redraw(vis);
   updateGuide(vis.length);
-  document.getElementById("count").textContent = t().shown(vis.length, ARCH_SITES.length);
   renderList(vis);
 }
 
 /* ---------- list ---------- */
 function renderList(vis) {
   const list = document.getElementById("site-list");
+  const area=state.areaHash.slice(1);
+  const nearby=s=>area && IL.inZone(s,area);
+  const count=document.getElementById("count");
+  count.textContent=t().shown(vis.length,ARCH_SITES.length);
+  if(area==="netanya"){
+    const n=vis.filter(nearby).length;
+    count.textContent=state.lang==="ru" ? `Нетания · ${n}   /   Весь атлас · ${vis.length}` : `Netanya · ${n}   /   Full atlas · ${vis.length}`;
+  }
   list.innerHTML = "";
 
   if (!vis.length) {
@@ -211,6 +218,7 @@ function renderList(vis) {
   const city = state.guide.order==="editor" && (state.areaHash === "#netanya" || vis.every(s=>ILExplore.stories.has(s.id)));
   const rank = s => city && ILExplore.stories.has(s.id) ? ILExplore.ids.indexOf(s.id) : Infinity;
   const sorted = [...vis].sort((a, b) =>
+    (area && state.guide.order==="editor" && Number(nearby(b))-Number(nearby(a))) ||
     rank(a) - rank(b) ||
     ILGuide.priority(a,state.guide.order) - ILGuide.priority(b,state.guide.order) ||
     a.name[state.lang].localeCompare(b.name[state.lang], state.lang)
@@ -230,7 +238,7 @@ function renderList(vis) {
       site.region === "west_bank" ? t().westBankBadge : ""
     ].filter(Boolean).join(" · ");
 
-    const teaser = ILExplore.stories.get(site.id)?.[state.lang==="ru"?0:1] || site.highlight[state.lang];
+    const teaser = site.id==="netanya-mosaic" ? site.highlight[state.lang] : ILExplore.stories.get(site.id)?.[state.lang==="ru"?0:1] || site.highlight[state.lang];
     card.innerHTML = `<span class="card-dot" style="background:${PERIOD_COLOR(site.mainPeriod)}"></span>
       <span class="card-body">
         <span class="card-meta">${esc(meta)}</span>
