@@ -45,7 +45,10 @@
     "regions/profiles.json",
     "engine/localization.cjs",
     "scripts/check-locales.cjs",
-    "tests/locales.test.cjs"
+    "tests/locales.test.cjs",
+    "research/israel/IL-03.md",
+    "research/israel/IL-04.md",
+    "research/bodrum/review.md"
   ],
   "model": "Проекция источников, вариантов, ресурсов, цитирований и решения о кэшировании. Существующие ID и схема записи на диск сохранены. Региональные профили с обязательными языками и направлением письма.",
   "objects": {
