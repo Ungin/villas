@@ -82,7 +82,7 @@
   #map .bd-site-card .popup-viewnote,#map .bd-site-card .popup-desc {font-size:14px}
   #map .bd-site-card .popup-period {font-size:13px}
   #map .bd-site-card .bd-resources>button {min-height:44px}
-  #map .bd-site-card .popup-bib a {display:block;padding:3px 0}
+  #map .bd-site-card .popup-bib a:not([data-bd-access]) {display:block;padding:3px 0}
   #map.bd-reading .leaflet-top,#map.bd-reading .leaflet-bottom.leaflet-left,
   #map.bd-reading ~ #bodrum-sites,#app:has(#map.bd-reading) ~ #sidebar-toggle {display:none}
   #map.bd-reading .leaflet-bottom.leaflet-right {bottom:var(--card-height)}

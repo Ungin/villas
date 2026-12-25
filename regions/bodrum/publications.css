@@ -1,15 +1,31 @@
-/* Access labels belong to their link. No extra tap is needed to reveal a paywall. */
-.bd-access {
-  display:block; width:fit-content; max-width:100%; margin:4px 0 3px;
-  padding:3px 7px; border-radius:5px; box-sizing:border-box; white-space:normal;
-  background:#eee6d7; color:#4a3c28; overflow-wrap:anywhere;
-  font:500 11.5px/1.42 Inter,system-ui,sans-serif; text-align:left; letter-spacing:normal;
+/* The title and the access note share one tap target. Use the same colour pair
+   for both lines, even inside dark panels and the light plan dialogs. */
+a[data-bd-access] {
+  --access-bg:#e6edf5; --access-ink:#223e59; --access-edge:#517497;
 }
-.bd-access-locked {color:#8d1721;background:#ffe4e2;border:1px solid #e79896;font-weight:700}
-.bd-access-pdf,.bd-access-open,.bd-access-via {background:#dff1e9;color:#164d43}
-.bd-access-account,.bd-access-record {background:#fff0d0;color:#674512}
-a[data-bd-access] {white-space:normal;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
-.popup-links a[data-bd-access] {display:block}
+a[data-bd-access="pdf"],a[data-bd-access="open"],a[data-bd-access="via"] {
+  --access-bg:#def2e9; --access-ink:#12493e; --access-edge:#247a65;
+}
+a[data-bd-access="account"],a[data-bd-access="record"] {
+  --access-bg:#ffedbf; --access-ink:#593400; --access-edge:#a96200;
+}
+a[data-bd-access="locked"] {
+  --access-bg:#ffe3e1; --access-ink:#831923; --access-edge:#b52b3a;
+}
+:is(#map,#reading,#bd-arch,.bd-plans) a[data-bd-access] {
+  display:block; width:fit-content; max-width:100%; min-height:44px; box-sizing:border-box;
+  margin:7px 0; padding:8px 11px; border:0; border-inline-start:4px solid var(--access-edge);
+  border-radius:8px; color:var(--access-ink); background:var(--access-bg);
+  font:700 13px/1.4 Inter,system-ui,sans-serif; text-align:start; text-decoration:none;
+  white-space:normal; overflow-wrap:anywhere; letter-spacing:normal;
+}
+a[data-bd-access] > .bd-access {
+  display:block; margin-top:3px; font:500 12px/1.45 Inter,system-ui,sans-serif;
+  color:inherit; letter-spacing:normal; white-space:normal;
+}
+a[data-bd-access]:hover, a[data-bd-access]:focus-visible {
+  box-shadow:inset 0 0 0 2px var(--access-edge);
+}
 .bd-papers .bd-file-origin,.bd-resources .bd-papers .bd-rights {
   flex-basis:100%;overflow-wrap:anywhere;font:500 11.5px/1.4 Inter,system-ui,sans-serif;
 }
