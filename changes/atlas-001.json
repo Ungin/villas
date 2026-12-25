@@ -1,0 +1,66 @@
+{
+  "id": "atlas-001",
+  "base": "94a466f88b38192f240b5508b679349f60abadb8",
+  "owner": "architecture",
+  "goal": "Общие правила для агентов и единый читатель библиографии до выделения Израиля.",
+  "problem": "Разные входы дают несовместимые инструкции. Доступ к тексту, разрешение на копирование и научная ссылка смешаны.",
+  "solution": "Один корень правил, проверки документации и области PR, независимое от UI ядро публикаций и региональные адаптеры.",
+  "regions": [
+    "israel",
+    "bodrum",
+    "pontus"
+  ],
+  "components": [
+    "governance",
+    "research-docs",
+    "publications",
+    "tests"
+  ],
+  "files": [
+    "changes/atlas-001.json",
+    "AGENTS.md",
+    "CLAUDE.md",
+    ".claude/agents/researcher.md",
+    "README.md",
+    "ARCHITECTURE.md",
+    "docs/decisions/0001-atlas.md",
+    "docs/pontus/05-RESEARCH-LIBRARY.md",
+    "docs/pontus/README.md",
+    "research/pontus/_hora-doborka.md",
+    "research/pontus/_index.md",
+    "research/bodrum/_index.md",
+    "research/israel/README.md",
+    "research/israel/IL-09.md",
+    "research/israel/UI-v63.md",
+    "package.json",
+    "scripts/check-change.cjs",
+    "scripts/publications.cjs",
+    "scripts/atlas-adapters.cjs",
+    "engine/publications/catalogue.cjs",
+    "engine/publications/access.cjs",
+    "tests/governance.test.cjs",
+    "tests/publications.test.cjs",
+    "tests/adapters.test.cjs"
+  ],
+  "model": "Проекция источников, вариантов, ресурсов, цитирований и решения о кэшировании. Существующие ID и схема записи на диск сохранены.",
+  "objects": {
+    "added": [],
+    "changed": [],
+    "removed": []
+  },
+  "bibliography": "Чтение трёх форматов без изменения оригиналов и без скачивания PDF.",
+  "interpretations": "Без научных изменений.",
+  "ui": "Без изменений сайта, навигации и версии.",
+  "risks": [
+    "Потеря локатора при объединении ссылок",
+    "Ошибочное разрешение на копирование",
+    "Регрессия региональных проверок"
+  ],
+  "tests": [
+    "Контроль ссылок, полномочий и состава diff",
+    "Политика доступа и проверка байтов на фикстурах",
+    "Сверка регионов, npm test и полная матрица"
+  ],
+  "rollback": "Закрыть PR до слияния. После слияния вернуть diff отдельным revert PR. Миграций и изменений сайта нет.",
+  "public": "Подготовка общего каталога источников. Работа карт и содержание карточек остаются прежними."
+}
