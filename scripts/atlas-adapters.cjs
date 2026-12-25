@@ -71,6 +71,14 @@ function project(region, read = readFile) {
   const data = load(region, read);
   const files = new Map(), records = [], sites = [], citations = [], claims = [], links = [], reading = [];
   const pub = data.publications;
+  const figures = [];
+  function addFigures(owner, rows) {
+    for (const {url, n, ...caption} of rows ?? []) {
+      const file = register(url);
+      file.kind = "image";
+      figures.push({...owner, href:url, number:n, caption});
+    }
+  }
   function register(href) {
     const url = documentUrl(href);
     if (!url || files.has(url)) return files.get(url);
@@ -88,7 +96,8 @@ function project(region, read = readFile) {
   }
   if (data.entries) {
     for (const {key, source, collection, role, work} of data.entries) {
-      const {url:href, ...meta} = source;
+      const {url:href, figures:illustrations, ...meta} = source;
+      addFigures({source:key}, illustrations);
       records.push({...meta, key, work, role, collection, href});
       const file = register(href);
       if (source.access === "restricted") file.availability = "restricted";
@@ -105,6 +114,7 @@ function project(region, read = readFile) {
       for (const link of links) related("villas/" + id, link, "villas");
     }
     for (const place of data.places) {
+      addFigures({site:place.id}, place.figures);
       for (const [source, locator, pdfPage] of place.references)
         citations.push({site:place.id, source, locator, pdfPage, mention:!!place.mentions?.includes(source)});
       for (const note of place.evidence ?? []) claims.push({...note, site:place.id});
@@ -141,7 +151,7 @@ function project(region, read = readFile) {
       for (const [landing, pdf] of pub.journalFiles) register(landing).fullText = pdf;
     }
   }
-  return catalogue({region, sites, records, citations, claims, files:[...files.values()], links, reading});
+  return catalogue({region, sites, records, citations, claims, files:[...files.values()], links, reading, figures});
 }
 
 module.exports = {adapters, load, readFile, project};

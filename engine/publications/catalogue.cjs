@@ -3,15 +3,10 @@
 const assert = require("node:assert/strict");
 const {createHash} = require("node:crypto");
 
+const {documentUrl, normalizeDoi, doiMetadata, languages, describeResource, annotation} = require("./metadata.cjs");
+
 function key(value) {
   return createHash("sha256").update(JSON.stringify(value)).digest("hex");
-}
-function documentUrl(href) {
-  if (href == null) return null;
-  assert(typeof href === "string" && href === href.trim(), "Invalid source URL");
-  const url = new URL(href);
-  assert(["http:", "https:"].includes(url.protocol) && !url.username && !url.password, "Invalid source URL");
-  return href.split("#")[0]; // Preserve parameters, escapes, case and protocol.
 }
 function unique(rows, get, label) {
   const map = new Map();
@@ -26,7 +21,7 @@ function unique(rows, get, label) {
 // Input is one region. Keys in each section are local to that namespace.
 // Work identity requires an explicit editorial source key; an anonymous catalogue
 // line can be reused verbatim but never determines equivalence of publications.
-function catalogue({region, sites, records, citations, claims = [], files = [], links = [], reading = []}) {
+function catalogue({region, sites, records, citations, claims = [], files = [], links = [], reading = [], figures = []}) {
   assert(typeof region === "string" && /^[a-z][a-z0-9-]*$/.test(region), "Invalid region");
   const objects = unique(sites, id => id, "site");
   const sources = unique(records, r => r.key, "source");
@@ -52,8 +47,7 @@ function catalogue({region, sites, records, citations, claims = [], files = [], 
     if (!works.has(row.work)) works.set(row.work, {key:row.work, variants:[], sites:new Set()});
     works.get(row.work).variants.push(row.key);
     if (row.doi) {
-      const doi = row.doi.trim().toLowerCase().replace(/^https?:\/\/(?:dx\.)?doi\.org\//, "");
-      assert(/^10\.\d{4,9}\/\S+$/.test(doi), "Invalid DOI: " + row.key);
+      const doi = normalizeDoi(row.doi);
       assert(!dois.has(doi) || dois.get(doi) === row.work, "Conflicting DOI: " + doi);
       dois.set(doi, row.work);
     }
@@ -76,9 +70,17 @@ function catalogue({region, sites, records, citations, claims = [], files = [], 
     assert(reference(link.href), "Missing link URL");
   }
   for (const row of reading) assert(reference(row.href), "Missing reading URL");
+  const annotations = figures.map(row => {
+    const figure = annotation(row);
+    if (figure.source) assert(sources.has(figure.source), "Unknown figure source");
+    if (figure.site) assert(objects.has(figure.site), "Unknown figure site");
+    if (figure.href) reference(figure.href);
+    return figure;
+  });
   return {schema:1, region, sites, works:[...works.values()].map(w => ({...w, sites:[...w.sites]})),
-    records:records.map(row => ({...row, resource:documentUrl(row.href)})),
-    resources:files, citations, claims, links, reading};
+    records:records.map(row => ({...row, resource:documentUrl(row.href),
+      languages:languages(row.languages), identifier:doiMetadata(row)})),
+    resources:files.map(describeResource), citations, claims, links, reading, figures:annotations};
 }
 
 module.exports = {catalogue, documentUrl, key};
