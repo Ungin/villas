@@ -6,7 +6,8 @@
     "test:matrix": "ATLAS_MATRIX=full node research/israel/check-ui.cjs",
     "indexes": "node scripts/israel-indexes.cjs",
     "locales": "node scripts/check-locales.cjs",
-    "check:change": "node scripts/check-change.cjs"
+    "check:change": "node scripts/check-change.cjs",
+    "publications": "node scripts/publications.cjs"
   },
   "devDependencies": {
     "jsdom": "26.1.0",

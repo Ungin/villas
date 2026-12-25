@@ -25,7 +25,7 @@ function inventory(region, profile, read = readFile) {
       walk(child, key + "/" + part);
     }
   }
-  for (const section of ["periods","original","places","sites","images","zones"]) walk(data[section], section);
+  for (const section of ["periods","original","places","sites","images","zones","horizon"]) walk(data[section], section);
   for (const {key, source} of data.entries ?? []) walk(source, "sources/" + key);
 
   // Historical map dictionaries store language first, then a nested message key.
@@ -38,7 +38,12 @@ function inventory(region, profile, read = readFile) {
       for (const [k, v] of Object.entries(object)) visit(tag, v, key + "/" + k);
     }
   }
-  for (const tag of tags) visit(tag, data.mapText?.[tag], "mapText");
+  for (const group of ["mapText","timelineText"])
+    for (const tag of tags) visit(tag, data[group]?.[tag], group);
+  for (const [group, labels] of Object.entries(data.labels ?? {}))
+    for (const [id, [ru, en, he]] of Object.entries(labels)) add("guide/" + group + "/" + id, {ru, en, he});
+  for (const [site, rows] of Object.entries(data.guide?.resources ?? {}))
+    rows.forEach(([ru, en, , tr], i) => add("reading/" + site + "/" + i, {ru, en, tr}));
   for (const [key, translations] of messages) add(key, translations);
 
   for (const page of data.pages ?? []) {
