@@ -55,3 +55,14 @@ jobs:
       - run: node research/bodrum/resume.cjs
       - run: npm run test:matrix
       - run: git diff --exit-code
+      - name: Test Strata from its archive outside the checkout
+        run: |
+          out=$(mktemp -d)
+          archive=$(cd engine && npm pack --silent --offline --ignore-scripts --pack-destination "$out")
+          tar -xzf "$out/$archive" -C "$out"
+          npm --prefix "$out/package" test
+
+  sites:
+    uses: ./.github/workflows/strata.yml
+    permissions:
+      contents: read

@@ -1,0 +1,101 @@
+{
+  "id": "strata-001",
+  "base": "f395272c2367d4086dfac56aa8d79dabfd264251",
+  "owner": "architecture",
+  "goal": "Один репозиторий, автономный пакет Strata и независимые статические сборки трёх атласов.",
+  "problem": "Общее дерево публикации, переключатель атласов и региональные значения по умолчанию связывают сайты. Отдельно проверить и передать один сайт нельзя.",
+  "solution": "Пакет без зависимостей, явные входы сайтов, выбор одной цели сборки, изолированные манифесты, адаптеры прежних страниц и проверяемые артефакты CI. Существующий общий домен сохраняет переходы.",
+  "regions": [
+    "israel",
+    "bodrum",
+    "pontus"
+  ],
+  "components": [
+    "engine",
+    "site-build",
+    "navigation",
+    "coastal-renderer",
+    "ci",
+    "release",
+    "testing",
+    "documentation"
+  ],
+  "files": [
+    "changes/strata-001.json",
+    ".gitignore",
+    ".github/workflows/atlas-pr.yml",
+    ".github/workflows/strata.yml",
+    "engine/package.json",
+    "engine/index.cjs",
+    "engine/site.cjs",
+    "engine/publications/cache.cjs",
+    "engine/test/standalone.test.cjs",
+    "scripts/build-site.cjs",
+    "scripts/site-inputs.cjs",
+    "regions/profiles.json",
+    "regions/directory.js",
+    "regions/pontus/region.js",
+    "nav.js",
+    "release.js",
+    "pontus.js",
+    "pontus-timeline.js",
+    "research/israel/check-ui.cjs",
+    "tests/sites.test.cjs",
+    "package.json",
+    "ARCHITECTURE.md",
+    "docs/decisions/0003-strata.md",
+    "README.md",
+    ".agents/skills/atlas-development/SKILL.md",
+    "index.html",
+    "sites.html",
+    "timeline.html",
+    "villas.html",
+    "akko.html",
+    "beersheba.html",
+    "bodrum.html",
+    "bodrum-timeline.html",
+    "pontus.html",
+    "pontus-timeline.html",
+    "regions/israel/home-index.js",
+    "regions/israel/timeline-index.js",
+    "release.json"
+  ],
+  "model": "Профиль сайта и манифест сборки. Каталоги и идентификаторы сохраняются.",
+  "objects": {
+    "added": [],
+    "changed": [],
+    "removed": []
+  },
+  "bibliography": "Общий API пакета, проверка проекций оригинала и сборки. Без изменения записей и загрузки публикаций.",
+  "interpretations": "Без научных правок и изменения оценок.",
+  "ui": "В автономных сборках нет переходов к соседним атласам. В общей версии остаются все переходы, карты, языки и адреса. Номер общего выпуска v64 при изменении общих ресурсов. Без смены домена или подключения хостинга.",
+  "risks": [
+    "Зависимость от чужих файлов или данных",
+    "Старые закешированные ресурсы и неверный манифест",
+    "Потеря прямых ссылок, переходов и переводов",
+    "Смешение каталога PDF и публичного результата"
+  ],
+  "tests": [
+    "Проверка Strata отдельно от монорепозитория, фиктивный четвёртый профиль",
+    "Сборка каждого атласа без входов соседей, контроль ссылок и содержимого, воспроизводимость",
+    "npm test, полная матрица jsdom, проверки Бодрума, сверка публикаций, контроль версий",
+    "GitHub Actions, проверка домена после слияния. Браузерные тесты только на личном Chrome Beta при доступности."
+  ],
+  "rollback": "Прекратить выдачу отдельного артефакта. Для общей версии вернуть исходники через revert PR и выпустить под следующим номером. Домен и данные не мигрируют.",
+  "public": {
+    "israel": {
+      "ru": "Атлас Израиля теперь можно собирать отдельно. Все прежние ссылки сохранены.",
+      "en": "The Israel atlas can now be built separately. Existing links are preserved.",
+      "he": "כעת אפשר לבנות את אטלס ישראל בנפרד. הקישורים הקיימים נשמרו."
+    },
+    "bodrum": {
+      "tr": "Bodrum atlası artık ayrı olarak derlenebilir. Mevcut bağlantılar korundu.",
+      "en": "The Bodrum atlas can now be built separately. Existing links are preserved.",
+      "ru": "Атлас Бодрума теперь можно собирать отдельно. Все прежние ссылки сохранены."
+    },
+    "pontus": {
+      "en": "The Black Sea atlas can now be built separately. Existing links are preserved.",
+      "ru": "Атлас Причерноморья теперь можно собирать отдельно. Все прежние ссылки сохранены."
+    }
+  }
+}

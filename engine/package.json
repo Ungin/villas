@@ -1,0 +1,15 @@
+{
+  "name": "@ungin/strata",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.cjs",
+  "exports": {
+    ".": "./index.cjs",
+    "./publications": "./publications/index.cjs",
+    "./localization": "./localization.cjs",
+    "./site": "./site.cjs"
+  },
+  "files": ["*.cjs", "publications/*.cjs", "test/*.test.cjs"],
+  "scripts": {"test": "node --test test/*.test.cjs"},
+  "engines": {"node": ">=22"}
+}

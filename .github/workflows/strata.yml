@@ -1,0 +1,78 @@
+name: Strata sites
+on:
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: Site ID from regions/profiles.json
+        required: true
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - '*.html'
+      - '*.js'
+      - '*.css'
+      - 'latest/**'
+      - 'regions/**'
+      - 'engine/**'
+      - 'scripts/**'
+      - 'package*.json'
+      - '.github/workflows/strata.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  targets:
+    runs-on: ubuntu-latest
+    outputs:
+      sites: ${{ steps.targets.outputs.sites }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - id: targets
+        env:
+          REQUESTED: ${{ inputs.site }}
+        run: |
+          node <<'JS'
+          const all = Object.keys(require("./regions/profiles.json"));
+          const sites = process.env.REQUESTED ? [process.env.REQUESTED] : all;
+          if (!sites.length || sites.some(s => !all.includes(s) || !/^[a-z][a-z0-9-]*$/.test(s)))
+            throw Error("Unknown site");
+          require("node:fs").appendFileSync(process.env.GITHUB_OUTPUT,"sites=" + JSON.stringify(sites) + "\n");
+          JS
+
+  build:
+    needs: targets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        site: ${{ fromJSON(needs.targets.outputs.sites) }}
+    env:
+      SITE: ${{ matrix.site }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build:site -- "$SITE"
+      - run: node --test --test-name-pattern "^$SITE " tests/sites.test.cjs
+      - name: Verify standalone map, collections, links and RIS
+        if: matrix.site == 'israel'
+        run: node research/israel/check-ui.cjs "dist/$SITE"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: strata-${{ matrix.site }}-${{ github.event.pull_request.head.sha || github.sha }}
+          path: dist/${{ matrix.site }}/
+          if-no-files-found: error
+          retention-days: 14

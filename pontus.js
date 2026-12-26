@@ -4,8 +4,6 @@
 /* ---------- i18n ---------- */
 const I18N = {
   ru: {
-    subtitle: "Античные города Северного Причерноморья: греческие колонии, Боспорское царство, дорийский Херсонес, скифский Неаполь и римские крепости — от архаики до Византии. Цвет точки = первая эпоха (основание), форма = тип объекта.",
-    searchPh: "Поиск: Пантикапей, Фанагория, Танаис…",
     accessLabel: "Доступ",
     tourFilter: "туристические",
     closedFilter: "закрытые / археологические",
@@ -13,13 +11,10 @@ const I18N = {
     allEras: "Все", clearEras: "Сброс",
     sigLabel: "Значимость", sigAll: "Все",
     unescoFilter: "только объекты ЮНЕСКО", typeLabel: "Тип объекта",
-    shapeCircle: "Город · поселение", shapeSquare: "Крепость", shapeDiamond: "Некрополь", shapeTri: "Святилище", shapeKurgan: "Скифы Причерноморья",
     shown: (n, total) => `Показано: ${n} из ${total}`,
     empty: "Ничего не нашлось для выбранных фильтров.",
-    sources: "Данные: КБН/IOSPE, Страбон, ИА РАН, музеи · полные досье — research/pontus/. Карта: Esri, CARTO, OpenStreetMap.",
     route: "Маршрут", yandex: "Яндекс Карты",
     basemaps: { topo: "Рельеф", sat: "Спутник", light: "Светлая" },
-    typeName: { city: "город", settlement: "поселение", fortress: "крепость", necropolis: "некрополь", sanctuary: "святилище", harbor: "гавань", tomb: "гробница", kurgan: "скифский курган" },
     sizeName: { metropolis: "мегаполис", city: "город", town: "городок", small: "малый", unknown: "размер неизв." },
     presName: { excellent: "сохранность отличная", good: "сохранность хорошая", partial: "сохранность частичная", poor: "сохранность слабая", lost: "не сохранилось" },
     accTour: "🟢 Можно посетить", accClosed: "🔴 Закрытый / археологический",
@@ -30,8 +25,6 @@ const I18N = {
     bibType: { ancient: "античный", epigraphy: "эпиграфика", modern: "литература" }
   },
   en: {
-    subtitle: "Ancient cities of the North Black Sea: Greek colonies, the Bosporan Kingdom, Dorian Chersonesos, Scythian Neapolis and Roman forts — from the Archaic age to Byzantium. Marker colour = earliest (founding) era, shape = site type.",
-    searchPh: "Search: Pantikapaion, Phanagoria, Tanais…",
     accessLabel: "Access",
     tourFilter: "open to visitors",
     closedFilter: "restricted / archaeological",
@@ -39,13 +32,10 @@ const I18N = {
     allEras: "All", clearEras: "Clear",
     sigLabel: "Significance", sigAll: "All",
     unescoFilter: "UNESCO sites only", typeLabel: "Site type",
-    shapeCircle: "City · settlement", shapeSquare: "Fortress", shapeDiamond: "Necropolis", shapeTri: "Sanctuary", shapeKurgan: "Pontic Scythians",
     shown: (n, total) => `Showing ${n} of ${total}`,
     empty: "Nothing matches the selected filters.",
-    sources: "Data: CIRB/IOSPE, Strabo, IA RAS, museums · full dossiers — research/pontus/. Map: Esri, CARTO, OpenStreetMap.",
     route: "Directions", yandex: "Yandex Maps",
     basemaps: { topo: "Terrain", sat: "Satellite", light: "Light" },
-    typeName: { city: "city", settlement: "settlement", fortress: "fortress", necropolis: "necropolis", sanctuary: "sanctuary", harbor: "harbour", tomb: "tomb", kurgan: "Scythian kurgan" },
     sizeName: { metropolis: "metropolis", city: "city", town: "town", small: "small", unknown: "size unknown" },
     presName: { excellent: "excellent preservation", good: "good preservation", partial: "partial preservation", poor: "poor preservation", lost: "not preserved" },
     accTour: "🟢 Open to visitors", accClosed: "🔴 Restricted / archaeological",

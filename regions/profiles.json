@@ -5,19 +5,94 @@
       "en": "ltr",
       "he": "rtl"
     },
-    "lastYearCE": 1000
+    "lastYearCE": 1000,
+    "site": {
+      "version": 64,
+      "pages": [
+        "index.html",
+        "sites.html",
+        "villas.html",
+        "timeline.html",
+        "akko.html",
+        "beersheba.html",
+        "latest/index.html"
+      ],
+      "assets": [
+        "acre-2012.jpg",
+        "akko.css",
+        "akko.js",
+        "atlas.css",
+        "atlas.js",
+        "beersheba.js",
+        "bibliography.js",
+        "browse.js",
+        "caesarea.js",
+        "cards.js",
+        "catalog.js",
+        "collection.js",
+        "explore.js",
+        "guide.js",
+        "home-index.js",
+        "map.css",
+        "map.js",
+        "navigation.css",
+        "navigation.js",
+        "reading.css",
+        "records.js",
+        "sharon.js",
+        "tel-beersheba-2018.jpg",
+        "timeline-index.js",
+        "timeline.css"
+      ]
+    }
   },
   "bodrum": {
     "locales": {
       "tr": "ltr",
       "en": "ltr",
       "ru": "ltr"
+    },
+    "site": {
+      "version": 64,
+      "pages": [
+        "bodrum.html",
+        "bodrum-timeline.html"
+      ],
+      "assets": [
+        "archaeology.css",
+        "archaeology.js",
+        "cards.css",
+        "east.js",
+        "groups.js",
+        "guide.js",
+        "images.js",
+        "map.js",
+        "myndos.js",
+        "periods.js",
+        "publications.css",
+        "publications.js",
+        "region.js",
+        "sites-data.js"
+      ]
     }
   },
   "pontus": {
     "locales": {
       "en": "ltr",
       "ru": "ltr"
+    },
+    "site": {
+      "version": 64,
+      "pages": [
+        "pontus.html",
+        "pontus-timeline.html"
+      ],
+      "assets": [
+        "images.js",
+        "periods.js",
+        "region.js",
+        "sites-data.js"
+      ]
     }
   }
 }

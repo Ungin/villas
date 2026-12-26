@@ -5,8 +5,8 @@ const root=process.argv[2]||path.resolve(__dirname,'../..');
 const file=p=>fs.readFileSync(path.join(root,p),'utf8');
 const leaflet=fs.readFileSync(require.resolve('leaflet/dist/leaflet.js'),'utf8');
 const release=JSON.parse(file('release.json')).version;
-async function load(page,params,width,{probe=false,omit=[],storage=true,navigationOnly=false}={}){
- const source=file(page),errors=[],vc=new VirtualConsole();
+async function load(page,params,width,{probe=false,omit=[],storage=true,navigationOnly=false,read=file}={}){
+ const source=read(page),errors=[],vc=new VirtualConsole();
  vc.on('jsdomError',e=>{console.error(page,e.message,e.detail?.stack?.slice(0,490));errors.push(e.message)});
  const dom=new JSDOM(source,{url:'https://villae-romanae.com/'+page+params,runScripts:"outside-only",pretendToBeVisual:true,virtualConsole:vc});
  const w=dom.window,d=w.document;
@@ -21,14 +21,14 @@ async function load(page,params,width,{probe=false,omit=[],storage=true,navigati
  Object.defineProperty(w.HTMLElement.prototype,"clientWidth",{get:()=>width});
  Object.defineProperty(w.HTMLElement.prototype,"clientHeight",{get:()=>740});
  w.matchMedia=q=>({matches:width<=parseInt(q.match(/(\d+)px/)[1]),addEventListener:()=>{}});
- w.fetch=async()=>({ok:true,json:async()=>JSON.parse(file("release.json"))});
+ w.fetch=async()=>({ok:true,json:async()=>JSON.parse(read("release.json"))});
  let vm=require("node:vm"),ctx=dom.getInternalVMContext();
  const run=(s,filename='test')=>vm.runInContext(s,ctx,{filename});
  for(let tag of d.querySelectorAll('script[src]')){
   let url=new URL(tag.src),p=url.pathname.slice(1);
-  if(navigationOnly && !["nav.js","regions/israel/navigation.js"].includes(p))continue;
+  if(navigationOnly && !["regions/directory.js","nav.js","regions/israel/navigation.js"].includes(p))continue;
   if(omit.includes(url.hostname==="unpkg.com"?"leaflet":p))continue;
-  try{run(url.hostname==="unpkg.com"?leaflet:file(p),p)}
+  try{run(url.hostname==="unpkg.com"?leaflet:read(p),p)}
   catch(e){if(!probe)throw e;errors.push(e.message)}
  }
  await new Promise(r=>setTimeout(r,45));
