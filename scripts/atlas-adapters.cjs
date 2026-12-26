@@ -39,7 +39,9 @@ function israel(read) {
       key, collection, source, work:ILRecords.work(key), role:ILRecords.sourceRole.get(key)
     })));
   assert.equal(entries.length, Object.keys(IL.sources).length, "Overlapping source dictionaries");
-  return {entries, labels:r.get("ILGuide.labels"), places:IL.places, original, atlas, villas, periods:PERIODS, zones:IL.zones,
+  const classification = r.get("({scopes:Object.keys(ILRecords.scopes), " +
+    "rows:ARCH_SITES.map(s=>({id:s.id,scope:ILRecords.byId.get(s.id).scope,...ILGuide.entry(s)}))})");
+  return {entries, classification, labels:r.get("ILGuide.labels"), places:IL.places, original, atlas, villas, periods:PERIODS, zones:IL.zones,
     pages:["index.html","akko.html","beersheba.html"]};
 }
 
