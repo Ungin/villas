@@ -514,17 +514,9 @@ window.addEventListener("vr:langchange", e => { state.lang = e.detail.lang; appl
 
 /* ---------- hash deep-link ---------- */
 function parseHash() {
-  const h = decodeURIComponent(location.hash.slice(1));
-  if (!h) return;
-  if (h.startsWith("period=")) {
-    const id = h.slice(7);
-    if (PERIOD_BY_ID[id]) state.eras = new Set([id]);
-  } else if (h.startsWith("site=")) {
-    const id = h.slice(5);
-    if (SITE_BY_ID[id]) pendingSelect = id;
-  } else if (SITE_BY_ID[h]) {
-    pendingSelect = h;
-  }
+  const {period, site} = StrataMap.fragment(location.hash);
+  if (period && Object.hasOwn(PERIOD_BY_ID, period)) state.eras = new Set([period]);
+  if (site && Object.hasOwn(SITE_BY_ID, site)) pendingSelect = site;
 }
 
 /* ---------- init ---------- */

@@ -3,6 +3,19 @@
 // The same file runs as a classic script and as the package's map entry.
 // Leaflet is injected by the host. Reading the module needs no browser.
 const StrataMap = (() => {
+  // Split before decoding so an encoded ampersand cannot inject a filter.
+  // The region owns its IDs, history policy and any non-catalogue commands.
+  function fragment(hash, {acceptSitePrefix=true, parameters=false}={}) {
+    const parts = hash.slice(1).split(parameters ? "&" : undefined);
+    let token = "";
+    try { token = decodeURIComponent(parts[0]); }
+    catch (error) { if (!(error instanceof URIError)) throw error; }
+    const period = token.startsWith("period=") ? token.slice(7) : null;
+    const site = period !== null ? null : token.startsWith("site=") ?
+      (acceptSitePrefix ? token.slice(5) : null) : token;
+    return {token, site:site || null, period, params:parts.slice(1).join("&")};
+  }
+
   // Rows are immutable for the lifetime of an atlas. Only the current locale's
   // text and the last result are retained. Filters run AFTER this cache.
   function search(rows, {normalize = s => s.toLowerCase(), text, matches}) {
@@ -181,7 +194,7 @@ const StrataMap = (() => {
     return {get current() {return current;}, render, select};
   }
 
-  return Object.freeze({search, filters, inPeriod, groups, markers, syncMarkers, esriLayers, basemaps});
+  return Object.freeze({fragment, search, filters, inPeriod, groups, markers, syncMarkers, esriLayers, basemaps});
 })();
 
 if (typeof module === "object" && module.exports) module.exports = StrataMap;

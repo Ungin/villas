@@ -130,7 +130,7 @@ async function journey(region, {lang = "ru", width = 390, trace = true, log = fa
       }
     }
     if (trace) for (const key of maps[region]) {
-      const required = ["Locale.selector","Map.search","Map.filters","Map.markers","Map.basemaps",
+      const required = ["Locale.selector","Map.fragment","Map.search","Map.filters","Map.markers","Map.basemaps",
         "Map.syncMarkers","Card.model","Card.download","Publications.bibliography","Publications.risUrl"];
       if (region==="bodrum") required.push("Subjects.graph","Overlay.compile","Overlay.layer");
       for (const label of required) assert(calls[key]?.[label]>0, key + " · " + label);
