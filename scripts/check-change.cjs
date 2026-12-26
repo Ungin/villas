@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const {execFileSync} = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
+const {validateStrata} = require("./strata.cjs");
 const {missing} = require("../engine/localization.cjs");
 const profiles = require("../regions/profiles.json");
 const root = path.resolve(__dirname, "..");
@@ -35,6 +36,12 @@ function validate(plan, id, main, files) {
   return plan.files.filter(file => !files.includes(file));
 }
 
+// The PR check applies to a new proposal only. Historical plans remain readable.
+function validateNew(plan, id, main, files) {
+  validateStrata(plan.strata);
+  return validate(plan, id, main, files);
+}
+
 function overlaps(a, b) {
   const intersect = (x, y) => x.filter(item => y.includes(item));
   const ids = p => Object.values(p.objects).flat();
@@ -53,7 +60,7 @@ if (require.main === module) {
   git("merge-base", "--is-ancestor", main, "HEAD");
   assert.equal(git("status", "--porcelain").trim(), "", "Check a clean commit");
   const files = git("diff", "--name-only", "-z", "--no-renames", main, "HEAD").split("\0").filter(Boolean);
-  const unused = validate(plan, id, main, files);
+  const unused = validateNew(plan, id, main, files);
   for (const other of others) {
     const conflicts = overlaps(plan, JSON.parse(fs.readFileSync(other, "utf8")));
     assert.deepEqual(conflicts, {files:[], objects:[]}, "Concurrent scope: " + JSON.stringify(conflicts));
@@ -63,4 +70,4 @@ if (require.main === module) {
   check(gitBase(main));
 }
 
-module.exports = {validate, overlaps};
+module.exports = {validate, validateNew, overlaps};

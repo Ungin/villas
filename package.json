@@ -2,6 +2,7 @@
   "name": "villae-romanae",
   "private": true,
   "scripts": {
+    "strata": "node scripts/strata.cjs",
     "build:site": "node scripts/build-site.cjs",
     "check:archaeology": "node scripts/check-archaeology.cjs",
     "check:evidence": "node scripts/check-evidence.cjs",
