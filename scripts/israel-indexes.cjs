@@ -5,6 +5,9 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
+const {active} = require("../engine/localization.cjs");
+const {israel} = require("../regions/profiles.json");
+const timelineEngine = require("../engine/timeline.js");
 const {gzipSync} = require("node:zlib");
 const root = path.resolve(__dirname, "..");
 const read = file => fs.readFileSync(path.join(root,file),"utf8");
@@ -19,14 +22,6 @@ const files = ["periods.js","sites-data.js",...[
 const ctx = vm.createContext({});
 for(const file of files)vm.runInContext(read(file),ctx,{filename:file,timeout:3000});
 const {sites,periods,IL,guide} = vm.runInContext("({sites:ARCH_SITES,periods:PERIODS,IL,guide:ILGuide})",ctx);
-const byId = new Map(sites.map(s=>[s.id,s]));
-assert.equal(byId.size,sites.length,"Duplicate atlas ID");
-const eraIds=new Set(periods.map(p=>p.id));
-assert.equal(eraIds.size,periods.length,"Duplicate era ID");
-for(const site of sites){
-  assert.equal(new Set(site.periods).size,site.periods.length,"Duplicate era for "+site.id);
-  assert(site.periods.includes(site.mainPeriod) && site.periods.every(id=>eraIds.has(id)),"Check eras for "+site.id);
-}
 assert.equal(periods.at(-1).end,1000,"Unexpected upper bound");
 
 // Reading order, independent of the underlying data order. Where there are
@@ -54,21 +49,16 @@ const home = {
   eras:periods.map(({id,name})=>({id,name:{ru:name.ru,en:name.en}})),
   rows:sites.map(s=>({id:s.id,periods:s.periods,facets:guide.entry(s)}))
 };
-const timeline = {
-  version, size:sites.length,
-  eras:periods.map(({id})=>{
-    const chosen = picks[id].split(" ");
-    const main = sites.filter(s=>s.mainPeriod===id).length;
-    assert.equal(new Set(chosen).size,chosen.length,id+" duplicate pick");
-    assert.equal(chosen.length,Math.min(8,main),id+" missing pick");
-    const shown = chosen.map(key=>{
-      const site = byId.get(key);
-      assert.equal(site?.mainPeriod,id,"Check editorial pick "+key);
-      return {id:key,name:{ru:site.name.ru,en:site.name.en}};
-    });
-    return {id,total:sites.filter(s=>s.periods.includes(id)).length,shown};
-  })
-};
+const timeline = timelineEngine.project({
+  region:"israel", version, periods, sites, languages:Object.keys(active(israel)),
+  picks:Object.fromEntries(Object.entries(picks).map(([id,list])=>[id,list.split(" ")]))
+});
+// This edition fills every available slot with a reviewed example. Other
+// regions can publish a shorter selection or have no primary examples at all.
+for (const {id,shown} of timeline.eras) {
+  const main = sites.filter(s=>s.mainPeriod===id).length;
+  assert.equal(shown.length,Math.min(timelineEngine.defaultLimit,main),id+" missing pick");
+}
 
 // Compare exact IDs, including intersections and empty results, using the
 // same filter implementation as both pages. Round-trip through JSON first.

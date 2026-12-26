@@ -174,9 +174,11 @@ for (const a of villas) for(const b of sites) if(same(a,b)||a.id===b.id) {
 }
 for (const lang of ['ru','en']) {
   const elements={}, articles=[];
-  const document={documentElement:{},getElementById:id=>elements[id]??={appendChild:el=>articles.push(el)},
+  const {settings}=require('../../engine/localization.cjs');
+  const locales=settings(require('../../regions/profiles.json').israel);
+  const document={documentElement:{},body:{dataset:{locales}},getElementById:id=>elements[id]??={appendChild:el=>articles.push(el)},
     createElement:()=>({style:{setProperty(){}}})};
-  const run=execute(lang,read('regions/israel/timeline-index.js')+'\n'+read('timeline.js'),{document});
+  const run=execute(lang,read('engine/localization.js')+'\n'+read('engine/timeline.js')+'\n'+read('regions/israel/timeline-index.js')+'\n'+read('timeline.js'),{document});
   assert.equal(articles.length,periods.length);
   if(/пятнадцать тысячелетий|fifteen millennia/i.test(elements['tl-intro'].textContent)&&periods[0].start < -15000)
     report.regressions.push('timeline intro '+lang+' vs '+periods[0].start);
@@ -185,7 +187,7 @@ for (const lang of ['ru','en']) {
     assert(html.includes('#period='+p.id));
     const main=sites.filter(s=>s.mainPeriod===p.id);
     const shown=Array.from(html.matchAll(/#site=([\w-]+)/g),m=>m[1]);
-    assert.equal(shown.length,Math.min(main.length,run('MAX_SITES')));
+    assert.equal(shown.length,Math.min(main.length,run('StrataTimeline.defaultLimit')));
     assert(shown.every(id=>ids(main).includes(id)));
     const map=sites.filter(s=>s.periods.includes(p.id)).length;
     assert(html.includes(' · '+map+' →'),p.id);

@@ -28,7 +28,6 @@ const TL_I18N = {
   }
 };
 
-const MAX_SITES = 8;
 const esc = s => String(s)
   .replace(/&/g, "&amp;").replace(/</g, "&lt;")
   .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -38,30 +37,22 @@ const tlLang = () => {
   catch { return "ru"; }
 };
 
-function timelineReady(index,periods,version) {
-  return index && (!version || index.version === Number(version))
-    && Array.isArray(periods) && periods.length>0 && periods.at(-1).end===1000
-    && Array.isArray(index.eras) && index.eras.length===periods.length
-    && index.eras.every((entry,i)=>
-      entry?.id===periods[i]?.id && Number.isInteger(entry.total)
-      && entry.total>0 && entry.total<=index.size
-      && Array.isArray(entry.shown) && entry.shown.length>0
-      && entry.shown.length<=Math.min(MAX_SITES,entry.total)
-      && entry.shown.every(s=>s?.id && s.name?.ru && s.name.en));
-}
-
 function renderTimeline() {
   const lg=tlLang(), L=TL_I18N[lg];
   const el=id=>document.getElementById(id);
-  const version=document.documentElement.dataset?.release;
-  const map="sites.html?lang="+lg+(version?"&amp;vr="+version:"");
+  const data=typeof IL_TIMELINE_INDEX==="undefined"?null:IL_TIMELINE_INDEX;
+  const version=Number(document.documentElement.dataset?.release ?? data?.version);
+  const ready=typeof StrataTimeline!=="undefined" && Number.isSafeInteger(version) && version>0;
+  const map=ready ? esc(StrataTimeline.links("sites.html",lg,version).map) : "sites.html";
   document.documentElement.lang=lg;
   document.title=L.title+" · Villae Romanae";
   el("tl-title").textContent=L.title;
   const stream=el("tl-stream"), warning=el("tl-warning"), jump=el("tl-jump");
   stream.innerHTML="";
-  const data=typeof IL_TIMELINE_INDEX==="undefined"?null:IL_TIMELINE_INDEX;
-  if(!timelineReady(data,typeof PERIODS==="undefined"?null:PERIODS,version)){
+  const model=ready && typeof PERIODS!=="undefined" && Array.isArray(PERIODS) && PERIODS.at(-1)?.end===1000 &&
+    StrataTimeline.view(data,{region:"israel",periods:PERIODS,version,lang:lg,
+      languages:Object.keys(StrataLocale.parse(document.body.dataset.locales)),target:"sites.html"});
+  if(!model || model.rows.some(row=>!row.shown.length)){
     warning.hidden=false;
     el("tl-failure").innerHTML=L.unavailable+' <a href="'+map+'">'+L.map+'</a>';
     el("tl-retry").textContent=L.retry;
@@ -86,10 +77,9 @@ function renderTimeline() {
     el(id).scrollIntoView({block:"start"});
   };
 
-  for(const [i,p] of PERIODS.entries()){
-    const {shown,total}=data.eras[i];
+  for(const {period:p,shown,total,href} of model.rows){
     const chips=p.cultures[lg].map(c=>'<span class="tl-chip">'+esc(c)+'</span>').join("");
-    const links=shown.map(s=>'<a class="tl-site-link" href="'+map+'#site='+s.id+'">'+esc(s.name[lg])+'</a>').join("");
+    const links=shown.map(s=>'<a class="tl-site-link" href="'+esc(s.href)+'">'+esc(s.name)+'</a>').join("");
     const art=document.createElement("article");
     art.className="tl-period";
     art.id="p-"+p.id;
@@ -102,7 +92,7 @@ function renderTimeline() {
         <div class="tl-cultures">${chips}</div>
         <p class="tl-blurb">${esc(p.blurb[lg])}</p>
         <div class="tl-sites"><span class="tl-sites-label">${L.sites}</span>${links}</div>
-        <div class="tl-actions"><a class="tl-map-btn" href="${map}#period=${p.id}">${L.onMap} · ${total} →</a>
+        <div class="tl-actions"><a class="tl-map-btn" href="${esc(href)}">${L.onMap} · ${total} →</a>
           <a class="tl-return" href="#tl-title">${L.back} ↑</a></div>
       </div>`;
     stream.appendChild(art);

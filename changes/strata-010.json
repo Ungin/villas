@@ -1,0 +1,89 @@
+{
+  "id": "strata-010",
+  "owner": "architecture",
+  "base": "df4b0c33cfcd34e24878c011cd009861683e9d58",
+  "goal": "Общая механика эпох Strata 0.10 для трёх атласов при независимых периодизациях.",
+  "problem": "Код выбора примеров, подсчёта и ссылок повторяется. Одинаковые ключи эпох означают разные интервалы. Число дополнительных примеров на побережье расходится с выдачей карты.",
+  "solution": "Общая проекция публикации эпох и проверка компактного индекса. Привязка переходов к карте, языку и выпуску. Во всех регионах показывать полное число объектов эпохи. Проверить все переходы и сохранить локальные дополнения.",
+  "regions": [
+    "bodrum",
+    "israel",
+    "pontus"
+  ],
+  "components": [
+    "Strata",
+    "timeline",
+    "maps",
+    "tests",
+    "release",
+    "architecture"
+  ],
+  "files": [
+    "changes/strata-010.json",
+    "ARCHITECTURE.md",
+    "README.md",
+    "docs/decisions/0012-timelines.md",
+    "scripts/israel-indexes.cjs",
+    "scripts/site-inputs.cjs",
+    "scripts/journeys.cjs",
+    "tests/timelines.test.cjs",
+    "research/israel/check.cjs",
+    "engine/package.json",
+    "engine/index.cjs",
+    "engine/timeline.js",
+    "engine/test/timeline.test.cjs",
+    "timeline.js",
+    "pontus-timeline.js",
+    "regions/profiles.json",
+    "index.html",
+    "sites.html",
+    "timeline.html",
+    "villas.html",
+    "akko.html",
+    "beersheba.html",
+    "bodrum.html",
+    "bodrum-timeline.html",
+    "pontus.html",
+    "pontus-timeline.html",
+    "regions/israel/home-index.js",
+    "regions/israel/timeline-index.js",
+    "release.json"
+  ],
+  "model": "Периоды и состав каталога задаёт конкретный атлас. Подборка по основной эпохе и выдача по всем явно указанным эпохам различаются. Сохранить израильскую подборку, границу 1000 года, раздел без датировки Бодрума и тематическую вставку Причерноморья.",
+  "objects": {
+    "added": [],
+    "changed": [],
+    "removed": []
+  },
+  "bibliography": "Без изменения работ, ссылок на литературу, прав и порядка списка Бодрума.",
+  "interpretations": "Не выравнивать годы по ключу или пересечению, не превращать условные подписи в даты. Редакционные вставки не считать эпохами.",
+  "ui": "Для каждой шкалы сохраняются её тексты и оформление. Полное число на кнопках карты, язык и версия в ссылках. Общий выпуск v71.",
+  "risks": [
+    "Смешать совпадающие ключи эпох двух регионов",
+    "Потерять редакционный отбор, ссылки, язык или сведения без дат",
+    "Перепутать количество основных примеров с полной выдачей"
+  ],
+  "tests": [
+    "Общий пакет, независимость словарей, неверные данные и версия индекса",
+    "Сравнение с v70 по каждому периоду и обеим локалям, порядок и ссылки",
+    "Сверка подсчётов со всеми картами и изолированными сборками",
+    "npm test, полная матрица, проверки публикаций, выпуска и домена"
+  ],
+  "rollback": "Вернуть предыдущие адаптеры и генератор отдельным PR и обновить номер общего выпуска.",
+  "public": {
+    "israel": {
+      "ru": "На шкале эпох видно, сколько мест откроется на карте. Каждый атлас сохраняет свои датировки и подборки.",
+      "en": "The timeline shows how many places will open on the map. Each atlas keeps its own dates and selections.",
+      "he": "ציר הזמן מציג כמה אתרים ייפתחו במפה. לכל אטלס נשמרו התאריכים והבחירות שלו."
+    },
+    "bodrum": {
+      "tr": "Zaman çizelgesi haritada kaç yerin açılacağını gösterir. Her atlas kendi tarihlerini ve seçkilerini korur.",
+      "en": "The timeline shows how many places will open on the map. Each atlas keeps its own dates and selections.",
+      "ru": "На шкале эпох видно, сколько мест откроется на карте. Каждый атлас сохраняет свои датировки и подборки."
+    },
+    "pontus": {
+      "en": "The timeline shows how many places will open on the map. Each atlas keeps its own dates and selections.",
+      "ru": "На шкале эпох видно, сколько мест откроется на карте. Каждый атлас сохраняет свои датировки и подборки."
+    }
+  }
+}
