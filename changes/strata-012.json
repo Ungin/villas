@@ -1,0 +1,102 @@
+{
+  "id": "strata-012",
+  "owner": "architecture",
+  "base": "7618b017bb581bec9520d98152e5b59e0a9de1e9",
+  "regions": [
+    "bodrum",
+    "israel",
+    "pontus"
+  ],
+  "objects": {
+    "added": [],
+    "changed": [],
+    "removed": []
+  },
+  "bibliography": "Состав и атрибуция источников без изменений.",
+  "interpretations": "Научные трактовки, оценки и координаты сохранены.",
+  "goal": "Разделить номера автономных выпусков, проверить восстановление предыдущего содержания и зафиксировать совместимый публичный контракт Strata 1.0 после испытаний 0.12.",
+  "problem": "Команда --israel меняет общий манифест, автономный сборщик берёт другой номер. Бренд зашит в заголовках. Старые вкладки пропускают меньшие номера.",
+  "solution": "Использовать site.version как источник номера региона, фиксировать хеш сборки, проверять приёмку и неизменность соседей, задать название и адрес через профиль. Испытать будущий HayaPo в локальной копии. Выпуск общей редакции v73 без подключения нового сайта.",
+  "components": [
+    "engine",
+    "release",
+    "profiles",
+    "navigation",
+    "tests",
+    "architecture"
+  ],
+  "files": [
+    "changes/strata-012.json",
+    "ARCHITECTURE.md",
+    "docs/decisions/0015-releases.md",
+    "docs/strata-1.md",
+    ".agents/skills/atlas-development/SKILL.md",
+    ".agents/skills/atlas-governance/SKILL.md",
+    "engine/package.json",
+    "engine/site.cjs",
+    "engine/test/site-verify.test.cjs",
+    "engine/test/contract.test.cjs",
+    "scripts/site-inputs.cjs",
+    "scripts/build-site.cjs",
+    "scripts/release.cjs",
+    "scripts/site-release.cjs",
+    "scripts/check-release.cjs",
+    "scripts/check-change.cjs",
+    "regions/israel/atlas.js",
+    "timeline.js",
+    "tests/regional-release.test.cjs",
+    "akko.html",
+    "beersheba.html",
+    "bodrum-timeline.html",
+    "bodrum.html",
+    "index.html",
+    "pontus-timeline.html",
+    "pontus.html",
+    "sites.html",
+    "timeline.html",
+    "villas.html",
+    "regions/profiles.json",
+    "release.json",
+    "regions/israel/home-index.js",
+    "regions/israel/timeline-index.js"
+  ],
+  "model": "Профиль задаёт номер, контрольную сумму, при необходимости бренд и HTTPS-адрес. Контракт сборки и сверки артефакта. Старые адреса и каталог сохраняются.",
+  "ui": "Параметры заголовков и навигации для автономного режима. Общий сайт остаётся на текущем адресе под текущим названием.",
+  "risks": [
+    "Одновременная выдача разных версий",
+    "Захват соседнего атласа при откате",
+    "Потеря фрагмента старых ссылок",
+    "Неверная подстановка бренда после смены языка"
+  ],
+  "tests": [
+    "Совместимость пакета и отрицательные проверки целостности",
+    "Изолированный выпуск и восстановление с новым номером, сверка неизменности соседей",
+    "Старые ссылки, HayaPo, языки и вкладки",
+    "npm test, матрица, архив, три автономных сборки и проверки домена"
+  ],
+  "rollback": "Вернуть прежнее содержание отдельным PR и выпустить под следующим номером с повторной проверкой артефакта.",
+  "public": {
+    "israel": {
+      "ru": "Автономные сборки атласов получили независимые версии и проверку целостности.",
+      "en": "Each standalone atlas has an independent version and an integrity check.",
+      "he": "לכל אטלס עצמאי יש גרסה נפרדת ובדיקת תקינות."
+    },
+    "bodrum": {
+      "ru": "Автономные сборки атласов получили независимые версии и проверку целостности.",
+      "en": "Each standalone atlas has an independent version and an integrity check.",
+      "tr": "Her bağımsız atlasın ayrı bir sürümü ve bütünlük kontrolü vardır."
+    },
+    "pontus": {
+      "ru": "Автономные сборки атласов получили независимые версии и проверку целостности.",
+      "en": "Each standalone atlas has an independent version and an integrity check."
+    }
+  },
+  "strata": {
+    "use": [
+      "site.assemble",
+      "localization.active",
+      "timeline.links"
+    ],
+    "local": "Название, адрес, страницы и история публикаций принадлежат региону. В движке остаются сборка и проверка результата. Перенос на другой хост в PR не входит."
+  }
+}
