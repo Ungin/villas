@@ -2,10 +2,10 @@
 
 // Shared by the live demonstration and the HTTP test. Only page navigation,
 // DOM events and the resulting public DOM / URLs cross this boundary.
-const Journeys = (() => {
-  const regions = ["israel", "bodrum", "pontus"];
+function createJourneys(extra = {}) {
+  const regions = [...Object.keys(extra), "bodrum", "pontus"];
   const pages = {
-    israel:["index", "sites", "villas", "timeline", "akko", "beersheba"],
+    ...Object.fromEntries(Object.entries(extra).map(([id,config])=>[id,config.pages])),
     bodrum:["bodrum", "bodrum-timeline"], pontus:["pontus", "pontus-timeline"]
   };
   const check = (ok, reason) => { if (!ok) throw Error(reason); };
@@ -103,115 +103,9 @@ const Journeys = (() => {
     function sidebar() {
       if (!one("#sidebar").classList.contains("open")) click("#sidebar-toggle");
     }
-    if (region === "israel") {
-      let akko, south, villas;
-      add("home", async () => {
-        await page("index");
-        equal(all(".chapter").length,6);
-        akko = one(".akko-entry").href;
-        south = one(".beersheba-entry").href;
-        return one("h1").textContent.trim();
-      });
-      add("facets", () => {
-        click("#atlas-filter");
-        check(one("#atlas-options").open,"#atlas-options");
-        for (const [facet,value] of [["access","visit"],["type","mosaic"],["level","local"]]) {
-          click('[data-filter="' + facet + '"] [data-value="' + value + '"]');
-          equal(new URL(one("#show-results").href).searchParams.get(facet),value);
-        }
-        const label = one("#show-results").textContent.trim();
-        check(label.endsWith("· 9"),label);
-        return label;
-      });
-      add("results", async () => {
-        await follow("#show-results","sites");
-        one('.site-card[data-id="netanya-mosaic"]');
-        return map(9);
-      });
-      add("satellite",satellite);
-      add("allSites", async () => {
-        await page("sites","#sharon");
-        equal(hash(),"#sharon");
-        return map(162);
-      });
-      add("partial", () => {sidebar(); enter("A-821"); return cards(0);});
-      add("permit", () => {enter("A-8215"); return cards(9);});
-      add("villa", async () => {
-        click('.site-card[data-id="ibreika-villa"]');
-        return opened("ibreika-villa");
-      });
-      add("source", () => {
-        click('[data-il-panel="research"]');
-        one('[data-il-content="research"]:not([hidden])');
-        equal(all(".il-plan circle").length,7);
-        const pdf = all("a.il-pdf").map(el => new URL(el.href));
-        equal(pdf.map(p => p.hash).join(), "#page=8,#page=31");
-        check(pdf.every(p => p.protocol === "https:" && p.hostname === "www.ariel.ac.il" &&
-          p.pathname === pdf[0].pathname && p.pathname.endsWith(".pdf")), "PDF");
-        villas = one('.leaflet-popup a[href*="villas.html"]').href;
-        return "PDF · 8 / 31";
-      });
-      add("language", () => switchLanguage("ibreika-villa",2));
-      add("oil", async () => {
-        one('.il-plan svg a[data-il-id="ibreika-oil"]').dispatchEvent(
-          new doc.defaultView.MouseEvent("click",{bubbles:true,cancelable:true}));
-        const name = await opened("ibreika-oil");
-        equal(hash(),"#site=ibreika-oil&q=A-8215");
-        one('[data-il-content="research"]:not([hidden])');
-        return name;
-      });
-      add("return", () => {
-        click(".leaflet-popup-close-button");
-        equal(hash(),"#sharon&q=A-8215");
-        equal(one("#search").value,"A-8215");
-        return cards(9);
-      });
-      add("villas", async () => {
-        await go(villas,"villas");
-        await until(() => doc.querySelector(".popup-title"), "ibreika-villa");
-        equal(hash(),"#ibreika-villa");
-        ris(file("ibreika-villa"),2);
-        return map(42);
-      });
-      add("timeline", async () => {
-        await follow('.nav-tabs [data-nav="timeline"]',"timeline");
-        await follow('a[href$="#period=byzantine"]',"sites");
-        equal(hash(),"#period=byzantine");
-        return map(108);
-      });
-      for (const [key, site, ref, n, itemCount] of [
-        ["akko","akko-quay","ref-akQuay",14,4],
-        ["beersheba","bs-hankin","ref-bsOger",13,3]
-      ]) {
-        add(key, async () => {
-          await go(key === "akko" ? akko : south,key);
-          equal(all(".ak-record").length,7);
-          equal(all(".ak-paper").length,n);
-          equal(all("#ak-plan svg a").length,7);
-          const anchor = one('#ak-plan svg a[href="#' + site + '"]');
-          doc.location.hash = anchor.getAttribute("href");
-          await until(() => hash()==="#"+site && one("#"+site).open,site);
-          return one(".ak-hero h1").textContent.trim();
-        });
-        add(key+"RIS", async () => {
-          click("#" + site + ' a[href="#' + ref + '"]');
-          await until(() => hash()==="#"+ref && !one("#bibliography").hidden,ref);
-          equal(hash(),"#" + ref);
-          check(!one("#bibliography").hidden,ref);
-          one("#" + ref + ' a[href="#' + site + '"]');
-          ris("#ak-ris",n);
-          return "RIS × " + n;
-        });
-        add(key+"Map", async () => {
-          click("#" + ref + ' a[href="#' + site + '"]');
-          await until(() => hash()==="#"+site && one("#"+site).open,site);
-          await follow("#" + site + " .ak-locator a","sites");
-          const title = await opened(site);
-          click('[data-il-panel="research"]');
-          ris(file(site),itemCount);
-          return title + " · RIS × " + itemCount;
-        });
-      }
+    if (extra[region]) {
+      extra[region].steps({add,page,one,all,click,check,equal,follow,map,satellite,hash,sidebar,
+        enter,cards,opened,switchLanguage,go,until,ris,file,getDocument:()=>doc});
     } else {
       const bodrum = region === "bodrum", id = bodrum ? "termera" : "pantikapaion";
       const total = bodrum ? 52 : 39;
@@ -272,12 +166,131 @@ const Journeys = (() => {
       }
     }
     add("malformed",async () => {
-      const name = region === "israel" ? "sites" : region;
+      const name = extra[region]?.map ?? region;
       await page(name,"#%E0%A4%A");
-      return map({israel:162,bodrum:52,pontus:39}[region]);
+      return map(extra[region]?.total ?? {bodrum:52,pontus:39}[region]);
     });
     return steps;
   }
   return {regions, pages, plan};
-})();
-if (typeof module === "object" && module.exports) module.exports = Journeys;
+}
+
+// Only the development suite loads the additional regional scenarios.
+const Journeys = createJourneys({
+  israel:{
+    pages:["index", "sites", "villas", "timeline", "akko", "beersheba"],
+    map:"sites", total:162,
+    steps({add,page,one,all,click,check,equal,follow,map,satellite,hash,sidebar,
+        enter,cards,opened,switchLanguage,go,until,ris,file,getDocument}) {
+      let akko, south, villas;
+      add("home", async () => {
+        await page("index");
+        equal(all(".chapter").length,6);
+        akko = one(".akko-entry").href;
+        south = one(".beersheba-entry").href;
+        return one("h1").textContent.trim();
+      });
+      add("facets", () => {
+        click("#atlas-filter");
+        check(one("#atlas-options").open,"#atlas-options");
+        for (const [facet,value] of [["access","visit"],["type","mosaic"],["level","local"]]) {
+          click('[data-filter="' + facet + '"] [data-value="' + value + '"]');
+          equal(new URL(one("#show-results").href).searchParams.get(facet),value);
+        }
+        const label = one("#show-results").textContent.trim();
+        check(label.endsWith("· 9"),label);
+        return label;
+      });
+      add("results", async () => {
+        await follow("#show-results","sites");
+        one('.site-card[data-id="netanya-mosaic"]');
+        return map(9);
+      });
+      add("satellite",satellite);
+      add("allSites", async () => {
+        await page("sites","#sharon");
+        equal(hash(),"#sharon");
+        return map(162);
+      });
+      add("partial", () => {sidebar(); enter("A-821"); return cards(0);});
+      add("permit", () => {enter("A-8215"); return cards(9);});
+      add("villa", async () => {
+        click('.site-card[data-id="ibreika-villa"]');
+        return opened("ibreika-villa");
+      });
+      add("source", () => {
+        click('[data-il-panel="research"]');
+        one('[data-il-content="research"]:not([hidden])');
+        equal(all(".il-plan circle").length,7);
+        const pdf = all("a.il-pdf").map(el => new URL(el.href));
+        equal(pdf.map(p => p.hash).join(), "#page=8,#page=31");
+        check(pdf.every(p => p.protocol === "https:" && p.hostname === "www.ariel.ac.il" &&
+          p.pathname === pdf[0].pathname && p.pathname.endsWith(".pdf")), "PDF");
+        villas = one('.leaflet-popup a[href*="villas.html"]').href;
+        return "PDF · 8 / 31";
+      });
+      add("language", () => switchLanguage("ibreika-villa",2));
+      add("oil", async () => {
+        one('.il-plan svg a[data-il-id="ibreika-oil"]').dispatchEvent(
+          new (getDocument().defaultView.MouseEvent)("click",{bubbles:true,cancelable:true}));
+        const name = await opened("ibreika-oil");
+        equal(hash(),"#site=ibreika-oil&q=A-8215");
+        one('[data-il-content="research"]:not([hidden])');
+        return name;
+      });
+      add("return", () => {
+        click(".leaflet-popup-close-button");
+        equal(hash(),"#sharon&q=A-8215");
+        equal(one("#search").value,"A-8215");
+        return cards(9);
+      });
+      add("villas", async () => {
+        await go(villas,"villas");
+        await until(() => getDocument().querySelector(".popup-title"), "ibreika-villa");
+        equal(hash(),"#ibreika-villa");
+        ris(file("ibreika-villa"),2);
+        return map(42);
+      });
+      add("timeline", async () => {
+        await follow('.nav-tabs [data-nav="timeline"]',"timeline");
+        await follow('a[href$="#period=byzantine"]',"sites");
+        equal(hash(),"#period=byzantine");
+        return map(108);
+      });
+      for (const [key, site, ref, n, itemCount] of [
+        ["akko","akko-quay","ref-akQuay",14,4],
+        ["beersheba","bs-hankin","ref-bsOger",13,3]
+      ]) {
+        add(key, async () => {
+          await go(key === "akko" ? akko : south,key);
+          equal(all(".ak-record").length,7);
+          equal(all(".ak-paper").length,n);
+          equal(all("#ak-plan svg a").length,7);
+          const anchor = one('#ak-plan svg a[href="#' + site + '"]');
+          getDocument().location.hash = anchor.getAttribute("href");
+          await until(() => hash()==="#"+site && one("#"+site).open,site);
+          return one(".ak-hero h1").textContent.trim();
+        });
+        add(key+"RIS", async () => {
+          click("#" + site + ' a[href="#' + ref + '"]');
+          await until(() => hash()==="#"+ref && !one("#bibliography").hidden,ref);
+          equal(hash(),"#" + ref);
+          check(!one("#bibliography").hidden,ref);
+          one("#" + ref + ' a[href="#' + site + '"]');
+          ris("#ak-ris",n);
+          return "RIS × " + n;
+        });
+        add(key+"Map", async () => {
+          click("#" + ref + ' a[href="#' + site + '"]');
+          await until(() => hash()==="#"+site && one("#"+site).open,site);
+          await follow("#" + site + " .ak-locator a","sites");
+          const title = await opened(site);
+          click('[data-il-panel="research"]');
+          ris(file(site),itemCount);
+          return title + " · RIS × " + itemCount;
+        });
+      }
+    }
+  }
+});
+if (typeof module === "object" && module.exports) module.exports = {...Journeys,createJourneys};

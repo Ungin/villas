@@ -1,0 +1,24 @@
+{
+  "name": "villae-coasts",
+  "origin": "https://villae-romanae.com",
+  "version": 74,
+  "build": "23c2bc20543027356d0a18322e45a169d9e19cf8dbeec18e147284ccb583a02e",
+  "locales": {"ru":"ltr","en":"ltr","tr":"ltr"},
+  "activeLocales": ["ru","en"],
+  "regions": {
+    "bodrum": {"icon":"🏺","home":"bodrum.html","ru":"Бодрум","en":"Bodrum","tr":"Bodrum"},
+    "pontus": {"icon":"⚓","home":"pontus.html","ru":"Причерноморье","en":"Black Sea","tr":"Karadeniz"}
+  },
+  "copy": {
+    "title":{"ru":"Археологический атлас","en":"Archaeological atlas","tr":"Arkeoloji atlası"},
+    "intro":{"ru":"От античных городов Карии до колоний Северного Причерноморья","en":"From the ancient cities of Caria to the colonies of the northern Black Sea","tr":"Karia’nın antik kentlerinden Karadeniz’in kuzey kıyısındaki kolonilere"},
+    "south":{"ru":"Эгейское море","en":"Aegean Sea","tr":"Ege Denizi"},
+    "north":{"ru":"Чёрное море","en":"Black Sea coast","tr":"Karadeniz kıyısı"},
+    "carian":{"ru":"Галикарнас, Минд и горные поселения полуострова.","en":"Halicarnassus, Myndos and the hilltop settlements of the peninsula.","tr":"Halikarnassos, Myndos ve yarımadanın tepelerindeki yerleşimler."},
+    "bosporan":{"ru":"Пантикапей, Нимфей и другие города Боспорского царства.","en":"Panticapaeum, Nymphaion and other cities of the Bosporan Kingdom.","tr":"Pantikapaion, Nymphaion ve Bosporos Krallığı’nın diğer kentleri."},
+    "map":{"ru":"Открыть карту","en":"Open map","tr":"Haritayı aç"},
+    "timeline":{"ru":"Шкала эпох","en":"Timeline","tr":"Zaman çizelgesi"},
+    "sites":{"ru":"Мест на карте","en":"Sites on the map","tr":"Haritadaki yerler"},
+    "lang":{"ru":"Язык","en":"Language","tr":"Dil"}
+  }
+}
