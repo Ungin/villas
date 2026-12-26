@@ -1,0 +1,92 @@
+{
+  "id": "strata-011",
+  "owner": "architecture",
+  "base": "7d94f5bdcc1a1bdf3217f6a774b5603cbb26a22b",
+  "regions": [
+    "bodrum",
+    "israel",
+    "pontus"
+  ],
+  "objects": {
+    "added": [],
+    "changed": [],
+    "removed": []
+  },
+  "bibliography": "Состав и атрибуция источников без изменений.",
+  "interpretations": "Научные трактовки, оценки и координаты сохранены.",
+  "goal": "Реализовать предложение из changes/strata-first.json. Последний выбор читателя определяет открытую карточку, выделение и адрес.",
+  "problem": "В двух атласах стартовый таймер и отложенные вызовы после перемещения могут открыть прошлую карточку.",
+  "solution": "Общий контроллер выбора в Strata, синхронное открытие по ссылке и отмена отложенного выбора. Проверить все четыре карты и выпустить v72.",
+  "components": [
+    "engine",
+    "adapters",
+    "tests",
+    "architecture",
+    "release"
+  ],
+  "files": [
+    "changes/strata-011.json",
+    "ARCHITECTURE.md",
+    "docs/decisions/0014-selection.md",
+    "engine/package.json",
+    "engine/map.js",
+    "engine/test/selection.test.cjs",
+    "pontus.js",
+    "app.js",
+    "sites.js",
+    "regions/bodrum/archaeology.js",
+    "tests/selection.test.cjs",
+    "scripts/journeys.cjs",
+    "akko.html",
+    "beersheba.html",
+    "bodrum-timeline.html",
+    "bodrum.html",
+    "index.html",
+    "pontus-timeline.html",
+    "pontus.html",
+    "sites.html",
+    "timeline.html",
+    "villas.html",
+    "regions/profiles.json",
+    "release.json",
+    "regions/israel/home-index.js",
+    "regions/israel/timeline-index.js"
+  ],
+  "model": "Добавочный API map.selection. Схемы данных сохраняются.",
+  "ui": "Выбор карточки и возврат. Сохраняем существующие языки, адреса и планы.",
+  "risks": [
+    "Обработчик закрытия сбрасывает новый выбор",
+    "Повторное открытие из истории",
+    "Утрата ссылки на план"
+  ],
+  "tests": [
+    "События и устаревшие операции",
+    "Четыре карты, быстрый выбор, закрытие, фильтры и возврат",
+    "npm test, матрица, сборки и проверка домена"
+  ],
+  "rollback": "Восстановить предыдущие адаптеры и движок отдельным PR, выпустить следующую версию.",
+  "public": {
+    "israel": {
+      "ru": "При быстром выборе карта сохраняет последнюю открытую карточку.",
+      "en": "The map keeps your latest selection when switching quickly.",
+      "he": "בבחירה מהירה המפה שומרת על הבחירה האחרונה."
+    },
+    "bodrum": {
+      "ru": "При быстром выборе карта сохраняет последнюю открытую карточку.",
+      "en": "The map keeps your latest selection when switching quickly.",
+      "tr": "Hızlı geçişlerde harita son seçiminizi korur."
+    },
+    "pontus": {
+      "ru": "При быстром выборе карта сохраняет последнюю открытую карточку.",
+      "en": "The map keeps your latest selection when switching quickly."
+    }
+  },
+  "strata": {
+    "use": [
+      "map.markers",
+      "map.syncMarkers",
+      "map.fragment"
+    ],
+    "local": "Адаптеры определяют движение карты, локальные ссылки на планы, фильтры и содержимое истории. Решение по первому предложению о выборе из PR #14."
+  }
+}
