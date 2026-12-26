@@ -1,0 +1,61 @@
+{
+  "stylesheet": "hayapo.css",
+  "script": "hayapo.js",
+  "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23102f32'/%3E%3Ctext x='32' y='50' text-anchor='middle' font-family='Georgia,serif' font-size='52' fill='%23faf5e7'%3EH%3C/text%3E%3C/svg%3E",
+  "locale": {"ru":"ru_RU","en":"en_US","he":"he_IL"},
+  "pages": {
+    "index.html": {
+      "title": {"ru":"Археологический атлас Израиля и Леванта","en":"Archaeological atlas of Israel and the Levant","he":"אטלס ארכאולוגי של ישראל והלבנט"},
+      "description": {
+        "ru":"От мозаики в саду Нетании до затопленного причала Акко. Выберите место для прогулки, найдите его на карте и откройте отчёты раскопок. От каменного века до 1000 года н. э.",
+        "en":"From a mosaic in a Netanya garden to a submerged quay in Akko. Find a place to visit on the map and explore excavation reports from the Stone Age to 1000 CE.",
+        "he":"מפסיפס בגן בנתניה ועד לרציף שקוע בעכו. בחרו מקום לטיול, מצאו אותו במפה ועיינו בדוחות החפירות. מתקופת האבן ועד שנת 1000 לספירה."
+      },
+      "image":"acre-2012.jpg"
+    },
+    "sites.html": {
+      "title":{"ru":"Археологическая карта Израиля","en":"Archaeological map of Israel","he":"מפה ארכאולוגית של ישראל"},
+      "description":{
+        "ru":"Ищите на карте мозаики, древние поселения и винодельни. Сопоставьте датировки, условия посещения и выводы археологов с публикациями.",
+        "en":"Locate mosaics, ancient settlements and wine presses. Check dates, visitor access and archaeological interpretations against published sources.",
+        "he":"אתרו במפה פסיפסים, יישובים קדומים וגתות. בדקו תיארוך, אפשרויות ביקור ופרשנויות ארכאולוגיות מול הפרסומים."
+      },
+      "image":"tel-beersheba-2018.jpg"
+    },
+    "villas.html": {
+      "title":{"ru":"Римские виллы и дворцы Израиля","en":"Roman villas and palaces in Israel","he":"וילות וארמונות רומיים בישראל"},
+      "description":{
+        "ru":"Сравните виллы, дворцы и города на отдельной карте. Для каждого места можно проверить, какие находки подтверждают его назначение.",
+        "en":"Compare villas, palaces and towns on a dedicated map. Explore the evidence for how each place was used.",
+        "he":"השוו וילות, ארמונות וערים במפה ייעודית. בדקו אילו ממצאים מעידים על השימוש בכל אתר."
+      }
+    },
+    "timeline.html": {
+      "title":{"ru":"Эпохи Израиля от палеолита до 1000 года","en":"Israel from the Palaeolithic to 1000 CE","he":"ישראל מהתקופה הפלאוליתית עד שנת 1000 לספירה"},
+      "description":{
+        "ru":"Проследите историю места через четырнадцать археологических эпох. Перейдите с хронологической шкалы к находкам выбранного времени на карте.",
+        "en":"Follow a place through fourteen archaeological periods. Pick an era on the timeline to see its finds on the map.",
+        "he":"עקבו אחר תולדות המקום לאורך ארבע עשרה תקופות ארכאולוגיות. בחרו תקופה בציר הזמן כדי לראות את הממצאים במפה."
+      },
+      "image":"tel-beersheba-2018.jpg"
+    },
+    "akko.html": {
+      "title":{"ru":"Акко от древнего холма до моря","en":"Akko from the ancient mound to the sea","he":"עכו מהתל העתיק ועד הים"},
+      "description":{
+        "ru":"Где стояли корабли Птолемаиды и как менялся берег Акко? Семь мест, планы раскопок и библиография с экспортом в RIS.",
+        "en":"Where did ships dock in Ptolemais, and how did Akko’s shoreline change? Explore seven sites, excavation plans and a bibliography with RIS export.",
+        "he":"היכן עגנו הספינות בפטולמאיס וכיצד השתנה קו החוף של עכו? שבעה אתרים, תוכניות חפירה וביבליוגרפיה לייצוא בפורמט RIS."
+      },
+      "image":"acre-2012.jpg"
+    },
+    "beersheba.html": {
+      "title":{"ru":"Археология Беэр-Шевы","en":"The archaeology of Beersheba","he":"הארכאולוגיה של באר שבע"},
+      "description":{
+        "ru":"От медных мастерских до подземных комнат византийского города. Семь мест Беэр-Шевы с планами, публикациями и библиографией в RIS.",
+        "en":"From copper workshops to underground rooms in the Byzantine city. Explore seven places in Beersheba with plans, publications and a RIS bibliography.",
+        "he":"מסדנאות נחושת ועד חדרים תת־קרקעיים בעיר הביזנטית. שבעה אתרים בבאר שבע עם תוכניות, פרסומים וביבליוגרפיה בפורמט RIS."
+      },
+      "image":"tel-beersheba-2018.jpg"
+    }
+  }
+}
