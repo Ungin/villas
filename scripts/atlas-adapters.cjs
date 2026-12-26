@@ -4,13 +4,14 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
-const {catalogue, documentUrl, key} = require("../engine/publications/catalogue.cjs");
+const {catalogue, key} = require("../engine/publications/catalogue.cjs");
+const runtime = require("../engine/publications/runtime.js");
 const readFile = file => fs.readFileSync(path.resolve(__dirname, "..", file), "utf8");
 
 // Only for trusted, checked-in application code. VM isolates legacy global names.
 function reader(read) {
   const context = vm.createContext({
-    localStorage:{getItem:() => "ru"}, window:{addEventListener() {}}, location:{hash:""}
+    StrataPublications:runtime, localStorage:{getItem:() => "ru"}, window:{addEventListener() {}}, location:{hash:""}
   });
   const run = (code, filename) => vm.runInContext(code, context, {filename, timeout:5000});
   return {
@@ -69,7 +70,7 @@ function load(region, read = readFile) {
 
 function project(region, read = readFile) {
   const data = load(region, read);
-  const files = new Map(), records = [], sites = [], citations = [], claims = [], links = [], reading = [];
+  const records = [], sites = [], citations = [], claims = [], links = [], reading = [];
   const pub = data.publications;
   const figures = [];
   function addFigures(owner, rows) {
@@ -79,30 +80,16 @@ function project(region, read = readFile) {
       figures.push({...owner, href:url, number:n, caption});
     }
   }
-  function register(href) {
-    const url = documentUrl(href);
-    if (!url || files.has(url)) return files.get(url);
-    const legacy = pub?.describe(url, false).kind;
-    const file = {url, kind:legacy === "pdf" ? "pdf" : "link",
-      availability:legacy === "locked" ? "restricted" : "unknown"};
-    if (legacy) file.accessHint = legacy;
-    if (/\.pdf$/i.test(new URL(url).pathname)) file.formatHint = "pdf";
-    files.set(url, file);
-    return file;
-  }
+  const {register, complete} = runtime.registry(pub);
   function related(site, row, view) {
     register(row.url);
     links.push({site, view, href:row.url, label:row.label});
   }
   if (data.entries) {
-    for (const {key, source, collection, role, work} of data.entries) {
-      const {url:href, figures:illustrations, ...meta} = source;
-      addFigures({source:key}, illustrations);
-      records.push({...meta, key, work, role, collection, href});
-      const file = register(href);
-      if (source.access === "restricted") file.availability = "restricted";
-      if (source.access === "pdf") file.kind = "pdf";
-      if (source.sizeBytes > 0) file.bytes = source.sizeBytes;
+    for (const entry of data.entries) {
+      addFigures({source:entry.key}, entry.source.figures);
+      records.push(runtime.sourceRow(entry));
+      runtime.sourceFile(register(entry.source.url), entry.source);
     }
     for (const {id, links} of data.atlas) {
       sites.push(id);
@@ -115,22 +102,21 @@ function project(region, read = readFile) {
     }
     for (const place of data.places) {
       addFigures({site:place.id}, place.figures);
-      for (const [source, locator, pdfPage] of place.references)
-        citations.push({site:place.id, source, locator, pdfPage, mention:!!place.mentions?.includes(source)});
+      citations.push(...runtime.references(place));
       for (const note of place.evidence ?? []) claims.push({...note, site:place.id});
     }
   } else {
     const seen = new Set();
     for (const site of data.sites) {
       sites.push(site.id);
-      for (const {ref, type, url:href} of site.bibliography) {
-        const source = "line-" + key([type, ref, href ?? null]);
-        if (!seen.has(source)) {
-          register(href);
-          records.push({key:source, work:null, ref, type, href});
-          seen.add(source);
+      for (const entry of site.bibliography) {
+        const record = runtime.inlineRow(entry, key);
+        if (!seen.has(record.key)) {
+          register(record.href);
+          records.push(record);
+          seen.add(record.key);
         }
-        citations.push({site:site.id, source});
+        citations.push({site:site.id, source:record.key});
       }
       for (const link of site.links) related(site.id, link, "atlas");
       for (const [ru, en, url, tr] of data.guide?.resources[site.id] ?? [])
@@ -140,18 +126,8 @@ function project(region, read = readFile) {
       register(href);
       reading.push({author, title, href});
     }
-    if (pub) {
-      for (const [url, file] of pub.papers) {
-        const {rights, ...meta} = file;
-        Object.assign(register(url), meta, {
-          kind:"pdf", availability:"available", checked:pub.checked,
-          rightsHint:{code:rights, ...pub.rightsInfo(file, false)}
-        });
-      }
-      for (const [landing, pdf] of pub.journalFiles) register(landing).fullText = pdf;
-    }
   }
-  return catalogue({region, sites, records, citations, claims, files:[...files.values()], links, reading, figures});
+  return catalogue({region, sites, records, citations, claims, files:complete(), links, reading, figures});
 }
 
 module.exports = {adapters, load, readFile, project};
