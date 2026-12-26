@@ -4,7 +4,8 @@
   "scripts": {
     "build:site": "node scripts/build-site.cjs",
     "check:archaeology": "node scripts/check-archaeology.cjs",
-    "test": "npm --prefix engine test && npm run check:archaeology && node --test tests/*.test.cjs && node scripts/check-locales.cjs --diff && node scripts/check-release.cjs && node research/israel/check.cjs && node research/israel/check-browse.cjs && node research/israel/check-ui.cjs",
+    "check:evidence": "node scripts/check-evidence.cjs",
+    "test": "npm --prefix engine test && npm run check:archaeology && npm run check:evidence && node --test tests/*.test.cjs && node scripts/check-locales.cjs --diff && node scripts/check-release.cjs && node research/israel/check.cjs && node research/israel/check-browse.cjs && node research/israel/check-ui.cjs",
     "test:matrix": "ATLAS_MATRIX=full node research/israel/check-ui.cjs",
     "indexes": "node scripts/israel-indexes.cjs",
     "locales": "node scripts/check-locales.cjs",
