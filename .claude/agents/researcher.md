@@ -5,4 +5,4 @@ tools: Read, Grep, Glob, WebFetch, WebSearch
 model: sonnet
 ---
 
-[AGENTS.md](../../AGENTS.md) · [Роль исследователя](../../AGENTS.md#research)
+[Начало работы со Strata](../../AGENTS.md#strata) · [AGENTS.md](../../AGENTS.md) · [Роль исследователя](../../AGENTS.md#research)

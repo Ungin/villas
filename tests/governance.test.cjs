@@ -69,3 +69,15 @@ test("scope covers both paths and object conflicts, including translated public 
   const b = {files:["y","z"],objects:{changed:["a"]}};
   assert.deepEqual(overlaps(a,b), {files:["y"], objects:["a"]});
 });
+
+test("all entry points lead to the Strata review before regional instructions",()=>{
+  const index = read("AGENTS.md");
+  const start = index.indexOf(".agents/skills/atlas-strata/SKILL.md");
+  assert(start>0 && start<index.indexOf(".agents/skills/atlas-governance/SKILL.md"));
+  assert(start<index.indexOf('<a id="regions">'));
+  for (const file of ["README.md","ARCHITECTURE.md",".claude/agents/researcher.md",
+    ".agents/skills/atlas-governance/SKILL.md",".agents/skills/atlas-development/SKILL.md"])
+    assert(read(file).includes("AGENTS.md#strata"),file);
+  assert(read(".agents/skills/atlas-governance/SKILL.md").includes("changes/strata-first.json"));
+  assert.equal(JSON.parse(read("package.json")).scripts.strata,"node scripts/strata.cjs");
+});

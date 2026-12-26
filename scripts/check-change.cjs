@@ -4,11 +4,13 @@ const assert = require("node:assert/strict");
 const {execFileSync} = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
+const {validateStrata} = require("./strata.cjs");
 const {missing} = require("../engine/localization.cjs");
 const profiles = require("../regions/profiles.json");
 const root = path.resolve(__dirname, "..");
 
 function validate(plan, id, main, files) {
+  if (Object.hasOwn(plan,"strata")) validateStrata(plan.strata);
   assert.match(id, /^[a-z][a-z0-9-]+$/);
   assert.equal(plan.id, id);
   assert.match(plan.base, /^[0-9a-f]{40}$/);
@@ -20,10 +22,6 @@ function validate(plan, id, main, files) {
     assert(Array.isArray(values) && values.length && values.every(x => typeof x === "string" && x.trim()), key);
     assert.equal(new Set(values).size, values.length, key);
   }
-  for (const region of plan.regions) {
-    assert(Object.hasOwn(profiles, region), region);
-    assert.deepEqual(missing(profiles[region], plan.public[region]), [], "Patch notes: " + region);
-  }
   const ids = ["added","changed","removed"].flatMap(key => {
     const values = plan.objects[key];
     assert(Array.isArray(values) && values.every(x => typeof x === "string" && x.trim()), key);
@@ -32,7 +30,25 @@ function validate(plan, id, main, files) {
   assert.equal(new Set(ids).size, ids.length, "Overlapping object changes");
   assert(files.includes("changes/" + id + ".json"), "Missing current proposal");
   assert.deepEqual(files.filter(file => !plan.files.includes(file)), [], "File outside proposed scope");
+  // A prospective region may submit a bare design proposal. No runtime paths,
+  // catalogue IDs or public release notes can ride on this exception.
+  const ideaOnly = plan.files.length===1 && files.length===1 && !ids.length &&
+    !!plan.strata?.proposal && Object.keys(plan.public ?? {}).length===0;
+  for (const region of plan.regions) {
+    if (ideaOnly && !Object.hasOwn(profiles,region)) {
+      assert.match(region,/^[a-z][a-z0-9-]*$/);
+      continue;
+    }
+    assert(Object.hasOwn(profiles, region), "Missing profile for " + region);
+    assert.deepEqual(missing(profiles[region], plan.public?.[region] ?? {}), [], "Patch notes: " + region);
+  }
   return plan.files.filter(file => !files.includes(file));
+}
+
+// The PR check applies to a new proposal only. Historical plans remain readable.
+function validateNew(plan, id, main, files) {
+  assert(Object.hasOwn(plan,"strata"),"Missing strata · see AGENTS.md#strata");
+  return validate(plan, id, main, files);
 }
 
 function overlaps(a, b) {
@@ -53,7 +69,7 @@ if (require.main === module) {
   git("merge-base", "--is-ancestor", main, "HEAD");
   assert.equal(git("status", "--porcelain").trim(), "", "Check a clean commit");
   const files = git("diff", "--name-only", "-z", "--no-renames", main, "HEAD").split("\0").filter(Boolean);
-  const unused = validate(plan, id, main, files);
+  const unused = validateNew(plan, id, main, files);
   for (const other of others) {
     const conflicts = overlaps(plan, JSON.parse(fs.readFileSync(other, "utf8")));
     assert.deepEqual(conflicts, {files:[], objects:[]}, "Concurrent scope: " + JSON.stringify(conflicts));
@@ -63,4 +79,4 @@ if (require.main === module) {
   check(gitBase(main));
 }
 
-module.exports = {validate, overlaps};
+module.exports = {validate, validateNew, overlaps};
