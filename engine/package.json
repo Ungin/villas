@@ -1,6 +1,6 @@
 {
   "name": "@ungin/strata",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "main": "index.cjs",
   "exports": {
@@ -9,6 +9,7 @@
     "./publications/runtime": "./publications/runtime.js",
     "./localization": "./localization.cjs",
     "./archaeology": "./archaeology.cjs",
+    "./evidence": "./evidence.cjs",
     "./card": "./card.js",
     "./map": "./map.js",
     "./site": "./site.cjs"

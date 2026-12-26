@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "region": "israel",
+  "origins": [
+    {
+      "id": "origin:il:ibreika-2018-c3",
+      "description": "Хирбат-Ибрейка, раскопки 2018 года, разрешение A-8215, участок C3. Отчёт 2020 года и статья 2021 года разбирают материалы одной экспедиции."
+    }
+  ],
+  "subjects": [
+    {
+      "id": "structure:il:c3-building",
+      "site": "ibreika-villa",
+      "description": "Здание с полихромными мозаиками в южной части C3"
+    },
+    {
+      "id": "structure:il:c3-winepress",
+      "site": "ibreika-wine",
+      "description": "Комплекс виноделен к северу от здания с мозаиками"
+    }
+  ],
+  "citations": [
+    {
+      "id": "cite:il:c3-rooms",
+      "site": "ibreika-villa",
+      "source": "ibreika",
+      "locator": "C3",
+      "section": "Area C3 / Remains of structures",
+      "figure": "7",
+      "origin": "origin:il:ibreika-2018-c3",
+      "checkedOn": "2026-12-26",
+      "reading": "excerpt"
+    },
+    {
+      "id": "cite:il:c3-building-160",
+      "site": "ibreika-villa",
+      "source": "ib2021",
+      "locator": "160",
+      "pdfPage": 8,
+      "figure": "6",
+      "origin": "origin:il:ibreika-2018-c3",
+      "checkedOn": "2026-12-26",
+      "reading": "excerpt"
+    },
+    {
+      "id": "cite:il:c3-discussion-183",
+      "site": "ibreika-villa",
+      "source": "ib2021",
+      "locator": "183",
+      "pdfPage": 31,
+      "origin": "origin:il:ibreika-2018-c3",
+      "checkedOn": "2026-12-26",
+      "reading": "excerpt"
+    },
+    {
+      "id": "cite:il:c3-press",
+      "site": "ibreika-wine",
+      "source": "ibreika",
+      "locator": "C3",
+      "section": "Area C3 / Winepress Complex",
+      "figure": "8",
+      "origin": "origin:il:ibreika-2018-c3",
+      "checkedOn": "2026-12-26",
+      "reading": "excerpt"
+    },
+    {
+      "id": "cite:il:c3-press-161",
+      "site": "ibreika-wine",
+      "source": "ib2021",
+      "locator": "161–166",
+      "pdfPage": 9,
+      "section": "בית גיתות",
+      "figure": "7",
+      "origin": "origin:il:ibreika-2018-c3",
+      "checkedOn": "2026-12-26",
+      "reading": "excerpt"
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim:il:c3-rooms",
+      "subject": "structure:il:c3-building",
+      "predicate": "roomCount",
+      "scope": "exposed-eastern-part",
+      "revisions": [
+        {
+          "revision": 1,
+          "kind": "reported",
+          "value": 3,
+          "attribution": "Хаддад, Цвибель и Уманский (2020), Хаддад и Цвибель (2021)",
+          "editor": "Codex",
+          "date": "2026-12-26",
+          "reason": "Отдельно учтены помещения в открытой части сооружения. Полная планировка неизвестна.",
+          "evidence": [
+            {"citation": "cite:il:c3-rooms", "role": "supports", "basis": "В описании восточной части перечислены три помещения. Мозаика сохранилась в двух из них."},
+            {"citation": "cite:il:c3-building-160", "role": "supports", "basis": "Повторный разбор различает два квадратных помещения и более просторное к западу от них."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claim:il:c3-villa",
+      "subject": "structure:il:c3-building",
+      "predicate": "function",
+      "scope": "mosaic-building",
+      "revisions": [
+        {
+          "revision": 1,
+          "kind": "interpretation",
+          "value": "villa",
+          "attribution": "Хаддад, Цвибель и Уманский (2020)",
+          "editor": "Codex",
+          "date": "2026-12-26",
+          "release": 48,
+          "reason": "По журналу IL-05 восстановлена исходная трактовка, принятая в атласе вслед за предварительным отчётом.",
+          "evidence": [
+            {"citation": "cite:il:c3-rooms", "role": "supports", "basis": "Авторы назвали открытые помещения восточной частью виллы. Классификация дана в тексте отчёта."}
+          ]
+        },
+        {
+          "revision": 2,
+          "kind": "uncertain",
+          "value": "villa",
+          "attribution": "Редакционная оценка атласа по IL-06",
+          "editor": "Codex",
+          "date": "2026-12-26",
+          "release": 49,
+          "reason": "В IL-06 уверенность снижена после разбора статьи 2021 года. Назначение здания остаётся открытым.",
+          "evidence": [
+            {"citation": "cite:il:c3-rooms", "role": "supports", "basis": "Первая публикация сохраняет значение для истории атрибуции здания."},
+            {"citation": "cite:il:c3-building-160", "role": "supports", "basis": "Авторы отмечают сходство мозаичных полов с отделкой богатого жилого дома."},
+            {"citation": "cite:il:c3-discussion-183", "role": "challenges", "basis": "Те же исследователи рассматривают и культовое назначение здания. Положение и ориентация допускают иную трактовку."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claim:il:c3-synagogue",
+      "subject": "structure:il:c3-building",
+      "predicate": "function",
+      "scope": "mosaic-building",
+      "revisions": [
+        {
+          "revision": 1,
+          "kind": "uncertain",
+          "value": "samaritan-synagogue",
+          "attribution": "Хаддад и Цвибель (2021)",
+          "editor": "Codex",
+          "date": "2026-12-26",
+          "release": 49,
+          "reason": "В IL-06 зафиксирована альтернативная гипотеза авторов. Данных для уверенного определения функции недостаточно.",
+          "evidence": [
+            {"citation": "cite:il:c3-building-160", "role": "supports", "basis": "Авторы связывают гипотезу с предполагаемой ориентацией здания в сторону горы Гризим."},
+            {"citation": "cite:il:c3-discussion-183", "role": "supports", "basis": "Рассмотрено расположение у края поселения. Авторы прямо оговаривают ограниченность сохранившихся свидетельств."},
+            {"citation": "cite:il:c3-rooms", "role": "compares", "basis": "Предварительный отчёт предлагает жилую функцию. Само по себе это не опровергает более позднюю гипотезу."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claim:il:c3-treading-floors",
+      "subject": "structure:il:c3-winepress",
+      "predicate": "treadingFloorCount",
+      "scope": "main-floors",
+      "revisions": [
+        {
+          "revision": 1,
+          "kind": "reported",
+          "value": 2,
+          "attribution": "Хаддад, Цвибель и Уманский (2020), Хаддад и Цвибель (2021)",
+          "editor": "Codex",
+          "date": "2026-12-26",
+          "reason": "Основные давильные площадки учтены отдельно от вспомогательных.",
+          "evidence": [
+            {"citation": "cite:il:c3-press", "role": "supports", "basis": "Каждая из двух смежных площадок соединялась через отстойник со своим сборным чаном."},
+            {"citation": "cite:il:c3-press-161", "role": "supports", "basis": "На с. 161 описаны западная и восточная основные площадки и разделяющая их невысокая стенка."}
+          ]
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "relation:il:c3-use",
+      "left": "claim:il:c3-villa@2",
+      "right": "claim:il:c3-synagogue@1",
+      "kind": "alternative",
+      "reason": "Обе версии относятся к назначению одного здания с мозаиками. Материал не устанавливает последовательную смену функций и не позволяет выбрать одну из них."
+    }
+  ]
+}
