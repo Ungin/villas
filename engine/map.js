@@ -111,6 +111,37 @@ const StrataMap = (() => {
     }
   }
 
+  // Only a real popup (or the accessible fallback) commits the selection.
+  // Each deferred action is single use and belongs to one map instance.
+  function selection({state, highlight, opened, closed}) {
+    let revision = 0;
+    function cancel() { revision++; }
+    function defer(action) {
+      const ticket = ++revision;
+      return () => {
+        if (ticket !== revision) return;
+        cancel();
+        action();
+      };
+    }
+    function open(id) {
+      cancel();
+      const old = state.selectedId;
+      if (old && old !== id) highlight(old, false);
+      state.selectedId = id;
+      highlight(id, true);
+      opened(id);
+    }
+    function close(id) {
+      if (id !== state.selectedId) return;
+      cancel();
+      state.selectedId = null;
+      highlight(id, false);
+      closed(id);
+    }
+    return {opened:open, closed:close, defer, cancel};
+  }
+
   // Register the history hook before Leaflet's toggle. Selection is driven
   // solely by popup events, including a second tap and programmatic closes.
   function markers(rows, {create, content, options, before, opened, closed}) {
@@ -194,7 +225,7 @@ const StrataMap = (() => {
     return {get current() {return current;}, render, select};
   }
 
-  return Object.freeze({fragment, search, filters, inPeriod, groups, markers, syncMarkers, esriLayers, basemaps});
+  return Object.freeze({fragment, search, filters, inPeriod, groups, selection, markers, syncMarkers, esriLayers, basemaps});
 })();
 
 if (typeof module === "object" && module.exports) module.exports = StrataMap;

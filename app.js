@@ -162,35 +162,30 @@ function highlightMarker(id, on) {
   if (m && m._icon) m._icon.classList.toggle("selected", on); // all villa markers are divIcons now
 }
 
-function onPopupOpen(id) {
-  if (state.selectedId && state.selectedId !== id) {
-    highlightMarker(state.selectedId, false);
-    document.querySelectorAll(".site-card.selected").forEach(el => {el.classList.remove("selected");el.setAttribute("aria-pressed","false")});
+const selection = StrataMap.selection({
+  state,
+  highlight(id, on) {
+    highlightMarker(id, on);
+    const card = document.querySelector(`.site-card[data-id="${id}"]`);
+    if (!card) return;
+    card.classList.toggle("selected",on);
+    card.setAttribute("aria-pressed",String(on));
+    if (on && window.innerWidth>880) card.scrollIntoView({block:"nearest"});
+  },
+  opened(id) {
+    if (window.innerWidth <= 880) document.getElementById("sidebar").classList.remove("open");
+    atlas.attach(id);
+    route.opened(id);
+  },
+  closed() {
+    atlas.sync();
+    route.closed();
   }
-  state.selectedId = id;
-  highlightMarker(id, true);
-  const card = document.querySelector(`.site-card[data-id="${id}"]`);
-  if (card) {
-    card.classList.add("selected");
-    card.setAttribute("aria-pressed","true");
-    if (window.innerWidth>880) card.scrollIntoView({block:"nearest"});
-  }
+});
 
-  if (window.innerWidth <= 880) document.getElementById("sidebar").classList.remove("open");
-  atlas.attach(id);
-  route.opened(id);
-}
+function onPopupOpen(id) { selection.opened(id); }
+function onPopupClose(id) { selection.closed(id); }
 
-function onPopupClose(id) {
-  if (state.selectedId !== id) return;
-  highlightMarker(id, false);
-  document.querySelectorAll(`.site-card[data-id="${id}"]`).forEach(el => {el.classList.remove("selected");el.setAttribute("aria-pressed","false")});
-  state.selectedId = null;
-  atlas.sync();
-  route.closed();
-}
-
-// Programmatic open from a list card / deep-link. Marker taps open via Leaflet's own toggle.
 function select(id, { pan = true } = {}) {
   atlas.open(id,pan);
 }

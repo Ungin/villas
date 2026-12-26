@@ -24,7 +24,7 @@
 
 [ADR 0003](docs/decisions/0003-strata.md) · [Профили](regions/profiles.json) · [Сборка](scripts/build-site.cjs) · [Изоляция](tests/sites.test.cjs)
 
-[Пакет @ungin/strata](engine/package.json) версии 0.10.0 закрыт для публикации в npm. Вход через [index.cjs](engine/index.cjs) даёт `publications`, `archaeology`, `evidence`, `subjects`, `overlay`, `card`, `map`, `localization`, `site.assemble` и `version`. У пакета нет внешних зависимостей. Архив проверяется вне checkout. Статический сборщик принимает ID сайта, профиль, положительный целый номер, главную страницу, списки страниц и ресурсов, функции чтения и преобразования. Результат — файлы и манифест. Пакету неизвестны конкретные атласы и их домены.
+[Пакет @ungin/strata](engine/package.json) версии 0.11.0 закрыт для публикации в npm. Вход через [index.cjs](engine/index.cjs) даёт `publications`, `archaeology`, `evidence`, `subjects`, `overlay`, `card`, `timeline`, `map`, `localization`, `site.assemble` и `version`. У пакета нет внешних зависимостей. Архив проверяется вне checkout. Статический сборщик принимает ID сайта, профиль, положительный целый номер, главную страницу, списки страниц и ресурсов, функции чтения и преобразования. Результат — файлы и манифест. Пакету неизвестны конкретные атласы и их домены.
 
 [Адаптер](scripts/site-inputs.cjs) разрешает локальные имена относительно `regions/<id>/`. Старые адреса корневых файлов закреплены за соответствующими потребителями. Первой в `site.pages` стоит главная. Если она имела другое имя, те же байты доступны также по `index.html` без редиректа и потери параметров или фрагмента. Адреса OG и canonical прежнего хоста заменяются при заданном `SITE_ORIGIN` (HTTPS без пути и конечной косой черты). В сборке без адреса эти поля опускаются.
 
@@ -127,6 +127,8 @@ npm run check:evidence -- israel --legacy
 
 <a id="map-runtime"></a>
 ## Карты в браузере
+
+[Выбор объекта](docs/decisions/0014-selection.md) · `map.selection({state, highlight, opened, closed})` возвращает обработчики `opened(id)`, `closed(id)`, `defer(action)` и `cancel()`. Адаптер передаёт подтверждённые события карточки и отменяет устаревшие отложенные действия. У каждой карты собственный контроллер.
 
 [ADR 0004](docs/decisions/0004-map-runtime.md) · [Реализация](engine/map.js) · [Проверки четырёх карт](tests/map-runtime.test.cjs)
 
