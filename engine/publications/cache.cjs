@@ -16,10 +16,22 @@ function inspectPdf(bytes) {
 // This is a private research cache, never a public directory or a network client.
 function openCache({root = path.join(os.homedir(), ".cache", "villae-romanae", "pdf"),
                     today = () => new Date().toISOString().slice(0,10)} = {}) {
-  const project = path.resolve(__dirname, "../..");
+  // Protect the package and the consumer checkout, including a nested invocation.
+  const projects = new Set([path.dirname(__dirname)]);
+  for (const start of [path.dirname(__dirname), process.cwd()]) {
+    for (let here = start; here !== path.dirname(here); here = path.dirname(here)) {
+      if (fs.existsSync(path.join(here, "package.json"))) projects.add(here);
+      if (fs.existsSync(path.join(here, ".git"))) {
+        projects.add(here);
+        break;
+      }
+    }
+  }
   function outside(dir) {
-    const rel = path.relative(project, dir);
-    assert(rel === ".." || rel.startsWith(".." + path.sep) || path.isAbsolute(rel), "Cache inside the project");
+    for (const project of projects) {
+      const rel = path.relative(project, dir);
+      assert(rel === ".." || rel.startsWith(".." + path.sep) || path.isAbsolute(rel), "Cache inside the project");
+    }
   }
   assert(path.isAbsolute(root), "Expected an absolute private cache path");
   outside(path.resolve(root));
