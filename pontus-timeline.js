@@ -3,34 +3,16 @@
 
 const TL_I18N = {
   ru: {
-    title: "Хронология Северного Причерноморья",
-    intro: "От первых ионийских колоний на Боспоре Киммерийском до византийских крепостей Зихии — полторы тысячи лет греческих городов, Боспорского царства, римского протектората и Византии на берегах двух морей. Каждая эпоха окрашена своим цветом — те же цвета ждут вас на карте объектов.",
-    note: "Атлас намеренно заканчивается на рубеже X–XI вв.: после этого Таматарха-Тмутаракань уходит в русское и золотоордынское средневековье — за рамки античной темы.",
     cultures: "Народы и державы",
     sites: "Знаковые объекты",
     onMap: "Показать на карте",
-    more: n => `ещё ${n} →`,
-    scy: {
-      name: "🦌 Скифы Причерноморья",
-      dates: "VII–IV вв. до н.э.",
-      blurb: "Пока греки строили колонии на берегу, в степях Прикубанья и Крыма курганы скифской и синдо-меотской знати копили золото звериного стиля — часто работы тех же греков для скифских царей: Куль-Оба у Пантикапея, «костромской олень», келермесская пантера.",
-      sites: "Курганы"
-    }
+    more: n => `ещё ${n} →`
   },
   en: {
-    title: "Chronology of the North Black Sea",
-    intro: "From the first Ionian colonies on the Cimmerian Bosporus to the Byzantine forts of Zichia — fifteen centuries of Greek cities, the Bosporan Kingdom, a Roman protectorate and Byzantium on the shores of two seas. Each era has its own color — the same colors await you on the sites map.",
-    note: "The atlas deliberately stops at the 10th–11th c. threshold: after that Tamatarcha-Tmutarakan passes into Rus' and Golden-Horde medieval history — beyond the ancient theme.",
     cultures: "Peoples & powers",
     sites: "Notable sites",
     onMap: "Show on map",
-    more: n => `+${n} more →`,
-    scy: {
-      name: "🦌 Pontic Scythians",
-      dates: "7th–4th c. BCE",
-      blurb: "While the Greeks built colonies on the coast, in the steppes of the Kuban and Crimea the kurgans of the Scythian and Sindo-Maeotian elite piled up gold in the animal style — often made by those same Greeks for Scythian kings: Kul-Oba by Panticapaeum, the 'Kostromskaya stag', the Kelermes panther.",
-      sites: "Kurgans"
-    }
+    more: n => `+${n} more →`
   }
 };
 
@@ -88,8 +70,8 @@ function renderTimeline() {
         <a class="tl-map-btn" href="${ATLAS.map}#period=${p.id}">${L.onMap} →</a>
       </div>`;
     stream.appendChild(art);
-    // Standalone thematic card for the Scythian kurgans, right after the pre-Greek steppe context.
-    if (ATLAS.scythians && p.id === "pre-greek") stream.appendChild(buildScythiansCard(lg, L));
+    const feature = ATLAS.feature;
+    if (feature?.after === p.id) stream.appendChild(buildFeature(lg, L, feature));
   }
 
   if (ATLAS.reading) {
@@ -107,26 +89,24 @@ function renderTimeline() {
     `<p>${esc(ATLAS.horizon.note[lg])}</p>`;
 }
 
-// A dedicated "🦌 Скифы Причерноморья" card — the kurgans span pre-Greek→classical, so they
-// get one thematic card of their own rather than being scattered across period cards.
-function buildScythiansCard(lg, L) {
-  const KURGANS = ["kul-oba", "kostromskaya", "kelermes", "ulsky", "seven-brothers"];
+function buildFeature(lg, L, feature) {
+  const copy = L[feature.copy];
   const byId = Object.fromEntries(ATLAS.sites.map(s => [s.id, s]));
-  const links = KURGANS
+  const links = feature.sites
     .filter(id => byId[id])
     .map(id => `<a class="tl-site-link" href="${ATLAS.map}#site=${id}">${esc(byId[id].name[lg])}</a>`)
     .join("");
   const art = document.createElement("article");
-  art.className = "tl-period tl-scythians";
-  art.id = "p-scythians";
-  art.style.setProperty("--c", "#a97b2c");
+  art.className = "tl-period tl-" + feature.id;
+  art.id = "p-" + feature.id;
+  art.style.setProperty("--c", feature.color);
   art.innerHTML = `
       <div class="tl-card">
-        <div class="tl-dates">${esc(L.scy.dates)}</div>
-        <h2 class="tl-name">${esc(L.scy.name)}</h2>
-        <div class="tl-sites"><span class="tl-sites-label">${esc(L.scy.sites)}:</span> ${links}</div>
-        <p class="tl-blurb">${esc(L.scy.blurb)}</p>
-        <a class="tl-map-btn" href="${ATLAS.map}#site=kul-oba">${esc(L.onMap)} →</a>
+        <div class="tl-dates">${esc(copy.dates)}</div>
+        <h2 class="tl-name">${esc(copy.name)}</h2>
+        <div class="tl-sites"><span class="tl-sites-label">${esc(copy.sites)}:</span> ${links}</div>
+        <p class="tl-blurb">${esc(copy.blurb)}</p>
+        <a class="tl-map-btn" href="${ATLAS.map}#site=${feature.sites[0]}">${esc(L.onMap)} →</a>
       </div>`;
   return art;
 }

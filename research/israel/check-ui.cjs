@@ -26,7 +26,7 @@ async function load(page,params,width,{probe=false,omit=[],storage=true,navigati
  const run=(s,filename='test')=>vm.runInContext(s,ctx,{filename});
  for(let tag of d.querySelectorAll('script[src]')){
   let url=new URL(tag.src),p=url.pathname.slice(1);
-  if(navigationOnly && !["nav.js","regions/israel/navigation.js"].includes(p))continue;
+  if(navigationOnly && !["regions/directory.js","nav.js","regions/israel/navigation.js"].includes(p))continue;
   if(omit.includes(url.hostname==="unpkg.com"?"leaflet":p))continue;
   try{run(url.hostname==="unpkg.com"?leaflet:file(p),p)}
   catch(e){if(!probe)throw e;errors.push(e.message)}

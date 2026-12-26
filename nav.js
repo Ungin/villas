@@ -8,24 +8,17 @@
       atlas:"Атлас", sites:"Карта объектов", timeline:"Эпохи", villas:"Виллы и виды",
       psites:"Карта объектов", ptimeline:"Таймлайн", filters:"Фильтры",
       about:"О проекте", aboutLine:"Завайбкожено Димой", close:"Закрыть",
-      israel:"Израиль", pontus:"Причерноморье", bodrum:"Бодрум",
       menu:"Меню", region:"Регион", language:"Язык", pages:"Разделы"
     },
     en: {
       atlas:"Atlas", sites:"Site map", timeline:"Timeline", villas:"Villas & views",
       psites:"Sites map", ptimeline:"Timeline", filters:"Filters",
       about:"About", aboutLine:"vibecoded by Dima", close:"Close",
-      israel:"Israel", pontus:"Black Sea", bodrum:"Bodrum",
       menu:"Menu", region:"Region", language:"Language", pages:"Sections"
     }
   };
-  const regions = {
-    israel:{icon:"🏛", home:"index.html"},
-    pontus:{icon:"⚓", home:"pontus.html"},
-    bodrum:{icon:"🏺", home:"bodrum.html"}
-  };
-  const region = () => Object.hasOwn(regions, document.body.dataset.region)
-    ? document.body.dataset.region : "israel";
+  const regions = window.VRDirectory;
+  const region = () => document.body.dataset.region;
   const byId = id => document.getElementById(id);
   const valid = value => value === "ru" || value === "en";
   const fromURL = () => new URLSearchParams(location.search).get("lang");
@@ -64,11 +57,12 @@
     const release = document.documentElement.dataset.release;
     const stamp = release ? " · v" + release : "";
     document.querySelectorAll("[data-i18n-nav]").forEach(el => {
-      const text = t[el.dataset.i18nNav];
+      const key = el.dataset.i18nNav;
+      const text = t[key] ?? regions?.[key]?.[lang];
       if (text) el.textContent = text;
     });
     document.querySelectorAll(".nav-logo, .nav-tabs a, #nav-menu a[data-nav]").forEach(a => {
-      a.href = local(a.href, region() === "israel" && release);
+      a.href = local(a.href, document.body.hasAttribute("data-version-links") && release);
       if (!a.dataset.nav) return;
       const name = t[a.dataset.nav];
       a.textContent = name;
@@ -194,9 +188,11 @@
       menu.append(item);
     }
     menu.insertAdjacentHTML("beforeend", `
-      <button class="nm-item" id="nm-about" type="button" aria-haspopup="dialog"></button>
-      <div class="nm-sep"></div>`);
-    menu.append(regionButtons(true));
+      <button class="nm-item" id="nm-about" type="button" aria-haspopup="dialog"></button>`);
+    if (regions) {
+      menu.insertAdjacentHTML("beforeend", '<div class="nm-sep"></div>');
+      menu.append(regionButtons(true));
+    }
     menu.insertAdjacentHTML("beforeend", `
       <div class="nm-sep"></div>
       <div class="nm-langs" role="group">
@@ -249,7 +245,7 @@
   function wire() {
     const header = document.querySelector(".site-nav");
     const about = header.querySelector(".nav-about");
-    header.insertBefore(regionButtons(false), about);
+    if (regions) header.insertBefore(regionButtons(false), about);
     createAbout();
     const burger = byId("nav-burger");
     if (burger) createMenu(burger);
@@ -276,8 +272,8 @@
     if (!valid(next) || lang === next) return;
     lang = next;
     applyNav();
-    // The Israel maps restore filters, selection and language together.
-    if (region() !== "israel" || !document.body.classList.contains("map-page")) announce();
+    // Some maps restore filters, selection and language together.
+    if (!document.body.hasAttribute("data-map-history")) announce();
   });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire);
   else wire();
