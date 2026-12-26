@@ -96,12 +96,12 @@ function assemble() {
   for (const file of inputs.keys()) (file.endsWith(".html") ? pages : assets).push(file);
   const {files,manifest} = site.assemble({id:"villae",profile:config,version,home:"index.html",pages,assets,
     read:file=>inputs.get(file),transform:(file,bytes)=>file.endsWith(".html") ? render(file,bytes,counts) : bytes});
-  site.verify(files,{scope:"villae",version,build:config.build});
   return {files,manifest,counts};
 }
 
 function bundle() {
   const {files,manifest,counts} = assemble();
+  site.verify(files,{scope:"villae",version,build:config.build});
   // Both regional update controllers use the same public, unscoped release.
   files.set("release.json",Buffer.from(JSON.stringify({version,home:manifest.home})+"\n"));
   const urls = [...files.keys()].filter(f=>f.endsWith(".html") && !f.startsWith("checks/"))
