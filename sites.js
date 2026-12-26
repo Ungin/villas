@@ -115,9 +115,7 @@ const atlas = ILMap.install({map, data:ARCH_SITES, markers, layer:markerLayer, s
 const route=ILBrowse.historyFor({arch:true,data:ARCH_SITES,state,map,atlas,refresh:applyLang,select,visible:visibleSites});
 
 /* ---------- popup ---------- */
-const esc = s => String(s)
-  .replace(/&/g, "&amp;").replace(/</g, "&lt;")
-  .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const esc = StrataCard.escape;
 
 function eraChipsHtml(site) {
   // periods ordered chronologically
@@ -132,11 +130,10 @@ function eraChipsHtml(site) {
 
 function popupHtml(site) {
   const lang=state.lang;
-  const entry=ILGuide.entry(site);
-  const meta=`<div class="il-access ${entry.access}">${esc(ILGuide.accessLabel(site,lang))} · ${esc(ILGuide.name("level",entry.level,lang))}</div>
-    <div class="popup-period">${esc(site.periodText[lang])}</div>
+  const meta=item=>`<div class="il-access ${item.access.code}">${esc(ILGuide.accessLabel(site,lang))} · ${esc(ILGuide.name("level",item.classification.level,lang))}</div>
+    ${StrataCard.period(item)}
     <div class="popup-eras">${eraChipsHtml(site)}</div>
-    <p class="popup-viewnote">${esc(site.highlight[lang])}</p>`;
+    ${StrataCard.note(item.highlight)}`;
   return ILCards.card(site,lang,true,t(),meta,atlas.isResearch());
 }
 

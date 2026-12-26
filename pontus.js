@@ -167,9 +167,7 @@ function declutterLabels() {
 map.on("zoomend moveend", scheduleDeclutter);
 
 /* ---------- popup ---------- */
-const esc = s => String(s)
-  .replace(/&/g, "&amp;").replace(/</g, "&lt;")
-  .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const esc = StrataCard.escape;
 
 function eraChipsHtml(site) {
   const ordered = [...site.periods].sort((a, b) => PERIOD_INDEX[a] - PERIOD_INDEX[b]);
@@ -191,8 +189,8 @@ function metricsHtml(site) {
 }
 
 const publicationIndex = StrataPublications.inline(ATLAS.sites, ATLAS.publications);
-function bibHtml(site) {
-  const rows = StrataPublications.bibliography(publicationIndex, site.id);
+function bibHtml(item) {
+  const rows = StrataPublications.bibliography(publicationIndex, item.id);
   if (!rows.length) return "";
   const L8 = t();
   const items = rows.map(b => {
@@ -202,7 +200,7 @@ function bibHtml(site) {
       : `<bdi>${esc(b.ref)}</bdi>`;
     return `<li>${tag}${ref}</li>`;
   }).join("");
-  const download = `<a download="${esc(site.id)}.ris" href="${esc(StrataPublications.risUrl(rows))}">${esc(StrataPublications.downloadLabels[state.lang])}</a>`;
+  const download = StrataCard.download(item, rows, StrataPublications);
   return `<div class="popup-bib"><div class="popup-bib-h">📚 ${esc(L8.bibLabel)}</div>${download}<ul>${items}</ul></div>`;
 }
 
@@ -256,15 +254,12 @@ function primaryLink(site) {
 
 function popupHtml(site) {
   const L8 = t();
-  const [lat, lng] = site.coords;
-  const titleName = esc(site.name[state.lang]);
-  const titleHref = primaryLink(site);
-  const titleHtml = titleHref
-    ? `<h3 class="popup-title"><a class="popup-title-link" href="${esc(titleHref)}" target="_blank" rel="noopener">${titleName}<span class="pt-ext">↗</span></a></h3>`
-    : `<h3 class="popup-title">${titleName}</h3>`;
+  const item = StrataCard.model(site, {region:document.body.dataset.region, view:"atlas", lang:state.lang});
+  const [lat, lng] = item.coords;
+  const titleHtml = StrataCard.heading(item, primaryLink(item));
 
   const badges = [
-    site.significance >= 5 ? `<span class="badge b-must">${L8.mustSee}</span>` : "",
+    item.ratings.significance >= 5 ? `<span class="badge b-must">${L8.mustSee}</span>` : "",
     site.unesco ? `<span class="badge b-unesco">🏛 ${L8.unescoBadge}</span>` : ""
   ].join("");
 
@@ -274,10 +269,10 @@ function popupHtml(site) {
   const metro = site.metropolis
     ? `<div class="popup-metro">🏺 ${esc(L8.metropolisLabel)}: ${esc(site.metropolis[state.lang])}</div>` : "";
 
-  const accNote = site.accessNote ? `<span class="acc-note">${esc(site.accessNote[state.lang])}</span>` : "";
+  const accNote = item.access.note ? `<span class="acc-note">${esc(item.access.note)}</span>` : "";
   const accPill = `<div class="popup-acc ${isTour(site) ? "acc-tour" : "acc-closed"}">${isTour(site) ? L8.accTour : L8.accClosed}${accNote ? " — " + accNote : ""}</div>`;
 
-  const links = (site.links || []).map(l =>
+  const links = item.links.map(l =>
     `<a class="popup-link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`
   ).join("");
   const nav =
@@ -290,14 +285,14 @@ function popupHtml(site) {
     ${site.nameAncient ? `<div class="popup-anc">${esc(site.nameAncient)}</div>` : ""}
     ${badges ? `<div class="popup-badges">${badges}</div>` : ""}
     ${loc}
-    <div class="popup-period">⏳ ${esc(site.periodText[state.lang])}</div>
+    ${StrataCard.period(item,"⏳ ")}
     <div class="popup-eras">${eraChipsHtml(site)}</div>
     <div class="popup-metrics">${metricsHtml(site)}</div>
     ${metro}
-    <p class="popup-viewnote">${esc(site.highlight[state.lang])}</p>
-    <p class="popup-desc">${esc(site.desc[state.lang])}</p>
+    ${StrataCard.note(item.highlight)}
+    ${StrataCard.description(item)}
     ${accPill}
-    ${bibHtml(site)}
+    ${bibHtml(item)}
     <div class="popup-links">${links}${nav}</div>
     <div class="popup-coords">${lat.toFixed(4)}, ${lng.toFixed(4)} · ${esc(site.modernPlace ? site.modernPlace[state.lang] : "")}</div>
   </div>`;
