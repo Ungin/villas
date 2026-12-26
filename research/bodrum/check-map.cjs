@@ -5,7 +5,8 @@ const path = require("node:path");
 const vm = require("node:vm");
 const root = path.resolve(__dirname, "../..");
 const read = name => fs.readFileSync(path.join(root, name), "utf8");
-const context = vm.createContext({});
+const context = vm.createContext({URL});
+vm.runInContext(read("engine/publications/runtime.js"), context);
 for (const file of ["periods", "sites-data", "myndos", "east", "images", "region", "publications", "guide"]) {
   vm.runInContext(read("regions/bodrum/" + file + ".js"), context, {filename:file});
 }

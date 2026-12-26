@@ -69,10 +69,7 @@ const BODRUM_PUBLICATIONS = (() => {
       "Çur · Amisos 2025",1242483,13,"amisos","5b0587745a690b307e4b0f9366f7d3b56eb6a3b8ee747ad0846cf6d22dcdb625"]
   ].map(([url,title,bytes,pages,rights,sha256])=>[url,{title,bytes,pages,rights,sha256}]));
   function sizeLabel(bytes,ru) {
-    const small=bytes<1048576;
-    const n=bytes/(small?1024:1048576);
-    const unit=small?(ru?"КБ":"KB"):(ru?"МБ":"MB");
-    return n.toLocaleString(ru?"ru-RU":"en-US",{maximumFractionDigits:n<100?1:0})+" "+unit;
+    return StrataPublications.formatSize({bytes},ru?"ru":"en");
   }
   const restricted=new Set([
     "https://www.cambridge.org/core/journals/journal-of-hellenic-studies/article/abs/excavations-in-caria/43F391D304D08D98D6CED9D3E8DB4C6F",
@@ -156,3 +153,4 @@ const BODRUM_PUBLICATIONS = (() => {
   }
   return {checked,baseUrl,papers,sizeLabel,describe,rightsInfo,annotate,renderLibrary,journalFiles};
 })();
+ATLAS.publications=BODRUM_PUBLICATIONS;

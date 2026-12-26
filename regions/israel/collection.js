@@ -58,18 +58,9 @@ const AtlasCollection=(()=>{
     u.searchParams.set("vr",document.documentElement.dataset.release);
     return u.href;
   }
-  const cite=s=>s.citation+" "+(s.doi?"https://doi.org/"+s.doi:s.url);
-  function ris(){
-    return papers.map(key=>{
-      const s=sources[key];
-      const book=s.category==="book";
-      const fields=[["TY",book?"BOOK":s.category==="archive"?"RPRT":"JOUR"],["TI",s.workTitle],
-        ...s.authors.map(a=>[book?"ED":"AU",a]),["PY",s.year],[book||s.category==="archive"?"PB":"JO",s.journal],["SN",s.isbn],
-        ["VL",s.volume],["IS",s.issue],["SP",s.pages?.split("-")[0]],["EP",s.pages?.split("-")[1]],
-        ["DO",s.doi],["UR",s.url],["LA","English"]];
-      return fields.filter(([,v])=>v).map(([tag,v])=>tag+"  - "+v).join("\r\n")+"\r\nER  - \r\n";
-    }).join("\r\n");
-  }
+  const pub=StrataPublications;
+  const index=pub.keyed(sources,places);
+  const paper=key=>index.publication(key).record;
   function akkoLegend(){
     return `<g fill="#d7e9e5" font-size="12">
           <path d="M22 46V15m-6 14 6-14 6 14" stroke="currentColor" fill="none" stroke-width="1.5"/>
@@ -163,14 +154,14 @@ const AtlasCollection=(()=>{
   function bibliography(){
     const kinds={book:tr("Сборник отчётов","Edited volume"),report:tr("Итоговый отчёт","Final report"),preliminary:tr("Предварительный отчёт","Preliminary report"),archive:tr("Архив","Archive"),study:tr("Исследование","Study")};
     return papers.map(k=>{
-      const s=sources[k], links=places.flatMap((p,i)=>p.references.some(([key])=>key===k)
+      const s=sources[k], links=places.flatMap((p,i)=>index.publication(k).citations.some(c=>c.site===p.id)
         ?[`<a class="ak-cite" href="#${p.id}">${num(i)} · ${esc(p.name[lang].split(" · ")[0])}</a>`]:[]);
-      const doi=s.doi?"https://doi.org/"+s.doi:"";
+      const doi=pub.doiUrl(paper(k));
       return `<article class="ak-paper" id="${ref(k)}" tabindex="-1">
         <div class="ak-where">${sequence(k)} · ${kinds[s.category]}</div><h3>${esc(s.title[lang])}</h3>
         <p class="ak-byline">${esc(s.authors.map(a=>a.split(", ").reverse().join(" ")).join(" · "))}</p>
         <p class="ak-citation">${esc(s.imprint)}</p>
-        ${doi?`<div class="ak-doi">${ext(doi,"DOI "+s.doi)}</div>`:""}
+        ${doi?`<div class="ak-doi"><bdi>${ext(doi,"DOI "+s.doi)}</bdi></div>`:""}
         <p>${esc(s.read[lang])}</p>
         ${s.figures?`<div class="ak-figures">${s.figures.map(f=>ext(f.url,tr("Рис. ","Fig. ")+f.n+" · "+f[lang])).join("")}</div>`:""}
         <div class="ak-backlinks">${links.join(" ")}</div>
@@ -250,7 +241,7 @@ const AtlasCollection=(()=>{
   el("ak-biblio").addEventListener("click",async e=>{
     const b=e.target.closest("button[data-cite]");
     if(!b)return;
-    const text=cite(sources[b.dataset.cite]),box=b.closest("article").querySelector(".ak-status");
+    const text=pub.citationText(paper(b.dataset.cite)),box=b.closest("article").querySelector(".ak-status");
     try{
       await navigator.clipboard.writeText(text);
       box.textContent=tr("Библиографическая запись скопирована","Citation copied");
@@ -261,7 +252,8 @@ const AtlasCollection=(()=>{
       box.replaceChildren(input);input.focus();input.select();
     }
   });
-  el("ak-ris").href="data:application/x-research-info-systems;charset=utf-8,"+encodeURIComponent(ris());
+  const exportRows=papers.map(paper);
+  el("ak-ris").href=pub.risUrl(exportRows);
   let closed=null;
   window.addEventListener("beforeprint",()=>{
     if(closed)return;
@@ -301,5 +293,5 @@ const AtlasCollection=(()=>{
   });
   document.querySelector(".ak-switch").hidden=false;
   render();
-  return {ris};
+  return {ris:()=>pub.ris(exportRows)};
 })();

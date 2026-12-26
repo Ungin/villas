@@ -1,5 +1,7 @@
 // Templates are shared across both collections. Keep access, chronology and scenic rating independent.
 const ILCards = (() => {
+  const pub=StrataPublications;
+  const index=pub.keyed(IL.sources,IL.places,ILRecords.work);
   const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   const link=(url,label,kind="",hint="")=>`<a class="il-link ${kind}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗${hint?'<small>'+esc(hint)+'</small>':""}</a>`;
   const jump=(id,name)=>`<a class="il-jump" data-il-id="${esc(id)}" href="sites.html#site=${esc(id)}">${esc(name)} →</a>`;
@@ -26,20 +28,19 @@ const ILCards = (() => {
     if(p.approx)return tr("Примерная привязка","Approximate location");
     return "";
   }
-  const formatBytes=(bytes,lang)=>new Intl.NumberFormat(lang,{maximumFractionDigits:1}).format(bytes/1048576)+(lang==="ru"?" МБ":" MB");
   function reference([key,locator,page],lang,mention=false){
-    const ru=lang==="ru", src=IL.sources[key];
+    const ru=lang==="ru", {record:src,resource}=index.publication(key);
     const role=ILRecords.roles[ILRecords.sourceRole.get(key)][ru?0:1];
     const hint=role+(mention?(ru?" · упоминание в тексте":" · contextual mention"):"");
     const figure=["birds","ngad","lupp","rish1"].includes(key) && !mention;
     const label=src.title[lang]+(locator?" · "+(key==="pool"?(ru?"с. ":"p. "):figure?(ru?"рис. ":"fig. "):"")+locator:"");
-    if(src.access==="pdf"){
-      const size=src.sizeBytes?formatBytes(src.sizeBytes,lang):(ru?"размер неизвестен":"size unknown");
-      return link(src.url+"#page="+page,label,"il-pdf",hint+" · PDF · "+size);
+    if(resource.linkType==="pdf" && resource.access!=="restricted"){
+      const size=pub.formatSize(resource,lang)??(ru?"размер неизвестен":"size unknown");
+      return link(pub.citationUrl(src,page),label,"il-pdf",hint+" · PDF · "+size);
     }
-    return src.access==="restricted" ?
-      link(src.url,label,"il-locked",hint+(ru?" · доступна выдержка, полный текст ограничен":" · excerpt available, full text restricted")) :
-      link(src.url,label,"il-source",hint);
+    return resource.access==="restricted" ?
+      link(src.href,label,"il-locked",hint+(ru?" · доступна выдержка, полный текст ограничен":" · excerpt available, full text restricted")) :
+      link(src.href,label,"il-source",hint);
   }
   // A missing or blocked cross-origin HEAD must not stop navigation or trigger a PDF download.
   const sizeCache=new Map();
@@ -50,9 +51,9 @@ const ILCards = (() => {
         .then(r=>r.ok && /application\/pdf/i.test(r.headers.get("Content-Type")||"")?Number(r.headers.get("Content-Length")):0)
         .catch(()=>0));
       sizeCache.get(url).then(n=>{
-        if(n>0 && el.isConnected){
+        if(Number.isSafeInteger(n) && n>0 && el.isConnected){
           const hint=el.querySelector("small");
-          hint.textContent=hint.textContent.replace(/[^·]+$/," "+formatBytes(n,lang));
+          hint.textContent=hint.textContent.replace(/[^·]+$/," "+pub.formatSize({bytes:n},lang));
         }
       });
     });
@@ -119,6 +120,19 @@ const ILCards = (() => {
         <text x="${28+Math.round(bar*scale)}" y="${height-14}">${bar} ${ru?"м":"m"}</text>
         <text x="276" y="${height-14}" text-anchor="end">↑ ${ru?"Север":"North"}</text>
       </svg>${list}</details>`;
+  }
+  function bibliography(place,lang,title){
+    if(!place)return "";
+    const rows=pub.bibliography(index,place.id);
+    if(!rows.length)return "";
+    const papers=rows.filter(row=>!["photo","guide"].includes(ILRecords.sourceRole.get(row.key)));
+    const download=papers.length?`<a class="il-link" download="${esc(place.id)}.ris" href="${esc(pub.risUrl(papers))}">${esc(pub.downloadLabels[lang])}</a>`:"";
+    const items=rows.map(row=>{
+      const doi=pub.doiUrl(row);
+      const link=doi?` <a href="${esc(doi)}" target="_blank" rel="noopener noreferrer"><bdi>DOI ${esc(row.doi)}</bdi></a>`:"";
+      return `<p><bdi>${esc(row.citation)}</bdi>${link}</p>`;
+    });
+    return `<details class="il-near"><summary>${title}</summary>${download}${items.join("")}</details>`;
   }
   function card(site,lang,arch,t,meta,research=false){
     const ru=lang==="ru", p=IL.byId.get(site.id), wh=IL.heritage(site), wb=site.region==="west_bank";
@@ -230,8 +244,7 @@ const ILCards = (() => {
     }
     const paperLink=key?'<a class="il-focus" href="'+key+'.html?lang='+lang+'#ref-'+p.references[0][0]+'">'+tr("Библиография · открыть источник","Bibliography · view entry")+" →</a>":"";
     const shore=p?.shore?link(p.shore.url,tr("Стенд о гавани Себастос","Sebastos harbour panel"),"il-source",p.shore.coords.join(", ")):"";
-    const bibliography=p?IL.works(p).map(key=>IL.sources[key].citation).filter(Boolean):[];
-    const citations=bibliography.length?`<details class="il-near"><summary>${tr("Библиография","Bibliography")}</summary>${bibliography.map(c=>"<p>"+esc(c)+"</p>").join("")}</details>`:"";
+    const citations=bibliography(p,lang,tr("Библиография","Bibliography"));
     const science=p?`<p class="il-detail">${esc(p.detail[lang])}</p>`:"";
     const record=(p||arch) && ILRecords.byId.get(site.id);
     const scope=record?`<span class="il-scope">${ILRecords.scopes[record.scope][ru?0:1]}</span>`:"";
