@@ -13,7 +13,11 @@
     "locales": "node scripts/check-locales.cjs",
     "check:change": "node scripts/check-change.cjs",
     "publications": "node scripts/publications.cjs",
-    "check:queue": "node scripts/check-queue.cjs"
+    "check:queue": "node scripts/check-queue.cjs",
+    "hayapo:build": "npm run build:site -- israel && node scripts/release.cjs --check --site israel",
+    "hayapo:test": "npm run hayapo:build && node --test tests/hayapo.test.cjs tests/regional-release.test.cjs && ATLAS_MATRIX=full node research/israel/check-ui.cjs dist/israel",
+    "hayapo:delivery": "node scripts/hayapo.cjs",
+    "hayapo:check": "node scripts/hayapo-check.cjs"
   },
   "devDependencies": {
     "jsdom": "26.1.0",
