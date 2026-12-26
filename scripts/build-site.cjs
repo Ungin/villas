@@ -45,13 +45,32 @@ function write(root, result) {
   return target;
 }
 
+function verifyDirectory(directory, expected) {
+  const read = from(directory);
+  const files = new Map();
+  for (const entry of fs.readdirSync(directory,{recursive:true,withFileTypes:true})) {
+    assert(!entry.isSymbolicLink(),"Unexpected link");
+    if (entry.isDirectory()) continue;
+    assert(entry.isFile(),"Unexpected archive entry");
+    const file = path.relative(directory,path.join(entry.parentPath,entry.name));
+    files.set(file.split(path.sep).join("/"),read(file));
+  }
+  return require("../engine").site.verify(files,expected);
+}
+
 if (require.main === module) {
   const [id,...extra] = process.argv.slice(2);
   assert(id && !extra.length, "Usage: npm run build:site -- <site>");
   const root = path.resolve(__dirname,"..");
   const result = build(id,from(root),{origin:process.env.SITE_ORIGIN});
-  const target = write(path.join(root,"dist"),result);
+  const {version,build:hash} = require("../regions/profiles.json")[id].site;
+  // An origin override is an explicit preview and has different metadata.
+  const preview = Boolean(process.env.SITE_ORIGIN);
+  const expected = !preview && hash ? {scope:id,version,build:hash} : result.manifest;
+  require("../engine").site.verify(result.files,expected);
+  const target = write(path.join(root,"dist",preview?"preview":""),result);
+  verifyDirectory(target,expected);
   console.log(JSON.stringify({...result.manifest,files:result.files.size,target}));
 }
 
-module.exports = {from,write};
+module.exports = {from,write,verifyDirectory};

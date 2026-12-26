@@ -76,7 +76,9 @@ if (require.main === module) {
   }
   console.log(JSON.stringify({id, main, head:git("rev-parse","HEAD").trim(), files, unused, compared:others.length}));
   const {check, gitBase} = require("./check-locales.cjs");
-  check(gitBase(main));
+  const baseline = gitBase(main);
+  require("./site-release.cjs").compareReleases(JSON.parse(baseline("regions/profiles.json")),profiles);
+  check(baseline);
 }
 
 module.exports = {validate, validateNew, overlaps};

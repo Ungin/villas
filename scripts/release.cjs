@@ -2,15 +2,28 @@
 const fs = require("node:fs"), path = require("node:path"), assert = require("node:assert/strict");
 process.chdir(path.resolve(__dirname, ".."));
 const read = file => fs.readFileSync(file, "utf8");
-const check = process.argv[2] === "--check";
+const [number,flag,siteId,...extra] = process.argv.slice(2);
+const check = number === "--check";
+assert(number && !extra.length, "Expected N or --check, optionally --site ID");
+if (flag) {
+  assert((flag==="--israel" && !siteId) || (flag==="--site" && siteId),"Expected --site ID or --israel");
+  const id = flag==="--israel" ? "israel" : siteId;
+  const {release,receipt} = require("./site-release.cjs");
+  if (check) {
+    const profiles = require("../regions/profiles.json");
+    assert(Object.hasOwn(profiles,id),"Unknown site");
+    console.log(require("./build-site.cjs").verifyDirectory(path.join(__dirname,"..","dist",id),receipt(id,profiles[id])));
+  } else console.log(release(process.cwd(),id,Number(number)));
+  return;
+}
 const manifest = fs.existsSync("release.json") ? JSON.parse(read("release.json")) : {version:0};
 const prior = manifest.version;
 const israelPages = ["index.html","sites.html","timeline.html","villas.html","akko.html","beersheba.html"];
-const scoped = check ? manifest.scope==="israel" : process.argv.includes("--israel");
+
 const version = check ? prior : Number(process.argv[2]);
 assert(Number.isSafeInteger(version) && version > 0 && (check || version > prior),
        "Use --check or supply a release integer higher than " + prior);
-const pages = scoped ? israelPages : fs.readdirSync(".").filter(p=>p.endsWith(".html") && read(p).includes('src="nav.js'));
+const pages = fs.readdirSync(".").filter(p=>p.endsWith(".html") && read(p).includes('src="nav.js'));
 assert(israelPages.every(p=>pages.includes(p)));
 const profiles = require("../regions/profiles.json");
 const {settings} = require("../engine/localization.cjs");
@@ -64,6 +77,6 @@ if (!check) {
     throw error;
   }
   for (const [file,html] of results) fs.writeFileSync(file,html);
-  fs.writeFileSync("release.json", JSON.stringify(scoped ? {version,scope:"israel"} : {version})+"\n");
+  fs.writeFileSync("release.json", JSON.stringify({version})+"\n");
 }
 console.log("Atlas",version,"·",pages.length,"pages",check?"verified":"stamped");

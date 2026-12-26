@@ -6,9 +6,12 @@
       "he": "rtl"
     },
     "lastYearCE": 1000,
-    "activeLocales": ["ru", "en"],
+    "activeLocales": [
+      "ru",
+      "en"
+    ],
     "site": {
-      "version": 72,
+      "version": 73,
       "pages": [
         "index.html",
         "sites.html",
@@ -44,7 +47,8 @@
         "tel-beersheba-2018.jpg",
         "timeline-index.js",
         "timeline.css"
-      ]
+      ],
+      "build": "3bb617eba54a1f190489178715008c40192195d6a5d1083ed35c4a4facdd4fe5"
     }
   },
   "bodrum": {
@@ -53,9 +57,12 @@
       "en": "ltr",
       "ru": "ltr"
     },
-    "activeLocales": ["ru", "en"],
+    "activeLocales": [
+      "ru",
+      "en"
+    ],
     "site": {
-      "version": 72,
+      "version": 73,
       "pages": [
         "bodrum.html",
         "bodrum-timeline.html"
@@ -76,7 +83,8 @@
         "publications.js",
         "region.js",
         "sites-data.js"
-      ]
+      ],
+      "build": "1304fb77f08e149f9735e3a5f01438290766cadb745dee9c73e2d6687f8ef1d2"
     }
   },
   "pontus": {
@@ -84,9 +92,12 @@
       "en": "ltr",
       "ru": "ltr"
     },
-    "activeLocales": ["ru", "en"],
+    "activeLocales": [
+      "ru",
+      "en"
+    ],
     "site": {
-      "version": 72,
+      "version": 73,
       "pages": [
         "pontus.html",
         "pontus-timeline.html"
@@ -96,7 +107,8 @@
         "periods.js",
         "region.js",
         "sites-data.js"
-      ]
+      ],
+      "build": "544e682a3e1c53f17ef459a1706d4deadf3d073102a7e5db7a62be05506cf32e"
     }
   }
 }

@@ -45,7 +45,7 @@ function renderTimeline() {
   const ready=typeof StrataTimeline!=="undefined" && Number.isSafeInteger(version) && version>0;
   const map=ready ? esc(StrataTimeline.links("sites.html",lg,version).map) : "sites.html";
   document.documentElement.lang=lg;
-  document.title=L.title+" · Villae Romanae";
+  document.title=L.title+" · "+(document.documentElement.dataset?.brand || "Villae Romanae");
   el("tl-title").textContent=L.title;
   const stream=el("tl-stream"), warning=el("tl-warning"), jump=el("tl-jump");
   stream.innerHTML="";

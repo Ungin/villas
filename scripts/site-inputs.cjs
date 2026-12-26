@@ -34,6 +34,23 @@ function page(name, bytes, options, origin) {
       for (const script of doc.querySelectorAll("script[src]"))
         if (new URL(script.src).pathname === "/regions/directory.js") script.remove();
     }
+    const brand = options.profile.site.brand;
+    if (brand) {
+      doc.documentElement.dataset.brand = brand;
+      const title = value => value.replace(/Villae\s+Romanae/gi,()=>brand);
+      doc.title = title(doc.title);
+      for (const logo of doc.querySelectorAll(".nav-logo")) {
+        logo.setAttribute("aria-label",brand);
+        const wordmark = logo.querySelector("span");
+        if (wordmark) wordmark.textContent = brand;
+      }
+      for (const meta of doc.querySelectorAll('meta[property="og:title"]'))
+        meta.content = title(meta.content);
+      const siteName = doc.querySelector('meta[property="og:site_name"]') || doc.createElement("meta");
+      siteName.setAttribute("property","og:site_name");
+      siteName.content = brand;
+      doc.head.append(siteName);
+    }
     // Do not advertise the combined site as the canonical URL of a new host.
     for (const el of doc.querySelectorAll('meta[property^="og:"], link[rel="canonical"]')) {
       const key = el.localName === "meta" ? "content" : "href";
@@ -41,6 +58,18 @@ function page(name, bytes, options, origin) {
       if (value?.startsWith(original + "/")) {
         if (origin) el.setAttribute(key, origin + value.slice(original.length));
         else el.remove();
+      }
+    }
+    if (origin) {
+      const canonical = doc.querySelector('link[rel="canonical"]') || doc.createElement("link");
+      canonical.rel = "canonical";
+      canonical.href = origin + (name === pages[0] || name === "latest/index.html" ? "/" : "/"+name);
+      doc.head.append(canonical);
+      if (name !== "latest/index.html") {
+        const og = doc.querySelector('meta[property="og:url"]') || doc.createElement("meta");
+        og.setAttribute("property","og:url");
+        og.content = canonical.href;
+        doc.head.append(og);
       }
     }
     for (const el of doc.querySelectorAll("[href],[src]")) {
@@ -66,7 +95,12 @@ function page(name, bytes, options, origin) {
 
 function build(id, read, {profile = profiles[id], origin} = {}) {
   const plan = inputs(id, profile);
-  if (origin) {
+  origin = origin || profile.site.origin;
+  if (Object.hasOwn(profile.site,"brand")) {
+    const name = profile.site.brand;
+    assert(typeof name==="string" && name.trim() && name.trim()===name && !/[\u0000-\u001f]/.test(name),"Invalid brand");
+  }
+  if (origin != null) {
     const url = new URL(origin);
     assert(url.protocol === "https:" && url.origin === origin, "Expected HTTPS origin without path");
   }
