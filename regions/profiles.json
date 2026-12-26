@@ -7,7 +7,7 @@
     },
     "lastYearCE": 1000,
     "site": {
-      "version": 65,
+      "version": 66,
       "pages": [
         "index.html",
         "sites.html",
@@ -53,7 +53,7 @@
       "ru": "ltr"
     },
     "site": {
-      "version": 65,
+      "version": 66,
       "pages": [
         "bodrum.html",
         "bodrum-timeline.html"
@@ -82,7 +82,7 @@
       "ru": "ltr"
     },
     "site": {
-      "version": 65,
+      "version": 66,
       "pages": [
         "pontus.html",
         "pontus-timeline.html"

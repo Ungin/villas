@@ -190,17 +190,20 @@ function metricsHtml(site) {
   return parts.filter(Boolean).map(esc).join(" · ");
 }
 
+const publicationIndex = StrataPublications.inline(ATLAS.sites, ATLAS.publications);
 function bibHtml(site) {
-  if (!site.bibliography || !site.bibliography.length) return "";
+  const rows = StrataPublications.bibliography(publicationIndex, site.id);
+  if (!rows.length) return "";
   const L8 = t();
-  const items = site.bibliography.map(b => {
+  const items = rows.map(b => {
     const tag = `<span class="bib-type">${esc(L8.bibType[b.type] || b.type)}</span>`;
-    const ref = b.url
-      ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.ref)} ↗</a>`
-      : esc(b.ref);
+    const ref = b.href
+      ? `<a href="${esc(b.href)}" target="_blank" rel="noopener noreferrer"><bdi>${esc(b.ref)}</bdi> ↗</a>`
+      : `<bdi>${esc(b.ref)}</bdi>`;
     return `<li>${tag}${ref}</li>`;
   }).join("");
-  return `<div class="popup-bib"><div class="popup-bib-h">📚 ${esc(L8.bibLabel)}</div><ul>${items}</ul></div>`;
+  const download = `<a download="${esc(site.id)}.ris" href="${esc(StrataPublications.risUrl(rows))}">${esc(StrataPublications.downloadLabels[state.lang])}</a>`;
+  return `<div class="popup-bib"><div class="popup-bib-h">📚 ${esc(L8.bibLabel)}</div>${download}<ul>${items}</ul></div>`;
 }
 
 function figHtml(im, site) {

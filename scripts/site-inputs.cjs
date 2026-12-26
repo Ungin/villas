@@ -6,7 +6,7 @@ const profiles = require("../regions/profiles.json");
 
 // Ownership of legacy files still served at root URLs. Region files are always
 // resolved under the chosen site's own directory, never by scanning the repo.
-const shared = ["styles.css","nav.js","release.js","engine/map.js"];
+const shared = ["styles.css","nav.js","release.js","engine/map.js","engine/publications/runtime.js"];
 const coastal = ["pontus.js","pontus-timeline.js"];
 const legacy = {
   israel:["app.js","data.js","periods.js","sites-data.js","sites.js","timeline.js"],

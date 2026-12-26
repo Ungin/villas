@@ -1,0 +1,92 @@
+{
+  "id": "strata-003",
+  "base": "fa22a878cd77c83ac675c6e59cb6b8cf1cf5e7c2",
+  "owner": "architecture",
+  "goal": "Strata 0.3.0 и общий выпуск v66. Один каталог публикаций для карточек и экспорта.",
+  "problem": "Коллекции присваивают английский язык всем работам. У карточек нет общего экспорта. Размер одного файла зависит от компонента.",
+  "solution": "Выделить общие функции метаданных, индекса и записи RIS для браузера и Node. Подключить библиографию через действующие ключи и строки. Сравнить с исходной проекцией.",
+  "regions": [
+    "israel",
+    "bodrum",
+    "pontus"
+  ],
+  "components": [
+    "Strata",
+    "publications",
+    "cards",
+    "collections",
+    "tests",
+    "release"
+  ],
+  "files": [
+    "changes/strata-003.json",
+    "ARCHITECTURE.md",
+    "README.md",
+    "docs/decisions/0005-publication-runtime.md",
+    "engine/package.json",
+    "engine/publications/runtime.js",
+    "engine/publications/index.cjs",
+    "engine/publications/metadata.cjs",
+    "engine/test/publications.test.cjs",
+    "scripts/atlas-adapters.cjs",
+    "scripts/site-inputs.cjs",
+    "regions/israel/cards.js",
+    "regions/israel/collection.js",
+    "regions/bodrum/publications.js",
+    "pontus.js",
+    "research/israel/check.cjs",
+    "research/bodrum/check-map.cjs",
+    "tests/publication-runtime.test.cjs",
+    "index.html",
+    "sites.html",
+    "timeline.html",
+    "villas.html",
+    "akko.html",
+    "beersheba.html",
+    "bodrum.html",
+    "bodrum-timeline.html",
+    "pontus.html",
+    "pontus-timeline.html",
+    "regions/israel/home-index.js",
+    "regions/israel/timeline-index.js",
+    "release.json",
+    "regions/profiles.json"
+  ],
+  "model": "Схема каталога 1 и идентификаторы сохраняются. Публичный индекс в памяти, без файлов кеша и решений о правах.",
+  "objects": {
+    "added": [],
+    "changed": [],
+    "removed": []
+  },
+  "bibliography": "Единое чтение и RIS. Без подстановки языка, превращения кандидатов в DOI и автоматического объединения изданий. Записи и привязки не редактируются.",
+  "interpretations": "Без изменений интерпретаций, оценок и классификаций.",
+  "ui": "Выгрузка RIS из карточек с библиографией, размеры документов по локали, ссылки на источники и коллекции сохраняются.",
+  "risks": [
+    "Смена единиц при показе размеров",
+    "Потеря строки без URL или варианта работы",
+    "Совместимость старых ссылок и импорта RIS"
+  ],
+  "tests": [
+    "Тесты пакета вне репозитория",
+    "Сверка всех записей и связей с базой, локаторы, права, языки, DOI, RIS",
+    "npm test и npm run test:matrix, три изолированные сборки, проверки Бодрума",
+    "После публикации сверка страниц, ресурсов и кеширования. Браузер только на доступном личном Chrome Beta."
+  ],
+  "rollback": "Вернуть реализации v65 через PR, пометить общую сборку следующим номером, проверить ссылки, RIS и кеш.",
+  "public": {
+    "israel": {
+      "ru": "В карточках с библиографией можно скачать список работ в формате RIS. В выгрузках Акко и Беэр-Шевы убрана подстановка языка.",
+      "en": "Download references in RIS format from cards with a bibliography. Akko and Beersheba exports no longer assume a publication language.",
+      "he": "בכרטיסים עם ביבליוגרפיה אפשר להוריד את רשימת המקורות בפורמט RIS. בייצוא מעכו ומבאר שבע הוסרה ברירת המחדל לשפת הפרסום."
+    },
+    "bodrum": {
+      "ru": "В карточках с библиографией можно скачать список работ в формате RIS.",
+      "en": "Download references in RIS format from cards with a bibliography.",
+      "tr": "Kaynakça içeren kartlardan kaynak listesini RIS biçiminde indirebilirsiniz."
+    },
+    "pontus": {
+      "ru": "В карточках с библиографией можно скачать список работ в формате RIS.",
+      "en": "Download references in RIS format from cards with a bibliography."
+    }
+  }
+}

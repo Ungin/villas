@@ -3,7 +3,7 @@
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const assert = require('node:assert/strict');
 const read = f => fs.readFileSync(path.resolve(__dirname, '../..', f), 'utf8');
-const source = ['engine/map.js','periods.js','data.js','sites-data.js','regions/israel/caesarea.js','regions/israel/sharon.js','regions/israel/bibliography.js','regions/israel/akko.js','regions/israel/beersheba.js','regions/israel/records.js','regions/israel/catalog.js','regions/israel/cards.js','regions/israel/explore.js','regions/israel/guide.js','regions/israel/browse.js'].map(read).join('\n');
+const source = ['engine/map.js','engine/publications/runtime.js','periods.js','data.js','sites-data.js','regions/israel/caesarea.js','regions/israel/sharon.js','regions/israel/bibliography.js','regions/israel/akko.js','regions/israel/beersheba.js','regions/israel/records.js','regions/israel/catalog.js','regions/israel/cards.js','regions/israel/explore.js','regions/israel/guide.js','regions/israel/browse.js'].map(read).join('\n');
 function execute(lang, code, globals = {}) {
   const ctx = vm.createContext({ URL,URLSearchParams,VRNav:{getLang:()=>lang},localStorage:{getItem:()=>lang}, window:{VRNav:{getLang:()=>lang},addEventListener(){}}, location:{hash:''}, ...globals });
   const run = s => vm.runInContext(s,ctx,{timeout:3000});
@@ -58,8 +58,14 @@ function checkMap(group, js, arch) {
       for(const link of item.links) if (!/^(caesarea|apollonia)-/.test(item.id) || !link.url.includes('parks.org.il'))
         assert(html.includes(run('esc('+JSON.stringify(link.url)+')')),item.id);
       assert(!html.includes('navigate=yes') && !html.includes('/maps/dir/'));
-      for(const [,href] of html.matchAll(/href="([^"]+)"/g))
+      for(const [,href] of html.matchAll(/href="([^"]+)"/g)) {
+        if(href.startsWith("data:application/x-research-info-systems;charset=utf-8,")){
+          assert(html.includes('download="'+item.id+'.ris" href="'+href+'"'),item.id);
+          assert.match(decodeURIComponent(href.split(",")[1]),/^TY  - /);
+          continue;
+        }
         assert.equal(new URL(href.replaceAll('&amp;','&'),'https://villae-romanae.com/').protocol,'https:',item.id);
+      }
       if (item.id.startsWith('caesarea-') && item.id!=='caesarea-lower-aqueduct') {
         assert(html.includes('il-credit')&&(html.includes('il-source')||html.includes('il-pdf')),item.id);
         assert(html.includes('data-il-content="research"'),item.id);
