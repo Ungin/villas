@@ -12,7 +12,7 @@ const {receipt} = require("./site-release.cjs");
 const profile = require("../regions/profiles.json").israel;
 const root = path.resolve(__dirname,"..");
 const origin = profile.site.origin;
-const previewHost = "hayapo-preview.villae-romanae.com";
+const previewHost = profile.site.previewHost || "hayapo-preview.villae-romanae.com";
 const digest = data => createHash("sha256").update(data).digest("hex");
 const types = {js:"text/javascript",css:"text/css",html:"text/html",jpg:"image/jpeg",
   json:"application/json",xml:"application/xml",txt:"text/plain"};
@@ -74,7 +74,7 @@ function bundle(preview=true) {
     upload["/"+file] = {hash,size:bytes.length};
     data.set(hash,{type,value:bytes.toString("base64")});
   }
-  const name = preview ? "hayapo-preview" : "hayapo";
+  const name = preview ? previewHost.split(".")[0] : "hayapo";
   const metadata = {main_module:"worker.mjs",compatibility_date:"2026-01-01",
     bindings:[{type:"assets",name:"ASSETS"}],
     assets:{config:{html_handling:"none",not_found_handling:"none",run_worker_first:true}}};
@@ -120,6 +120,7 @@ async function main() {
   assert(["preview","production"].includes(env));
   if (command==="legacy") return console.log(JSON.stringify(legacy(),null,2));
   verifyDirectory(path.join(root,"dist/israel"),receipt("israel",profile));
+  if (env==="production" && command==="publish") assert(!profile.site.previewHost,"Experimental preview only");
   const target = bundle(env==="preview");
   const {name,delivery,manifest,files} = target;
   console.log(JSON.stringify({name,delivery,manifest,files:files.size}));

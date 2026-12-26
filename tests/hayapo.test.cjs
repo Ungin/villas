@@ -42,7 +42,7 @@ test("HayaPo delivery verifies both hosts, rejects altered content and preserves
   assert.deepEqual([...rule.expression.matchAll(/"(\/[^"]*)"/g)].map(m=>m[1]),
     ["/","/latest","/latest/",...israel.site.pages.map(p=>"/"+p)]);
 });
-test("HayaPo publishes the two active locales with matching canonicals, social metadata and sitemap",()=>{
+test("HayaPo publishes all three active locales with matching canonicals, social metadata and sitemap",()=>{
   assert.notEqual(live.delivery,preview.delivery);
   assert.equal(live.manifest.build,preview.manifest.build);
   assert.equal(live.manifest.version,israel.site.version);
@@ -51,18 +51,18 @@ test("HayaPo publishes the two active locales with matching canonicals, social m
   const map = new JSDOM(live.files.get("sitemap.xml").toString(),{contentType:"application/xml"});
   const urls = [...map.window.document.querySelectorAll("loc")].map(el=>el.textContent);
   map.window.close();
-  assert.equal(urls.length,pages.length*2);
+  assert.equal(urls.length,pages.length*3);
   assert(live.files.get("robots.txt").toString().includes("Sitemap: "+origin+"/sitemap.xml"));
   assert(preview.files.get("robots.txt").toString().includes("Disallow: /"));
-  for (const page of pages) for (const lang of ["ru","en"]) {
-    const raw = live.files.get((lang==="en"?"localized/en/":"")+page).toString();
+  for (const page of pages) for (const lang of ["ru","en","he"]) {
+    const raw = live.files.get((lang==="ru"?"":"localized/"+lang+"/")+page).toString();
     const dom = new JSDOM(raw);
     const d = dom.window.document;
-    const canonical = origin+"/"+(page==="index.html"?"":page)+(lang==="en"?"?lang=en":"");
+    const canonical = origin+"/"+(page==="index.html"?"":page)+(lang==="ru"?"":"?lang="+lang);
     assert(urls.includes(canonical));
     assert.equal(d.documentElement.lang,lang);
     assert.equal(d.querySelector('link[rel="canonical"]').href,canonical);
-    assert.deepEqual([...d.querySelectorAll("link[hreflang]")].map(el=>el.hreflang),["ru","en"]);
+    assert.deepEqual([...d.querySelectorAll("link[hreflang]")].map(el=>el.hreflang),["ru","en","he"]);
     assert.equal(d.querySelector('meta[property="og:url"]').content,canonical);
     assert.equal(d.querySelector('meta[property="og:title"]').content,d.title);
     assert.equal(d.querySelector('meta[property="og:description"]').content,d.querySelector('meta[name="description"]').content);
@@ -78,13 +78,13 @@ test("HayaPo language changes keep the wordmark, title, metadata and compact men
   for (const page of pages) {
     const {w,d,errors} = await load(page,"?lang=en",360,{probe:true,read});
     try {
-      for (const lang of ["ru","en"]) {
+      for (const lang of ["ru","en","he"]) {
         w.VRNav.setLang(lang);
         await new Promise(done=>setImmediate(done));
         assert.equal(d.documentElement.lang,lang);
         assert(d.title.endsWith(" · HayaPo"),page);
         assert.equal(d.querySelector('meta[property="og:title"]').content,d.title);
-        assert.equal(new URL(d.querySelector('link[rel=canonical]').href).search,lang==="ru"?"":"?lang=en");
+        assert.equal(new URL(d.querySelector('link[rel=canonical]').href).search,lang==="ru"?"":"?lang="+lang);
         assert.equal(d.querySelectorAll("#nav-menu a[data-nav]").length,4);
         assert.deepEqual(errors,[]);
       }
@@ -127,7 +127,7 @@ test("HayaPo upload requires a completed asset session and binds only the chosen
     return {etag:"receipt"};
   };
   assert.equal((await publish(preview,api)).etag,"receipt");
-  assert.equal(calls.at(-1),"/workers/scripts/hayapo-preview");
+  assert.equal(calls.at(-1),"/workers/scripts/"+preview.name);
   await assert.rejects(publish(preview,async path=>path.endsWith("session") ?
     {buckets:[[hash]],jwt:"upload"} : {}),/Incomplete asset session/);
 });
