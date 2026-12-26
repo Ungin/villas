@@ -3,6 +3,22 @@
 
 /* ---------- i18n ---------- */
 const I18N = {
+  he: {
+    copyResults:"העתקת קישור לתוצאות", country:"כל ישראל", retry:"ניסיון חוזר", noMap:"המפה אינה זמינה. אפשר להמשיך בחיפוש ובעיון בכרטיסים.",
+    catalog:"חיפוש", toMap:"למפה", reset:"איפוס", refine:"מסננים",
+    westBank:"כולל הגדה המערבית", westBankBadge:"הגדה המערבית", unescoBadge:"אונסק״ו",
+    shown:(n,total)=>`מוצגות ${n} מתוך ${total} רשומות`,
+    empty:"לא נמצאו תוצאות. אפשר לשנות את החיפוש או לאפס את המסננים.",
+    basemaps:{topo:"תבליט", sat:"לוויין", light:"בהירה"},
+    wbWarnTitle:"שימו לב · הגדה המערבית",
+    wbWarnText:"הכניסה לשטח A מסוכנת. לפני הנסיעה יש לבדוק את מגבלות הכניסה ואת תוקף הביטוח לרכב שכור.",
+    heading:"וילות ונופים", subtitle:"וילות, ארמונות וערים לפי דירוג הנוף",
+    searchPh:"עיר או וילה", villas:"וילות", palaces:"ארמונות", cities:"ערים", minView:"דירוג נוף מזערי",
+    unescoOnly:"אונסק״ו, כולל הרשימה הטנטטיבית", viewLabel:"נוף",
+    sources:"מקורות מידע · ויקיפדיה, Vici, HMDB, רשות הטבע והגנים, BibleWalks ו־Madain Project. מפה · Esri",
+    subtypes:{villa:"וילה","probable-villa":"וילה ככל הנראה",manor:"אחוזה",mansion:"בית מידות",
+      palace:"ארמון","fortress-palace":"ארמון מבוצר",city:"עיר",town:"עיירה"}
+  },
   ru: {
     copyResults:"Ссылка на подборку", country:"Весь Израиль", retry:"Повторить", noMap:"Карта недоступна. Поиск и карточки работают.",
     heading: "Виллы и виды",
@@ -86,7 +102,7 @@ const state = {
 
 const t = () => I18N[state.lang];
 
-const searchRows=ILBrowse.search(SITES,s=>[I18N.ru.subtypes[s.subtype],I18N.en.subtypes[s.subtype]].join(" "));
+const searchRows=ILBrowse.search(SITES,s=>[I18N.ru.subtypes[s.subtype],I18N.en.subtypes[s.subtype],I18N.he.subtypes[s.subtype]].join(" "));
 const writeList=ILBrowse.list();
 const filterVillas=StrataMap.filters({
   shape:(site,s)=>s.shapes[shapeOf(site)],
@@ -217,7 +233,7 @@ function renderList(vis) {
 
     const meta = [
       t().subtypes[site.subtype],
-      site.view==null?(state.lang==="ru"?"Вид без оценки":"View unrated"):"",
+      site.view==null?(state.lang==="ru"?"Вид без оценки":state.lang==="he"?"הנוף לא דורג":"View unrated"):"",
       ILCards.heritageLabel(site,state.lang,true),
       site.region === "west_bank" ? t().westBankBadge : ""
     ].filter(Boolean).join(" · ");

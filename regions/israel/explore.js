@@ -1,15 +1,15 @@
 // The tour is an order for reading the existing catalogue. It is not a route.
 const ILExplore = (() => {
   const stories = new Map([
-    ["netanya-mosaic", ["Мозаика в саду Яд ле-Баним", "A mosaic in Yad LaBanim Garden"]],
-    ["kiryat-nordau", ["Откуда привезли мозаику", "Where the mosaic came from"]],
-    ["netanya-agam-3", ["Гончарная печь между грядами", "A kiln between sandstone ridges"]],
-    ["ramat-poleg-flint", ["Мастерская под дюнами Полега", "A workshop beneath the Poleg dunes"]],
-    ["netanya-iron-anchors", ["Верёвка на древнем якоре", "Rope on an ancient anchor"]],
-    ["netanya-anchors", ["Пять каменных якорей на дне", "Five anchors on the seabed"]],
-    ["umm-khalid-roman-villa", ["Четыре краски римской фрески", "Four colours of a Roman fresco"]],
-    ["umm-khalid-quarry", ["Где добывали камень для стройки", "Where builders quarried stone"]],
-    ["umm-khalid-zvi-alon", ["Бирюзовые нити на стекле", "Turquoise threads on glass"]]
+    ["netanya-mosaic", ["Мозаика в саду Яд ле-Баним", "A mosaic in Yad LaBanim Garden","פסיפס בגן יד לבנים"]],
+    ["kiryat-nordau", ["Откуда привезли мозаику", "Where the mosaic came from","מהיכן הגיע הפסיפס?"]],
+    ["netanya-agam-3", ["Гончарная печь между грядами", "A kiln between sandstone ridges","כבשן כלי חרס בין רכסי כורכר"]],
+    ["ramat-poleg-flint", ["Мастерская под дюнами Полега", "A workshop beneath the Poleg dunes","בית מלאכה מתחת לדיונות של פולג"]],
+    ["netanya-iron-anchors", ["Верёвка на древнем якоре", "Rope on an ancient anchor","חבל על עוגן קדום"]],
+    ["netanya-anchors", ["Пять каменных якорей на дне", "Five anchors on the seabed","חמישה עוגנים בקרקעית הים"]],
+    ["umm-khalid-roman-villa", ["Четыре краски римской фрески", "Four colours of a Roman fresco","ארבעה צבעים בציור קיר רומי"]],
+    ["umm-khalid-quarry", ["Где добывали камень для стройки", "Where builders quarried stone","היכן חצבו אבנים לבנייה?"]],
+    ["umm-khalid-zvi-alon", ["Бирюзовые нити на стекле", "Turquoise threads on glass","חוטי טורקיז על זכוכית"]]
   ]);
   const ids=[...stories.keys()];
   const path = {
@@ -47,7 +47,7 @@ const ILExplore = (() => {
     const get=id=>document.getElementById(id);
     const feature=get("map-feature"),slot=get("feature-slot"),sidebar=get("sidebar");
     const mobile=matchMedia("(max-width:880px)");
-    const tr=(ru,en)=>state.lang==="ru"?ru:en;
+    const tr=(ru,en,he)=>state.lang==="ru"?ru:state.lang==="he"?he:en;
     const search=get("search"),options=get("options"),refine=get("refine");
     const toggle=get("sidebar-toggle"),filtersButton=get("filter-toggle"),back=get("sidebar-close");
     let dismissed=false,timer,featureKey;
@@ -154,11 +154,11 @@ const ILExplore = (() => {
       get("reset-atlas").hidden=!active;
       refine.classList.toggle("has-filters",filters);
       filtersButton.classList.toggle("has-filters",active);
-      home.title=tr("Весь Израиль · сбросить фильтры","All Israel · reset filters");
+      home.title=tr("Весь Израиль · сбросить фильтры","All Israel · reset filters","כל ישראל · איפוס מסננים");
       home.setAttribute("aria-label",home.title);
-      back.setAttribute("aria-label",tr("К карте","Back to map"));
-      sidebar.setAttribute("aria-label",tr("Каталог","Catalogue"));
-      map?.getContainer().setAttribute("aria-label",tr("Карта Израиля","Map of Israel"));
+      back.setAttribute("aria-label",tr("К карте","Back to map","חזרה למפה"));
+      sidebar.setAttribute("aria-label",tr("Каталог","Catalogue","קטלוג"));
+      map?.getContainer().setAttribute("aria-label",tr("Карта Израиля","Map of Israel","מפת ישראל"));
       const collection=arch && IL.collectionKey(state.area);
       if(collection && !dismissed){
         feature.hidden=false;
@@ -166,9 +166,9 @@ const ILExplore = (() => {
         if(key===featureKey)return;
         featureKey=key;
         feature.innerHTML=`<a class="atlas-feature" href="${collection}.html?lang=${state.lang}"><span>
-          <strong>${tr("Коллекция "+city,city+" collection")}</strong>
-          <span>${tr("Раскопки, планы и библиография","Excavations, plans and bibliography")}</span>
-          <b>${tr("Открыть","Explore")} →</b></span></a><button class="il-dismiss" aria-label="${tr("Скрыть подборку","Dismiss collection")}">${icon("close")}</button>`;
+          <strong>${tr("Коллекция "+city,city+" collection","אוסף "+city)}</strong>
+          <span>${tr("Раскопки, планы и библиография","Excavations, plans and bibliography","חפירות, תוכניות וביבליוגרפיה")}</span>
+          <b>${tr("Открыть","Explore","לצפייה")} →</b></span></a><button class="il-dismiss" aria-label="${tr("Скрыть подборку","Dismiss collection","הסתרת האוסף")}">${icon("close")}</button>`;
         feature.querySelector("button").onclick=()=>{dismissed=true;feature.hidden=true};
         return;
       }
@@ -178,14 +178,14 @@ const ILExplore = (() => {
       if(key===featureKey)return;
       featureKey=key;
       const caption=inCity && list.length<ids.length
-        ? tr("Нетания · найдено ","Netanya · found ")+list.length
-        : tr("Нетания","Netanya")+" · "+ids.length+tr(" карточек"," entries");
-      const headline=inCity?stories.get(list[0])[state.lang==="ru"?0:1]:tr("От мозаики в саду до якорей в море","From a garden mosaic to anchors at sea");
+        ? tr("Нетания · найдено ","Netanya · found ","נתניה · נמצאו ")+list.length
+        : tr("Нетания","Netanya","נתניה")+" · "+ids.length+tr(" карточек"," entries"," רשומות");
+      const headline=inCity?stories.get(list[0])[state.lang==="ru"?0:state.lang==="he"?2:1]:tr("От мозаики в саду до якорей в море","From a garden mosaic to anchors at sea","מפסיפס בגן ועד עוגנים בים");
       const href=inCity?link(list[0],state.lang,true):link("",state.lang,true).split("#")[0]+"#netanya";
       feature.innerHTML=`<a class="atlas-feature" href="${href}">${seal}<span>
         <strong>${caption}</strong><span>${headline}</span>
-        <b>${inCity?tr("Открыть подборку","Explore the collection"):tr("Посмотреть на карте","Show on map")}${icon("next")}</b>
-      </span></a><button class="il-dismiss" aria-label="${tr("Скрыть подборку","Dismiss collection")}">${icon("close")}</button>`;
+        <b>${inCity?tr("Открыть подборку","Explore the collection","לצפייה באוסף"):tr("Посмотреть на карте","Show on map","הצגה במפה")}${icon("next")}</b>
+      </span></a><button class="il-dismiss" aria-label="${tr("Скрыть подборку","Dismiss collection","הסתרת האוסף")}">${icon("close")}</button>`;
       feature.querySelector("button").onclick=()=>{dismissed=true;feature.hidden=true};
       if(arch)feature.querySelector("a").onclick=e=>{
         if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
@@ -207,12 +207,12 @@ const ILExplore = (() => {
         }
         try{
           await navigator.clipboard.writeText(url);
-          status.textContent=tr("Ссылка скопирована","Link copied");
+          status.textContent=tr("Ссылка скопирована","Link copied","הקישור הועתק");
           setTimeout(()=>{status.textContent=""},2300);
         }catch{
           const input=document.createElement("input");
           input.readOnly=true;input.value=url;
-          input.setAttribute("aria-label",tr("Ссылка на место","Link to this site"));
+          input.setAttribute("aria-label",tr("Ссылка на место","Link to this site","קישור לאתר הזה"));
           status.replaceChildren(input);input.focus();input.select();
         }
       };
@@ -222,9 +222,9 @@ const ILExplore = (() => {
       if(i<0||loop.length<2)return;
       const rail=el.querySelector(".il-story");
       rail.hidden=false;
-      rail.innerHTML=`<button aria-label="${tr("Предыдущее место","Previous place")}">${icon("prev")}</button>
-        <button class="il-story-map">${tr("Нетания","Netanya")} · ${i+1} / ${loop.length}</button>
-        <button aria-label="${tr("Следующее место","Next place")}">${icon("next")}</button>`;
+      rail.innerHTML=`<button aria-label="${tr("Предыдущее место","Previous place","האתר הקודם")}">${icon("prev")}</button>
+        <button class="il-story-map">${tr("Нетания","Netanya","נתניה")} · ${i+1} / ${loop.length}</button>
+        <button aria-label="${tr("Следующее место","Next place","האתר הבא")}">${icon("next")}</button>`;
       rail.querySelectorAll("button").forEach((b,n)=>b.onclick=e=>{
         e.stopPropagation();
         if(n===1)focus("netanya");

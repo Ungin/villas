@@ -6,6 +6,21 @@
 
 /* ---------- i18n ---------- */
 const I18N = {
+  he: {
+    copyResults:"העתקת קישור לתוצאות", country:"כל ישראל", retry:"ניסיון חוזר", noMap:"המפה אינה זמינה. אפשר להמשיך בחיפוש ובעיון בכרטיסים.",
+    catalog:"חיפוש", toMap:"למפה", reset:"איפוס", refine:"מסננים",
+    westBank:"כולל הגדה המערבית", westBankBadge:"הגדה המערבית", unescoBadge:"אונסק״ו",
+    shown:(n,total)=>`מוצגות ${n} מתוך ${total} רשומות`,
+    empty:"לא נמצאו תוצאות. אפשר לשנות את החיפוש או לאפס את המסננים.",
+    basemaps:{topo:"תבליט", sat:"לוויין", light:"בהירה"},
+    wbWarnTitle:"שימו לב · הגדה המערבית",
+    wbWarnText:"הכניסה לשטח A מסוכנת. לפני הנסיעה יש לבדוק את מגבלות הכניסה ואת תוקף הביטוח לרכב שכור.",
+    heading:"ארכאולוגיה בישראל", subtitle:"מתקופת האבן עד שנת 1000 לספירה, כולל",
+    visit:"אתרים לביקור", editor:"לפי חשיבות", byVisit:"לפי נגישות לביקור", byEra:"לפי תקופה", byName:"לפי שם",
+    searchPh:"מקום, ממצא, מספר רישיון או DOI", unescoFilter:"אונסק״ו, כולל הרשימה הטנטטיבית",
+    erasLabel:"תקופות", allEras:"הכול", clearEras:"ניקוי הבחירה",
+    sources:"מקורות מידע · רשות העתיקות, ויקיפדיה, Vici, HMDB, רשות הטבע והגנים ואונסק״ו. מפה · Esri"
+  },
   ru: {
     copyResults:"Ссылка на подборку", country:"Весь Израиль", retry:"Повторить", noMap:"Карта недоступна. Поиск и карточки работают.",
     visit:"Для поездки", editor:"По значимости", byVisit:"Сначала доступные", byEra:"По эпохе", byName:"По алфавиту",
@@ -68,7 +83,7 @@ const state = {
 
 const t = () => I18N[state.lang];
 
-const searchRows=ILBrowse.search(ARCH_SITES);
+const searchRows=ILBrowse.search(ARCH_SITES,s=>ILGuide.entry(s).type.map(k=>ILGuide.name("type",k,"he")).join(" "));
 const writeList=ILBrowse.list();
 
 /* ---------- map ---------- */
@@ -212,16 +227,16 @@ function renderList(vis) {
   const matched=state.eras.size===1?[...state.eras][0]:"";
   writeList(sorted,state.lang+matched,state.selectedId,site=>{
     const meta = [
-      ILRecords.scopes[ILRecords.byId.get(site.id).scope][state.lang==="ru"?0:1],
-      matched && site.mainPeriod!==matched ? site.periodText[state.lang] : PERIOD_BY_ID[site.mainPeriod].name[state.lang],
+      ILRecords.scopes[ILRecords.byId.get(site.id).scope][state.lang==="ru"?0:state.lang==="he"?2:1],
+      state.lang!=="he" && matched && site.mainPeriod!==matched ? site.periodText[state.lang] : PERIOD_BY_ID[site.mainPeriod].name[state.lang],
       ILGuide.accessLabel(site,state.lang),
       site.region === "west_bank" ? t().westBankBadge : ""
     ].filter(Boolean).join(" · ");
 
     const why=matched && matched!==site.mainPeriod ? '<span class="era-match">'+
-      (state.lang==="ru"?"Есть материалы эпохи":"Includes evidence from")+' · '+esc(PERIOD_BY_ID[matched].name[state.lang])+'</span>':"";
+      (state.lang==="ru"?"Есть материалы эпохи":state.lang==="he"?"עדויות גם מן התקופה":"Includes evidence from")+' · '+esc(PERIOD_BY_ID[matched].name[state.lang])+'</span>':"";
     const heritage=ILCards.heritageLabel(site,state.lang,true);
-    const teaser = site.id==="netanya-mosaic" ? site.highlight[state.lang] : ILExplore.stories.get(site.id)?.[state.lang==="ru"?0:1] || site.highlight[state.lang];
+    const teaser = state.lang==="he" ? ILHebrew.summary(site) : site.id==="netanya-mosaic" ? site.highlight[state.lang] : ILExplore.stories.get(site.id)?.[state.lang==="ru"?0:1] || site.highlight[state.lang];
     return `<span class="card-dot" style="background:${PERIOD_COLOR(site.mainPeriod)}"></span>
       <span class="card-body">
         <span class="card-name">${esc(site.name[state.lang])}</span>
@@ -248,7 +263,7 @@ function emptyResults(host){
     if(numbers.size){
       const box=document.createElement("div");
       box.className="list-empty";
-      box.textContent=state.lang==="ru"?"Уточните номер разрешения":"Complete the permit number";
+      box.textContent=state.lang==="ru"?"Уточните номер разрешения":state.lang==="he"?"יש להשלים את מספר הרישיון":"Complete the permit number";
       for(const number of [...numbers].sort()){
         const b=document.createElement("button");
         b.type="button";b.dataset.permit=number;b.textContent=number;
@@ -285,11 +300,11 @@ function updateGuide(count){
     if(el.textContent!==n)el.textContent=n;
   }
   const suggestion=document.getElementById("suggest-topic");
-  suggestion.hidden=!/^(?:мозаик[аиу]?|mosaics?)$/iu.test(state.q.trim());
+  suggestion.hidden=!/^(?:פסיפס(?:ים)?|мозаик[аиу]?|mosaics?)$/iu.test(state.q.trim());
   if(!suggestion.hidden){
     const rows=ILBrowse.results(ARCH_SITES,{...state,guide:{...state.guide,type:"mosaic"}});
     const b=suggestion.querySelector("button");
-    b.textContent=(state.lang==="ru"?"Выбрать тему «Мозаики»":"Use the Mosaics topic")+" · "+rows.length;
+    b.textContent=(state.lang==="ru"?"Выбрать тему «Мозаики»":state.lang==="he"?"סינון לפי פסיפסים":"Use the Mosaics topic")+" · "+rows.length;
     b.onclick=()=>{state.q="";state.guide.type="mosaic";applyLang()};
   }
 }
@@ -380,6 +395,8 @@ document.getElementById("pf-none").onclick = () => {
   renderPeriodFilter();
   applyFilters();
 };
+
+window.addEventListener("vr:langchange",e=>{state.lang=e.detail.lang;applyLang()});
 
 function resetControls() {
   atlas.close();

@@ -346,7 +346,7 @@ const SITES = [
     id: "khirbet-el-muraq",
     type: "villa",
     subtype: "manor",
-    name: { en: "Khirbet el-Muraq (Hilkiya's Palace)", ru: "Хирбет эль-Мурак (дворец Хилкии)" },
+    name: { he: "חורבת אל־מורק (ארמון חלקיה)", en: "Khirbet el-Muraq (Hilkiya's Palace)", ru: "Хирбет эль-Мурак (дворец Хилкии)" },
     coords: [31.5278, 34.9679],
     region: "west_bank",
     period: { en: "1st c. BCE – 2nd c. CE", ru: "I в. до н.э. — II в. н.э." },

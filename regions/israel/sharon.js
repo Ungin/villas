@@ -956,7 +956,7 @@ const IL_SHARON = {
     {
       section: "netanya",
       id: "umm-khalid-zvi-alon",
-      name: {"ru":"Умм-Халид · раскоп на Цви-Алон","en":"Umm Khalid · Zvi Alon Street"},
+      name: {"ru":"Умм-Халид · раскоп на Цви-Алон","en":"Umm Khalid · Zvi Alon Street","he":"אום ח׳אלד · רחוב צבי אלון"},
       aliases: ["умм халид","umm khalid","бен ами","ben ami","אום ח'אלד","צבי אלון","L106"],
       coords: [32.325659,34.860551],
       periods: ["byzantine"],
@@ -974,7 +974,7 @@ const IL_SHARON = {
     {
       section: "netanya",
       id: "umm-khalid-quarry",
-      name: {"ru":"Умм-Халид · каменоломня","en":"Umm Khalid · quarry"},
+      name: {"ru":"Умм-Халид · каменоломня","en":"Umm Khalid · quarry","he":"אום ח׳אלד · מחצבה"},
       aliases: ["умм халид","umm khalid","бен ами","ben ami","אום ח'אלד","куркар","kurkar"],
       coords: [32.328306,34.865565],
       periods: ["byzantine","roman","early-islamic"],
@@ -993,7 +993,7 @@ const IL_SHARON = {
     {
       section: "apollonia",
       id: "apollonia-o",
-      name: {"ru":"Печи над винодельней · O","en":"Furnaces above a winepress · O"},
+      name: {"ru":"Печи над винодельней · O","en":"Furnaces above a winepress · O","he":"כבשנים מעל גת · O"},
       aliases: ["участок O","area O","אפולוניה"],
       coords: [32.196027,34.807261],
       periods: ["byzantine"],
@@ -1012,7 +1012,7 @@ const IL_SHARON = {
     {
       section: "apollonia",
       id: "apollonia-r",
-      name: {"ru":"Византийский слой · R","en":"Byzantine remains · R"},
+      name: {"ru":"Византийский слой · R","en":"Byzantine remains · R","he":"שרידים ביזנטיים · R"},
       aliases: ["участок R","area R","אפולוניה"],
       coords: [32.194222,34.806632],
       periods: ["byzantine"],
@@ -1031,7 +1031,7 @@ const IL_SHARON = {
     {
       section: "apollonia",
       id: "apollonia-x",
-      name: {"ru":"Цистерна · X","en":"Water cistern · X"},
+      name: {"ru":"Цистерна · X","en":"Water cistern · X","he":"בור מים · X"},
       aliases: ["участок X","area X","אפולוניה"],
       coords: [32.19332,34.806636],
       periods: ["byzantine"],
@@ -1050,7 +1050,7 @@ const IL_SHARON = {
     {
       section: "apollonia",
       id: "apollonia-n",
-      name: {"ru":"Южные стекольные печи · N/N1","en":"Southern glass furnaces · N/N1"},
+      name: {"ru":"Южные стекольные печи · N/N1","en":"Southern glass furnaces · N/N1","he":"כבשני הזכוכית הדרומיים · N/N1"},
       aliases: ["участок N/N1","area N/N1","אפולוניה"],
       coords: [32.190889,34.807813],
       periods: ["byzantine"],
@@ -1069,7 +1069,7 @@ const IL_SHARON = {
     {
       section: "apollonia",
       id: "apollonia-k",
-      name: {"ru":"Византийская церковь · K","en":"Byzantine church · K"},
+      name: {"ru":"Византийская церковь · K","en":"Byzantine church · K","he":"כנסייה ביזנטית · K"},
       aliases: ["участок K","area K","אפולוניה"],
       coords: [32.192244,34.808444],
       periods: ["byzantine"],
@@ -1088,7 +1088,7 @@ const IL_SHARON = {
     {
       section: "apollonia",
       id: "apollonia-p",
-      name: {"ru":"Самаритянская синагога · P","en":"Samaritan synagogue · P"},
+      name: {"ru":"Самаритянская синагога · P","en":"Samaritan synagogue · P","he":"בית כנסת שומרוני · P"},
       aliases: ["участок P","area P","אפולוניה"],
       coords: [32.192014,34.807013],
       periods: ["byzantine"],
@@ -1107,7 +1107,7 @@ const IL_SHARON = {
     {
       section: "apollonia",
       id: "apollonia-m",
-      name: {"ru":"Городская свалка · M","en":"Refuse pit · M"},
+      name: {"ru":"Городская свалка · M","en":"Refuse pit · M","he":"בור אשפה · M"},
       aliases: ["участок M","area M","אפולוניה"],
       coords: [32.191921,34.806271],
       periods: ["byzantine"],
@@ -1126,7 +1126,7 @@ const IL_SHARON = {
     {
       section: "apollonia",
       id: "apollonia-t",
-      name: {"ru":"Жилой квартал · T","en":"Residential quarter · T"},
+      name: {"ru":"Жилой квартал · T","en":"Residential quarter · T","he":"רובע מגורים · T"},
       aliases: ["участок T","area T","אפולוניה","Т","квартал т","участок т"],
       coords: [32.192419,34.806746],
       periods: ["early-islamic"],
@@ -1145,7 +1145,7 @@ const IL_SHARON = {
     {
       section: "apollonia",
       id: "apollonia-u",
-      name: {"ru":"Мозаичный пол · U","en":"Mosaic floor · U"},
+      name: {"ru":"Мозаичный пол · U","en":"Mosaic floor · U","he":"רצפת פסיפס · U"},
       aliases: ["участок U","area U","אפולוניה"],
       coords: [32.192778,34.806479],
       periods: ["byzantine"],
@@ -1164,7 +1164,7 @@ const IL_SHARON = {
     {
       section: "apollonia",
       id: "apollonia-w",
-      name: {"ru":"Вероятное зернохранилище · W","en":"Possible silo · W"},
+      name: {"ru":"Вероятное зернохранилище · W","en":"Possible silo · W","he":"ממגורה אפשרית · W"},
       aliases: ["участок W","area W","אפולוניה","силос","зернохранилище","I8202","амбар"],
       coords: [32.193229,34.806318],
       periods: ["byzantine"],
@@ -1183,7 +1183,7 @@ const IL_SHARON = {
     {
       section: "apollonia",
       id: "apollonia-east",
-      name: {"ru":"Ноф-Ям · восток Аполлонии","en":"Nof Yam · Apollonia East"},
+      name: {"ru":"Ноф-Ям · восток Аполлонии","en":"Nof Yam · Apollonia East","he":"נוף ים · אפולוניה מזרח"},
       aliases: ["נוף ים","аполлония","винодельня","Apollonia"],
       coords: [32.194417,34.81415],
       periods: ["byzantine","roman","hellenistic"],
@@ -1201,7 +1201,7 @@ const IL_SHARON = {
     {
       section: "hadera",
       id: "hadera-press",
-      name: {"ru":"Маслодавильня Хадеры","en":"Hadera oil press"},
+      name: {"ru":"Маслодавильня Хадеры","en":"Hadera oil press","he":"בית הבד בחדרה"},
       aliases: ["חדרה","Хадера","Hadera"],
       coords: [32.430137,34.927087],
       periods: ["byzantine"],
@@ -1220,7 +1220,7 @@ const IL_SHARON = {
     {
       section: "hadera",
       id: "hadera-west",
-      name: {"ru":"Западная мостовая · 1","en":"Western pavement · 1"},
+      name: {"ru":"Западная мостовая · 1","en":"Western pavement · 1","he":"הריצוף המערבי · 1"},
       aliases: ["חדרה","Хадера","Hadera"],
       coords: [32.430154,34.926438],
       periods: ["byzantine"],
@@ -1240,7 +1240,7 @@ const IL_SHARON = {
     {
       section: "hadera",
       id: "hadera-floors",
-      name: {"ru":"Два уровня застройки · 2–3","en":"Two building levels · 2–3"},
+      name: {"ru":"Два уровня застройки · 2–3","en":"Two building levels · 2–3","he":"שני מפלסי בנייה · 2–3"},
       aliases: ["חדרה","Хадера","Hadera"],
       coords: [32.430199,34.926651],
       periods: ["byzantine","roman"],
@@ -1260,7 +1260,7 @@ const IL_SHARON = {
     {
       section: "hadera",
       id: "hadera-slabs",
-      name: {"ru":"Каменные плиты · 4","en":"Stone paving · 4"},
+      name: {"ru":"Каменные плиты · 4","en":"Stone paving · 4","he":"ריצוף אבן · 4"},
       aliases: ["חדרה","Хадера","Hadera"],
       coords: [32.430191,34.926949],
       periods: ["byzantine"],
@@ -1280,7 +1280,7 @@ const IL_SHARON = {
     {
       section: "hadera",
       id: "hadera-south",
-      name: {"ru":"Южная стена и пол · 5–6","en":"Southern wall and floor · 5–6"},
+      name: {"ru":"Южная стена и пол · 5–6","en":"Southern wall and floor · 5–6","he":"קיר ורצפה מדרום · 5–6"},
       aliases: ["חדרה","Хадера","Hadera"],
       coords: [32.430029,34.926917],
       periods: ["roman","byzantine"],
@@ -1300,7 +1300,7 @@ const IL_SHARON = {
     {
       section: "hadera",
       id: "hadera-east",
-      name: {"ru":"Дом с сухой кладкой · 9–10","en":"Dry-stone building · 9–10"},
+      name: {"ru":"Дом с сухой кладкой · 9–10","en":"Dry-stone building · 9–10","he":"מבנה בבנייה יבשה · 9–10"},
       aliases: ["חדרה","Хадера","Hadera"],
       coords: [32.430029,34.927247],
       periods: ["byzantine"],
@@ -1320,7 +1320,7 @@ const IL_SHARON = {
     {
       section: "hadera",
       id: "hadera-threshold",
-      name: {"ru":"Меловой пол и порог · 12","en":"Chalk floor and threshold · 12"},
+      name: {"ru":"Меловой пол и порог · 12","en":"Chalk floor and threshold · 12","he":"רצפת קירטון וסף · 12"},
       aliases: ["חדרה","Хадера","Hadera"],
       coords: [32.430129,34.927619],
       periods: ["roman"],
@@ -1340,7 +1340,7 @@ const IL_SHARON = {
     {
       section: "hefer",
       id: "tel-hefer-slope",
-      name: {"ru":"Тель-Хефер · южный склон","en":"Tel Hefer · south slope"},
+      name: {"ru":"Тель-Хефер · южный склон","en":"Tel Hefer · south slope","he":"תל חפר · המדרון הדרומי"},
       aliases: ["ифшар","ifshar","תל חפר"],
       coords: [32.37149,34.908416],
       periods: ["bronze-middle","bronze-late","iron-i"],
@@ -1359,7 +1359,7 @@ const IL_SHARON = {
     {
       section: "caesarea",
       id: "caesarea-lower-aqueduct",
-      name: {"ru":"Нижний акведук","en":"Lower aqueduct"},
+      name: {"ru":"Нижний акведук","en":"Lower aqueduct","he":"אמת המים הנמוכה"},
       aliases: ["акведук","водовод","таниним","tanninim","קיסריה"],
       coords: [32.5044,34.894233],
       periods: ["roman","byzantine"],
@@ -1378,7 +1378,7 @@ const IL_SHARON = {
     {
       section: "netanya",
       id: "ramat-poleg-flint",
-      name: {"ru":"Рамат-Полег · кремнёвые орудия","en":"Ramat Poleg · flint tools"},
+      name: {"ru":"Рамат-Полег · кремнёвые орудия","en":"Ramat Poleg · flint tools","he":"רמת פולג · כלי צור"},
       aliases: ["רמת פולג","Рамат Полег","юг Нетании","кебар","кремень","Kebaran","Kabaran","18X"],
       coords: [32.274393,34.837913],
       periods: ["epipaleolithic"],
@@ -1395,7 +1395,7 @@ const IL_SHARON = {
     {
       section: "poleg",
       id: "even-yehuda-flint",
-      name: {"ru":"Эвен-Йехуда · кремень на холме","en":"Even Yehuda · flint on the hill"},
+      name: {"ru":"Эвен-Йехуда · кремень на холме","en":"Even Yehuda · flint on the hill","he":"אבן יהודה · צור על הגבעה"},
       aliases: ["אבן יהודה","Эвен Иегуда","Эвен Йехуда","ха махтерет","кебар","кремень","Kebaran","microliths"],
       coords: [32.276698,34.883048],
       periods: ["epipaleolithic"],
@@ -1412,7 +1412,7 @@ const IL_SHARON = {
     {
       section: "hadera",
       id: "tel-afar",
-      name: {"ru":"Тель-Афар · мозаики над морем","en":"Tel ‘Afar · mosaics above the sea"},
+      name: {"ru":"Тель-Афар · мозаики над морем","en":"Tel ‘Afar · mosaics above the sea","he":"תל עפר · פסיפסים מעל הים"},
       aliases: ["גבעת אולגה","תל עפר","гиват ольга","Tel Afar","Givat Olga","мозаика","водосток"],
       coords: [32.445918,34.878291],
       periods: ["byzantine"],
@@ -1430,7 +1430,7 @@ const IL_SHARON = {
     {
       section: "hadera",
       id: "hadera-winepress",
-      name: {"ru":"Хадера · чан винодельни","en":"Hadera · winepress vat"},
+      name: {"ru":"Хадера · чан винодельни","en":"Hadera · winepress vat","he":"חדרה · בור איגום של גת"},
       aliases: ["винодавильня","сусло","вино","L501","L502","גת","winepress"],
       coords: [32.430454,34.927426],
       periods: ["byzantine"],
@@ -1448,7 +1448,7 @@ const IL_SHARON = {
     {
       section: "hadera",
       id: "bet-eliezer-wall",
-      name: {"ru":"Бейт-Элиэзер · стена W510","en":"Bet Eli‘ezer · wall W510"},
+      name: {"ru":"Бейт-Элиэзер · стена W510","en":"Bet Eli‘ezer · wall W510","he":"בית אליעזר · קיר W510"},
       aliases: ["בית אליעזר","бейт элиезер","Beit Eliezer","керамика"],
       coords: [32.432618,34.940115],
       periods: ["byzantine"],
@@ -1466,7 +1466,7 @@ const IL_SHARON = {
     {
       section: "hadera",
       id: "bet-eliezer-pool",
-      name: {"ru":"Бейт-Элиэзер · рыбный бассейн","en":"Bet Eli‘ezer · fish pool"},
+      name: {"ru":"Бейт-Элиэзер · рыбный бассейн","en":"Bet Eli‘ezer · fish pool","he":"בית אליעזר · בריכת דגים"},
       aliases: ["בית אליעזר","бейт элиезер","Beit Eliezer","рыба","рыбоводство","fish","нерест","мозаика","крест","L11"],
       coords: [32.4334,34.939114],
       periods: ["byzantine"],
@@ -1485,7 +1485,7 @@ const IL_SHARON = {
     {
       section: "hadera",
       id: "bet-eliezer-bedding",
-      name: {"ru":"Бейт-Элиэзер · южный участок","en":"Bet Eli‘ezer · southern trench"},
+      name: {"ru":"Бейт-Элиэзер · южный участок","en":"Bet Eli‘ezer · southern trench","he":"בית אליעזר · החתך הדרומי"},
       aliases: ["בית אליעזר","бейт элиезер","Beit Eliezer","L12","L17","амфора","amphora"],
       coords: [32.433139,34.939082],
       periods: ["byzantine"],
@@ -1506,7 +1506,7 @@ const IL_SHARON = {
       section: "east",
       id: "kfar-saba-tzabar",
       related: "kfar-saba-garden",
-      name: {"ru":"Кфар-Сава · дома на улице ха-Цабар","en":"Kefar Sava · houses on Ha-Tzabar Street"},
+      name: {"ru":"Кфар-Сава · дома на улице ха-Цабар","en":"Kefar Sava · houses on Ha-Tzabar Street","he":"כפר סבא · בתים ברחוב הצבר"},
       aliases: ["כפר סבא","הצבר","Кфар Саба","Кфар-Сабе","Кфар-Саве","Kefar Saba","Kafr Saba","Kfar Saba","Kfar Sava","Givat Eshkol","Гиват Эшколь","W104","E3","E6"],
       coords: [32.181112,34.937875],
       periods: ["byzantine"],
@@ -1523,7 +1523,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "kh-burin",
-      name: {"ru":"Хирбет-Бурин · ткацкие грузила","en":"Kh. Burin · loom weights"},
+      name: {"ru":"Хирбет-Бурин · ткацкие грузила","en":"Kh. Burin · loom weights","he":"חורבת בורין · משקולות נול"},
       aliases: ["חורבת בורין","Бурин","Хирбат Бурин","Burin","ткацкий станок","водохранилище","резервуар","цистерна","loom","cistern"],
       coords: [32.311777,34.983664],
       periods: ["babylonian-persian","roman","early-islamic"],
@@ -1540,7 +1540,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "ibreika-road",
-      name: {"ru":"Ибрейка · римская дорога","en":"Ibreika · Roman road"},
+      name: {"ru":"Ибрейка · римская дорога","en":"Ibreika · Roman road","he":"אבריכה · דרך רומית"},
       aliases: ["дорога","Антипатрида","Кесария","Via Maris","Antipatris","Ибрейка","Ибрика","Хирбет Ибрейка","Ibreika","Khirbat Ibreika","אבריכה","אבריקה","Эяль","Eyal"],
       coords: [32.196992,34.955466],
       periods: ["roman","byzantine"],
@@ -1559,7 +1559,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "ibreika-b2",
-      name: {"ru":"Ибрейка · некрополь и чаны","en":"Ibreika · graves and vats"},
+      name: {"ru":"Ибрейка · некрополь и чаны","en":"Ibreika · graves and vats","he":"אבריכה · קברים ובורות איגום"},
       aliases: ["B2","могилы","чаны","гробницы","vats","tombs","Ибрейка","Ибрика","Хирбет Ибрейка","Ibreika","Khirbat Ibreika","אבריכה","אבריקה","Эяль","Eyal"],
       coords: [32.202363,34.957997],
       periods: ["roman","byzantine"],
@@ -1578,7 +1578,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "ibreika-villa",
-      name: {"ru":"Ибрейка · здание с мозаиками","en":"Ibreika · mosaic building"},
+      name: {"ru":"Ибрейка · здание с мозаиками","en":"Ibreika · mosaic building","he":"אבריכה · מבנה עם פסיפסים"},
       aliases: ["A-8215","C3","вилла","мозаика","villa","mosaic","Ибрейка","Ибрика","Хирбет Ибрейка","Ibreika","Khirbat Ibreika","אבריכה","אבריקה","Эяль","Eyal","синагога","самаритяне","Samaritan","synagogue","Гризим","Gerizim","римская вилла","Roman villa"],
       coords: [32.204556,34.959157],
       periods: ["roman"],
@@ -1600,7 +1600,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "ibreika-wine",
-      name: {"ru":"Ибрейка · двойная винодельня","en":"Ibreika · twin winepress"},
+      name: {"ru":"Ибрейка · двойная винодельня","en":"Ibreika · twin winepress","he":"אבריכה · גת כפולה"},
       aliases: ["A-8215","C3","винодельня","виноград","винный пресс","winepress","Ибрейка","Ибрика","Хирбет Ибрейка","Ibreika","Khirbat Ibreika","אבריכה","אבריקה","Эяль","Eyal","винодельня у виллы","winepress beside the villa"],
       coords: [32.204692,34.959231],
       periods: ["byzantine"],
@@ -1622,7 +1622,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "ibreika-store",
-      name: {"ru":"Ибрейка · склад кувшинов","en":"Ibreika · jar storeroom"},
+      name: {"ru":"Ибрейка · склад кувшинов","en":"Ibreika · jar storeroom","he":"אבריכה · מחסן קנקנים"},
       aliases: ["A-8215","C4","тара","кувшин","вино","башня","watchtower","storage","wine","Ибрейка","Ибрика","Хирбет Ибрейка","Ibreika","Khirbat Ibreika","אבריכה","אבריקה","Эяль","Eyal"],
       coords: [32.204638,34.959539],
       periods: ["byzantine"],
@@ -1644,7 +1644,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "ibreika-oil",
-      name: {"ru":"Ибрейка · маслодавильня","en":"Ibreika · olive press"},
+      name: {"ru":"Ибрейка · маслодавильня","en":"Ibreika · olive press","he":"אבריכה · בית בד"},
       aliases: ["A-8215","C5","оливы","масло","olive oil","пресс","комната L","Ибрейка","Ибрика","Хирбет Ибрейка","Ibreika","Khirbat Ibreika","אבריכה","אבריקה","Эяль","Eyal"],
       coords: [32.204286,34.959296],
       periods: ["byzantine","roman"],
@@ -1666,7 +1666,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "ibreika-mausoleum",
-      name: {"ru":"Ибрейка · вероятный мавзолей","en":"Ibreika · possible mausoleum"},
+      name: {"ru":"Ибрейка · вероятный мавзолей","en":"Ibreika · possible mausoleum","he":"אבריכה · מבנה שאולי שימש מאוזוליאום"},
       aliases: ["A-8215","C5","гробница","плитки","гипокауст","tiles","hypocaust","Ибрейка","Ибрика","Хирбет Ибрейка","Ibreika","Khirbat Ibreika","אבריכה","אבריקה","Эяль","Eyal"],
       coords: [32.204132,34.959212],
       periods: ["byzantine"],
@@ -1688,7 +1688,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "ibreika-pit",
-      name: {"ru":"Ибрейка · стекло и черепки","en":"Ibreika · glass and potsherds"},
+      name: {"ru":"Ибрейка · стекло и черепки","en":"Ibreika · glass and potsherds","he":"אבריכה · זכוכית וחרסים"},
       aliases: ["A-8215","C1","стекло","яма","glass","pottery","Ибрейка","Ибрика","Хирбет Ибрейка","Ibreika","Khirbat Ibreika","אבריכה","אבריקה","Эяль","Eyal"],
       coords: [32.204528,34.958776],
       periods: ["byzantine"],
@@ -1710,7 +1710,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "ibreika-south",
-      name: {"ru":"Ибрейка · юго-западный раскоп","en":"Ibreika · southwest trench"},
+      name: {"ru":"Ибрейка · юго-западный раскоп","en":"Ibreika · southwest trench","he":"אבריכה · החתך הדרום־מערבי"},
       aliases: ["A-8215","C2","каменные дорожки","керамика","яма","refuse","paths","Ибрейка","Ибрика","Хирбет Ибрейка","Ibreika","Khirbat Ibreika","אבריכה","אבריקה","Эяль","Eyal"],
       coords: [32.204041,34.958841],
       periods: ["byzantine"],
@@ -1732,7 +1732,7 @@ const IL_SHARON = {
     {
       section: "hadera",
       id: "tel-afar-basilica",
-      name: {"ru":"Тель-Афар · вероятная базилика","en":"Tel ‘Afar · probable basilica"},
+      name: {"ru":"Тель-Афар · вероятная базилика","en":"Tel ‘Afar · probable basilica","he":"תל עפר · ככל הנראה בזיליקה"},
       aliases: ["גבעת אולגה","תל עפר","Гиват-Ольга","Tel Afar","Tell al-Akhdar","Гиват Ольга","Пората","монастырь","церковь","church","Porath","villa"],
       coords: [32.446143,34.878077],
       periods: ["byzantine"],
@@ -1751,7 +1751,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "ibreika-west-wine",
-      name: {"ru":"Ибрейка · западная винодельня","en":"Ibreika · western winepress"},
+      name: {"ru":"Ибрейка · западная винодельня","en":"Ibreika · western winepress","he":"אבריכה · הגת המערבית"},
       aliases: ["L104","L106","L100","L101","W109","L117","Агриппа","Agrippa","IAA 112119","виноград","мозаика","winepress","Ибрейка","Ибрика","Хирбет Ибрейка","Ibreika","Khirbat Ibreika","אבריכה","אבריקה","Эяль","Eyal"],
       coords: [32.202001,34.95752],
       periods: ["roman","byzantine"],
@@ -1769,7 +1769,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "ibreika-east-wine",
-      name: {"ru":"Ибрейка · восточная винодельня","en":"Ibreika · eastern winepress"},
+      name: {"ru":"Ибрейка · восточная винодельня","en":"Ibreika · eastern winepress","he":"אבריכה · הגת המזרחית"},
       aliases: ["A-4201","L31","L32","L41","L51","L52","L62","L63","L64","W1","W2","гончарная печь","kiln","виноград","winepress","Ибрейка","Ибрика","Хирбет Ибрейка","Ibreika","Khirbat Ibreika","אבריכה","אבריקה","Эяль","Eyal"],
       coords: [32.203497,34.961812],
       periods: ["byzantine","roman"],
@@ -1787,7 +1787,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "ibreika-dinars",
-      name: {"ru":"Ибрейка · порог, бассейн и динары","en":"Ibreika · threshold, pool and dinars"},
+      name: {"ru":"Ибрейка · порог, бассейн и динары","en":"Ibreika · threshold, pool and dinars","he":"אבריכה · סף, בריכה ודינרים"},
       aliases: ["B-255","W133","W122","L278","L250","L206","L236","дирхам","dirham","Harun al-Rashid","Харун ар-Рашид","динар","бассейн","pool","Ибрейка","Ибрика","Хирбет Ибрейка","Ibreika","Khirbat Ibreika","אבריכה","אבריקה","Эяль","Eyal"],
       coords: [32.203811,34.96075],
       periods: ["early-islamic","roman","byzantine"],
@@ -1806,7 +1806,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "ibreika-press-bed",
-      name: {"ru":"Ибрейка · основание масляного пресса","en":"Ibreika · olive press bed"},
+      name: {"ru":"Ибрейка · основание масляного пресса","en":"Ibreika · olive press bed","he":"אבריכה · משטח סחיטה של בית בד"},
       aliases: ["A-2178","Яннай","Yannai","маслодавильня","масло","oil press","мозаика","слой III","Stratum III","Ибрейка","Ибрика","Хирбет Ибрейка","Ibreika","Khirbat Ibreika","אבריכה","אבריקה","Эяль","Eyal"],
       coords: [32.203224,34.960222],
       periods: ["byzantine"],
@@ -1825,7 +1825,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "ibreika-east-b",
-      name: {"ru":"Ибрейка · керамика восточной окраины","en":"Ibreika · pottery on the eastern edge"},
+      name: {"ru":"Ибрейка · керамика восточной окраины","en":"Ibreika · pottery on the eastern edge","he":"אבריכה · כלי חרס בשוליים המזרחיים"},
       aliases: ["G38","D7","W224","L219","L221","Египет","Egypt","Terra Sigillata","черепки","керамика","черепица","кирпичи","Ибрейка","Ибрика","Хирбет Ибрейка","Ibreika","Khirbat Ibreika","אבריכה","אבריקה","Эяль","Eyal"],
       coords: [32.202685,34.961496],
       periods: ["roman","byzantine"],
@@ -1844,7 +1844,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "ibreika-east-c",
-      name: {"ru":"Ибрейка · рабочие площадки на юго-востоке","en":"Ibreika · southeastern work areas"},
+      name: {"ru":"Ибрейка · рабочие площадки на юго-востоке","en":"Ibreika · southeastern work areas","he":"אבריכה · אזורי עבודה בדרום־מזרח"},
       aliases: ["L321","J43","K44","K47","L331","J47","J48","W317","W318","W327","K50","M54","L308","J55","бронзовая ручка","stopper","пробка","Ибрейка","Ибрика","Хирбет Ибрейка","Ibreika","Khirbat Ibreika","אבריכה","אבריקה","Эяль","Eyal"],
       coords: [32.201331,34.961075],
       periods: ["roman","byzantine"],
@@ -1864,7 +1864,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "ibreika-pebbles",
-      name: {"ru":"Ибрейка · галечные поверхности","en":"Ibreika · pebble layers"},
+      name: {"ru":"Ибрейка · галечные поверхности","en":"Ibreika · pebble layers","he":"אבריכה · שכבות חלוקים"},
       aliases: ["L101","L112","галька","галечник","pebbles","развязка","interchange","Ибрейка","Ибрика","Хирбет Ибрейка","Ibreika","Khirbat Ibreika","אבריכה","אבריקה","Эяль","Eyal"],
       coords: [32.206738,34.958727],
       periods: ["roman","byzantine"],
@@ -1883,7 +1883,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "ibreika-flint-c",
-      name: {"ru":"Ибрейка · кремни участка C","en":"Ibreika · Area C flints"},
+      name: {"ru":"Ибрейка · кремни участка C","en":"Ibreika · Area C flints","he":"אבריכה · כלי צור משטח C"},
       aliases: ["кремень","кремни","flint","орудия","Palaeolithic","Ибрейка","Ибрика","Хирбет Ибрейка","Ibreika","Khirbat Ibreika","אבריכה","אבריקה","Эяль","Eyal"],
       coords: [32.205646,34.958667],
       periods: ["paleolithic"],
@@ -1903,7 +1903,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "ibreika-flint-d",
-      name: {"ru":"Ибрейка · следы древнего русла","en":"Ibreika · possible ancient channel"},
+      name: {"ru":"Ибрейка · следы древнего русла","en":"Ibreika · possible ancient channel","he":"אבריכה · אולי ערוץ קדום"},
       aliases: ["кремень","кремни","flint","нуклеусы","орудия","ядрища","cores","река","галька","Ибрейка","Ибрика","Хирбет Ибрейка","Ibreika","Khirbat Ibreika","אבריכה","אבריקה","Эяль","Eyal"],
       coords: [32.205086,34.958191],
       periods: ["paleolithic"],
@@ -1923,7 +1923,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "eyal-bronze-a",
-      name: {"ru":"Эяль · поселение ранней бронзы","en":"Eyal · Early Bronze settlement"},
+      name: {"ru":"Эяль · поселение ранней бронзы","en":"Eyal · Early Bronze settlement","he":"אייל · יישוב מתקופת הברונזה הקדומה"},
       aliases: ["Эяль","Eyal","אייל","EB I","ранний бронзовый век","развязка"],
       coords: [32.204672,34.962975],
       periods: ["bronze-early"],
@@ -1941,7 +1941,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "eyal-bronze-d",
-      name: {"ru":"Эяль · северо-восточный раскоп D","en":"Eyal · northeastern trench D"},
+      name: {"ru":"Эяль · северо-восточный раскоп D","en":"Eyal · northeastern trench D","he":"אייל · חתך D בצפון־מזרח"},
       aliases: ["Эяль","Eyal","אייל","EB I","ранний бронзовый век","развязка"],
       coords: [32.205668,34.9652],
       periods: ["bronze-early"],
@@ -1961,7 +1961,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "jaljuliya-acheulian",
-      name: {"ru":"Джальджулия · стоянка у древней реки","en":"Jaljuliya · site by an ancient river"},
+      name: {"ru":"Джальджулия · стоянка у древней реки","en":"Jaljuliya · site by an ancient river","he":"ג׳לג׳וליה · אתר ליד נחל קדום"},
       aliases: ["Джальджулия","Джальджулие","ג׳לג׳וליה","جلجولية","Jaljulya","Jaljulia","Acheulean","рубила","кремень","ашель","handaxes","flint"],
       coords: [32.150201,34.961105],
       periods: ["paleolithic"],
@@ -1983,7 +1983,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "kfar-saba-garden",
-      name: {"ru":"Кфар-Сава · археологический сад","en":"Kfar Saba · archaeological garden"},
+      name: {"ru":"Кфар-Сава · археологический сад","en":"Kfar Saba · archaeological garden","he":"כפר סבא · הגן הארכאולוגי"},
       aliases: ["Кфар-Саба","Кфар Сава","Кфар-Саве","Кфар-Сабе","כפר סבא","Kfar Saba","Kfar Sava","Kefar Saba","Kefar Sava","Kafr Saba","Tel Kfar Saba","Тель Кфар Саба","תל כפר סבא","הגן הארכיאולוגי","דרך קדומים 23","Derech Kdumim","Derekh Qedumim","Гиват Эшколь","Givat Eshkol","оливковое масло","olive oil"],
       coords: [32.18117,34.937039],
       periods: ["roman"],
@@ -1999,7 +1999,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "kfar-saba-millstone",
-      name: {"ru":"Кфар-Сава · жернов на Дерех-Кдумим","en":"Kfar Saba · the Qedumim millstone"},
+      name: {"ru":"Кфар-Сава · жернов на Дерех-Кдумим","en":"Kfar Saba · the Qedumim millstone","he":"כפר סבא · אבן הריחיים מקדומים"},
       aliases: ["Кфар-Саба","Кфар Сава","Кфар-Саве","Кфар-Сабе","כפר סבא","Kfar Saba","Kfar Sava","Kefar Saba","Kefar Sava","Kafr Saba","жернова","олинфская мельница","Olynthian","דרך קדומים","Derech Kdumim","Дерех Кедумим","L144"],
       coords: [32.181135,34.935829],
       periods: ["hellenistic","byzantine","early-islamic"],
@@ -2017,7 +2017,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "kfar-saba-mor",
-      name: {"ru":"Кфар-Сава · два пола на улице Мор","en":"Kfar Saba · two floors on Mor Street"},
+      name: {"ru":"Кфар-Сава · два пола на улице Мор","en":"Kfar Saba · two floors on Mor Street","he":"כפר סבא · שתי רצפות ברחוב מור"},
       aliases: ["Кфар-Саба","Кфар Сава","Кфар-Саве","Кфар-Сабе","כפר סבא","Kfar Saba","Kfar Sava","Kefar Saba","Kefar Sava","Kafr Saba","Mor Street","רחוב מור","L8","L10","L3"],
       coords: [32.182183,34.936897],
       periods: ["early-islamic","byzantine"],
@@ -2035,7 +2035,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "kfar-saba-weight",
-      name: {"ru":"Кфар-Сава · стеклянная гирька","en":"Kfar Saba · glass weight"},
+      name: {"ru":"Кфар-Сава · стеклянная гирька","en":"Kfar Saba · glass weight","he":"כפר סבא · משקולת זכוכית"},
       aliases: ["Кфар-Саба","Кфар Сава","Кфар-Саве","Кфар-Сабе","כפר סבא","Kfar Saba","Kfar Sava","Kefar Saba","Kefar Sava","Kafr Saba","Леви Эшколь","Иланот","לוי אשכול","אילנות","Levi Eshkol","Ilanot","Омейяды","Umayyad","динар","dinar","весы","2002-1394","L110"],
       coords: [32.18127,34.940399],
       periods: ["early-islamic"],
@@ -2053,7 +2053,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "kfar-saba-eshkol",
-      name: {"ru":"Кфар-Сава · пол у тротуара","en":"Kfar Saba · a floor by the pavement"},
+      name: {"ru":"Кфар-Сава · пол у тротуара","en":"Kfar Saba · a floor by the pavement","he":"כפר סבא · רצפה ליד המדרכה"},
       aliases: ["Кфар-Саба","Кфар Сава","Кфар-Саве","Кфар-Сабе","כפר סבא","Kfar Saba","Kfar Sava","Kefar Saba","Kefar Sava","Kafr Saba","Леви Эшколь","לוי אשכול","Levi Eshkol","L300","W1"],
       coords: [32.180143,34.940243],
       periods: ["roman","byzantine"],
@@ -2071,7 +2071,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "en-nabi-yamin-coins",
-      name: {"ru":"Эн-Наби-Ямин · четыре монеты","en":"En-Nabi Yamin · four coins"},
+      name: {"ru":"Эн-Наби-Ямин · четыре монеты","en":"En-Nabi Yamin · four coins","he":"א־נבי ימין · ארבעה מטבעות"},
       aliases: ["Неве Ямин","развязка Неве Ямин","Neve Yamin","Newe Yamin","נווה ימין","נבי ימין","L506","Анастасий I","Юстин I","Justinus","IAA 92561","IAA 92564","IAA 92562","IAA 92563"],
       coords: [32.178938,34.946343],
       periods: ["byzantine"],
@@ -2089,7 +2089,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "neve-yamin-tombs",
-      name: {"ru":"Неве-Ямин · две гробницы","en":"Neve Yamin · two tombs"},
+      name: {"ru":"Неве-Ямин · две гробницы","en":"Neve Yamin · two tombs","he":"נווה ימין · שני קברים"},
       aliases: ["Newe Yamin","Neve Yamin","Неве Ямин","נווה ימין","נוה ימין","склеп","burial chambers","L69","L27","W66","W67"],
       coords: [32.179931,34.946923],
       periods: ["byzantine"],
@@ -2107,7 +2107,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "matan-mosaic",
-      name: {"ru":"Матан · мозаика над отстойником","en":"Matan · mosaic over a settling pit"},
+      name: {"ru":"Матан · мозаика над отстойником","en":"Matan · mosaic over a settling pit","he":"מתן · פסיפס מעל בור שיקוע"},
       aliases: ["מתן","Mattan","L112","L107","белая мозаика","white tesserae","водостойкая штукатурка","rock-cut basin"],
       coords: [32.160004,34.976026],
       periods: ["byzantine"],
@@ -2124,7 +2124,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "bnei-dror-winepress",
-      name: {"ru":"Бней-Дрор · римская винодельня","en":"Bnei Dror · Roman winepress"},
+      name: {"ru":"Бней-Дрор · римская винодельня","en":"Bnei Dror · Roman winepress","he":"בני דרור · גת רומית"},
       aliases: ["Бней Дрор","Бней-Дрор","Бне Дрор","Bene Deror","Bnei Dror","Bne Dror","בני דרור","L104","L108","גת","давильня"],
       coords: [32.261783,34.901079],
       periods: ["roman"],
@@ -2141,7 +2141,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "tel-shevah-winepress",
-      name: {"ru":"Тель-Шевах · винодельня и печь","en":"Tel Shevaḥ · winepress and kiln"},
+      name: {"ru":"Тель-Шевах · винодельня и печь","en":"Tel Shevaḥ · winepress and kiln","he":"תל שבח · גת וכבשן"},
       aliases: ["Шевах","Тель Шевах","Тнувот","Тенувот","תל שבח","תנובות","Tel Shevah","Tel Shevach","Tenuvot","Tnuvot","L9","L10","L5","L6","L7","גת"],
       coords: [32.308307,34.964899],
       periods: ["roman","byzantine"],
@@ -2158,7 +2158,7 @@ const IL_SHARON = {
     {
       section: "hefer",
       id: "mikhmoret-road",
-      name: {"ru":"Михморет · дорога к гавани","en":"Mikhmoret · harbour road"},
+      name: {"ru":"Михморет · дорога к гавани","en":"Mikhmoret · harbour road","he":"מכמורת · דרך לנמל"},
       aliases: ["Михморет","Михморетская гавань","Мевоот Ям","מכמורת","מבואות ים","Michmoret","Mikhmoret","Mevoot Yam","Mevo’ot Yam","L104","L107","L109","L120"],
       coords: [32.402237,34.867872],
       periods: ["hellenistic","babylonian-persian"],
@@ -2177,7 +2177,7 @@ const IL_SHARON = {
     {
       section: "hefer",
       id: "maabarot-reservoir",
-      name: {"ru":"Маабарот · цистерна под сводом","en":"Ma‘abarot · vaulted reservoir"},
+      name: {"ru":"Маабарот · цистерна под сводом","en":"Ma‘abarot · vaulted reservoir","he":"מעברות · מאגר מים מקומר"},
       aliases: ["Маабарот","מעברות","Maabarot","Maabaroth","Madd ed-Deir","Мадд эд Дейр","L105","резервуар","cistern"],
       coords: [32.362448,34.905822],
       periods: ["byzantine"],
@@ -2194,7 +2194,7 @@ const IL_SHARON = {
     {
       section: "hefer",
       id: "tel-ishqaf",
-      name: {"ru":"Тель-Ишкаф · амфора из Италии","en":"Tel Ishqaf · an amphora from Italy"},
+      name: {"ru":"Тель-Ишкаф · амфора из Италии","en":"Tel Ishqaf · an amphora from Italy","he":"תל אשקף · אמפורה מאיטליה"},
       aliases: ["Ишкаф","Тель Ишкаф","Ханиэль","Ханиель","Бургата","חניאל","תל אשקף","תל אישקף","בורגתה","Haniel","Hanniel","Hanni’el","Burgata","HERACL","Лаций","Latium","L108","L126","L128","амфора","винодельня","winepress"],
       coords: [32.337766,34.959755],
       periods: ["roman","byzantine"],
@@ -2211,7 +2211,7 @@ const IL_SHARON = {
     {
       section: "hefer",
       id: "gan-hefer-winepress",
-      name: {"ru":"Ган-Хефер · винодельня во дворе","en":"Gan Hefer · courtyard winepress"},
+      name: {"ru":"Ган-Хефер · винодельня во дворе","en":"Gan Hefer · courtyard winepress","he":"גן חפר · גת בחצר"},
       aliases: ["Ган Хефер","Бейт Ицхак","Бейт Ицхак Шаар Хефер","Шаар Хефер","בית יצחק","שער חפר","גן חפר","Beit Yitzhak","Beit Yitzchak","Shaar Hefer","Gan Hefer","W10","W20","גת"],
       coords: [32.340324,34.892617],
       periods: ["byzantine","early-islamic"],
@@ -2228,7 +2228,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "yanuv-winepress",
-      name: {"ru":"Янув · исчезнувшая винодельня","en":"Yanuv · a lost winepress"},
+      name: {"ru":"Янув · исчезнувшая винодельня","en":"Yanuv · a lost winepress","he":"ינוב · גת שאבדה"},
       aliases: ["Янув","Янов","ינוב","גת","Yanuv","Yanov","винный пресс","отстойник","мозаика","mosaic"],
       coords: [32.308893,34.951125],
       periods: ["byzantine"],
@@ -2246,7 +2246,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "kfar-yona-olive",
-      name: {"ru":"Кфар-Йона · маслодавильня","en":"Kfar Yona · olive press"},
+      name: {"ru":"Кфар-Йона · маслодавильня","en":"Kfar Yona · olive press","he":"כפר יונה · בית בד"},
       aliases: ["Кфар Йона","Кфар Иона","כפר יונה","Kfar Yona","Kfar Yonah","Kefar Yona","Birkat Umm el-Idham","Биркат Умм эль Идхам","оливки","оливковое масло","olive oil","בית בד","L121","L113","L106","W111"],
       coords: [32.319604,34.941538],
       periods: ["byzantine","early-islamic"],
@@ -2264,7 +2264,7 @@ const IL_SHARON = {
     {
       section: "east",
       id: "kfar-yona-fire",
-      name: {"ru":"Кфар-Йона · следы пожара","en":"Kfar Yona · traces of fire"},
+      name: {"ru":"Кфар-Йона · следы пожара","en":"Kfar Yona · traces of fire","he":"כפר יונה · סימני שרפה"},
       aliases: ["Кфар Йона","Кфар Иона","כפר יונה","Kfar Yona","Kfar Yonah","Kefar Yona","Birkat Umm el-Idham","Биркат Умм эль Идхам","слой гари","угли","burnt layer","аббасиды","омейяды","Umayyad","Abbasid","L105","L126","W106","IAA 140901"],
       coords: [32.319208,34.941762],
       periods: ["byzantine","early-islamic"],
@@ -2282,7 +2282,7 @@ const IL_SHARON = {
     {
       section: "waterworks",
       id: "or-akiva-reservoir",
-      name: {"ru":"Ор-Акива · розовая штукатурка","en":"Or Akiva · pink plaster"},
+      name: {"ru":"Ор-Акива · розовая штукатурка","en":"Or Akiva · pink plaster","he":"אור עקיבא · טיח ורוד"},
       aliases: ["Ор Акива","Ор-Акива","Or Akiva","Or Aqiva","Or Akiba","אור עקיבא","цистерна","резервуар","водоём","W114","L113","водохранилище","reservoir"],
       coords: [32.518523,34.917759],
       periods: ["byzantine","roman"],
@@ -2299,7 +2299,7 @@ const IL_SHARON = {
     {
       section: "waterworks",
       id: "jisr-pipe",
-      name: {"ru":"Джиср-эз-Зарка · глиняный водовод","en":"Jisr az-Zarqa · a terracotta water pipe"},
+      name: {"ru":"Джиср-эз-Зарка · глиняный водовод","en":"Jisr az-Zarqa · a terracotta water pipe","he":"ג׳סר א־זרקא · צינור מים מחרס"},
       aliases: ["Джиср аз Зарка","Джиср эз Зарка","Jisr ez Zarqa","Jisr az Zarqa","ג׳סר א זרקא","גסר א זרקא","جسر الزرقاء","W10","Тель Таниним","Tel Tanninim","Верхний акведук","high-level aqueduct"],
       coords: [32.534534,34.908415],
       periods: ["byzantine"],
@@ -2317,7 +2317,7 @@ const IL_SHARON = {
     {
       section: "waterworks",
       id: "taninim-dam",
-      name: {"ru":"Нахаль-Таниним · плотина и мельницы","en":"Nahal Taninim · dam and mills"},
+      name: {"ru":"Нахаль-Таниним · плотина и мельницы","en":"Nahal Taninim · dam and mills","he":"נחל תנינים · סכר וטחנות קמח"},
       aliases: ["Нахаль Таниним","Таниним","Танинимская плотина","Нахаль Ада","Крокодиловая река","Нижний акведук","Нахал Таниним","Nahal Taninim","Nahal Tanninim","Taninim Stream","Low-level aqueduct","נחל תנינים","טחנות קמח","סכר","מגלש","נחל עדה"],
       coords: [32.548731,34.91499],
       periods: ["byzantine"],

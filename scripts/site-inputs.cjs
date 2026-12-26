@@ -158,6 +158,8 @@ function page(name, bytes, options, origin) {
 }
 
 function build(id, read, {profile = profiles[id], origin} = {}) {
+  // Standalone editions can enable reviewed languages before the legacy portal.
+  if (profile?.site?.activeLocales) profile = {...profile, activeLocales:profile.site.activeLocales};
   const plan = inputs(id, profile);
   if (plan.descriptors.length) plan.presentation = JSON.parse(read(plan.descriptors[0]));
   origin = origin || profile.site.origin;

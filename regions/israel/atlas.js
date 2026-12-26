@@ -50,10 +50,10 @@
     const filtered=index.rows.filter(s=>ILGuide.accepts(s,guide));
     const counts=new Map(index.eras.map(p=>[p.id,0]));
     for(const s of filtered)for(const id of s.periods)counts.set(id,counts.get(id)+1);
-    era.options[0].textContent=(ru?"Все эпохи":"All eras")+" · "+filtered.length;
+    era.options[0].textContent=(ru?"Все эпохи":lang==="he"?"כל התקופות":"All eras")+" · "+filtered.length;
     index.eras.forEach((p,i)=>{era.options[i+1].textContent=p.name[lang]+" · "+counts.get(p.id)});
     const n=selected?counts.get(selected):filtered.length;
-    results.textContent=n?(ru?"На карте · ":"Show on map · ")+n:(ru?"Нет совпадений":"No results");
+    results.textContent=n?(ru?"На карте · ":lang==="he"?"הצגה במפה · ":"Show on map · ")+n:(ru?"Нет совпадений":lang==="he"?"אין תוצאות":"No results");
     results.setAttribute("aria-disabled",String(!n));
     if(!n){results.removeAttribute("href");return}
     const url=new URL("sites.html",location.href);
@@ -78,8 +78,8 @@
   function render(){
     const lang=VRNav.getLang();
     document.documentElement.lang=lang;
-    document.title=(lang==="ru"?"Археологический атлас Израиля":"Archaeological atlas of Israel")+" · "+(document.documentElement.dataset?.brand || "Villae Romanae");
-    for(const [el,ru] of copy)el.textContent=lang==="ru"?ru:el.dataset.en;
+    document.title=(lang==="ru"?"Археологический атлас Израиля":lang==="he"?"אטלס הארכאולוגיה של ישראל":"Archaeological atlas of Israel")+" · "+(document.documentElement.dataset?.brand || "Villae Romanae");
+    for(const [el,ru] of copy)el.textContent=lang==="ru"?ru:el.dataset[lang];
     for(const a of document.querySelectorAll("main a:not(#show-results)")){
       const url=new URL(a.href);
       url.searchParams.set("lang",lang);
@@ -88,7 +88,7 @@
     }
     if(!valid)return;
     const selected=era.value;
-    era.replaceChildren(new Option(lang==="ru"?"Все эпохи":"All eras",""));
+    era.replaceChildren(new Option(lang==="ru"?"Все эпохи":lang==="he"?"כל התקופות":"All eras",""));
     for(const p of index.eras)era.add(new Option(p.name[lang],p.id));
     era.value=selected;
     ILGuide.controls(lang,(key,value)=>{guide[key]=value;update()});

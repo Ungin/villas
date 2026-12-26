@@ -8,7 +8,23 @@
     const value = metadata[VRNav.getLang()].title;
     if (document.title !== value) document.title = value;
   }
+  const labels={search:"חיפוש",order:"מיון אתרים","sidebar-close":"חזרה למפה",
+    "dismiss-filters":"סגירת המסננים","atlas-options":"מסננים"};
+  const controls=Object.entries(labels).flatMap(([id,he])=>{
+    const el=document.getElementById(id);
+    return el?[[el,el.getAttribute("aria-label"),he]]:[];
+  });
+  document.getElementById("search")?.setAttribute("dir","auto");
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("button[data-full]");
+    if(b)VRNav.setLang(b.dataset.full);
+  });
   function render() {
+    for(const [el,original,he] of controls){
+      const label=VRNav.getLang()==="he"?he:original;
+      if(label)el.setAttribute("aria-label",label);
+      else el.removeAttribute("aria-label");
+    }
     const edition = metadata[VRNav.getLang()];
     renderTitle();
     document.querySelector('link[rel="canonical"]').href = edition.url;

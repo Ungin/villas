@@ -74,6 +74,107 @@ async function validate(preview, get=fetch) {
   }
   return {root,manifest,delivery,received};
 }
+// Replay the Hebrew edition from exactly the same verified bytes as the other languages.
+// The abbreviated card has a distinct editorial contract, including full-language switches.
+async function hebrewJourney(files,width){
+  const {serve,prepare,resources}=require("./journeys.cjs");
+  const {JSDOM,VirtualConsole}=require("jsdom");
+  const host=await serve(files),errors=[],visited=new Set(),results=[];
+  let dom,d;
+  const one=selector=>{const el=d.querySelector(selector);assert(el,selector);return el};
+  const count=selector=>d.querySelectorAll(selector).length;
+  const click=selector=>one(selector).click();
+  const pause=()=>new Promise(ok=>setTimeout(ok,70));
+  async function open(path){
+    const url=new URL(path,host.origin);
+    assert.equal(url.origin,host.origin);
+    assert.equal(url.searchParams.get("lang"),"he",url.href);
+    dom?.window.close();
+    const vc=new VirtualConsole().on("jsdomError",e=>errors.push(e.message));
+    dom=await JSDOM.fromURL(url.href,{runScripts:"dangerously",pretendToBeVisual:true,virtualConsole:vc,
+      resources:resources(host,files,errors,width),beforeParse:w=>prepare(w,host,width)});
+    const w=dom.window;
+    d=w.document;
+    if(d.readyState!=="complete")await new Promise((ok,fail)=>{
+      const timer=setTimeout(()=>fail(Error("load "+path)),10000);
+      w.addEventListener("load",()=>{clearTimeout(timer);ok()},{once:true});
+    });
+    await pause();
+    assert.deepEqual(errors,[]);
+    assert.equal(d.documentElement.dir,"rtl");
+    assert.equal(d.documentElement.lang,"he");
+    assert.equal(one('meta[property="og:locale"]').content,"he_IL");
+    assert.doesNotMatch(d.body.textContent,/undefined|\[object Object\]/);
+    visited.add(url.pathname.slice(1,-5));
+    results.push(url.pathname);
+  }
+  try {
+    await open("/index.html?lang=he");
+    assert.match(one("h1").textContent,/ישראל/);
+    const cities=[".akko-entry",".beersheba-entry"].map(s=>one(s).href);
+    click("#atlas-filter");
+    for(const [key,value] of [["access","visit"],["type","mosaic"],["level","local"]])
+      click(`[data-filter="${key}"] [data-value="${value}"]`);
+    await open(one("#show-results").href);
+    assert.equal(count(".site-card"),9);
+    one('[data-id="netanya-mosaic"]');
+    await open("/sites.html?lang=he");
+    assert.equal(count(".site-card"),162);
+    async function search(q,n){
+      const input=one("#search");
+      input.value=q;
+      input.dispatchEvent(new dom.window.Event("input",{bubbles:true}));
+      await pause();
+      assert.equal(count(".site-card"),n,q);
+    }
+    await search("נְתַנְיָה",9);
+    await search("עכו",7);
+    await search("A-821",0);
+    await search("A-8215",9);
+    click('.site-card[data-id="ibreika-villa"]');
+    await pause();
+    assert.match(one(".popup-title").textContent,/אבריכה/);
+    const villa=one('.popup-body a[href*="villas.html"]').href;
+    click('[data-il-panel="research"]');
+    const research=one('[data-il-content="research"]:not([hidden])');
+    assert.deepEqual([...research.querySelectorAll("a.il-pdf")].map(a=>a.hash),["#page=8","#page=31"]);
+    assert.equal(count('.popup-body a[download$=".ris"]'),1);
+    click('[data-il-content="research"] [data-full="en"]');
+    await pause();
+    assert.equal(d.documentElement.dir,"ltr");
+    assert.deepEqual(errors,[]); assert.equal(count(".popup-title"),1,dom.window.location.href+" "+one("#search").value);
+    assert.equal(count(".il-plan circle"),7);
+    click('.lang-btn[data-lang="he"]');
+    await pause();
+    assert.equal(one("#search").value,"A-8215");
+    assert.match(one(".popup-title").textContent,/אבריכה/);
+    assert.equal(d.documentElement.dir,"rtl");
+    await open(villa);
+    assert.equal(count(".site-card"),42);
+    assert.match(one(".popup-title").textContent,/אבריכה/);
+    await open("/timeline.html?lang=he");
+    assert.equal(count(".tl-period"),14);
+    assert.equal(count(".tl-he"),0);
+    assert.match(one("#tl-stream").textContent,/1000/);
+    for(const [i,href] of cities.entries()){
+      await open(href);
+      assert.equal(count(".ak-record"),7);
+      assert.equal(count(".ak-paper"),[14,13][i]);
+      assert.match(one("#ak-ris").href,/^data:/);
+      click(".ak-record summary");
+      click(".ak-record[open] a.ak-cite");
+      assert.match(dom.window.location.hash,/^#ref-/);
+      click("#ak-return");
+      click('.ak-record[open] [data-full="ru"]');
+      assert.equal(d.documentElement.lang,"ru");
+      one(".ak-record[open] .ak-claim");
+    }
+    assert.deepEqual(errors,[]);
+    assert.deepEqual(host.missed,[]);
+    return {results,visited:[...visited]};
+  } finally {dom?.window.close();host.close()}
+}
+
 async function verify(preview) {
   const {root,manifest,delivery,received} = await validate(preview);
   console.log(JSON.stringify({root,manifest,delivery,files:received.size,etag:[200,304]}));
@@ -84,7 +185,7 @@ async function verify(preview) {
       if (name.startsWith(prefix)) files.set(name.slice(prefix.length),bytes);
     }
     for (const width of [390,1280]) {
-      const report = await journey("israel",{lang,width,trace:false,site:{files,manifest}});
+      const report = lang==="he" ? await hebrewJourney(files,width) : await journey("israel",{lang,width,trace:false,site:{files,manifest}});
       console.log(JSON.stringify({lang,width,steps:report.results.length,visited:report.visited}));
     }
   }
@@ -94,4 +195,4 @@ if (require.main===module) {
   assert(["preview","production"].includes(env));
   verify(env==="preview").catch(e=>{console.error(e);process.exitCode=1;});
 }
-module.exports = {validate,verify};
+module.exports = {validate,verify,hebrewJourney};

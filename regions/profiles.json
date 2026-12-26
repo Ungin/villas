@@ -11,7 +11,7 @@
       "en"
     ],
     "site": {
-      "version": 74,
+      "version": 75,
       "pages": [
         "index.html",
         "sites.html",
@@ -48,12 +48,19 @@
         "timeline-index.js",
         "timeline.css",
         "hayapo.js",
-        "hayapo.css"
+        "hayapo.css",
+        "hebrew.js"
       ],
-      "build": "69f3b644906ce19fa18617a3594f46803f9b8b4a8c553dc0229560de5df7f41a",
+      "build": "4997fa82efc9898a18b6a1bbea85759ad9bce446c7681b48cd264532135fe0b8",
       "brand": "HayaPo",
       "origin": "https://hayapo.co.il",
-      "presentation": "hayapo.json"
+      "presentation": "hayapo.json",
+      "activeLocales": [
+        "ru",
+        "en",
+        "he"
+      ],
+      "previewHost": "hayapo-he.villae-romanae.com"
     }
   },
   "bodrum": {

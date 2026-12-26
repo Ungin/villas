@@ -7,6 +7,7 @@ const vm = require("node:vm");
 const assert = require("node:assert/strict");
 const {active} = require("../engine/localization.cjs");
 const {israel} = require("../regions/profiles.json");
+const languages = Object.keys(active({...israel,activeLocales:israel.site.activeLocales || israel.activeLocales}));
 const timelineEngine = require("../engine/timeline.js");
 const {gzipSync} = require("node:zlib");
 const root = path.resolve(__dirname, "..");
@@ -46,11 +47,11 @@ assert.deepEqual(Object.keys(picks),Array.from(periods,p=>p.id),"Update the edit
 const home = {
   version, size:sites.length,
   areas:Object.fromEntries(Object.keys(IL.zones).map(k=>[k,sites.filter(s=>IL.inZone(s,k)).length])),
-  eras:periods.map(({id,name})=>({id,name:{ru:name.ru,en:name.en}})),
+  eras:periods.map(({id,name})=>({id,name:Object.fromEntries(languages.map(tag=>[tag,name[tag]]))})),
   rows:sites.map(s=>({id:s.id,periods:s.periods,facets:guide.entry(s)}))
 };
 const timeline = timelineEngine.project({
-  region:"israel", version, periods, sites, languages:Object.keys(active(israel)),
+  region:"israel", version, periods, sites, languages,
   picks:Object.fromEntries(Object.entries(picks).map(([id,list])=>[id,list.split(" ")]))
 });
 // This edition fills every available slot with a reviewed example. Other
