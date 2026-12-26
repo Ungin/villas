@@ -11,7 +11,7 @@
 
 ## Как открыть
 
-Просто открой `index.html` в браузере. Никакой сборки — чистый HTML + [Leaflet](https://leafletjs.com/) с CDN. Нужен интернет (тайлы карт, шрифты, фото с Wikimedia).
+Общая редакция открывается из `index.html` без сборки. Она использует HTML и [Leaflet](https://leafletjs.com/) с CDN. Нужен интернет (тайлы карт, шрифты, фото с Wikimedia).
 
 Либо локальный сервер:
 
@@ -84,11 +84,24 @@ python3 -m http.server 8137
 
 Периоды (`id` для `periods` / `mainPeriod`): `paleolithic`, `epipaleolithic`, `neolithic`, `chalcolithic`, `bronze-early`, `bronze-middle`, `bronze-late`, `iron-i`, `iron-ii`, `babylonian-persian`, `hellenistic`, `roman`, `byzantine`, `early-islamic`.
 
+## Отдельные статические сайты
+
+Из корня проекта с Node 24 и зависимостями из lockfile можно собрать любой атлас одной командой.
+
+```bash
+npm ci --ignore-scripts
+npm run build:site -- israel
+npm run build:site -- bodrum
+npm run build:site -- pontus
+```
+
+Каждая команда пишет только в свой каталог внутри `dist/`. В каждом есть собственные `index.html` и `release.json`. [Контракт Strata](ARCHITECTURE.md#strata) · [Сборка выбранного сайта в GitHub Actions](https://github.com/Ungin/villas/actions/workflows/strata.yml)
+
 ## Публикация на GitHub Pages
 
 Корень ветки `main` обслуживает [villae-romanae.com](https://villae-romanae.com/). [Порядок выпуска](AGENTS.md#release) · [Разработка и проверки](AGENTS.md#engineering)
 
-Установленные Leaflet и jsdom используются для автономных проверок. На опубликованном сайте Node не требуется.
+Leaflet и jsdom используются для автономных проверок. Сборка отдельных сайтов также использует jsdom. На опубликованном сайте Node не требуется.
 
 [Скрипт](scripts/release.cjs) проставляет одну версию в HTML выбранных страниц и адресах всех локальных скриптов и стилей. Проверка при открытии страницы и при возврате к ней читает небольшой `release.json` в обход кеша браузера. Для общей копии на сервере адрес проверки меняется раз в минуту. При появлении более нового номера загружается та же страница с параметром `vr`. Сохраняются язык, выбранный адрес объекта, района или эпохи. Временные настройки без отражения в адресе могут сброситься. На старых страницах до выпуска 48 проверка появится после их первой свежей загрузки. Номер виден в меню и в разделе «О проекте».
 
