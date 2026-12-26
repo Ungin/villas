@@ -138,6 +138,11 @@ async function journey(region, {lang = "ru", width = 390, trace = true, log = fa
         throw Error([region,lang,width,step.id,e.message].join(" · "),{cause:e});
       }
     }
+    if (trace) {
+      const page = region==="israel" ? "timeline" : region+"-timeline";
+      assert(calls[page]?.["Timeline.view"]>0,page+" · Timeline.view");
+      if (region!=="israel") assert(calls[page]?.["Timeline.project"]>0,page+" · Timeline.project");
+    }
     if (trace) for (const key of maps[region]) {
       const required = ["Locale.selector","Map.fragment","Map.search","Map.filters","Map.markers","Map.basemaps",
         "Map.syncMarkers","Card.model","Card.download","Publications.bibliography","Publications.risUrl"];
