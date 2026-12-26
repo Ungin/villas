@@ -147,7 +147,12 @@
     "tests/hayapo.test.cjs",
     "tests/hebrew.test.cjs",
     "docs/israel/hebrew.md",
-    "ARCHITECTURE.md"
+    "ARCHITECTURE.md",
+    "data.js",
+    "regions/israel/akko.js",
+    "regions/israel/beersheba.js",
+    "regions/israel/sharon.js",
+    "timeline.html"
   ],
   "model": "У автономной сборки собственный набор языков в пределах профиля. Прежние идентификаторы и URL сохраняются.",
   "ui": "Иврит с направлением справа налево, навигация и поиск на обеих картах, периоды и краткие карточки. Разделить язык интерфейса и язык исходной библиографии.",
