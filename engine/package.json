@@ -1,6 +1,6 @@
 {
   "name": "@ungin/strata",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "private": true,
   "main": "index.cjs",
   "exports": {
@@ -13,10 +13,11 @@
     "./subjects": "./subjects.js",
     "./overlay": "./overlay.js",
     "./card": "./card.js",
+    "./timeline": "./timeline.js",
     "./map": "./map.js",
     "./site": "./site.cjs"
   },
-  "files": ["*.cjs", "subjects.js", "overlay.js", "localization.js", "card.js", "map.js", "publications/*.cjs", "publications/runtime.js", "test/*.test.cjs"],
+  "files": ["*.cjs", "subjects.js", "overlay.js", "localization.js", "card.js", "map.js", "timeline.js", "publications/*.cjs", "publications/runtime.js", "test/*.test.cjs"],
   "scripts": {"test": "node --test test/*.test.cjs"},
   "engines": {"node": ">=22"}
 }

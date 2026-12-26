@@ -9,6 +9,7 @@ module.exports = {
   subjects: require("./subjects.js"),
   overlay: require("./overlay.js"),
   card: require("./card.js"),
+  timeline: require("./timeline.js"),
   map: require("./map.js"),
   site: require("./site.cjs")
 };
