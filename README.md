@@ -34,6 +34,7 @@ python3 -m http.server 8137
 | `regions/israel/` | региональные карточки, источники и привязка к обеим картам и шкале. См. [журнал исследований](research/israel/README.md) |
 | [engine/publications/runtime.js](engine/publications/runtime.js) | [Каталог и RIS](ARCHITECTURE.md#publication-runtime) · источники в карточках и коллекциях, DOI, страницы PDF и размеры |
 | [engine/localization.js](engine/localization.js) | [Языки публикации](ARCHITECTURE.md#languages) · проверка готовности, меню и направление письма |
+| [engine/archaeology.cjs](engine/archaeology.cjs) | [Проверка хронологии и классификаций](ARCHITECTURE.md#chronology) · `npm run check:archaeology` |
 | [engine/card.js](engine/card.js) | [Общая карточка карты](ARCHITECTURE.md#cards) · модель, заголовок, описание, датировка и выгрузка библиографии |
 | [engine/map.js](engine/map.js) | [Strata для четырёх карт](ARCHITECTURE.md#map-runtime) · поиск, фильтрация, подложки, группы и маркеры |
 | `nav.js` | общий навбар + синхронизация языка (событие `vr:langchange`) |
@@ -86,7 +87,7 @@ python3 -m http.server 8137
 }
 ```
 
-Периоды (`id` для `periods` / `mainPeriod`): `paleolithic`, `epipaleolithic`, `neolithic`, `chalcolithic`, `bronze-early`, `bronze-middle`, `bronze-late`, `iron-i`, `iron-ii`, `babylonian-persian`, `hellenistic`, `roman`, `byzantine`, `early-islamic`.
+Доступные значения `periods` и `mainPeriod` карты Израиля перечислены в [региональной шкале](periods.js).
 
 ## Отдельные статические сайты
 
