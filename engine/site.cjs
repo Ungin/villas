@@ -41,4 +41,27 @@ function assemble({id, profile, version, home, pages, assets, read, transform = 
   return {manifest, files};
 }
 
-module.exports = {assemble};
+// The expected build comes from a trusted profile/receipt outside the archive.
+// Do not trust an archive's own manifest as evidence of what was released.
+function verify(files, expected) {
+  assert(files instanceof Map && files.has("release.json"), "Missing manifest");
+  const raw = files.get("release.json");
+  const {scope,version,engine:producer,home,locales,activeLocales,build} = JSON.parse(raw);
+  assert(expected && scope === expected.scope && version === expected.version &&
+    build === expected.build, "Wrong site, release or build");
+  const metadata = {scope,version,engine:producer,home,locales,activeLocales,build};
+  assert(Buffer.from(raw).equals(Buffer.from(JSON.stringify(metadata)+"\n")), "Unexpected manifest");
+  assert(files.has(home) && files.has("index.html"), "Missing entry");
+  assert(Buffer.from(files.get("index.html")).equals(Buffer.from(files.get(home))), "Entry copy differs");
+  const hashes = [];
+  for (const name of [...files.keys()].sort()) {
+    if (name === "release.json" || (name === "index.html" && home !== name)) continue;
+    publicPath(name);
+    hashes.push([name, digest(files.get(name))]);
+  }
+  assert.equal(digest(JSON.stringify([scope,version,producer,home,locales,activeLocales,hashes])),
+    build, "Site bytes differ from release");
+  return metadata;
+}
+
+module.exports = {assemble, verify};

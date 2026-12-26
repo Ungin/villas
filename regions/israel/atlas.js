@@ -4,7 +4,7 @@
   const oldVillas=new Set(`masada-northern-palace herodium-upper-palace dok-fortress alexandrium-sartaba apollonia-roman-villa cypros-fortress hyrcania-fortress ein-feshkha horvat-aqav caesarea-promontory-palace jerusalem-herods-palace-citadel sepphoris-dionysus-house horvat-eleq ein-yael khirbet-el-muraq tel-anafa caesarea-birds-mosaic jericho-winter-palaces banias-agrippa-palace lod-mosaic-villa jerusalem-palatial-mansion caesarea-maritima beit-shean-scythopolis sepphoris-tzippori tiberias-hamat hippos-sussita gamla beit-guvrin-maresha ashkelon akko-ptolemais tel-dor antipatris-tel-afek emmaus-nicopolis jerusalem-aelia-capitolina sebastia-samaria banias-caesarea-philippi magdala avdat mamshit shivta umm-khalid-roman-villa ibreika-villa`.split(" "));
   function destination(hash){
     let id;
-    try{id=decodeURIComponent(hash.slice(1))}catch{return ""}
+    try{id=decodeURIComponent(hash.slice(1).split("&",1)[0])}catch{return ""}
     if(oldVillas.has(id))return "villas.html";
     if(/^(?:site=[a-z0-9-]+|period=[a-z0-9-]+|visit|akko|beersheba|sharon|netanya|caesarea|apollonia|east|poleg|hefer|waterworks|hadera|ibreika|kfar-saba)$/.test(id))return "sites.html";
     return "";
@@ -78,7 +78,7 @@
   function render(){
     const lang=VRNav.getLang();
     document.documentElement.lang=lang;
-    document.title=(lang==="ru"?"Археологический атлас Израиля":"Archaeological atlas of Israel")+" · Villae Romanae";
+    document.title=(lang==="ru"?"Археологический атлас Израиля":"Archaeological atlas of Israel")+" · "+(document.documentElement.dataset?.brand || "Villae Romanae");
     for(const [el,ru] of copy)el.textContent=lang==="ru"?ru:el.dataset.en;
     for(const a of document.querySelectorAll("main a:not(#show-results)")){
       const url=new URL(a.href);

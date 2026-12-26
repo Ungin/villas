@@ -4,6 +4,8 @@ const {execFileSync} = require("node:child_process");
 const path = require("node:path");
 process.chdir(path.join(__dirname, ".."));
 execFileSync(process.execPath, ["scripts/release.cjs","--check"],{stdio:"inherit"});
+require("./site-release.cjs").checkSites(require("./build-site.cjs").from(process.cwd()),
+  require("../regions/profiles.json"));
 const code = fs.readFileSync("release.js","utf8");
 const settle = () => new Promise(r => setImmediate(r));
 function page(reply, href="https://villae-romanae.com/sites.html?lang=ru&v=47.1&ref=a#sharon",region) {
