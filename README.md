@@ -32,6 +32,7 @@ python3 -m http.server 8137
 | `data.js` | основная коллекция вилл |
 | `sites-data.js` | основная коллекция по эпохам |
 | `regions/israel/` | региональные карточки, источники и привязка к обеим картам и шкале. См. [журнал исследований](research/israel/README.md) |
+| [engine/map.js](engine/map.js) | [Strata для четырёх карт](ARCHITECTURE.md#map-runtime) · поиск, фильтрация, подложки, группы и маркеры |
 | `nav.js` | общий навбар + синхронизация языка (событие `vr:langchange`) |
 | `styles.css` | тёмная «римская» тема для всех страниц |
 

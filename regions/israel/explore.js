@@ -43,30 +43,6 @@ const ILExplore = (() => {
     return url.href;
   }
 
-  // Work in projected world pixels so a small pan cannot reshuffle the groups.
-  function groups(rows,project,distance){
-    const out=rows.map(site=>{
-      const {x,y}=project(site.coords);
-      return {x,y,sites:[site]};
-    });
-    // Always merge the nearest pair first. Recompute only on zoom or filter changes.
-    for(;;){
-      let best=distance*distance,a,b;
-      for(let i=0;i<out.length;i++){
-        for(let j=i+1;j<out.length;j++){
-          const d=(out[i].x-out[j].x)**2+(out[i].y-out[j].y)**2;
-          if(d<best){best=d;a=i;b=j}
-        }
-      }
-      if(a===undefined)return out;
-      const first=out[a],second=out.splice(b,1)[0];
-      const ratio=second.sites.length/(first.sites.length+second.sites.length);
-      first.x+=(second.x-first.x)*ratio;
-      first.y+=(second.y-first.y)*ratio;
-      first.sites.push(...second.sites);
-    }
-  }
-
   function setup({map,data,state,arch,visible,select,reset,focus,closePopup}){
     const get=id=>document.getElementById(id);
     const feature=get("map-feature"),slot=get("feature-slot"),sidebar=get("sidebar");
@@ -262,5 +238,5 @@ const ILExplore = (() => {
     }
     return {frame,render,attach,drawer,showAll,cancelFind};
   }
-  return {setup,icon,ids,stories,link,groups};
+  return {setup,icon,ids,stories,link,groups:StrataMap.groups};
 })();

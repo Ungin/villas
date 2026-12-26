@@ -1,0 +1,95 @@
+{
+  "id": "strata-002",
+  "base": "d9f67d4ce7d47a810238c9caaac8cb435edb1e26",
+  "owner": "architecture",
+  "goal": "Перенести повторяющиеся операции четырёх карт в переносимый модуль Strata 0.2.0 и подключить все три атласа.",
+  "problem": "Повторяются переключение подложек, привязка всплывающих карточек, обновление маркеров и логика выборки. Поиск на побережье заново собирает текст. Группировка Израиля повторно перебирает все пары точек.",
+  "solution": "Общий модуль для Node и классических скриптов, подключённый к четырём картам. Поисковый кеш, композиция фильтров, группы в пикселях, события карточек, синхронизация слоёв и переключение подложек. Профили и региональные адаптеры сохраняют смысл полей, списки и приоритеты.",
+  "regions": [
+    "israel",
+    "bodrum",
+    "pontus"
+  ],
+  "components": [
+    "engine",
+    "maps",
+    "search",
+    "filters",
+    "build",
+    "tests",
+    "release",
+    "documentation"
+  ],
+  "files": [
+    "changes/strata-002.json",
+    "engine/package.json",
+    "engine/index.cjs",
+    "engine/map.js",
+    "engine/test/map.test.cjs",
+    "scripts/site-inputs.cjs",
+    "regions/profiles.json",
+    "regions/israel/browse.js",
+    "regions/israel/explore.js",
+    "regions/israel/map.js",
+    "regions/bodrum/archaeology.js",
+    "sites.js",
+    "app.js",
+    "pontus.js",
+    "research/israel/check.cjs",
+    "tests/map-runtime.test.cjs",
+    "ARCHITECTURE.md",
+    "docs/decisions/0004-map-runtime.md",
+    "README.md",
+    "index.html",
+    "sites.html",
+    "timeline.html",
+    "villas.html",
+    "akko.html",
+    "beersheba.html",
+    "bodrum.html",
+    "bodrum-timeline.html",
+    "pontus.html",
+    "pontus-timeline.html",
+    "regions/israel/home-index.js",
+    "regions/israel/timeline-index.js",
+    "release.json"
+  ],
+  "model": "Внутренний интерфейс функций карты. Без изменения записей и URL.",
+  "objects": {
+    "added": [],
+    "changed": [],
+    "removed": []
+  },
+  "bibliography": "Без изменения источников, ссылок и локаторов. Сверка полной проекции каждого атласа.",
+  "interpretations": "Без изменения оценок и научных утверждений.",
+  "ui": "Сохраняются адреса, внешний вид, масштаб, выбор языка, порядок выдачи и правила группировки. Общий выпуск v65. Без выбора имени, доменов и новой пользовательской лексики.",
+  "risks": [
+    "Ошибки порядка подключения и кеша старой вкладки",
+    "Подмена регионального смысла фильтров, потеря точного поиска DOI и разрешений",
+    "Смещение карты, изменение групп или повторное открытие карточки",
+    "Состояние спутниковой подложки после выхода из плана раскопок"
+  ],
+  "tests": [
+    "Тесты архивного пакета Strata и эталонное сравнение групп",
+    "Сравнение поиска и фильтров с v64, смена языка, неизменные центр и масштаб на четырёх картах",
+    "npm test, полная матрица jsdom, проверки Бодрума, сборки одного сайта и сверка каталогов",
+    "Проверки PR и HTTP после публикации. Реальный браузер только при доступности личного Chrome Beta."
+  ],
+  "rollback": "Вернуть код предыдущего выпуска отдельным PR, восстановить совместимые версии входов и выпустить под новым номером. Миграция записей не нужна.",
+  "public": {
+    "israel": {
+      "ru": "Обе карты Израиля используют единый механизм поиска, фильтрации и показа маркеров. Ссылки на памятники сохранились.",
+      "en": "Both maps of Israel now share search, filtering and marker handling. Existing site links still work.",
+      "he": "שתי מפות ישראל משתמשות כעת במנגנון משותף לחיפוש, לסינון ולהצגת סמנים. הקישורים הקיימים לאתרים נשמרו."
+    },
+    "bodrum": {
+      "ru": "Карта Бодрума использует общий движок поиска, фильтров и маркеров. Сохранены местные группы памятников.",
+      "en": "The Bodrum map now uses shared search, filters and markers. Local site groups are preserved.",
+      "tr": "Bodrum haritası artık arama, filtreleme ve işaretçiler için ortak altyapıyı kullanıyor. Yerel arkeolojik alan grupları korundu."
+    },
+    "pontus": {
+      "ru": "Карта Причерноморья использует общий движок поиска, фильтров и маркеров. Ссылки на памятники сохранились.",
+      "en": "The Black Sea map now uses shared search, filters and markers. Existing site links still work."
+    }
+  }
+}
