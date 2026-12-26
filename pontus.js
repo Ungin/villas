@@ -70,7 +70,6 @@ const state = {
   eras: new Set(ATLAS.periods.map(p => p.id)),
   selectedId: null
 };
-let pendingSelect = null;
 const t = () => I18N[state.lang];
 const isTour = s => TOURISTIC.has(s.access);
 // Base marker colour = the earliest era the site appears in (its founding/first horizon).
@@ -114,7 +113,7 @@ function makeIcon(site, selected) {
 
 const markers = StrataMap.markers(ATLAS.sites, {
   create:site=>L.marker(site.coords, {icon:makeIcon(site,false)}),
-  content:popupHtml, opened:onPopupOpen, closed:onPopupClose,
+  content:popupHtml, before:beforeOpen, opened:onPopupOpen, closed:onPopupClose,
   options:{maxWidth:350,minWidth:320,autoPanPadding:[25,25]}
 });
 
@@ -308,49 +307,54 @@ function highlight(id, on) {
   }
 }
 
-function onPopupOpen(id) {
-  // Safety: if some other marker is still flagged, drop it (popupclose normally already did).
-  if (state.selectedId && state.selectedId !== id) {
-    highlight(state.selectedId, false);
-    document.querySelectorAll(".site-card.selected").forEach(el => el.classList.remove("selected"));
-  }
-  state.selectedId = id;
-  highlight(id, true);
-  const card = document.querySelector(`.site-card[data-id="${id}"]`);
-  if (card) {
-    card.classList.add("selected");
-    card.scrollIntoView({ block: "nearest", behavior: "smooth" });
-  }
-  history.replaceState(null, "", "#site=" + id);
-  if (window.innerWidth <= 880) document.getElementById("sidebar").classList.remove("open");
+// Do not erase the previous history entry when Leaflet closes A to open B.
+let restoring = false, switching = false;
+function beforeOpen(id) {
+  selection.cancel();
+  switching = state.selectedId !== id;
 }
+const selection = StrataMap.selection({
+  state,
+  highlight(id, on) {
+    highlight(id,on);
+    const card = document.querySelector(`.site-card[data-id="${id}"]`);
+    if (!card) return;
+    card.classList.toggle("selected",on);
+    if (on) card.scrollIntoView({block:"nearest",behavior:"smooth"});
+  },
+  opened(id) {
+    switching = false;
+    if (!restoring) {
+      const method = StrataMap.fragment(location.hash).site === id ? "replaceState" : "pushState";
+      history[method](null,"","#site="+id);
+    }
+    if (window.innerWidth <= 880) document.getElementById("sidebar").classList.remove("open");
+  },
+  closed(id) {
+    if (!restoring && !switching && StrataMap.fragment(location.hash).site === id)
+      history.replaceState(null,"",location.pathname + location.search);
+  }
+});
+function onPopupOpen(id) { selection.opened(id); }
+function onPopupClose(id) { selection.closed(id); }
 
-function onPopupClose(id) {
-  if (state.selectedId !== id) return;
-  highlight(id, false);
-  document.querySelectorAll(`.site-card[data-id="${id}"]`).forEach(el => el.classList.remove("selected"));
-  state.selectedId = null;
-  history.replaceState(null, "", location.pathname + location.search);
-}
-
-// Used when filters hide the selected marker, etc. → close drives the cleanup.
 function clearSelection() {
+  selection.cancel();
   if (state.selectedId != null) map.closePopup();
 }
 
-// Programmatic open from a list card or deep-link. Marker clicks open via Leaflet's own toggle.
-function select(id, { pan = true } = {}) {
-  const site = SITE_BY_ID[id];
-  if (!site) return;
-  const m = markers[id];
-  if (pan) {
-    let opened = false;
-    const open = () => { if (!opened) { opened = true; m.openPopup(); } };
-    map.flyTo(site.coords, Math.max(map.getZoom(), 11), { duration: 0.8 });
-    map.once("moveend", open);
-    setTimeout(open, 900);
-  } else {
-    m.openPopup();
+function select(id, { pan = true, keepLink = false } = {}) {
+  const marker = markers[id];
+  if (!marker || !markerLayer.hasLayer(marker)) return;
+  const previous = restoring;
+  if (keepLink) restoring = true;
+  beforeOpen(id);
+  try {
+    if (pan) map.setView(marker.getLatLng(), Math.max(map.getZoom(),11), {animate:false});
+    marker.openPopup();
+  } finally {
+    restoring = previous;
+    switching = false;
   }
 }
 
@@ -378,6 +382,11 @@ function visibleSites() {
 
 function applyFilters() {
   const vis = visibleSites();
+  const linked = StrataMap.fragment(location.hash).site;
+  if (linked && Object.hasOwn(SITE_BY_ID,linked) && !vis.some(s=>s.id===linked)) {
+    selection.cancel();
+    history.replaceState(null,"",location.pathname + location.search);
+  }
   StrataMap.syncMarkers({rows:ATLAS.sites,visible:vis,markers,layer:markerLayer,
     selectedId:state.selectedId,close:clearSelection});
   document.getElementById("count").textContent = ATLAS.sites.length ? t().shown(vis.length, ATLAS.sites.length) : t().waiting;
@@ -513,18 +522,35 @@ document.getElementById("sidebar-toggle").onclick = () => { document.getElementB
 window.addEventListener("vr:langchange", e => { state.lang = e.detail.lang; applyLang(); });
 
 /* ---------- hash deep-link ---------- */
-function parseHash() {
+function restoreLink(initial = false) {
   const {period, site} = StrataMap.fragment(location.hash);
-  if (period && Object.hasOwn(PERIOD_BY_ID, period)) state.eras = new Set([period]);
-  if (site && Object.hasOwn(SITE_BY_ID, site)) pendingSelect = site;
+  const knownPeriod = period && Object.hasOwn(PERIOD_BY_ID,period);
+  const knownSite = site && Object.hasOwn(SITE_BY_ID,site);
+  restoring = true;
+  try {
+    switching = false;
+    if (!initial) clearSelection();
+    if (knownPeriod) state.eras = new Set([period]);
+    if (initial) applyLang();
+    else if (knownPeriod) { renderPeriodFilter(); applyFilters(); }
+    if (knownSite) {
+      // Regional popup decorators are registered by later scripts on the page.
+      const show = () => {
+        if (StrataMap.fragment(location.hash).site !== site) return;
+        select(site,{keepLink:true});
+        if (state.selectedId !== site) history.replaceState(null,"",location.pathname+location.search);
+      };
+      if (initial && document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded",selection.defer(show),{once:true});
+      else show();
+    } else if (knownPeriod) {
+      const vis = visibleSites();
+      if (vis.length) map.fitBounds(L.latLngBounds(vis.map(s => s.coords)).pad(0.12), {maxZoom:15,animate:false});
+    }
+  } finally {
+    restoring = false;
+  }
 }
 
-/* ---------- init ---------- */
-parseHash();
-applyLang();
-if (pendingSelect) {
-  setTimeout(() => select(pendingSelect), 350);
-} else if (state.eras.size < ATLAS.periods.length && state.eras.size > 0) {
-  const vis = visibleSites();
-  if (vis.length) map.fitBounds(L.latLngBounds(vis.map(s => s.coords)).pad(0.12), { maxZoom: 15 });
-}
+restoreLink(true);
+window.addEventListener("popstate",()=>restoreLink());

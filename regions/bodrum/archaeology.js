@@ -131,6 +131,7 @@ const BODRUM_ARCH = (() => {
       scale.getContainer().classList.add("bd-scale");
       basemaps.select("sat");
     }
+    selection.cancel();
     const incoming=location.hash;
     map.closePopup();
     if(area!==active) {
@@ -156,11 +157,11 @@ const BODRUM_ARCH = (() => {
       map.setView(SITE_BY_ID["termera-watch"].coords,17,{animate:false});
       // Re-rendering the panel removes the clicked control. Finish the click
       // before Leaflet opens the popup and the shared engine updates its hash.
-      requestAnimationFrame(()=>{
+      requestAnimationFrame(selection.defer(()=>{
         if(active!=="south" || location.hash!==towersHash) return;
-        select("termera-watch",{pan:false});
+        select("termera-watch",{pan:false,keepLink:true});
         if(state.selectedId==="termera-watch") history.replaceState(null,"",towersHash);
-      });
+      }));
       return;
     }
     const subset=location.hash===valleyHash?valleyKeys:location.hash===burialHash?TERMERA_BURIALS:TERMERA_HILL;
@@ -449,6 +450,7 @@ const BODRUM_ARCH = (() => {
   function followHash() {
     if(planLink()) open("south");
     else if(location.hash===halHash) open("hal");
+    else if(state.selectedId && StrataMap.fragment(location.hash).site===state.selectedId) return;
     else if(active==="south" || active==="hal") exit();
   }
   followHash();
