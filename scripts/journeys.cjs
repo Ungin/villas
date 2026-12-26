@@ -38,12 +38,26 @@ function instrument(code) {
   return Buffer.from(code.replace(match[0],"const original" + name + " = ") +
     "\nconst " + name + " = window.recordCalls('" + name + "',original" + name + ");\n");
 }
-async function journey(region, {lang = "ru", width = 390, trace = true, log = false,
-    site = build(region, read, {origin:"https://" + region + ".example"})} = {}) {
-  const {files,manifest} = site, {version} = manifest;
-  const host = await serve(files);
-  const errors = [], calls = {}, results = [], visited = new Set();
-  let dom;
+function prepare(w,host,width) {
+  // Only APIs that jsdom lacks. Leaflet, page scripts, data, event
+  // handlers, card HTML and release checks are all real.
+  w.SVGSVGElement.prototype.createSVGRect = () => ({});
+  w.HTMLDialogElement.prototype.showModal ??= function(){this.open=true;};
+  w.HTMLDialogElement.prototype.close ??= function(){this.open=false;};
+  w.Element.prototype.scrollIntoView = () => {};
+  for (const [key,value] of Object.entries({innerWidth:width,innerHeight:850}))
+    Object.defineProperty(w,key,{value});
+  Object.defineProperty(w.HTMLElement.prototype,"clientWidth",{get:()=>width});
+  Object.defineProperty(w.HTMLElement.prototype,"clientHeight",{get:()=>740});
+  w.matchMedia = q => ({matches:width<=parseInt(q.match(/(\d+)px/)?.[1]),addEventListener(){}});
+  w.fetch = async raw => {
+    const target = new URL(raw,w.location.href);
+    if (target.origin !== host.origin) throw Error("offline");
+    return fetch(target,{redirect:"error"});
+  };
+}
+
+function resources(host,files,errors,width,trace=false) {
   class Resources extends ResourceLoader {
     fetch(raw,opts) {
       const url = new URL(raw);
@@ -56,12 +70,22 @@ async function journey(region, {lang = "ru", width = 390, trace = true, log = fa
         if (!files.has(url.pathname.slice(1))) errors.push(raw);
         return null; // No layout or CSS engine.
       }
+      if (opts.element?.localName === "iframe") prepare(opts.element.contentWindow,host,width);
       const bytes = super.fetch(raw,opts);
       if (trace && url.pathname.startsWith("/engine/") && url.pathname.endsWith(".js"))
         return bytes.then(data => instrument(data.toString("utf8")));
       return bytes;
     }
   }
+  return new Resources();
+}
+
+async function journey(region, {lang = "ru", width = 390, trace = true, log = false,
+    site = build(region, read, {origin:"https://" + region + ".example"})} = {}) {
+  const {files,manifest} = site, {version} = manifest;
+  const host = await serve(files);
+  const errors = [], calls = {}, results = [], visited = new Set();
+  let dom;
   async function open(url) {
     assert.equal(url.origin,host.origin);
     dom?.window.close();
@@ -70,7 +94,7 @@ async function journey(region, {lang = "ru", width = 390, trace = true, log = fa
     const record = calls[key] ??= {};
     const vc = new VirtualConsole();
     vc.on("jsdomError", e => errors.push(key + " " + (e.detail?.stack || e.message)));
-    dom = await JSDOM.fromURL(url.href,{runScripts:"dangerously",resources:new Resources(),
+    dom = await JSDOM.fromURL(url.href,{runScripts:"dangerously",resources:resources(host,files,errors,width,trace),
       virtualConsole:vc, pretendToBeVisual:true, beforeParse(w) {
         if (trace) w.recordCalls = (name,api) => Object.fromEntries(Object.entries(api).map(([method, fn]) =>
           [method,typeof fn !== "function" ? fn : function(...args) {
@@ -78,22 +102,7 @@ async function journey(region, {lang = "ru", width = 390, trace = true, log = fa
             record[label] = 1 + (record[label] || 0);
             return fn.apply(api,args);
           }]));
-        // Only APIs that jsdom lacks. Leaflet, page scripts, data, event
-        // handlers, card HTML and release checks are all real.
-        w.SVGSVGElement.prototype.createSVGRect = () => ({});
-        w.HTMLDialogElement.prototype.showModal ??= function(){this.open=true;};
-        w.HTMLDialogElement.prototype.close ??= function(){this.open=false;};
-        w.Element.prototype.scrollIntoView = () => {};
-        for (const [key,value] of Object.entries({innerWidth:width,innerHeight:850}))
-          Object.defineProperty(w,key,{value});
-        Object.defineProperty(w.HTMLElement.prototype,"clientWidth",{get:()=>width});
-        Object.defineProperty(w.HTMLElement.prototype,"clientHeight",{get:()=>740});
-        w.matchMedia = q => ({matches:width<=parseInt(q.match(/(\d+)px/)?.[1]),addEventListener(){}});
-        w.fetch = async raw => {
-          const target = new URL(raw,w.location.href);
-          if (target.origin !== host.origin) throw Error("offline");
-          return fetch(target,{redirect:"error"});
-        };
+        prepare(w,host,width);
       }});
     const w = dom.window;
     if (w.document.readyState !== "complete") await new Promise((ok,fail) => {
@@ -141,7 +150,7 @@ async function journey(region, {lang = "ru", width = 390, trace = true, log = fa
     host.close();
   }
 }
-module.exports = {journey,serve};
+module.exports = {journey,serve,prepare,resources};
 if (require.main === module) (async () => {
   for (const id of process.argv.slice(2).length ? process.argv.slice(2) : regions) {
     for (const [lang,width] of [["ru",390],["en",1280]]) {
