@@ -10,7 +10,7 @@ const shared = ["styles.css","engine/localization.js","nav.js","release.js","eng
 const coastal = ["pontus.js","pontus-timeline.js"];
 const legacy = {
   israel:["app.js","data.js","periods.js","sites-data.js","sites.js","timeline.js"],
-  bodrum:coastal, pontus:coastal
+  bodrum:[...coastal,"engine/subjects.js","engine/overlay.js"], pontus:coastal
 };
 const original = "https://villae-romanae.com";
 function inputs(id, profile) {
