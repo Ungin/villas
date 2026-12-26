@@ -27,8 +27,8 @@ for (const id of ids) {
   const profile = profiles[id];
   test(id + " builds from a clean checkout containing only its own inputs", t => {
     const dir = sandbox(t);
-    const {pages,assets} = inputs(id,profile);
-    for (const file of ["engine","scripts/build-site.cjs","scripts/site-inputs.cjs",...pages,...assets]) {
+    const {pages,assets,descriptors} = inputs(id,profile);
+    for (const file of ["engine","scripts/build-site.cjs","scripts/site-inputs.cjs",...pages,...assets,...descriptors]) {
       if (file.startsWith("regions/")) assert(file.startsWith("regions/" + id + "/"));
       fs.cpSync(path.join(root,file),path.join(dir,file),{recursive:true});
     }

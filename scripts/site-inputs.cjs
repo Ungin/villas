@@ -18,8 +18,70 @@ function inputs(id, profile) {
   const {pages, assets, version} = profile.site;
   for (const file of assets) assert(!file.includes("/"), "Expected local asset name");
   const local = assets.map(file => "regions/" + id + "/" + file);
+  const config = profile.site.presentation;
+  if (config) assert(/^[a-z][a-z0-9-]*\.json$/.test(config),"Invalid presentation descriptor");
   return {id, profile, version, home:pages[0], pages,
+    descriptors:config ? ["regions/"+id+"/"+config] : [],
     assets:[...shared, ...(legacy[id] ?? []), ...local]};
+}
+
+// The descriptor is a build input, never a public file. All client-visible
+// values must be included in the verified HTML or in declared assets.
+function present(doc, name, plan, origin) {
+  const {id, profile, presentation:settings} = plan;
+  const {brand} = profile.site;
+  const entry = settings.pages[name];
+  assert(entry && origin && brand,"Incomplete edition: " + name);
+  localization.requireComplete({locales:profile.locales}, {
+    title:entry.title, description:entry.description, locale:settings.locale
+  });
+  const canonical = doc.querySelector('link[rel="canonical"]').href;
+  const langs = Object.keys(localization.active(profile));
+  const edition = {};
+  for (const lang of langs) {
+    const url = new URL(canonical);
+    if (lang !== langs[0]) url.searchParams.set("lang",lang);
+    edition[lang] = {title:entry.title[lang]+" · "+brand, description:entry.description[lang],
+      locale:settings.locale[lang],url:url.href};
+    const link = doc.createElement("link");
+    Object.assign(link,{rel:"alternate",hreflang:lang,href:url.href});
+    doc.head.append(link);
+  }
+  doc.body.dataset.edition = JSON.stringify(edition);
+  const first = edition[langs[0]];
+  doc.documentElement.lang = langs[0];
+  doc.documentElement.dir = profile.locales[langs[0]];
+  doc.title = first.title;
+  doc.querySelector('meta[name="description"]').content = first.description;
+  const meta = (key,value) => {
+    const tag = doc.querySelector('meta[property="og:'+key+'"]') || doc.createElement("meta");
+    tag.setAttribute("property","og:"+key);
+    tag.content = value;
+    doc.head.append(tag);
+  };
+  for (const [key,value] of Object.entries(first)) meta(key,value);
+  if (!doc.querySelector('meta[property="og:type"]')) meta("type","website");
+  const local = file => {
+    const path = "regions/"+id+"/"+file;
+    assert(plan.assets.includes(path),"Unlisted presentation asset: "+path);
+    return path;
+  };
+  if (entry.image) meta("image",origin+"/"+local(entry.image));
+  assert(settings.icon.startsWith("data:image/"));
+  doc.querySelector('link[rel="icon"]').href = settings.icon;
+  for (const logo of doc.querySelectorAll(".nav-logo")) {
+    const text = doc.createElement("span");
+    text.textContent = brand;
+    logo.replaceChildren(text);
+    logo.href = "index.html";
+  }
+  const style = doc.createElement("link");
+  style.rel = "stylesheet";
+  style.href = local(settings.stylesheet);
+  doc.head.append(style);
+  const script = doc.createElement("script");
+  script.src = local(settings.script);
+  doc.body.append(script);
 }
 
 function page(name, bytes, options, origin) {
@@ -72,7 +134,9 @@ function page(name, bytes, options, origin) {
         doc.head.append(og);
       }
     }
+    if (options.presentation && name !== "latest/index.html") present(doc,name,options,origin);
     for (const el of doc.querySelectorAll("[href],[src]")) {
+      if (el.rel === "alternate" && el.hreflang) continue;
       const key = el.hasAttribute("src") ? "src" : "href";
       const raw = el.getAttribute(key);
       const url = new URL(raw, doc.URL);
@@ -95,6 +159,7 @@ function page(name, bytes, options, origin) {
 
 function build(id, read, {profile = profiles[id], origin} = {}) {
   const plan = inputs(id, profile);
+  if (plan.descriptors.length) plan.presentation = JSON.parse(read(plan.descriptors[0]));
   origin = origin || profile.site.origin;
   if (Object.hasOwn(profile.site,"brand")) {
     const name = profile.site.brand;

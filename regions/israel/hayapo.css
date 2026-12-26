@@ -1,0 +1,31 @@
+/* Replace only this type treatment and the regional icon when the mark is approved. */
+.site-nav .nav-logo {
+  display:inline-flex;
+  flex:none;
+  color:#faf5e7;
+  text-transform:none;
+  padding-inline:3px 12px;
+  direction:ltr;
+  unicode-bidi:isolate;
+}
+.site-nav .nav-logo span {
+  display:inline;
+  font:600 29px/1.1 Georgia,"Times New Roman",serif;
+  letter-spacing:-.045em;
+}
+.site-nav .nav-logo:hover {color:var(--gold-bright)}
+@media(max-width:880px) {
+  .site-nav .nav-logo {padding-inline:2px 5px}
+  .site-nav .nav-logo span {font-size:23px}
+}
+/* The wordmark is the home link. Keep all four destinations in the menu. */
+@media(max-width:660px) {
+  .site-nav .nav-tabs a[data-nav=atlas] {display:none}
+  .site-nav .nav-tabs a {font-size:clamp(12px,3.25vw,14px);padding-inline:2px}
+  .site-nav .nav-logo span {font-size:clamp(18px,5.3vw,23px)}
+  .site-nav .nav-burger {flex:none}
+}
+@media(max-width:374px) {
+  .site-nav .nav-tabs a[data-nav=villas] {display:none}
+}
+.about-modal .about-emoji {display:none}

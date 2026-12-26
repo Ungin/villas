@@ -1,0 +1,76 @@
+{
+  "id": "hayapo-launch",
+  "owner": "israel",
+  "base": "bf1c057605c52fb11b0a7f2dec1b04745662d433",
+  "regions": [
+    "israel"
+  ],
+  "objects": {
+    "added": [],
+    "changed": [],
+    "removed": []
+  },
+  "bibliography": "Без правки записей и без публикации исследовательского кеша.",
+  "interpretations": "Сохраняем локаторы, оговорки, классификацию и предел 1000 года включительно.",
+  "goal": "Отделить израильский атлас HayaPo на hayapo.co.il с независимым выпуском и проверяемым возвратом.",
+  "problem": "Профиль v73 не задаёт домен. В автономной шапке старый знак, на телефоне название скрыто. У коллекций и карт неполные метаданные. Нет проверяемой доставки.",
+  "solution": "Версия Израиля v74. Профиль, типографическое оформление и метаданные страниц. Отдельный Cloudflare Worker со статическими ресурсами, тестовым адресом, выборочной маршрутизацией и проверкой по Git. Старый домен переключается отдельно только после проверки.",
+  "components": [
+    "profiles",
+    "site",
+    "delivery",
+    "navigation",
+    "tests",
+    "documentation"
+  ],
+  "files": [
+    "changes/hayapo-launch.json",
+    "ARCHITECTURE.md",
+    "docs/decisions/0016-hayapo.md",
+    "docs/israel/hayapo.md",
+    "regions/profiles.json",
+    "regions/israel/hayapo.css",
+    "regions/israel/hayapo.js",
+    "regions/israel/hayapo.json",
+    "scripts/site-inputs.cjs",
+    "scripts/hayapo.cjs",
+    "scripts/hayapo-check.cjs",
+    "scripts/hayapo-worker.mjs",
+    "tests/sites.test.cjs",
+    "tests/hayapo.test.cjs",
+    "package.json"
+  ],
+  "model": "HTML и данные проходят site.verify. Отдельная поставка связывает хеш сайта с обработчиком HTTP и версией в Cloudflare. Общий release.json и два региональных хеша остаются прежними.",
+  "ui": "Временное текстовое название HayaPo, русская и английская выдача. Подготовка иврита без включения неполного интерфейса.",
+  "risks": [
+    "Новый домен ещё не делегирован",
+    "Утрата состояния закладки",
+    "Кеш предыдущей версии",
+    "Перенаправление соседних регионов"
+  ],
+  "tests": [
+    "npm test, test:matrix, три автономные сборки, Leaflet и RIS",
+    "Приёмка HTTP, SEO, старые адреса, отказ при подмене и откат",
+    "Визуальная приёмка только в личном Chrome Beta при наличии доступа"
+  ],
+  "rollback": "Снять выборочные маршруты старого домена. Восстановить проверенные файлы новым номером Израиля и сверить доставку.",
+  "public": {
+    "israel": {
+      "ru": "У атласа Израиля появилось собственное название HayaPo. Обе карты, эпохи, коллекции и источники сохранены.",
+      "en": "The atlas of Israel now has its own name, HayaPo. Both maps, the timeline, collections and sources are preserved.",
+      "he": "לאטלס ישראל יש כעת שם משלו, HayaPo. שתי המפות, ציר הזמן, האוספים והמקורות נשמרו."
+    }
+  },
+  "strata": {
+    "use": [
+      "site.assemble",
+      "site.verify",
+      "localization.active",
+      "localization.requireComplete",
+      "map.selection",
+      "timeline.links",
+      "publications.ris"
+    ],
+    "local": "Пакет уже умеет фиксировать и проверять байты. В адаптере сайта добавляем необязательную настройку оформления и метаданных. Домен, маршруты, редакционные тексты и временный знак принадлежат Израилю."
+  }
+}

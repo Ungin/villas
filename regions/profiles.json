@@ -11,7 +11,7 @@
       "en"
     ],
     "site": {
-      "version": 73,
+      "version": 74,
       "pages": [
         "index.html",
         "sites.html",
@@ -46,9 +46,14 @@
         "sharon.js",
         "tel-beersheba-2018.jpg",
         "timeline-index.js",
-        "timeline.css"
+        "timeline.css",
+        "hayapo.js",
+        "hayapo.css"
       ],
-      "build": "3bb617eba54a1f190489178715008c40192195d6a5d1083ed35c4a4facdd4fe5"
+      "build": "69f3b644906ce19fa18617a3594f46803f9b8b4a8c553dc0229560de5df7f41a",
+      "brand": "HayaPo",
+      "origin": "https://hayapo.co.il",
+      "presentation": "hayapo.json"
     }
   },
   "bodrum": {
