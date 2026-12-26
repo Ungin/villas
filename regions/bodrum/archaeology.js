@@ -51,14 +51,6 @@ const BODRUM_ARCH = (() => {
   for(const id of ["pf-all","pf-none","period-filter"]) {
     document.getElementById(id).addEventListener("click",()=>{previous=null;},true);
   }
-  function base(key) {
-    if(key===currentBase) return;
-    map.removeLayer(BASEMAPS[currentBase]);
-    currentBase=key;
-    BASEMAPS[key].addTo(map);
-    document.getElementById("map").classList.toggle("map-base-sat",key==="sat");
-    renderBasemapControl();
-  }
   function centre(id,subset) {
     const matches=relevant(active,visibleSites()).filter(s=>!subset || subset.includes(s.id));
     if(!matches.length) return;
@@ -101,10 +93,10 @@ const BODRUM_ARCH = (() => {
     if(area!=="south") clearWestLink();
     if(!projects.includes(area)) return;
     if(!active) {
-      bookmark={base:currentBase,centre:map.getCenter(),zoom:map.getZoom()};
+      bookmark={base:basemaps.current,centre:map.getCenter(),zoom:map.getZoom()};
       scale.addTo(map);
       scale.getContainer().classList.add("bd-scale");
-      base("sat");
+      basemaps.select("sat");
     }
     map.closePopup();
     if(area!==active) restoreEras();
@@ -135,7 +127,7 @@ const BODRUM_ARCH = (() => {
     restoreEras();
     ink.clearLayers();
     scale.remove();
-    base(bookmark.base);
+    basemaps.select(bookmark.base);
     if(restore) map.setView(bookmark.centre,bookmark.zoom,{animate:false});
     render();
   }

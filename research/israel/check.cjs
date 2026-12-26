@@ -3,7 +3,7 @@
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const assert = require('node:assert/strict');
 const read = f => fs.readFileSync(path.resolve(__dirname, '../..', f), 'utf8');
-const source = ['periods.js','data.js','sites-data.js','regions/israel/caesarea.js','regions/israel/sharon.js','regions/israel/bibliography.js','regions/israel/akko.js','regions/israel/beersheba.js','regions/israel/records.js','regions/israel/catalog.js','regions/israel/cards.js','regions/israel/explore.js','regions/israel/guide.js','regions/israel/browse.js'].map(read).join('\n');
+const source = ['engine/map.js','periods.js','data.js','sites-data.js','regions/israel/caesarea.js','regions/israel/sharon.js','regions/israel/bibliography.js','regions/israel/akko.js','regions/israel/beersheba.js','regions/israel/records.js','regions/israel/catalog.js','regions/israel/cards.js','regions/israel/explore.js','regions/israel/guide.js','regions/israel/browse.js'].map(read).join('\n');
 function execute(lang, code, globals = {}) {
   const ctx = vm.createContext({ URL,URLSearchParams,VRNav:{getLang:()=>lang},localStorage:{getItem:()=>lang}, window:{VRNav:{getLang:()=>lang},addEventListener(){}}, location:{hash:''}, ...globals });
   const run = s => vm.runInContext(s,ctx,{timeout:3000});

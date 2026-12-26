@@ -81,24 +81,16 @@ const map = window.L ? L.map("map", { zoomControl: true, worldCopyJump: false })
 const renderBasemapControl = map && ILMap.basemaps(map,ARCH_SITES,t);
 
 /* ---------- markers ---------- */
-const markers = {};
 const markerLayer = map && L.layerGroup().addTo(map);
 
 function makeMarker(site) {
-  const m = L.circleMarker(site.coords, {
+  return L.circleMarker(site.coords, {
     radius: 8,
     fillColor: PERIOD_COLOR(site.mainPeriod),
     fillOpacity: 0.95,
     color: "#ffffff",
     weight: 2
   });
-  // Popup bound once (content fn re-renders on open); selection follows Leaflet's open/close
-  // events so marker taps toggle reliably on touch (iOS).
-  m.on("click",()=>route.before(site.id));
-  m.bindPopup(() => popupHtml(site), { maxWidth: 340, minWidth: 288, autoPanPadding: [25, 25] });
-  m.on("popupopen", () => onPopupOpen(site.id));
-  m.on("popupclose", () => onPopupClose(site.id));
-  return m;
 }
 
 // Permanent on-map labels for the major sites (arch map has no rating → curated priority).
@@ -115,7 +107,8 @@ function declutterLabels() {
   ILMap.labels(map,state.lang,ARCH_SITES,markers,markerLayer,state.selectedId,s=>ARCH_LABEL_PRIO[s.id] || 0);
 }
 
-if(map)for (const site of ARCH_SITES) markers[site.id] = makeMarker(site);
+const markers = map ? ILMap.markers(ARCH_SITES,makeMarker,popupHtml,onPopupOpen,onPopupClose,
+  id=>route.before(id)) : Object.create(null);
 const atlas = ILMap.install({map, data:ARCH_SITES, markers, layer:markerLayer, state, arch:true,
   visible:visibleSites, refresh:applyLang, declutter:declutterLabels, select, reset:resetControls, renderList,
   before:id=>route.before(id),changed:()=>route.save(),opened:onPopupOpen,closed:onPopupClose,content:popupHtml});

@@ -1,58 +1,16 @@
 // Shared Leaflet behaviour for the two Israel views only.
 const ILMap = (() => {
   function basemaps(map,data,translations){
-    const BASEMAPS = {
-      topo: L.tileLayer(
-        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
-        { maxZoom: 19, attribution: "Tiles © Esri — Esri, USGS, NOAA" }
-      ),
-      sat: L.tileLayer(
-        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-        { maxZoom: 19, attribution: "Tiles © Esri — Maxar, Earthstar Geographics" }
-      )
-    };
+    const layers=StrataMap.esriLayers(L);
+    layers.light=layers.topo; // Only the tile style changes.
+    const control=StrataMap.basemaps(L,map,layers,()=>translations().basemaps);
+    map.fitBounds(L.latLngBounds(data.map(s=>s.coords)).pad(0.06));
+    return control.render;
+  }
 
-    // Light mode restyles only the terrain tiles. No extra provider or API key.
-    BASEMAPS.light=BASEMAPS.topo;
-    let currentBase = "topo";
-    BASEMAPS[currentBase].addTo(map);
-    map.fitBounds(L.latLngBounds(data.map(s => s.coords)).pad(0.06));
-
-    const BasemapControl = L.Control.extend({
-      options: { position: "topright" },
-      onAdd() {
-        const div = L.DomUtil.create("div", "basemap-control");
-        div.id = "basemap-control";
-        L.DomEvent.disableClickPropagation(div);
-        return div;
-      }
-    });
-    map.addControl(new BasemapControl());
-
-    function renderBasemapControl() {
-      const div = document.getElementById("basemap-control");
-      div.innerHTML = "";
-      for (const key of ["topo", "sat", "light"]) {
-        const btn = document.createElement("button");
-        btn.className = "basemap-btn" + (key === currentBase ? " active" : "");
-        btn.textContent = translations().basemaps[key];
-        btn.setAttribute("aria-pressed",String(key===currentBase));
-        btn.onclick = () => {
-          if (key === currentBase) return;
-          if(BASEMAPS[key]!==BASEMAPS[currentBase]){
-            map.removeLayer(BASEMAPS[currentBase]);
-            BASEMAPS[key].addTo(map);
-          }
-          currentBase = key;
-          const viewport=map.getContainer();
-          viewport.classList.toggle("map-base-sat",key==="sat");
-          viewport.classList.toggle("map-base-light",key==="light");
-          renderBasemapControl();
-        };
-        div.appendChild(btn);
-      }
-    }
-    return renderBasemapControl;
+  function markers(data,create,content,opened,closed,before){
+    return StrataMap.markers(data,{create,content,opened,closed,before,
+      options:{maxWidth:340,minWidth:288,autoPanPadding:[25,25]}});
   }
 
   // Anchor each tooltip to the right. Flipping with a margin leaves Leaflet's
@@ -249,29 +207,22 @@ const ILMap = (() => {
       }
       sync();
     }
+    function styleSector(site,marker){
+      if(site.id===state.selectedId)return;
+      const p=IL.byId.get(site.id);
+      if(IL.group(site)||p?.sector){
+        const threshold=IL.hubZoom.get(p?.parent) || p?.minZoom || 18;
+        marker.setRadius(map.getZoom()<=threshold?5.5:8);
+      }
+    }
     function redraw(vis=visible()){
       explore.render(vis);
       if(!map){
         if(state.selectedId&&!vis.some(s=>s.id===state.selectedId))close();
         return;
       }
-      const keep=new Set(pins(vis).map(s=>s.id));
-      for(const site of data){
-        const marker=markers[site.id],shown=layer.hasLayer(marker);
-        if(arch && site.id!==state.selectedId){
-          const p=IL.byId.get(site.id);
-          if(IL.group(site)||p?.sector){
-            const threshold=IL.hubZoom.get(p?.parent) || p?.minZoom || 18;
-            marker.setRadius(map.getZoom()<=threshold?5.5:8);
-          }
-        }
-        if(keep.has(site.id)){
-          if(!shown)layer.addLayer(marker);
-        }else if(shown){
-          if(state.selectedId===site.id)map.closePopup();
-          layer.removeLayer(marker);
-        }
-      }
+      StrataMap.syncMarkers({rows:data,visible:pins(vis),markers,layer,
+        selectedId:state.selectedId,close,style:arch?styleSector:null});
       declutter();
     }
     // Area links change the viewport only. Keep all other places and counts available.
@@ -415,5 +366,5 @@ const ILMap = (() => {
     configure();
     return api;
   }
-  return {basemaps,labelGap,bindTooltips,labels,install};
+  return {basemaps,markers,labelGap,bindTooltips,labels,install};
 })();

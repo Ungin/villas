@@ -88,6 +88,12 @@ const t = () => I18N[state.lang];
 
 const searchRows=ILBrowse.search(SITES,s=>[I18N.ru.subtypes[s.subtype],I18N.en.subtypes[s.subtype]].join(" "));
 const writeList=ILBrowse.list();
+const filterVillas=StrataMap.filters({
+  shape:(site,s)=>s.shapes[shapeOf(site)],
+  view:(site,s)=>(site.view ?? 0)>=s.minView,
+  territory:(site,s)=>s.westBank || site.region!=="west_bank",
+  heritage:(site,s)=>!s.unescoOnly || site.unesco || site.unescoTentative
+});
 
 /* ---------- map ---------- */
 // An incomplete catalogue must never be reported as a smaller valid one.
@@ -99,7 +105,6 @@ const map = window.L ? L.map("map", { zoomControl: true, worldCopyJump: false })
 const renderBasemapControl = map && ILMap.basemaps(map,SITES,t);
 
 /* ---------- markers ---------- */
-const markers = {}; // id -> marker
 const markerLayer = map && L.layerGroup().addTo(map);
 
 // circle = villa/manor/mansion · square = palace/fortress-palace · diamond = city
@@ -113,7 +118,7 @@ function makeMarker(site) {
   const color = RATING_COLORS[site.view];
   const shape = shapeOf(site);
 
-  const m = L.marker(site.coords, {
+  return L.marker(site.coords, {
     title:site.name[state.lang],
     icon: L.divIcon({
       className: "mk-icon",
@@ -122,20 +127,14 @@ function makeMarker(site) {
       iconAnchor: [11, 11]
     })
   });
-  // Bind the popup once with a content function (re-renders + re-translates on open); selection
-  // follows Leaflet's own open/close events, so marker taps toggle reliably on touch (iOS).
-  m.on("click",()=>route.before(site.id));
-  m.bindPopup(() => popupHtml(site), { maxWidth: 340, minWidth: 288, autoPanPadding: [25, 25] });
-  m.on("popupopen", () => onPopupOpen(site.id));
-  m.on("popupclose", () => onPopupClose(site.id));
-  return m;
 }
 
 function declutterLabels() {
   ILMap.labels(map,state.lang,SITES,markers,markerLayer,state.selectedId,s=>s.view??0);
 }
 
-if(map)for (const site of SITES) markers[site.id] = makeMarker(site);
+const markers = map ? ILMap.markers(SITES,makeMarker,popupHtml,onPopupOpen,onPopupClose,
+  id=>route.before(id)) : Object.create(null);
 const atlas = ILMap.install({map, data:SITES, markers, layer:markerLayer, state, arch:false,
   visible:visibleSites, refresh:applyLang, declutter:declutterLabels, select, reset:resetControls, renderList,
   before:id=>route.before(id),changed:()=>route.save(),opened:onPopupOpen,closed:onPopupClose,content:popupHtml});
@@ -198,15 +197,7 @@ function select(id, { pan = true } = {}) {
 
 /* ---------- filtering ---------- */
 function visibleSites() {
-
-  return searchRows(state.q).filter(s => {
-    if (!state.shapes[shapeOf(s)]) return false;
-    if ((s.view ?? 0) < state.minView) return false;
-    if (!state.westBank && s.region === "west_bank") return false;
-    if (state.unescoOnly && !(s.unesco || s.unescoTentative)) return false;
-
-    return true;
-  });
+  return filterVillas(searchRows(state.q),state);
 }
 
 function applyFilters() {

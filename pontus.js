@@ -81,51 +81,15 @@ const isLabelSite = s => true;
 
 /* ---------- map ---------- */
 const map = L.map("map", { zoomControl: true, worldCopyJump: false });
-const BASEMAPS = {
-  topo: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
-    { maxZoom: 19, attribution: "Tiles © Esri — Esri, USGS, NOAA" }),
-  sat: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-    { maxZoom: 19, attribution: "Tiles © Esri — Maxar, Earthstar Geographics" }),
+const basemaps = StrataMap.basemaps(L, map, {
+  ...StrataMap.esriLayers(L),
   light: L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
     { maxZoom: 20, subdomains: "abcd", attribution: "© OpenStreetMap · © CARTO" })
-};
-let currentBase = "topo";
-BASEMAPS[currentBase].addTo(map);
+}, () => t().basemaps);
 const extent = ATLAS.bounds || ATLAS.sites.map(s => s.coords);
 map.fitBounds(L.latLngBounds(extent).pad(0.06), { maxZoom: 15 });
 
-const BasemapControl = L.Control.extend({
-  options: { position: "topright" },
-  onAdd() {
-    const div = L.DomUtil.create("div", "basemap-control");
-    div.id = "basemap-control";
-    L.DomEvent.disableClickPropagation(div);
-    return div;
-  }
-});
-map.addControl(new BasemapControl());
-
-function renderBasemapControl() {
-  const div = document.getElementById("basemap-control");
-  div.innerHTML = "";
-  for (const key of ["topo", "sat", "light"]) {
-    const btn = document.createElement("button");
-    btn.className = "basemap-btn" + (key === currentBase ? " active" : "");
-    btn.textContent = t().basemaps[key];
-    btn.onclick = () => {
-      if (key === currentBase) return;
-      map.removeLayer(BASEMAPS[currentBase]);
-      currentBase = key;
-      document.getElementById("map").classList.toggle("map-base-sat", key === "sat");
-      BASEMAPS[key].addTo(map);
-      renderBasemapControl();
-    };
-    div.appendChild(btn);
-  }
-}
-
 /* ---------- markers (divIcon, shape by type, color by era) ---------- */
-const markers = {};
 const markerLayer = L.layerGroup().addTo(map);
 
 function makeIcon(site, selected) {
@@ -148,16 +112,11 @@ function makeIcon(site, selected) {
   });
 }
 
-function makeMarker(site) {
-  const m = L.marker(site.coords, { icon: makeIcon(site, false) });
-  // Bind once with a content function so it re-renders (and re-translates) on every open.
-  // Selection follows Leaflet's own open/close events — no manual open here, so the
-  // built-in marker toggle can't fight us (was: re-click closed the popup it just opened).
-  m.bindPopup(() => popupHtml(site), { maxWidth: 350, minWidth: 320, autoPanPadding: [25, 25] });
-  m.on("popupopen", () => onPopupOpen(site.id));
-  m.on("popupclose", () => onPopupClose(site.id));
-  return m;
-}
+const markers = StrataMap.markers(ATLAS.sites, {
+  create:site=>L.marker(site.coords, {icon:makeIcon(site,false)}),
+  content:popupHtml, opened:onPopupOpen, closed:onPopupClose,
+  options:{maxWidth:350,minWidth:320,autoPanPadding:[25,25]}
+});
 
 function bindTooltips() {
   for (const site of ATLAS.sites) {
@@ -205,7 +164,6 @@ function declutterLabels() {
   }
 }
 
-for (const site of ATLAS.sites) markers[site.id] = makeMarker(site);
 map.on("zoomend moveend", scheduleDeclutter);
 
 /* ---------- popup ---------- */
@@ -400,41 +358,30 @@ function select(id, { pan = true } = {}) {
 
 /* ---------- filtering ---------- */
 const searchKey = text => text.toLowerCase().replace(/ı/g, "i").replace(/i\u0307/g, "i");
+const searchRows = StrataMap.search(ATLAS.sites, {
+  normalize:searchKey,
+  text:(s,lang) => [
+    s.name.en, s.name.ru, s.name.tr || "", s.nameAncient || "",
+    s.desc[lang], s.highlight[lang], s.periodText[lang],
+    s.modernPlace?.tr || "", s.modernPlace?.[lang] || ""
+  ].join(" ")
+});
+const filterSites = StrataMap.filters({
+  eras:StrataMap.inPeriod,
+  access:(s,f)=>isTour(s) ? f.tour : f.closed,
+  significance:(s,f)=>(s.significance || 0) >= f.minSig,
+  type:(s,f)=>f.types.has(SHAPE[s.type] || "circle"),
+  heritage:(s,f)=>!f.unescoOnly || s.unesco
+});
+
 function visibleSites() {
-  const q = searchKey(state.q.trim());
-  return ATLAS.sites.filter(s => {
-    if (!s.periods.some(p => state.eras.has(p))) return false;
-    const tour = isTour(s);
-    if (tour && !state.tour) return false;
-    if (!tour && !state.closed) return false;
-    if ((s.significance || 0) < state.minSig) return false;
-    if (!state.types.has(SHAPE[s.type] || "circle")) return false;
-    if (state.unescoOnly && !s.unesco) return false;
-    if (q) {
-      const hay = [
-        s.name.en, s.name.ru, s.name.tr || "", s.nameAncient || "",
-        s.desc[state.lang], s.highlight[state.lang], s.periodText[state.lang],
-        s.modernPlace?.tr || "", s.modernPlace?.[state.lang] || ""
-      ].join(" ");
-      if (!searchKey(hay).includes(q)) return false;
-    }
-    return true;
-  });
+  return filterSites(searchRows(state.q,state.lang),state);
 }
 
 function applyFilters() {
   const vis = visibleSites();
-  const visIds = new Set(vis.map(s => s.id));
-  for (const site of ATLAS.sites) {
-    const m = markers[site.id];
-    const shouldShow = visIds.has(site.id);
-    const isShown = markerLayer.hasLayer(m);
-    if (shouldShow && !isShown) markerLayer.addLayer(m);
-    if (!shouldShow && isShown) {
-      if (state.selectedId === site.id) map.closePopup(); // → popupclose → onPopupClose cleans up
-      markerLayer.removeLayer(m);
-    }
-  }
+  StrataMap.syncMarkers({rows:ATLAS.sites,visible:vis,markers,layer:markerLayer,
+    selectedId:state.selectedId,close:clearSelection});
   document.getElementById("count").textContent = ATLAS.sites.length ? t().shown(vis.length, ATLAS.sites.length) : t().waiting;
   renderList(vis);
   scheduleDeclutter();
@@ -539,7 +486,7 @@ function applyLang() {
   if (reading) reading.hidden = ATLAS.sites.length > 0;
   document.getElementById("search").placeholder = L8.searchPh;
   bindTooltips();
-  renderBasemapControl();
+  basemaps.render();
   renderPeriodFilter();
   renderTypeFilter();
   applyFilters();

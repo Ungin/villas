@@ -63,26 +63,16 @@ const ILBrowse=(()=>{
     return url;
   }
 
-  // Cache only the latest text result, independent of the other filters.
   function search(data,extra){
-    let previous,rows;
-    return query=>{
-      const q=query.trim().toLowerCase();
-      if(q!==previous){
-        rows=q?data.filter(s=>IL.matches(s,q,extra?.(s))):data;
-        previous=q;
-      }
-      return rows;
-    };
+    return StrataMap.search(data,{matches:(site,q)=>IL.matches(site,q,extra?.(site))});
   }
-  function results(rows,s,except){
-    return rows.filter(item=>{
-      if(s.area && except!=="area" && !IL.inZone(item,s.area))return false;
-      if(except!=="eras" && !item.periods.some(p=>s.eras.has(p)))return false;
-      if(!s.westBank && item.region==="west_bank" || s.unescoOnly && !item.unesco)return false;
-      return ILGuide.accepts(item,s.guide,except);
-    });
-  }
+  const results=StrataMap.filters({
+    area:(item,s)=>!s.area || IL.inZone(item,s.area),
+    eras:StrataMap.inPeriod,
+    territory:(item,s)=>s.westBank || item.region!=="west_bank",
+    heritage:(item,s)=>!s.unescoOnly || item.unesco,
+    guide:(item,s,except)=>ILGuide.accepts(item,s.guide,except)
+  });
   // Retain unchanged nodes, their focus and scroll position. Keep at most one copy per ID.
   function list(){
     const cache=new Map();
