@@ -5,7 +5,7 @@ const {execFileSync} = require("node:child_process");
 const path = require("node:path");
 const {JSDOM} = require("jsdom");
 const profiles = require("../regions/profiles.json");
-const {languages, compare} = require("../engine/localization.cjs");
+const {languages, compare, requireComplete} = require("../engine/localization.cjs");
 const {load, readFile} = require("./atlas-adapters.cjs");
 
 function inventory(region, profile, read = readFile) {
@@ -80,6 +80,7 @@ function check(baseRead, {strict = false, details = false} = {}) {
   }
   for (const [region, profile] of Object.entries(profiles)) {
     const fields = inventory(region, profile);
+    requireComplete(profile,fields);
     const before = strict ? {} : !baseRead ? fields :
       Object.hasOwn(baseProfiles, region) ? inventory(region, baseProfiles[region], baseRead) : {};
     const result = compare(profile, fields, before);

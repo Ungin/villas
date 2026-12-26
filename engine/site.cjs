@@ -2,7 +2,7 @@
 
 const assert = require("node:assert/strict");
 const {createHash} = require("node:crypto");
-const {languages} = require("./localization.cjs");
+const {active} = require("./localization.cjs");
 const {version:engine} = require("./package.json");
 
 const digest = value => createHash("sha256").update(value).digest("hex");
@@ -17,7 +17,7 @@ function publicPath(name) {
 function assemble({id, profile, version, home, pages, assets, read, transform = (_, bytes) => bytes}) {
   assert(typeof id === "string" && /^[a-z][a-z0-9-]*$/.test(id), "Invalid site");
   assert(Number.isSafeInteger(version) && version > 0, "Invalid version");
-  languages(profile);
+  const activeLocales = Object.keys(active(profile));
   assert(Array.isArray(pages) && pages.includes(home) && Array.isArray(assets), "Missing entry");
   assert(home === "index.html" || !pages.includes("index.html"), "Ambiguous entry");
   const allowed = new Set([...pages, ...assets]);
@@ -35,8 +35,8 @@ function assemble({id, profile, version, home, pages, assets, read, transform = 
     hashes.push([name, digest(bytes)]);
   }
   if (home !== "index.html") files.set("index.html", files.get(home));
-  const manifest = {scope:id, version, engine, home, locales:profile.locales,
-    build:digest(JSON.stringify([id, version, engine, home, profile.locales, hashes]))};
+  const manifest = {scope:id, version, engine, home, locales:profile.locales, activeLocales,
+    build:digest(JSON.stringify([id, version, engine, home, profile.locales, activeLocales, hashes]))};
   files.set("release.json", Buffer.from(JSON.stringify(manifest) + "\n"));
   return {manifest, files};
 }
