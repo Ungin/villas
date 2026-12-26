@@ -6,8 +6,9 @@
       "he": "rtl"
     },
     "lastYearCE": 1000,
+    "activeLocales": ["ru", "en"],
     "site": {
-      "version": 67,
+      "version": 68,
       "pages": [
         "index.html",
         "sites.html",
@@ -52,8 +53,9 @@
       "en": "ltr",
       "ru": "ltr"
     },
+    "activeLocales": ["ru", "en"],
     "site": {
-      "version": 67,
+      "version": 68,
       "pages": [
         "bodrum.html",
         "bodrum-timeline.html"
@@ -81,8 +83,9 @@
       "en": "ltr",
       "ru": "ltr"
     },
+    "activeLocales": ["ru", "en"],
     "site": {
-      "version": 67,
+      "version": 68,
       "pages": [
         "pontus.html",
         "pontus-timeline.html"
