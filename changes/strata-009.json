@@ -1,0 +1,91 @@
+{
+  "id": "strata-009",
+  "owner": "architecture",
+  "base": "6059e50b936f30994d498a47c425c7de7edcb9cf",
+  "goal": "Показать работу Strata на реальных страницах от входа до источника. Проверить готовность трёх сборок к разделению и устранить расхождение ссылок.",
+  "problem": "Изолированные проверки не дают пройти единый маршрут вживую. Две карты могут не запускаться при ошибке кодирования адреса. Подключение файла движка ещё не доказывает вызов функций.",
+  "solution": "Один набор действий с DOM для страницы проверки и CI. Пройти выпуск и три самостоятельных сайта, проверить реальные вызовы движка. После базовой проверки вынести разбор ссылок на объекты и периоды в Strata 0.9, повторить тест. Описать границы общего кода и разделения.",
+  "regions": [
+    "bodrum",
+    "israel",
+    "pontus"
+  ],
+  "components": [
+    "Strata",
+    "navigation",
+    "tests",
+    "release",
+    "architecture"
+  ],
+  "files": [
+    "changes/strata-009.json",
+    "ARCHITECTURE.md",
+    "README.md",
+    "docs/decisions/0011-journeys.md",
+    "package.json",
+    "scripts/journeys.cjs",
+    "tests/journeys.test.cjs",
+    "checks/index.html",
+    "checks/screen.css",
+    "checks/screen.js",
+    "checks/routes.js",
+    "checks/labels.js",
+    "engine/package.json",
+    "engine/map.js",
+    "engine/test/links.test.cjs",
+    "regions/israel/browse.js",
+    "pontus.js",
+    "regions/profiles.json",
+    "index.html",
+    "sites.html",
+    "timeline.html",
+    "villas.html",
+    "akko.html",
+    "beersheba.html",
+    "bodrum.html",
+    "bodrum-timeline.html",
+    "pontus.html",
+    "pontus-timeline.html",
+    "regions/israel/home-index.js",
+    "regions/israel/timeline-index.js",
+    "release.json"
+  ],
+  "model": "Каталоги и структура карточек сохраняются. Адрес объекта или эпохи проверяется в каталоге потребителя.",
+  "objects": {
+    "added": [],
+    "changed": [],
+    "removed": []
+  },
+  "bibliography": "Проверять прямые ссылки на публикации и содержимое RIS без загрузки внешних файлов. Источники не добавляются.",
+  "interpretations": "Калибровки и оценки прежние. Поддержка в движке и реальные данные каждого региона учитываются отдельно.",
+  "ui": "Отдельная страница демонстрации с паузой и протоколом. Сохранить публичные пути, параметры и региональные команды. Выпуск v70 на существующем домене.",
+  "risks": [
+    "Принять один успешный маршрут за проверку всех возможностей",
+    "Повредить старые ссылки или состояние читателя",
+    "Не заметить зависимость от соседнего сайта",
+    "Засчитать невыполненный шаг"
+  ],
+  "tests": [
+    "Базовый прогон на v69, воспроизведение дефекта",
+    "Сценарии по Израилю, обоим прибрежным атласам, локали, стоп и ошибки",
+    "Вызовы Strata по картам, независимые адреса и сборки, повреждённые ссылки",
+    "npm test и полная матрица, проверки публикаций и выпуска, повтор на домене"
+  ],
+  "rollback": "Отдельным PR вернуть адаптеры и снять страницу проверки, поднять номер общего выпуска.",
+  "public": {
+    "israel": {
+      "ru": "Можно посмотреть пошаговую проверку атласа. Карты открываются даже при повреждённой ссылке.",
+      "en": "Watch a step-by-step atlas check. Maps open even with a malformed link.",
+      "he": "אפשר לצפות בבדיקה של האטלס שלב אחר שלב. המפות נפתחות גם אם הקישור פגום."
+    },
+    "bodrum": {
+      "tr": "Atlasın adım adım nasıl test edildiğini izleyebilirsiniz. Bağlantı hatalı olsa da haritalar açılır.",
+      "en": "Watch a step-by-step atlas check. Maps open even with a malformed link.",
+      "ru": "Можно посмотреть пошаговую проверку атласа. Карты открываются даже при повреждённой ссылке."
+    },
+    "pontus": {
+      "en": "Watch a step-by-step atlas check. Maps open even with a malformed link.",
+      "ru": "Можно посмотреть пошаговую проверку атласа. Карты открываются даже при повреждённой ссылке."
+    }
+  }
+}
