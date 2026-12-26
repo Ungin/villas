@@ -137,18 +137,24 @@ test("Termera, independent drawing settings, previous map and share links",async
   assert(oldLayers.every(row=>!map.hasLayer(row)));
 });
 
-test("previous Termera links, asynchronous tower selection and returning to a plan",async t=>{
-  const {w,run,arch,paths}=await session(t,"#termera-valley",1280,"en");
-  for (const hash of ["#termera-valley","#termera-necropolis","#termera-west","#termera-towers"]) {
+test("previous Termera links, asynchronous tower selection and returning to a plan",{timeout:10000},async t=>{
+  const {w,run,arch,paths,map}=await session(t,"#termera-valley",1280,"en");
+  async function visit(hash) {
+    if(w.location.hash===hash) return;
+    const events=[new Promise(resolve=>w.addEventListener("hashchange",resolve,{once:true}))];
+    // The towers link opens a marker on the next animation frame.
+    if(hash==="#termera-towers") events.push(new Promise(resolve=>map.once("popupopen",resolve)));
     w.location.hash=hash;
-    await new Promise(resolve=>setTimeout(resolve,60));
+    await Promise.all(events);
+  }
+  for (const hash of ["#termera-valley","#termera-necropolis","#termera-west","#termera-towers"]) {
+    await visit(hash);
     assert.equal(arch.area,"south");
     assert.equal(paths().length,12);
     assert.equal(w.location.hash,hash);
   }
   assert.equal(run("state.selectedId"),"termera-watch");
-  w.location.hash="#hal-plan";
-  await new Promise(resolve=>setTimeout(resolve,60));
+  await visit("#hal-plan");
   assert.equal(arch.area,"hal");
   assert.equal(paths().length,8);
   assert.equal(w.location.hash,"#hal-plan");
