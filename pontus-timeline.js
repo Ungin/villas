@@ -19,7 +19,7 @@ const TL_I18N = {
 // Each edition supplies its own ordered period dictionary and page target.
 const timelineSettings = {
   region:document.body.dataset.region, version:Number(document.documentElement.dataset.release),
-  periods:ATLAS.periods, languages:["ru","en"], target:ATLAS.map
+  periods:ATLAS.periods, languages:Object.keys(StrataLocale.parse(document.body.dataset.locales)), target:ATLAS.map
 };
 const timelineIndex = StrataTimeline.project({...timelineSettings,sites:ATLAS.sites});
 

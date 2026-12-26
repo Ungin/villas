@@ -5,6 +5,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
+const {active} = require("../engine/localization.cjs");
+const {israel} = require("../regions/profiles.json");
 const timelineEngine = require("../engine/timeline.js");
 const {gzipSync} = require("node:zlib");
 const root = path.resolve(__dirname, "..");
@@ -48,7 +50,7 @@ const home = {
   rows:sites.map(s=>({id:s.id,periods:s.periods,facets:guide.entry(s)}))
 };
 const timeline = timelineEngine.project({
-  region:"israel", version, periods, sites, languages:["ru","en"],
+  region:"israel", version, periods, sites, languages:Object.keys(active(israel)),
   picks:Object.fromEntries(Object.entries(picks).map(([id,list])=>[id,list.split(" ")]))
 });
 // This edition fills every available slot with a reviewed example. Other

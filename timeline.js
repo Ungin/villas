@@ -49,9 +49,9 @@ function renderTimeline() {
   el("tl-title").textContent=L.title;
   const stream=el("tl-stream"), warning=el("tl-warning"), jump=el("tl-jump");
   stream.innerHTML="";
-  const model=ready && typeof PERIODS!=="undefined" && PERIODS?.at(-1)?.end===1000 &&
+  const model=ready && typeof PERIODS!=="undefined" && Array.isArray(PERIODS) && PERIODS.at(-1)?.end===1000 &&
     StrataTimeline.view(data,{region:"israel",periods:PERIODS,version,lang:lg,
-      languages:["ru","en"],target:"sites.html"});
+      languages:Object.keys(StrataLocale.parse(document.body.dataset.locales)),target:"sites.html"});
   if(!model || model.rows.some(row=>!row.shown.length)){
     warning.hidden=false;
     el("tl-failure").innerHTML=L.unavailable+' <a href="'+map+'">'+L.map+'</a>';
