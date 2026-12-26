@@ -91,8 +91,22 @@ console.log("2023 fig. 1 · catalogue offsets (m)",offsets);
 for(const [id,x,y] of [["hal-west",512,1146],["hal-charidemos",633,1146]]) {
   assert.deepEqual([...point(id)],readPlan([x,y]),id);
 }
-const code=read("regions/bodrum/archaeology.js");
-const traces=vm.runInContext(code.slice(0,code.indexOf("const BODRUM_ARCH"))+"\nHAL_TRACES",context);
+const {subjects,overlay}=require("../../engine");
+const {bodrumPlans}=require("../../regions/bodrum/plans.js");
+const plans=bodrumPlans(atlas,vm.runInContext("BODRUM_REFS",context),subjects,overlay);
+const traces=plans.rows.filter(row=>row.paths);
+assert.deepEqual(plans.checks.map(c=>Math.round(c.metres)),offsets);
+const sectors=westStage.claims.filter(c=>c.field==="sectorOnHarita2");
+assert.equal(sectors.length,9);
+for(const {subject,value} of sectors) {
+  const mark=plans.rows.find(r=>r.site===subject);
+  assert.deepEqual(mark.plan.project(value),mark.centre);
+}
+const zones=plans.rows.filter(r=>r.shape==="zone");
+assert.equal(zones.length,12);
+for(const row of zones) assert.deepEqual([...row.centre],[...point(row.site)],row.id);
+assert.equal(plans.rows.find(r=>r.id==="tomb-a").plan.project,null);
+console.log("Strata · 9 one-anchor sectors, 3 generalized sectors, Tomb A unplaced");
 const pixels={
   wall:[[[503,1205],[515,1203],[516,1176],[526,1132]],[[530,1119],[539,1101],[577,1044],[605,998],[646,1001],[665,1009]]],
   street:[[[527,1125],[685,1116],[737,1113]]],
@@ -102,8 +116,9 @@ assert.equal(traces.length,Object.keys(pixels).length);
 for(const row of traces) {
   assert(ids.has(row.site));
   assert.equal(JSON.stringify(row.paths),JSON.stringify(pixels[row.id].map(p=>p.map(readPlan))));
-  row.title.forEach(checkText);
-  checkUrl(vm.runInContext("BODRUM_REFS",context)[row.source][1]);
+  Object.values(row.title).forEach(checkText);
+  checkUrl(row.source.url);
+  checkUrl(row.plan.document.url);
 }
 const [a,b,c]=traces.find(r=>r.id==="terrace").paths[0];
 assert(Math.abs(metres(a,b)-242)<4 && Math.abs(metres(b,c)-105)<4);
@@ -111,7 +126,7 @@ for(const page of ["bodrum.html","bodrum-timeline.html"]) {
   const files=[...read(page).matchAll(/src="regions\/bodrum\/([\w-]+)\.js\?v=(\d+)"/g)];
   assert.equal(new Set(files.map(m=>m[2])).size,1);
   assert.deepEqual(files.map(m=>m[1]),page==="bodrum.html"?
-    ["periods","sites-data","myndos","east","images","region","publications","guide","groups","map","archaeology"]:
+    ["periods","sites-data","myndos","east","images","region","publications","guide","groups","map","plans","archaeology"]:
     ["periods","sites-data","myndos","east","region","publications"]);
 }
 

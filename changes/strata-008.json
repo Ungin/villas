@@ -1,0 +1,45 @@
+{
+  "id": "strata-008",
+  "owner": "architecture",
+  "base": "b7051983d02069820d9b05381dca8111868a15c1",
+  "goal": "Strata 0.8.0 и v69. Совместить опубликованные планы раскопок с современной картой. Связать элементы схемы с объектами исследования и источниками.",
+  "problem": "Бодрум вручную рисует линии и круги. Координаты, пиксели и методика разнесены по разным файлам. Читателю трудно сравнить изображение со схемой, а одну опору легко принять за точный обмер.",
+  "solution": "Общие сущности и связи, преобразование плана по сетке или масштабу, явные ограничения точности и источники, контроль положения, независимый слой Leaflet. Перенести Галикарнас и Термеру. Добавить сравнение с подложкой, пояснение привязки и прямую ссылку. Проверить связь предметов с журналом Ибрейки.",
+  "regions": ["bodrum", "israel", "pontus"],
+  "components": ["Strata", "subjects", "overlays", "map", "sources", "tests", "release"],
+  "files": [
+    "changes/strata-008.json", "ARCHITECTURE.md", "README.md", "docs/decisions/0010-overlays.md",
+    "engine/package.json", "engine/index.cjs", "engine/subjects.js", "engine/overlay.js",
+    "engine/test/subjects.test.cjs", "engine/test/overlay.test.cjs",
+    "regions/bodrum/plans.js", "regions/bodrum/archaeology.js", "regions/bodrum/archaeology.css",
+    "research/bodrum/check-map.cjs", "research/bodrum/grid.cjs", "research/israel/subjects.json",
+    "scripts/site-inputs.cjs", "tests/overlays.test.cjs", "regions/profiles.json",
+    "index.html", "sites.html", "timeline.html", "villas.html", "akko.html", "beersheba.html",
+    "bodrum.html", "bodrum-timeline.html", "pontus.html", "pontus-timeline.html",
+    "regions/israel/home-index.js", "regions/israel/timeline-index.js", "release.json"
+  ],
+  "model": "Граф объектов с адресуемыми предметами, отдельные планы и их разметка. Публичные карточки и их координаты не меняются. Используются только ранее открытые привязки.",
+  "objects": {"added": [], "changed": [], "removed": []},
+  "bibliography": "Сохраняются URL, страницы, форматы RIS и сведения о правах. В слой попадают упрощённые векторы и ссылки на источники. Копии чужих карт не распространяются.",
+  "interpretations": "Различать сетку, одну опору, обобщённый сектор и план без привязки. Сравнение с каталогом не определяет абсолютную точность. Не ставить новых точек по иллюстрациям.",
+  "ui": "Бодрум. Переключение схемы и подложки, регулировка прозрачности, объяснение привязки и прямой вход в Галикарнас. Сохраняются фильтры, прежние ссылки и возврат к исходному виду. Общий выпуск v69.",
+  "risks": ["Перепутать оси и пиксели разных листов", "Выдать приближённый сектор за контур или маршрут", "Потерять фильтры, источники, положение карты или старые ссылки"],
+  "tests": ["Изолированный пакет, связи, циклы, точность и ошибки привязки", "Паритет всех вершин и секторов с прежней картой, контроль знаков по каталогу", "Leaflet на телефоне и десктопе, сравнение, фильтры, выбор языка, прямые ссылки и возврат", "npm test, матрица, три сборки, проверка выпуска и данных"],
+  "rollback": "Через отдельный PR вернуть прежний адаптер и зависимости страниц, сохранить журнал и опубликовать исправление со следующим номером.",
+  "public": {
+    "bodrum": {
+      "ru": "В Галикарнасе и Термере можно скрыть и вернуть схему поверх карты, а также узнать, как её привязали.",
+      "en": "In Halicarnassus and Termera you can hide or restore the overlay and see how the plan was aligned.",
+      "tr": "Halikarnassos ve Termera’da planı haritada gizleyip yeniden gösterebilir ve nasıl konumlandırıldığını inceleyebilirsiniz."
+    },
+    "israel": {
+      "ru": "Движок связывает объекты раскопок с источниками. Карточки Израиля сохранены.",
+      "en": "The engine connects excavation features to sources. Israel’s cards are unchanged.",
+      "he": "המנוע מקשר בין ממצאי החפירות למקורות. כרטיסי האתרים בישראל נשארו ללא שינוי."
+    },
+    "pontus": {
+      "ru": "Движок поддерживает привязку планов к карте. Карта Причерноморья не изменилась.",
+      "en": "The engine supports map overlays for archaeological plans. The Black Sea map is unchanged."
+    }
+  }
+}

@@ -6,6 +6,8 @@ module.exports = {
   localization: require("./localization.cjs"),
   archaeology: require("./archaeology.cjs"),
   evidence: require("./evidence.cjs"),
+  subjects: require("./subjects.js"),
+  overlay: require("./overlay.js"),
   card: require("./card.js"),
   map: require("./map.js"),
   site: require("./site.cjs")

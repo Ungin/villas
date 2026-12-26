@@ -81,3 +81,16 @@
 .bd-resources a.bd-download:hover,.bd-resources a.bd-download:focus-visible {background:#153d39;text-decoration:underline}
 .bd-towers svg {display:block;width:100%;max-height:155px;background:#f6edda;border-radius:8px}
 .bd-towers figcaption {margin-top:5px}
+
+/* Toggle only the archaeological drawing. The map and controls stay put. */
+#bd-arch .bd-compare {display:flex;gap:3px;margin-block:8px 4px;padding:3px;background:#0e0b08;border-radius:10px}
+#bd-arch .bd-compare button {flex:1;min-block-size:36px;padding:6px 3px;background:transparent;color:#f6e9d5}
+#bd-arch .bd-compare button[aria-pressed=true] {background:#f6d58e;color:#302314}
+#bd-arch .bd-compare button:focus-visible {outline-color:#fff}
+#bd-arch .bd-opacity {min-block-size:34px}
+#bd-arch .bd-opacity span {min-inline-size:4ch;text-align:end;color:#ffdf98;font-variant-numeric:tabular-nums}
+#bd-arch .bd-opacity input {inline-size:0;min-block-size:30px}
+#bd-arch .bd-method summary {color:#ffdf98;cursor:pointer;padding-block:7px}
+#bd-arch .bd-method summary:focus-visible {outline:2px solid #ffdf98;outline-offset:-2px}
+#bd-arch .bd-panel {overscroll-behavior:contain}
+#bd-arch.bd-unavailable {max-inline-size:min(230px,75vw);padding:10px;background:#201b15f7;border-radius:8px}

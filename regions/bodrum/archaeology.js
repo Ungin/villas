@@ -1,15 +1,6 @@
 "use strict";
-// Simplified readings of Bargfeldt's fig. 1, report 2023, checked against the
-// SDU city-wall plan. Source pixels and repeatable grid checks in research/bodrum.
-const HAL_TRACES = [
-  {id:"wall",title:["Западная стена","Western wall"],site:"hal-myndos",source:"halWall",ink:"#ffb66d",
-    paths:[[[37.0342,27.41227],[37.03429,27.41291],[37.03544,27.41297],[37.03731,27.41352]],
-      [[37.03787,27.41373],[37.03863,27.41422],[37.04106,27.41626],[37.04301,27.41776],[37.04288,27.41995],[37.04253,27.42096]]]},
-  {id:"street",title:["Главная улица","Main street"],site:"hal-myndos",source:"halMaus",ink:"#76eef7",
-    paths:[[[37.03761,27.41357],[37.03796,27.422],[37.03808,27.42478]]]},
-  {id:"terrace",title:["Терраса Мавзолея","Mausoleum terrace"],site:"hal-mausoleum",source:"halMaus",ink:"#ffe379",polygon:true,
-    paths:[[[37.03796,27.422],[37.03808,27.42472],[37.03714,27.42477],[37.03703,27.42205]]]}
-];
+const BODRUM_PLANS = typeof bodrumPlans==="function" && typeof StrataSubjects!=="undefined" &&
+  typeof StrataOverlay!=="undefined" ? bodrumPlans(ATLAS,BODRUM_REFS,StrataSubjects,StrataOverlay) : null;
 
 const BODRUM_ARCH = (() => {
   const control=L.control({position:"topright"});
@@ -27,7 +18,48 @@ const BODRUM_ARCH = (() => {
   const t=(ru,en)=>state.lang==="ru"?ru:en;
   const relevant=(area,sites)=>sites.filter(s=>s.area===area &&
     (area!=="south" || TERMERA_PLAN.includes(s.id)));
-  let active="", bookmark=null, folded=false, opacity=85;
+  let active="", bookmark=null, folded=false, currentHash="";
+  const words = {
+    ru:{offline:"Схема не загрузилась. Карта доступна.",opacity:"Видимость",map:"Без схемы",both:"Со схемой",compare:"Сравнение с подложкой",how:"Как привязали план",
+      grid:"План 2023 года совмещён по координатной сетке. Расхождения с пятью ориентирами каталога составляют {range} м. На местности ошибка может быть больше.",
+      anchor:"На плане 2011 года есть масштаб и одна опорная точка. Круги показывают примерное положение участков. Границы некрополя по плану 2012 года неизвестны.",
+      original:"План с координатной сеткой · рис. 1"},
+    en:{offline:"Plan unavailable. You can still use the map.",opacity:"Opacity",map:"Map only",both:"With plan",compare:"Compare with base map",how:"How the plan was aligned",
+      grid:"The 2023 plan uses its printed grid. Five catalogue locations differ from the plan by {range} m. Actual errors may be larger.",
+      anchor:"The 2011 plan has a scale and one anchor. Circles show approximate areas. The 2012 plan does not establish cemetery boundaries.",
+      original:"Plan with coordinate grid · fig. 1"},
+    tr:{offline:"Plan yüklenemedi. Haritayı kullanabilirsiniz.",opacity:"Opaklık",map:"Sadece harita",both:"Planla birlikte",compare:"Altlıkla karşılaştır",how:"Plan nasıl konumlandırıldı?",
+      grid:"2023 planı koordinat ağına göre yerleştirildi. Katalogdaki beş noktayla fark {range} m arasında. Gerçek hata daha büyük olabilir.",
+      anchor:"2011 planında ölçek ve tek bir referans noktası var. Daireler yaklaşık alanları gösterir. 2012 planından nekropolün sınırları belirlenemiyor.",
+      original:"Koordinat ağlı plan · şek. 1"}
+  };
+  const labels=()=>words[state.lang];
+  if(!BODRUM_PLANS) {
+    const notice=()=>{panel.textContent=labels().offline;};
+    panel.className+=" bd-unavailable";
+    panel.setAttribute("role","status");
+    notice();
+    window.addEventListener("vr:langchange",notice);
+    return {area:"",open:notice,exit:()=>{}};
+  }
+  const drawing=StrataOverlay.layer(L,ink,(mark,row)=>{
+    const title=row.title[state.lang];
+    const tip=document.createElement("span");
+    tip.textContent=title+" · "+t("схема","sketch");
+    mark.bindTooltip(tip,{sticky:true});
+    const note=document.createElement("div"), heading=document.createElement("b");
+    heading.textContent=title;
+    note.append(heading,document.createElement("br"),
+      t("Схематичная привязка, IV век до н. э.","Approximate position, 4th century BC"));
+    for(const [doc,label] of [[row.plan.document,labels().original],[row.source,row.source.label]]) {
+      const a=document.createElement("a");
+      a.target="_blank";a.rel="noopener noreferrer";a.href=doc.url;a.textContent=label+" ↗";
+      note.append(document.createElement("br"),a);
+    }
+    mark.bindPopup(note,{autoPan:false});
+    mark.on("popupopen",e=>BODRUM_PUBLICATIONS.annotate(e.popup.getElement(),state.lang==="ru"));
+  });
+  const preferences={hal:{enabled:true,opacity:85},south:{enabled:true,opacity:100}};
   // This selector drives the same era filter as the sidebar. Preserve a
   // prior custom selection and never undo a subsequent manual sidebar edit.
   let previous=null;
@@ -55,8 +87,9 @@ const BODRUM_ARCH = (() => {
     const matches=relevant(active,visibleSites()).filter(s=>!subset || subset.includes(s.id));
     if(!matches.length) return;
     const points=matches.map(s=>s.coords);
-    if(active==="hal" && state.eras.has("classical") && matches.some(s=>s.id==="hal-myndos"))
-      points.push(...HAL_TRACES[0].paths.flat());
+    if(active==="hal") {
+      for(const row of traces()) if(!hidden.has(row.id)) points.push(...row.paths.flat());
+    }
     const size=map.getSize(), side=!folded && size.x>700;
     const opts={animate:false,paddingTopLeft:[38,76],paddingBottomRight:[side?277:38,111],maxZoom:17};
     const target=matches.find(s=>s.id===id);
@@ -77,6 +110,7 @@ const BODRUM_ARCH = (() => {
     if(shift>0) map.panBy([0,-shift],{animate:false});
   }
   // Keep previously shared links working.
+  const halHash="#hal-plan";
   const westHash="#termera-west", valleyHash="#termera-valley";
   const burialHash="#termera-necropolis", towersHash="#termera-towers";
   const valleyKeys=TERMERA_PLAN.filter(key=>!TERMERA_HILL.includes(key) && !TERMERA_BURIALS.includes(key));
@@ -86,11 +120,10 @@ const BODRUM_ARCH = (() => {
     history.replaceState(null,"",westHash);
     open("south");
   }
-  function clearWestLink() {
-    if(planLink()) history.replaceState(null,"",location.pathname+location.search);
+  function clearPlanLink() {
+    if(planLink() || location.hash===halHash) history.replaceState(null,"",location.pathname+location.search);
   }
   function open(area="hal",id) {
-    if(area!=="south") clearWestLink();
     if(!projects.includes(area)) return;
     if(!active) {
       bookmark={base:basemaps.current,centre:map.getCenter(),zoom:map.getZoom()};
@@ -98,9 +131,23 @@ const BODRUM_ARCH = (() => {
       scale.getContainer().classList.add("bd-scale");
       basemaps.select("sat");
     }
+    const incoming=location.hash;
     map.closePopup();
-    if(area!==active) restoreEras();
+    if(area!==active) {
+      restoreEras();
+      drawing.clear();
+      if(preferences[area]) {
+        drawing.setOpacity(preferences[area].opacity);
+        drawing.setEnabled(preferences[area].enabled);
+      }
+    }
     active=area;
+    if(area==="hal") history.replaceState(null,"",halHash);
+    else if(area==="south") {
+      const hash=[westHash,valleyHash,burialHash,towersHash].includes(incoming)?incoming:westHash;
+      history.replaceState(null,"",hash);
+    } else clearPlanLink();
+    currentHash=location.hash;
     folded=false;
     render();
     if(active!=="south" || id) return centre(id);
@@ -123,46 +170,69 @@ const BODRUM_ARCH = (() => {
     if(!active) return;
     map.closePopup();
     active="";
-    clearWestLink();
+    currentHash="";
+    clearPlanLink();
     restoreEras();
-    ink.clearLayers();
+    drawing.clear();
     scale.remove();
     basemaps.select(bookmark.base);
     if(restore) map.setView(bookmark.centre,bookmark.zoom,{animate:false});
     render();
   }
-  function traces() {
-    const ids=new Set(visibleSites().map(s=>s.id));
-    return active==="hal" && state.eras.has("classical") ?
-      HAL_TRACES.filter(row=>ids.has(row.site)) : [];
+  function traces(disabled=new Set()) {
+    if(!preferences[active]) return [];
+    const sites=new Set(relevant(active,visibleSites()).map(s=>s.id));
+    return BODRUM_PLANS.select({sites,periods:state.eras,hidden:disabled});
   }
   function draw() {
-    ink.clearLayers();
-    if(active==="south") {
-      for(const s of relevant(active,visibleSites())) {
-        if(s.precision!=="area") continue;
-        L.circle(s.coords,{radius:TERMERA_BURIALS.includes(s.id)?200:TERMERA_HILL.includes(s.id)?55:100,color:"#ffdd90",
-          weight:1.6,dashArray:"4 5",fillOpacity:.08,interactive:false}).addTo(ink);
-      }
-      return;
+    drawing.update(traces(hidden));
+  }
+  function comparison(add) {
+    const copy=labels(), pref=preferences[active];
+    const group=add("div","");
+    group.className="bd-compare";
+    group.setAttribute("role","group");
+    group.setAttribute("aria-label",copy.compare);
+    const range=document.createElement("input");
+    const output=document.createElement("span");
+    range.type="range";range.min=0;range.max=100;range.step=5;
+    function refresh() {
+      const visible=pref.enabled && pref.opacity>0;
+      group.children[0].setAttribute("aria-pressed",String(!visible));
+      group.children[1].setAttribute("aria-pressed",String(visible));
+      range.value=pref.opacity;
+      range.disabled=!pref.enabled;
+      output.textContent=pref.opacity+"%";
+      range.setAttribute("aria-valuetext",output.textContent);
     }
-    if(active!=="hal" || !opacity) return;
-    const alpha=opacity/100;
-    for(const row of traces()) {
-      if(hidden.has(row.id)) continue;
-      for(const path of row.paths) {
-        const shape=row.polygon ? L.polygon : L.polyline;
-        const style={lineJoin:"round",dashArray:row.polygon?null:"9 7",fillOpacity:0};
-        shape(path,{...style,weight:7,color:"#18140c",opacity:.75*alpha,interactive:false}).addTo(ink);
-        const mark=shape(path,{...style,weight:3.5,opacity:alpha,color:row.ink,fillOpacity:.25*alpha}).addTo(ink);
-        const title=t(...row.title);
-        mark.bindTooltip(title+" · "+t("схема","sketch"),{sticky:true});
-        const source=BODRUM_REFS[row.source];
-        mark.bindPopup('<b>'+title+'</b><br>'+t("Схематичная привязка, IV век до н. э.","Approximate position, 4th century BC")+
-          '<br><a target="_blank" rel="noopener noreferrer" href="'+source[1]+'">'+source[0]+' ↗</a>');
-        mark.on("popupopen",e=>BODRUM_PUBLICATIONS.annotate(e.popup.getElement(),state.lang==="ru"));
-      }
+    for(const enabled of [false,true]) {
+      const button=document.createElement("button");
+      button.type="button";
+      button.textContent=enabled?copy.both:copy.map;
+      button.onclick=()=>{
+        if(enabled && pref.opacity===0) {pref.opacity=85;drawing.setOpacity(pref.opacity);}
+        pref.enabled=enabled;
+        drawing.setEnabled(enabled);
+        refresh();
+      };
+      group.append(button);
     }
+    const label=add("label",copy.opacity);
+    label.className="bd-opacity";
+    range.oninput=()=>{pref.opacity=Number(range.value);drawing.setOpacity(pref.opacity);refresh();};
+    output.setAttribute("aria-hidden","true");
+    label.append(range,output);
+    refresh();
+  }
+  function explanation(add) {
+    const details=add("details","");
+    details.className="bd-method";
+    const summary=document.createElement("summary"), text=document.createElement("p");
+    summary.textContent=labels().how;
+    const offsets=BODRUM_PLANS.checks.map(c=>Math.round(c.metres));
+    const range=Math.min(...offsets)+"–"+Math.max(...offsets);
+    text.textContent=active==="hal"?labels().grid.replace("{range}",range):labels().anchor;
+    details.append(summary,text);
   }
   function render(redraw=true) {
     if(redraw) draw();
@@ -250,7 +320,6 @@ const BODRUM_ARCH = (() => {
           if(!previous) previous=[...state.eras];
           setEras(value==="all"?ATLAS.periods.map(p=>p.id):[value]);
         }
-        if(map.getZoom()<14) centre();
       };
     }
     if(!sites.length) {
@@ -261,22 +330,17 @@ const BODRUM_ARCH = (() => {
       const rows=traces();
       if(phases[phase]) add("p",t(...phases[phase]));
       else if(!rows.length) add("p",t("Для линий включите классическую эпоху и покажите ворота или Мавзолей.","Show the Classical period and the gate or Mausoleum to see the overlay."));
+      if(rows.length) comparison(add);
       for(const row of rows) {
         const label=add("label","");
         const box=document.createElement("input"), key=document.createElement("i");
         box.type="checkbox";box.checked=!hidden.has(row.id);
         box.onchange=()=>{if(box.checked) hidden.delete(row.id);else hidden.add(row.id);draw();};
         key.style.setProperty("--ink",row.ink);
-        if(row.polygon) key.className="bd-polygon";
-        label.append(box,key,t(...row.title));
+        if(row.shape==="polygon") key.className="bd-polygon";
+        label.append(box,key,row.title[state.lang]);
       }
-      if(rows.length) {
-        const label=add("label",t("Видимость","Opacity"));
-        const range=document.createElement("input");
-        range.type="range";range.min=0;range.max=100;range.step=5;range.value=opacity;
-        range.oninput=()=>{opacity=Number(range.value);draw();};
-        label.append(range);
-      }
+      if(rows.length) explanation(add);
       if(rows.length) add("p",t("Схема IV века до н. э. Смещение может достигать десятков метров. Для навигации непригодна.","4th century BC sketch. Positions may differ by tens of metres. Unsuitable for navigation."));
       source(t("Координатная сетка · рис. 1","Coordinate grid · fig. 1"),BODRUM_REFS.halReport[1]);
       if(rows.length) source(t("План укреплений · SDU","Fortifications · SDU"),BODRUM_REFS.halWall[1]);
@@ -284,6 +348,7 @@ const BODRUM_ARCH = (() => {
     } else if(active==="south") {
       el(".bd-panel").classList.add("bd-west-panel");
       add("strong",t("Термера · план экспедиции","Termera · survey map")).className="bd-west-title";
+      if(traces().length) {comparison(add);explanation(add);}
       add("p",t("Пунктиром показаны примерные участки по планам 2011 и 2012 годов. Возможна ошибка в десятки метров и больше.","Dashed circles mark approximate areas from the 2011 and 2012 surveys. Allow for errors of tens of metres or more."));
       for(const [keys,hash,label] of [
         [TERMERA_HILL,westHash,t("Акрополь","Acropolis")],
@@ -293,6 +358,7 @@ const BODRUM_ARCH = (() => {
         const count=sites.filter(s=>keys.includes(s.id)).length;
         if(count) action(label+" · "+count,()=>{
           map.closePopup();
+          currentHash=hash;
           history.replaceState(null,"",hash);
           centre(null,keys);
         });
@@ -337,8 +403,11 @@ const BODRUM_ARCH = (() => {
     quick.onchange=()=>{
       const id=quick.value;
       if(!id) return;
-      if(active==="south" && planLink()) history.replaceState(null,"",id==="termera-watch"?towersHash:
-        TERMERA_HILL.includes(id)?westHash:TERMERA_BURIALS.includes(id)?burialHash:valleyHash);
+      if(active==="south" && planLink()) {
+        currentHash=id==="termera-watch"?towersHash:
+          TERMERA_HILL.includes(id)?westHash:TERMERA_BURIALS.includes(id)?burialHash:valleyHash;
+        history.replaceState(null,"",currentHash);
+      }
       folded=true;render();
       map.setView(SITE_BY_ID[id].coords,17,{animate:false});
       select(id,{pan:false});
@@ -373,10 +442,16 @@ const BODRUM_ARCH = (() => {
   new MutationObserver(render).observe(document.getElementById("site-list"),{childList:true});
   map.on("popupopen",()=>{if(active&&!folded){folded=true;render(false);}});
   render();
-  if(planLink()) open("south");
-  window.addEventListener("hashchange",()=>{
+  map.on("popupclose",()=>queueMicrotask(()=>{
+    if(active && currentHash && !location.hash && !state.selectedId)
+      history.replaceState(null,"",currentHash);
+  }));
+  function followHash() {
     if(planLink()) open("south");
-    else if(active==="south") exit();
-  });
+    else if(location.hash===halHash) open("hal");
+    else if(active==="south" || active==="hal") exit();
+  }
+  followHash();
+  window.addEventListener("hashchange",followHash);
   return {open,exit,get area(){return active;}};
 })();

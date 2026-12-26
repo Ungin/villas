@@ -1,0 +1,18 @@
+{
+  "region": "israel",
+  "nodes": [
+    {"id":"site:il:ibreika","kind":"site"},
+    {"id":"excavation:il:ibreika-2018","kind":"excavation","permit":"A-8215"},
+    {"id":"area:il:ibreika-2018-c3","kind":"area"},
+    {"id":"structure:il:c3-building","kind":"structure","card":"ibreika-villa"},
+    {"id":"structure:il:c3-winepress","kind":"structure","card":"ibreika-wine"},
+    {"id":"room:il:c3-northeast","kind":"room","card":"ibreika-villa"}
+  ],
+  "links": [
+    {"from":"area:il:ibreika-2018-c3","type":"partOf","to":"site:il:ibreika"},
+    {"from":"excavation:il:ibreika-2018","type":"investigates","to":"area:il:ibreika-2018-c3"},
+    {"from":"structure:il:c3-building","type":"partOf","to":"area:il:ibreika-2018-c3"},
+    {"from":"structure:il:c3-winepress","type":"partOf","to":"area:il:ibreika-2018-c3"},
+    {"from":"room:il:c3-northeast","type":"partOf","to":"structure:il:c3-building"}
+  ]
+}
