@@ -141,7 +141,7 @@ const atlas = ILMap.install({map, data:SITES, markers, layer:markerLayer, state,
 const route=ILBrowse.historyFor({arch:false,data:SITES,state,map,atlas,refresh:applyLang,select,visible:visibleSites});
 
 /* ---------- popup ---------- */
-const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const esc = StrataCard.escape;
 
 function starsHtml(view) {
   return `<span class="stars" style="color:${RATING_COLORS[view]}">${"★".repeat(view)}${"☆".repeat(5 - view)}</span>`;
@@ -149,10 +149,10 @@ function starsHtml(view) {
 
 function popupHtml(site) {
   const lang=state.lang;
-  const meta=`<span class="badge b-type">${esc(t().subtypes[site.subtype])}</span>
-    ${site.view==null?"":`<div class="popup-view">${t().viewLabel} · ${starsHtml(site.view)} ${site.view}/5</div>`}
-    <p class="popup-viewnote">${esc(site.viewNote[lang])}</p>
-    <div class="popup-period">${esc(site.period[lang])}</div>`;
+  const meta=item=>`<span class="badge b-type">${esc(t().subtypes[item.classification.subtype])}</span>
+    ${item.ratings.panorama==null?"":`<div class="popup-view">${t().viewLabel} · ${starsHtml(item.ratings.panorama)} ${item.ratings.panorama}/5</div>`}
+    ${StrataCard.note(item.viewNote)}
+    ${StrataCard.period(item)}`;
   return ILCards.card(site,lang,false,t(),meta,atlas.isResearch());
 }
 

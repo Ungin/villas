@@ -2,7 +2,7 @@
 const ILCards = (() => {
   const pub=StrataPublications;
   const index=pub.keyed(IL.sources,IL.places,ILRecords.work);
-  const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const esc = StrataCard.escape;
   const link=(url,label,kind="",hint="")=>`<a class="il-link ${kind}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗${hint?'<small>'+esc(hint)+'</small>':""}</a>`;
   const jump=(id,name)=>`<a class="il-jump" data-il-id="${esc(id)}" href="sites.html#site=${esc(id)}">${esc(name)} →</a>`;
   // A boolean on an older record does not identify which UNESCO list applies.
@@ -121,12 +121,12 @@ const ILCards = (() => {
         <text x="276" y="${height-14}" text-anchor="end">↑ ${ru?"Север":"North"}</text>
       </svg>${list}</details>`;
   }
-  function bibliography(place,lang,title){
+  function bibliography(item,place,title){
     if(!place)return "";
     const rows=pub.bibliography(index,place.id);
     if(!rows.length)return "";
     const papers=rows.filter(row=>!["photo","guide"].includes(ILRecords.sourceRole.get(row.key)));
-    const download=papers.length?`<a class="il-link" download="${esc(place.id)}.ris" href="${esc(pub.risUrl(papers))}">${esc(pub.downloadLabels[lang])}</a>`:"";
+    const download=StrataCard.download(item,papers,pub,"il-link");
     const items=rows.map(row=>{
       const doi=pub.doiUrl(row);
       const link=doi?` <a href="${esc(doi)}" target="_blank" rel="noopener noreferrer"><bdi>DOI ${esc(row.doi)}</bdi></a>`:"";
@@ -134,7 +134,14 @@ const ILCards = (() => {
     });
     return `<details class="il-near"><summary>${title}</summary>${download}${items.join("")}</details>`;
   }
+  function model(site,lang,arch){
+    const info=arch?ILRecords.byId.get(site.id):null;
+    return StrataCard.model(site,{region:"israel",view:arch?"atlas":"villas",lang,
+      scope:info?.scope,level:info?.level,topics:info?.type,
+      accessCode:arch?ILGuide.entry(site).access:null});
+  }
   function card(site,lang,arch,t,meta,research=false){
+    const item=model(site,lang,arch);
     const ru=lang==="ru", p=IL.byId.get(site.id), wh=IL.heritage(site), wb=site.region==="west_bank";
     const tr=(a,b)=>ru?a:b;
     const whLabel=heritageLabel(site,lang);
@@ -148,18 +155,18 @@ const ILCards = (() => {
     const figures=(p?.figures||[]).map(fig=>link(fig.url,fig[lang],"il-figure",
       tr("Рис. ","Fig. ")+fig.n+tr(" · IAA · изображение на внешнем сайте"," · IAA · external image")));
     const media=figures[0] || (p?.media?reference([p.media],lang):"");
-    const image=site.imageFile?`<div class="popup-img"><img loading="lazy" alt="${esc(caption||site.name[lang])}" src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(site.imageFile)}?width=640" onerror="this.parentElement.hidden=true"></div>`:"";
+    const image=site.imageFile?`<div class="popup-img"><img loading="lazy" alt="${esc(caption||item.title)}" src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(site.imageFile)}?width=640" onerror="this.parentElement.hidden=true"></div>`:"";
     const credit=site.imageFile?`<div class="il-credit">${caption?'<span class="il-caption">'+esc(caption)+'</span>':""}<a target="_blank" rel="noopener" href="${esc(photo?.url || "https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(site.imageFile))}">${tr("Фото","Photo")} · ${esc(photo?.author||"Wikimedia Commons")} ↗</a>${photo?` · <a target="_blank" rel="noopener" href="${esc(photo.licenseUrl)}">${esc(photo.license)}</a>`:""}</div>`:"";
     const whLink=wh?.id && site.id!==IL.hub && !p?.references.some(([key])=>key==="ceap")?link("https://whc.unesco.org/en/"+wh.list+"/"+wh.id+"/",whLabel+" · "+wh.id):"";
     const other=IL.counterpart(site.id,arch);
     const cross=other?`<a class="il-jump" href="${arch?"villas.html":"sites.html"}?lang=${lang}#${arch?"":"site="}${esc(other)}">${arch?tr("Виллы и виды","Villas &amp; views"):tr("На карте объектов","On the site map")} →</a>`:"";
-    const latlon=site.coords.join(",");
+    const latlon=item.coords.join(",");
     const loc=p?.locator;
     const origin=loc && !loc.grid?link(loc.url,loc.catalog+" · "+loc.number,"il-source",
       loc.catalog==="HMDB"?tr("Положение стенда","Interpretive panel location"):
       loc.contributors?loc.contributors.join(", ")+tr(" и участники · метаданные CC0"," and contributors · metadata CC0"):
       tr("Картографический ориентир","Map reference")):"";
-    const links=site.links.filter(l=>!p || !l.url.includes("parks.org.il")).map(l=>link(l.url,l.label,"",
+    const links=item.links.filter(l=>!p || !l.url.includes("parks.org.il")).map(l=>link(l.url,l.label,"",
       l.role?ILRecords.roles[l.role][ru?0:1]:
       l.url.includes("wikipedia.org/")?tr("Энциклопедия","Encyclopedia"):
       l.url.includes("whc.unesco.org/")?tr("Реестр ЮНЕСКО","UNESCO register"):"")).join("");
@@ -177,7 +184,7 @@ const ILCards = (() => {
       loc?.method==="overviewMap"?tr("Участок по обзорной карте отчёта. Погрешность может достигать десятков метров.","Area read from the report location map. Positions may be off by tens of metres."):
       loc?.method==="scaled"?tr("План совмещён с диапазоном координат отчёта по масштабу и северу. Возможна погрешность в десятки метров.","Plan aligned to the published grid range using its scale and north arrow. Positions may be off by tens of metres."):
       loc?.method==="range"?tr("Середина диапазона координат в отчёте","Midpoint of the published grid range"):"";
-    const coords=(method?'<p class="il-locator">'+esc(method)+'</p>':"")+grid+`<div class="il-coords">${approx}${esc(site.coords.join(", "))}</div>`;
+    const coords=(method?'<p class="il-locator">'+esc(method)+'</p>':"")+grid+`<div class="il-coords">${approx}${esc(item.coords.join(", "))}</div>`;
     const showMap=!p?.section || (!p.approx && ["apPark","display","garden","trail"].includes(p.accessKind));
     const mapLink=!showMap?"":link("https://www.google.com/maps/search/?api=1&query="+latlon,tr("Показать на Google Картах","View on Google Maps"),"il-map",
       p?.id==="caesarea-harbour"?tr("Акватория порта","Harbour basin"):tr("Место объекта · без маршрута","Site location · no directions"));
@@ -217,7 +224,7 @@ const ILCards = (() => {
         if([IL.hub,"caesarea-harbour","caesarea-temple-platform"].includes(p.id))
           visit+=link(entrance.url,tr("Касса у Старого города","Old City ticket office"),"il-map",tr("Ориентир на OpenStreetMap","OpenStreetMap landmark"));
       }else visit='<div class="popup-access">'+tr("Условия посещения этого участка пока не подтверждены.","Visitor access to this location has not been confirmed.")+'</div>';
-    }else if(site.access)visit='<div class="popup-access">'+esc(site.access[lang])+'</div>';
+    }else if(item.access.note)visit='<div class="popup-access">'+esc(item.access.note)+'</div>';
     // Keep the destination of a transferred find next to its original context.
     const related=p?.relatedLabel?jump(p.related,p.relatedLabel[lang]+" · "+IL.byId.get(p.related).name[lang]):"";
     let nearby="";
@@ -244,7 +251,7 @@ const ILCards = (() => {
     }
     const paperLink=key?'<a class="il-focus" href="'+key+'.html?lang='+lang+'#ref-'+p.references[0][0]+'">'+tr("Библиография · открыть источник","Bibliography · view entry")+" →</a>":"";
     const shore=p?.shore?link(p.shore.url,tr("Стенд о гавани Себастос","Sebastos harbour panel"),"il-source",p.shore.coords.join(", ")):"";
-    const citations=bibliography(p,lang,tr("Библиография","Bibliography"));
+    const citations=bibliography(item,p,tr("Библиография","Bibliography"));
     const science=p?`<p class="il-detail">${esc(p.detail[lang])}</p>`:"";
     const record=(p||arch) && ILRecords.byId.get(site.id);
     const scope=record?`<span class="il-scope">${ILRecords.scopes[record.scope][ru?0:1]}</span>`:"";
@@ -260,7 +267,7 @@ const ILCards = (() => {
     const expand=tr("Режим чтения","Reading mode");
     const overview=tr("Обзор","Overview"), sources=tr("Источники","Sources");
     return `<div class="popup-body">
-      <h3 class="popup-title">${esc(site.name[lang])}</h3>
+      ${StrataCard.heading(item)}
       <div class="il-tabs" role="group" aria-label="${tr("Карточка","Entry")}">
         ${panel("overview",overview)}${panel("research",sources)}
         <button type="button" data-expand-card aria-pressed="false" aria-label="${expand}" title="${expand}">
@@ -274,12 +281,12 @@ const ILCards = (() => {
       <div class="il-feedback" role="status"></div>
       <div class="il-scroll" id="${title("overview")}" data-il-content="overview" role="region" tabindex="0" aria-label="${overview}" ${research?"hidden":""}>
         ${warning}${context}
-        <div class="il-summary">${villaInfo}${meta}</div>
+        <div class="il-summary">${villaInfo}${typeof meta==="function"?meta(item):meta}</div>
         ${related}
         ${site.name.he?`<div class="popup-he" lang="he" dir="rtl">${esc(site.name.he)}</div>`:""}
         ${badges?'<div class="popup-badges">'+badges+'</div>':""}
         ${image}${credit}
-        <p class="popup-desc">${esc(site.desc[lang])}</p>
+        ${StrataCard.description(item)}
         ${nearby}${visit}${mapLink}${media}${cross}
       </div>
       <div class="il-scroll" id="${title("research")}" data-il-content="research" role="region" tabindex="0" aria-label="${sources}" ${research?"":"hidden"}>
@@ -293,5 +300,5 @@ const ILCards = (() => {
       <div class="il-story" hidden></div>
     </div>`;
   }
-  return {card,sizes,heritageLabel};
+  return {model,card,sizes,heritageLabel};
 })();

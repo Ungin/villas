@@ -1,0 +1,87 @@
+{
+  "id": "strata-004",
+  "owner": "architecture",
+  "goal": "Strata 0.4.0 и v67. Одна модель карточки для четырёх карт.",
+  "problem": "Заголовки, текст, расположение, краткая датировка и скачивание RIS собираются разными шаблонами. У вилл и атласа отличаются поля и смысл оценок.",
+  "solution": "Вынести общую модель и безопасные компоненты в пакет движка. Сохранить региональные секции, ключи, адреса, режимы чтения и связи вариантов. Сравнить полный HTML с v66.",
+  "regions": [
+    "israel",
+    "bodrum",
+    "pontus"
+  ],
+  "components": [
+    "Strata",
+    "cards",
+    "maps",
+    "tests",
+    "release"
+  ],
+  "files": [
+    "changes/strata-004.json",
+    "ARCHITECTURE.md",
+    "README.md",
+    "docs/decisions/0006-cards.md",
+    "engine/package.json",
+    "engine/index.cjs",
+    "engine/card.js",
+    "engine/test/card.test.cjs",
+    "scripts/site-inputs.cjs",
+    "regions/israel/cards.js",
+    "sites.js",
+    "app.js",
+    "pontus.js",
+    "research/israel/check.cjs",
+    "tests/cards.test.cjs",
+    "index.html",
+    "sites.html",
+    "timeline.html",
+    "villas.html",
+    "akko.html",
+    "beersheba.html",
+    "bodrum.html",
+    "bodrum-timeline.html",
+    "pontus.html",
+    "pontus-timeline.html",
+    "regions/israel/home-index.js",
+    "regions/israel/timeline-index.js",
+    "release.json",
+    "regions/profiles.json"
+  ],
+  "model": "Публичная проекция карточки с ключом представления и объекта. Раздельные координаты, датировка, тип, оценка, ссылки и тексты. Хранимые данные совместимы с v66.",
+  "objects": {
+    "added": [],
+    "changed": [],
+    "removed": []
+  },
+  "bibliography": "Один компонент ссылки RIS для всех карт. Те же работы и файлы.",
+  "interpretations": "Без изменений датировок, роли объекта, оценок и научных выводов.",
+  "ui": "Сохранить HTML карточек, вкладки, дополнительные блоки, языки и навигацию.",
+  "risks": [
+    "Смешение идентичных ключей разных представлений",
+    "Потеря неизвестных значений, подмена научной оценки панорамной",
+    "Экранирование ссылок и различия шаблонов"
+  ],
+  "tests": [
+    "Изолированный пакет и новый условный регион",
+    "Сверка HTML всех карточек в двух активных языках и паритет каталога с v66",
+    "npm test, npm run test:matrix, все три сборки, проверки Бодрума и опубликованного выпуска"
+  ],
+  "rollback": "Восстановить шаблоны и подключение скриптов из v66 отдельным PR под новым номером.",
+  "public": {
+    "israel": {
+      "ru": "На четырёх картах унифицированы заголовки, описания, датировки и выгрузка библиографии. Ссылки на карточки сохранены.",
+      "en": "All four maps share card headings, descriptions, period labels and bibliography downloads. Existing card links still work.",
+      "he": "ארבע המפות משתמשות ברכיבים משותפים לכותרות, לתיאורים, לתיארוך ולהורדת הביבליוגרפיה. הקישורים הקיימים לכרטיסים נשמרו."
+    },
+    "bodrum": {
+      "ru": "На четырёх картах унифицированы заголовки, описания, датировки и выгрузка библиографии. Ссылки на карточки сохранены.",
+      "en": "All four maps share card headings, descriptions, period labels and bibliography downloads. Existing card links still work.",
+      "tr": "Dört haritada da kart başlıkları, açıklamalar, tarihlendirme ve kaynakça indirme için ortak bileşenler kullanılıyor. Mevcut kart bağlantıları korundu."
+    },
+    "pontus": {
+      "ru": "На четырёх картах унифицированы заголовки, описания, датировки и выгрузка библиографии. Ссылки на карточки сохранены.",
+      "en": "All four maps share card headings, descriptions, period labels and bibliography downloads. Existing card links still work."
+    }
+  },
+  "base": "a3352b99fb39b4b3d6232ed44daee87d5510e43f"
+}
