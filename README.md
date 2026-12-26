@@ -34,6 +34,7 @@ python3 -m http.server 8137
 | `regions/israel/` | региональные карточки, источники и привязка к обеим картам и шкале. См. [журнал исследований](research/israel/README.md) |
 | [engine/publications/runtime.js](engine/publications/runtime.js) | [Каталог и RIS](ARCHITECTURE.md#publication-runtime) · источники в карточках и коллекциях, DOI, страницы PDF и размеры |
 | [engine/localization.js](engine/localization.js) | [Языки публикации](ARCHITECTURE.md#languages) · проверка готовности, меню и направление письма |
+| [engine/overlay.js](engine/overlay.js) · [engine/subjects.js](engine/subjects.js) | [Привязка планов и связи предметов](ARCHITECTURE.md#overlays) · [Галикарнас](https://villae-romanae.com/bodrum.html?lang=ru&vr=69#hal-plan) · [Термера](https://villae-romanae.com/bodrum.html?lang=ru&vr=69#termera-west) |
 | [engine/evidence.cjs](engine/evidence.cjs) | [Источники утверждений и история исправлений](ARCHITECTURE.md#evidence) · `npm run check:evidence` · [пример Ибрейки](docs/decisions/0009-evidence.md) |
 | [engine/archaeology.cjs](engine/archaeology.cjs) | [Проверка хронологии и классификаций](ARCHITECTURE.md#chronology) · `npm run check:archaeology` |
 | [engine/card.js](engine/card.js) | [Общая карточка карты](ARCHITECTURE.md#cards) · модель, заголовок, описание, датировка и выгрузка библиографии |
