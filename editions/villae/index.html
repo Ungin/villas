@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#201f1b">
+<title>Villae Romanae</title>
+<meta name="description" content="">
+<link rel="canonical" href="/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f0e4;color:#23271f;font:16px/1.5 system-ui,sans-serif}
+header{background:#201f1b;color:#fdf5e3}
+.wrap{width:min(1100px,90%);margin:auto}
+header .wrap,footer,.actions,nav{display:flex;align-items:center;justify-content:space-between}
+header .wrap{min-height:72px;gap:8px}
+.brand{display:flex;align-items:center;gap:12px;font:small-caps 500 clamp(18px,3.5vw,27px) Georgia,serif;letter-spacing:.05em}
+.brand svg{color:#e2bb64;width:31px}
+nav{gap:5px}
+button{min-width:42px;min-height:42px;border:1px solid transparent;border-radius:50%;background:none;font:600 13px system-ui;color:inherit;cursor:pointer}
+button[aria-pressed=true],button:hover{color:#f0cc7f;border-color:#b39861}
+:focus-visible{outline:3px solid #c67927;outline-offset:4px}
+.intro{padding:clamp(34px,6vw,72px) 0 32px}
+h1,h2{font:normal clamp(32px,5.25vw,62px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:0}
+.intro p{color:#686353;font-size:clamp(15px,2vw,19px);margin:14px 0 0}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px)}
+article{display:flex;flex-direction:column;border:1px solid #ccc3ae;background:#fffcf3;position:relative;overflow:hidden;border-radius:5px}
+article svg{display:block;width:100%;height:auto;aspect-ratio:500/170}
+article>div{padding:clamp(18px,3.4vw,32px);display:flex;flex-direction:column;flex:1}
+article small{font-weight:650;color:#855332;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+h2{font-size:clamp(32px,4vw,46px);margin-top:7px}
+article p{margin:14px 0 22px;color:#595748;max-width:39ch}
+a{color:inherit;text-decoration:none}
+h2 a:after{content:"";position:absolute;inset:0}
+article:focus-within,article:hover{border-color:#948461}
+article:hover .map,article:focus-within .map{text-decoration:underline;text-underline-offset:4px}
+.stat{margin-top:auto;color:#6b6556;font-size:14px}
+.actions{gap:14px;flex-wrap:wrap;margin-top:14px;padding-top:13px;border-top:1px solid #d9d2bf;font-size:15px}
+.map{color:#12584f;font-weight:680}
+.actions a{position:relative;min-height:44px;display:flex;align-items:center;gap:8px}
+.actions a:hover{text-decoration:underline;text-underline-offset:4px}
+footer{padding:25px 0 30px;color:#6b6556;font-size:12px;letter-spacing:.05em}
+@media(max-width:730px){section{grid-template-columns:1fr}.wrap{width:min(92%,545px)}header .wrap{min-height:62px}.intro{padding:28px 0 22px}.brand{gap:7px}.brand svg{width:23px}article p{margin:11px 0 16px}.actions{padding-top:6px;margin-top:10px}article svg{max-height:158px}article>div{padding:19px 20px 12px}}
+@media(max-width:365px){.brand svg{display:none}.actions{gap:7px;font-size:14px}article>div{padding-inline:15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12 18 4l16 8H2Zm2 4h28M7 17v12m7-12v12m8-12v12m7-12v12M4 29h28M1 33h34"/></svg>Villae Romanae</div>
+<nav><button lang="ru" type="button" data-lang="ru" aria-label="Русский">RU</button><button lang="en" type="button" data-lang="en" aria-label="English">EN</button></nav>
+</div></header>
+<main class="wrap">
+<div class="intro"><h1 data-key="title"></h1><p data-key="intro"></p></div>
+<section>
+<article data-region="bodrum">
+<svg viewBox="0 0 500 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path fill="#f0d096" d="M0 0h500v170H0z"/><circle fill="#fff3c9" cx="346" cy="56" r="35"/>
+<path fill="#d68d5f" d="M0 82 93 43l35 6 42-16 57 28 28-5 77 36 26 1 44-24 43-10 55-37v115H0Z"/>
+<path fill="#ae6243" d="m0 46 62-12 85 26 26 19 76 20 33 13H0Zm500 15-69 12-58 33 127-11Z"/>
+<path fill="#487f7a" d="M0 104h500v66H0z"/>
+<path fill="#e3c081" d="m256 112 216-2-124 5zm3 12 185-4-38 4zm30 10 107-3-13 3zm-1 10 57-1-24 3Z"/>
+<path fill="#26534e" d="m0 70 67 9 63 30 94 10 51 21 82 17 38 13H0zm500 35-75 12-26 11 101-6Z"/>
+<g fill="#553e30"><path d="M30 53 121 12l88 41Zm9 4h163v8H39zm9 9h21v8H48zm36 0h21v8H84zm36 0h21v8h-21zm36 0h21v8h-21zm32 0h11v8h-11Z"/>
+<path d="m52 74-3 46h18l-2-46zm36 0-2 46h17l-2-46zm36 0-2 46h17l-2-46zm36 0-2 46h17l-2-46zm30 0v46h10V74zM39 119h171v6H39zm-8 8h188v6H31zm-7 8h203v6H24Z"/></g>
+<path d="m61 46 60-26 56 26Z" fill="#c58251"/>
+<path d="M0 129 71 140l119 1 86 13 28 16H0z" fill="#233c37"/>
+<path d="M255 35q5-2 9 4 4-7 12-5m-40-12q4-1 7 3 3-6 9-4" stroke="#62412c" fill="none" stroke-width="1.7"/>
+</svg>
+<div><small data-key="south"></small><h2><a href="bodrum.html" data-key="bodrum"></a></h2><p data-key="carian"></p>
+<div class="stat"><span data-key="sites"></span> · <b></b></div>
+<div class="actions"><a class="map" href="bodrum.html"><span data-key="map"></span> →</a><a href="bodrum-timeline.html" data-key="timeline"></a></div></div>
+</article>
+<article data-region="pontus">
+<svg viewBox="0 0 500 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path fill="#d6dfd5" d="M0 0h500v170H0z"/><circle cx="135" cy="65" r="37" fill="#fff4ce"/>
+<path d="m0 81 35-10 43 8 98-22 54 13 32-5 87 31 91-6 60 8v46H0Z" fill="#9bbab3"/>
+<path fill="#5d8989" d="m0 83 84 5 71 12 77-9 57 13 116-28 95 2v41H0z"/>
+<path fill="#376666" d="M0 104h500v66H0z"/>
+<path fill="#d2bd8d" d="m56 111 114-2 54 2-114 2zm19 11 102-2-42 4zm-12 14 137-3-45 4zm17 9 61 1-21 2Z"/>
+<path d="M0 62 55 85l9 16 45 6 20 13H0Zm500 45-62 11-35 11 97-3Z" fill="#34554c"/>
+<g stroke="#3d382c" stroke-width="3" fill="none" stroke-linecap="round"><path d="M296 15v112M230 36l131-9M289 27l-71 97m84-99 82 95"/></g>
+<path fill="#ad5738" d="m239 38 115-7q-16 40 0 75l-119 4q14-40 4-72Z"/>
+<path fill="#fff0c7" d="m254 37 16-1q6 35 0 73l-17 1q9-36 1-73Zm36-2 15-1q-4 38 3 73l-18 1q5-39 0-73Zm36-2 13-1q-13 38 1 74l-14 1q-12-40 0-74Z"/>
+<path d="M190 107q4 24 41 35h135l45-22-23 2 7-15-24 9-143 4q-20 1-29-13l-7-13-11 2Z" fill="#362f28"/>
+<path d="m222 127 143-3-14 7-117 3Z" fill="#db9c5b"/><circle cx="379" cy="122" r="3" fill="#fff0c7"/>
+<path d="m0 133 113 12 118-4 85 4 184-9v34H0Z" fill="#22474c"/>
+<path d="m120 156 92-5 42 4 87-4 68 3m-163 10 81-3 46 2" fill="none" stroke="#679797" stroke-width="2"/>
+</svg>
+<div><small data-key="north"></small><h2><a href="pontus.html" data-key="pontus"></a></h2><p data-key="bosporan"></p>
+<div class="stat"><span data-key="sites"></span> · <b></b></div>
+<div class="actions"><a class="map" href="pontus.html"><span data-key="map"></span> →</a><a href="pontus-timeline.html" data-key="timeline"></a></div></div>
+</article>
+</section>
+<footer><span>Villae Romanae</span><span>Strata</span></footer>
+</main>
+<script src="engine/localization.js"></script><script src="release.js"></script>
+<script>
+(()=>{
+  const messages=JSON.parse(document.getElementById("copy").textContent);
+  const select=StrataLocale.selector({ru:"ltr",en:"ltr"});
+  function show(requested){
+    let saved;
+    try{saved=localStorage.getItem("vr_lang")}catch{}
+    const url=new URL(location.href);
+    const lang=select.choose(requested||url.searchParams.get("lang"),saved);
+    if(requested){
+      url.searchParams.set("lang",lang);
+      history.replaceState(null,"",url);
+      try{localStorage.setItem("vr_lang",lang)}catch{}
+    }
+    document.documentElement.lang=lang;
+    document.title=messages.title[lang]+" · Villae Romanae";
+    document.querySelector('meta[name=description]').content=messages.intro[lang];
+    document.querySelector('nav').setAttribute("aria-label",messages.lang[lang]);
+    for(const el of document.querySelectorAll("[data-key]"))el.textContent=messages[el.dataset.key][lang];
+    for(const a of document.querySelectorAll("article a")){
+      const dest=new URL(a.href);dest.searchParams.set("lang",lang);a.href=dest.href;
+    }
+    for(const b of document.querySelectorAll("[data-lang]")){
+      b.setAttribute("aria-pressed",String(lang===b.dataset.lang));
+      b.onclick=()=>show(b.dataset.lang);
+    }
+  }
+  show();
+})();
+</script>
+</body></html>

@@ -18,7 +18,7 @@
   progress.setAttribute("aria-label",t("route"));
   const allowed = ["all",...Journeys.regions];
   const auto = allowed.includes(query.get("run"));
-  region.value = auto ? query.get("run") : "israel";
+  region.value = auto ? query.get("run") : Journeys.regions[0];
   let active, timer;
   const routes = () => region.value === "all" ? Journeys.regions : [region.value];
 

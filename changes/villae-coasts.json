@@ -1,0 +1,28 @@
+{
+  "id": "villae-coasts",
+  "owner": "delivery",
+  "base": "12ef2e494f0f3df9663eab934f63c6d0386f445b",
+  "regions": ["bodrum","pontus"],
+  "objects": {"added":[],"changed":[],"removed":[]},
+  "goal": "Открыть два прибрежных атласа как самостоятельный сайт Villae Romanae.",
+  "problem": "Публикация корня репозитория раскрывает третью коллекцию. Домен, меню, диагностический экран и тестовые адреса связывают независимые сайты.",
+  "solution": "Собрать отдельный выпуск только из двух профилей. На обоих именах обслуживать его без возврата к корню GitHub Pages. Вывести тестовые имена другого продукта за пределы домена, убрать старое правило без переадресации.",
+  "model": "Независимый манифест сайта. Проверить каждый регион через Strata и явно задать страницы, меню, проверки и маршруты.",
+  "bibliography": "Каталоги, источники, иллюстрации и экспорт RIS сохранены.",
+  "interpretations": "Без изменения выводов, хронологии и координат.",
+  "ui": "Главная с выбором побережья, два региона в обоих меню и только их маршруты на экране проверок.",
+  "components": ["site","navigation","delivery","checks"],
+  "files": [
+    "changes/villae-coasts.json","editions/villae/index.html","editions/villae/site.json","editions/villae/worker.mjs",
+    "scripts/villae.cjs","scripts/villae-check.cjs","checks/routes.js","checks/screen.js",
+    "tests/villae.test.cjs","docs/villae.md","docs/israel/hayapo.md","docs/decisions/0016-hayapo.md"
+  ],
+  "risks": ["Старые вкладки и кеш","Выдача файла из соседней коллекции","Потеря языка и региональных закладок"],
+  "tests": ["Два языка и два размера окна, проверка комплектности и всех 91 записей","Проверить главную, обе карты, шкалы, меню, HTTP, отрицательные адреса и изоляцию тестовых имён","npm test, test:matrix, test:journeys, проверка плана, сборки и Бодрума"],
+  "rollback": "Вернуть предыдущий независимый выпуск Worker. Для первого выпуска снять только добавленные маршруты в случае аварии и до исправления исключить выдачу старой общей редакции.",
+  "public": {
+    "bodrum":{"ru":"На главной Villae Romanae можно выбрать Бодрум или Причерноморье.","en":"Choose Bodrum or the Black Sea on the Villae Romanae home page.","tr":"Villae Romanae ana sayfasından Bodrum veya Karadeniz’i seçebilirsiniz."},
+    "pontus":{"ru":"Карты и шкалы эпох двух побережий доступны с главной страницы.","en":"The home page opens maps and timelines for both coasts."}
+  },
+  "strata": {"use":["site.assemble","site.verify","localization.requireComplete","localization.selector","map.selection","timeline.links","publications.ris"],"local":"Состав сайта, домашняя страница, домены и выпуск относятся к редакции. Контракт движка сохраняется."}
+}
