@@ -15,21 +15,48 @@
       psites:"Sites map", ptimeline:"Timeline", filters:"Filters",
       about:"About", aboutLine:"vibecoded by Dima", close:"Close",
       menu:"Menu", region:"Region", language:"Language", pages:"Sections"
+    },
+    he: {
+      atlas:"אטלס", sites:"מפת האתרים", timeline:"תקופות", villas:"וילות ונופים",
+      psites:"מפת האתרים", ptimeline:"ציר זמן", filters:"מסננים",
+      about:"על המיזם", aboutLine:"נבנה בווייב קודינג על ידי דימה", close:"סגירה",
+      menu:"תפריט", region:"אזור", language:"שפה", pages:"מדורים"
+    },
+    tr: {
+      atlas:"Atlas", sites:"Yer haritası", timeline:"Dönemler", villas:"Villalar ve manzaralar",
+      psites:"Yer haritası", ptimeline:"Zaman çizelgesi", filters:"Filtreler",
+      about:"Proje hakkında", aboutLine:"Dima tarafından vibe coding ile hazırlandı", close:"Kapat",
+      menu:"Menü", region:"Bölge", language:"Dil", pages:"Bölümler"
     }
   };
   const regions = window.VRDirectory;
   const region = () => document.body.dataset.region;
   const byId = id => document.getElementById(id);
-  const valid = value => value === "ru" || value === "en";
+  const locales = StrataLocale.parse(document.body.dataset.locales);
+  const {tags, valid, choose, apply} = StrataLocale.selector(locales);
   const fromURL = () => new URLSearchParams(location.search).get("lang");
+  const keys = new Set(Object.values(copy).flatMap(Object.keys));
+  StrataLocale.requireComplete({locales}, Object.fromEntries([...keys].map(key =>
+    [key, Object.fromEntries(tags.map(tag => [tag, copy[tag]?.[key]]))])));
+  if (regions) StrataLocale.requireComplete({locales},regions);
+
   function preferred() {
-    const fromLink = fromURL();
-    if (valid(fromLink)) return fromLink;
-    try {
-      const stored = localStorage.getItem("vr_lang");
-      if (valid(stored)) return stored;
-    } catch {} // Storage can be blocked even if the page itself is available.
-    return "ru";
+    let stored;
+    try { stored = localStorage.getItem("vr_lang"); } catch {}
+    return choose(fromURL(),stored);
+  }
+  function languageButtons(group,className) {
+    for (const tag of tags) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = className;
+      button.dataset.lang = tag;
+      apply(button,tag);
+      button.textContent = tag.toUpperCase();
+      const name = new Intl.DisplayNames([tag],{type:"language"}).of(tag);
+      button.setAttribute("aria-label", name[0].toLocaleUpperCase(tag) + name.slice(1));
+      group.append(button);
+    }
   }
   let lang = preferred();
   function remember() {
@@ -53,6 +80,7 @@
     el.setAttribute("aria-pressed", String(active));
   }
   function applyNav() {
+    apply(document.documentElement, lang);
     const t = copy[lang], page = document.body.dataset.page;
     const release = document.documentElement.dataset.release;
     const stamp = release ? " · v" + release : "";
@@ -76,8 +104,6 @@
     document.querySelectorAll(".nav-lang, .nm-langs").forEach(el => el.setAttribute("aria-label", t.language));
     document.querySelectorAll(".site-nav .lang-btn, .nm-lang").forEach(b => {
       activate(b, b.dataset.lang === lang);
-      b.lang = b.dataset.lang;
-      b.setAttribute("aria-label", b.lang === "ru" ? "Русский" : "English");
     });
     document.querySelectorAll(".nav-region, .nm-regions").forEach(el => el.setAttribute("aria-label", t.region));
     document.querySelectorAll(".region-btn, .nm-region").forEach(b => activate(b, b.dataset.region === region()));
@@ -102,6 +128,7 @@
     applyNav();
     announce();
   }
+  apply(document.documentElement, lang);
   remember();
   window.VRNav = {getLang:() => lang, setLang, applyNav, region};
 
@@ -195,10 +222,8 @@
     }
     menu.insertAdjacentHTML("beforeend", `
       <div class="nm-sep"></div>
-      <div class="nm-langs" role="group">
-        <button class="nm-lang" data-lang="ru" type="button">RU</button>
-        <button class="nm-lang" data-lang="en" type="button">EN</button>
-      </div>`);
+      <div class="nm-langs" role="group"></div>`);
+    languageButtons(menu.querySelector(".nm-langs"),"nm-lang");
     // Place the disclosure immediately after the trigger in the tab order.
     burger.after(menu);
     byId("nm-about").addEventListener("click", () => { closeMenu(true); openAbout(burger); });
@@ -244,6 +269,7 @@
   }
   function wire() {
     const header = document.querySelector(".site-nav");
+    languageButtons(header.querySelector(".nav-lang"),"lang-btn");
     const about = header.querySelector(".nav-about");
     if (regions) header.insertBefore(regionButtons(false), about);
     createAbout();

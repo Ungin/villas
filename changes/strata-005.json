@@ -1,0 +1,89 @@
+{
+  "id": "strata-005",
+  "owner": "architecture",
+  "goal": "Strata 0.5.0 и v68. Языки и направление письма в навигации определяются профилем.",
+  "problem": "Список RU и EN повторяется в шапках и меню. Публикация языка с незавершёнными полями создала бы смешанную страницу. В профиле обязательная локаль пока не отличалась от выпущенной.",
+  "solution": "Общий языковой модуль в Node и браузере, активные языки в профиле, генерация конфигурации при выпуске, общие словари навигации RU/EN/HE/TR, тест RTL и проверка полноты при включении языка.",
+  "regions": [
+    "israel",
+    "bodrum",
+    "pontus"
+  ],
+  "components": [
+    "Strata",
+    "navigation",
+    "localization",
+    "tests",
+    "release"
+  ],
+  "files": [
+    "changes/strata-005.json",
+    "ARCHITECTURE.md",
+    "README.md",
+    "docs/decisions/0007-locales.md",
+    "engine/package.json",
+    "engine/localization.cjs",
+    "engine/localization.js",
+    "engine/site.cjs",
+    "engine/test/localization.test.cjs",
+    "scripts/site-inputs.cjs",
+    "scripts/release.cjs",
+    "scripts/check-locales.cjs",
+    "regions/directory.js",
+    "nav.js",
+    "research/israel/check-ui.cjs",
+    "tests/language-runtime.test.cjs",
+    "index.html",
+    "sites.html",
+    "timeline.html",
+    "villas.html",
+    "akko.html",
+    "beersheba.html",
+    "bodrum.html",
+    "bodrum-timeline.html",
+    "pontus.html",
+    "pontus-timeline.html",
+    "regions/israel/home-index.js",
+    "regions/israel/timeline-index.js",
+    "release.json",
+    "regions/profiles.json",
+    "regions/israel/navigation.js"
+  ],
+  "model": "Обязательные локали и направления остаются в locales. Поле activeLocales задаёт доступные языки в порядке меню, первый определяет язык по умолчанию. Данные карточек не меняются.",
+  "objects": {
+    "added": [],
+    "changed": [],
+    "removed": []
+  },
+  "bibliography": "Записи и RIS сохранены. Локаль интерфейса не меняет язык публикации.",
+  "interpretations": "Без изменений содержания и оценок.",
+  "ui": "Единое меню языков, атрибуты lang и dir. Подготовить оболочку на четырёх языках. В выпущенном меню по-прежнему RU/EN до завершения переводов.",
+  "risks": [
+    "Неполные переводы HE и TR",
+    "Сброс фокуса или потеря URL при смене языка",
+    "Расхождение независимых сборок"
+  ],
+  "tests": [
+    "Проверка конфигурации нового региона и запрета активации пропусков",
+    "Широкая и узкая шапка, удалённое хранилище, история, RTL, языковые ссылки",
+    "Все сборки, npm test, матрица, паритет карточек, публикация и кеш"
+  ],
+  "rollback": "Вернуть оболочку и языковой контракт v67 отдельным PR с новым номером.",
+  "public": {
+    "israel": {
+      "ru": "Оба меню используют единый список доступных языков. Выбранный язык сохраняется в ссылках.",
+      "en": "Both menus use the same list of available languages. Links retain the selected language.",
+      "he": "שני התפריטים מציגים אותה רשימת שפות זמינות. הקישורים שומרים על השפה שנבחרה."
+    },
+    "bodrum": {
+      "ru": "Оба меню используют единый список доступных языков. Выбранный язык сохраняется в ссылках.",
+      "en": "Both menus use the same list of available languages. Links retain the selected language.",
+      "tr": "İki menü de aynı dil listesini kullanır. Seçilen dil bağlantılarda korunur."
+    },
+    "pontus": {
+      "ru": "Оба меню используют единый список доступных языков. Выбранный язык сохраняется в ссылках.",
+      "en": "Both menus use the same list of available languages. Links retain the selected language."
+    }
+  },
+  "base": "859e72bba6246b95533d897614a47f1f9d1c78e2"
+}

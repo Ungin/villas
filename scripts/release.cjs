@@ -12,10 +12,20 @@ assert(Number.isSafeInteger(version) && version > 0 && (check || version > prior
        "Use --check or supply a release integer higher than " + prior);
 const pages = scoped ? israelPages : fs.readdirSync(".").filter(p=>p.endsWith(".html") && read(p).includes('src="nav.js'));
 assert(israelPages.every(p=>pages.includes(p)));
+const profiles = require("../regions/profiles.json");
+const {settings} = require("../engine/localization.cjs");
+if (!check) require("./check-locales.cjs").check();
 const results = new Map();
 for (const file of pages) {
   const src = read(file);
   let html = src.replace(/<html lang="ru"(?: data-release="\d+")?>/, '<html lang="ru" data-release="'+version+'">');
+  const region = html.match(/<body[^>]* data-region="([^"]+)"/)?.[1];
+  assert(Object.hasOwn(profiles, region), file + " has no region profile");
+  const locales = settings(profiles[region]);
+  html = html.replace(/<body(?: data-locales="[^"]*")?/, '<body data-locales="'+locales+'"');
+  if (!html.includes('src="engine/localization.js'))
+    html = html.replace('<script src="nav.js','<script src="engine/localization.js"></script>\n  <script src="nav.js');
+  assert(html.indexOf('src="engine/localization.js') < html.indexOf('src="nav.js'), file);
   if (!html.includes('src="release.js')) {
     html = html.replace("</head>", '  <script defer src="release.js"></script>\n</head>');
   }

@@ -1,7 +1,7 @@
 // The same links and accessible names are used at every width.
 (() => {
   const compact = matchMedia("(max-width:660px)");
-  const shortMap = {ru:"Карта", en:"Map"};
+  const shortMap = {ru:"Карта", en:"Map", he:"מפה"};
   function render() {
     const lang = VRNav.getLang();
     for (const tab of document.querySelectorAll(".nav-tabs a[data-nav]")) {
@@ -9,7 +9,7 @@
       if (label) tab.textContent = compact.matches && tab.dataset.nav === "sites" ? shortMap[lang] : label;
     }
     const skip = document.getElementById("skip-nav");
-    if (skip) skip.textContent = lang === "ru" ? "К содержанию" : "Skip to content";
+    if (skip) skip.textContent = ({ru:"К содержанию", en:"Skip to content", he:"דילוג לתוכן"})[lang];
   }
   // Both map entry points remove this notice only after a complete initial render.
   window.addEventListener("load",()=>{
