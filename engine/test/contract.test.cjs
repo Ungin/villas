@@ -22,3 +22,13 @@ test("1.x callable surface remains available through the package entry point",()
       assert.equal(typeof api[name][method],"function",name+"."+method);
   }
 });
+
+test("public subpaths resolve in an unpacked installation",()=>{
+  const manifest = require("../package.json");
+  for (const entry of [".","./publications","./publications/runtime","./localization","./archaeology",
+    "./evidence","./subjects","./overlay","./card","./timeline","./map","./site"]) {
+    const target = manifest.exports[entry];
+    assert.equal(typeof target,"string",entry);
+    assert(require("../"+target),entry);
+  }
+});

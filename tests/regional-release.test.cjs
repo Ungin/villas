@@ -113,3 +113,28 @@ test("old home links keep the host, language, query and fragment",()=>{
     assert.equal(redirected,proposed.origin+"/"+page+url.search+url.hash);
   }
 });
+
+test("an open Israeli tab upgrades to restored content under a newer number only",async()=>{
+  const current=profiles.israel.site.version+1;
+  const responses=[{scope:"bodrum",version:current+1},{scope:"israel",version:current-1},
+    {scope:"israel",version:current+1}];
+  const jumps=[],events={};
+  const href=proposed.origin+"/sites.html?lang=en&vr="+current+"#site=ibreika-villa&q=A-8215";
+  let now=0;
+  const listen=(name,fn)=>{events[name]=fn;};
+  vm.runInNewContext(read("release.js").toString(),{
+    Date:{now:()=>now},URL,AbortController,setTimeout,clearTimeout,addEventListener:listen,
+    document:{body:{dataset:{region:"israel"}},documentElement:{dataset:{release:String(current)}},
+      hidden:false,addEventListener:listen},
+    location:{protocol:"https:",href,replace:u=>jumps.push(u)},
+    fetch:async()=>({ok:true,json:async()=>responses.shift()})
+  });
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(jumps,[]);
+  now+=61000;
+  await events.visibilitychange();
+  assert.deepEqual(jumps,[]);
+  now+=61000;
+  await events.visibilitychange();
+  assert.deepEqual(jumps,[href.replace("vr="+current,"vr="+(current+1))]);
+});
