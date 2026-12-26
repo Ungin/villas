@@ -3,12 +3,12 @@
 const ILGuide=(()=>{
   const set=ids=>new Set(ids.trim().split(/\s+/));
   const labels={
-    access:{visit:["Для поездки","Places to visit"],check:["Уточнить доступ","Check access"],
-      study:["Доступ не подтверждён","Access unconfirmed"],sea:["Под водой","Underwater"]},
-    level:{major:["Главные места","Highlights"],local:["Местные открытия","Local discoveries"],detail:["Детали раскопок","Excavation details"]},
-    type:{town:["Города и поселения","Settlements"],monument:["Виллы и памятники","Villas & monuments"],
-      mosaic:["Мозаики","Mosaics"],sacred:["Святыни и некрополи","Sacred & burial sites"],
-      craft:["Ремёсла и винодельни","Crafts & winepresses"],water:["Вода и дороги","Water & roads"],find:["Находки и стоянки","Finds & camps"]}
+    access:{visit:["Для поездки","Places to visit","אתרים לביקור"],check:["Уточнить доступ","Check access","יש לבדוק את הגישה"],
+      study:["Доступ не подтверждён","Access unconfirmed","הגישה לא אומתה"],sea:["Под водой","Underwater","מתחת למים"]},
+    level:{major:["Главные места","Highlights","אתרים מרכזיים"],local:["Местные открытия","Local discoveries","תגליות מקומיות"],detail:["Детали раскопок","Excavation details","פרטי חפירות"]},
+    type:{town:["Города и поселения","Settlements","ערים ויישובים"],monument:["Виллы и памятники","Villas & monuments","וילות ומבנים"],
+      mosaic:["Мозаики","Mosaics","פסיפסים"],sacred:["Святыни и некрополи","Sacred & burial sites","פולחן וקבורה"],
+      craft:["Ремёсла и винодельни","Crafts & winepresses","מלאכות וגתות"],water:["Вода и дороги","Water & roads","מים ודרכים"],find:["Находки и стоянки","Finds & camps","ממצאים ומחנות"]}
   };
   const check=set("khirbet-qeiyafa tel-bet-shemesh");
   const visitKinds=new Set(["telPark","mound","park","apPark","display","garden","reserve"]);
@@ -32,9 +32,9 @@ const ILGuide=(()=>{
   }
   const defaults=()=>({access:"",level:"",type:"",order:"editor"});
   const active=g=>!!(g.access||g.level||g.type);
-  const name=(key,value,lang)=>labels[key][value][lang==="ru"?0:1];
+  const name=(key,value,lang)=>labels[key][value][lang==="ru"?0:lang==="he"?2:1];
   function accessLabel(site,lang){
-    if(IL.byId.get(site.id)?.accessKind==="removed")return lang==="ru"?"Только в архиве":"Archive only";
+    if(IL.byId.get(site.id)?.accessKind==="removed")return lang==="ru"?"Только в архиве":lang==="he"?"תיעוד ארכיוני בלבד":"Archive only";
     return name("access",entry(site).access,lang);
   }
   function accepts(site,g,except){
@@ -57,6 +57,8 @@ const ILGuide=(()=>{
       access:"Доступ", level:"Значимость · выбор редакции", type:"Тип объекта", any:"Все",
       guideNote:"По описаниям в атласе. Перед поездкой проверьте условия входа.",
     },
+    he:{access:"גישה", level:"חשיבות לפי בחירת העורכים", type:"סוג האתר", any:"הכול",
+      guideNote:"על סמך התיאורים באטלס. לפני הביקור כדאי לבדוק את תנאי הכניסה."},
     en:{
       access:"Access", level:"Significance · editor’s picks", type:"Site type", any:"All",
       guideNote:"Based on catalogue descriptions. Check admission before visiting.",

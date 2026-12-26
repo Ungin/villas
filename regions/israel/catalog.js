@@ -23,19 +23,19 @@ const IL = (() => {
     return matches;
   }
   const zones = {
-    beersheba:{ru:"Беэр-Шева",en:"Beersheba",collection:IL_BEERSHEBA,aliases:["Беэр-Шева","Беер-Шева","Беэршева","Беершева","Бээр Шева","Беэр Шеву","Беер Шеву","Beersheba","Beer Sheba","Beer Sheva","Beersheva","Be’er Sheva","Be'er Sheva","Be’er Sheva‘","Be'er Sheva'","באר שבע","بئر السبع"]},
-    akko:{collection:IL_AKKO,ru:"Акко",en:"Akko",aliases:["Акко","Ако","Акка","Акра","Akko","Acco","Acre","Akka","عكا","עכו"]},
-    sharon:{ru:"Шарон · побережье и равнина",en:"Sharon · coast and plain",aliases:["Шарон","Sharon","שרון","השרון"]},
-    apollonia:{ru:"Аполлония — Арсуф",en:"Apollonia–Arsuf",aliases:byId.get("apollonia-arsuf").aliases},
-    poleg:{ru:"Шфаим, Полег и Эвен-Йехуда",en:"Shefayim, Poleg and Even Yehuda",aliases:["Полег","Poleg","פולג"]},
-    netanya:{ru:"Нетания",en:"Netanya",aliases:["Нетания","Нетанья","Натания","Натанья","Нетании","Netanya","Natanya","נתניה"]},
-    east:{ru:"Восточный Шарон",en:"Eastern Sharon",aliases:["Восточный Шарон","Eastern Sharon","מזרח השרון"]},
-    "kfar-saba":{ru:"Кфар-Сава",en:"Kfar Saba",aliases:["Кфар-Сава","Кфар-Саба","Кфар-Саве","Кфар-Сабе","Kfar Saba","Kfar Sava","Kefar Saba","Kefar Sava","Kafr Saba","כפר סבא"]},
-    ibreika:{ru:"Ибрейка",en:"Ibreika",aliases:["Ибрейка","Ибрика","Хирбат Ибрейка","Хирбет Ибрейка","Ibreika","Khirbat Ibreika","Kh. Ibreika","אבריכה","אבריקה"]},
-    waterworks:{ru:"Вода Кесарии",en:"Water for Caesarea",aliases:["Вода Кесарии","Водоснабжение Кесарии","Water for Caesarea","Caesarea waterworks","מפעלי המים של קיסריה"]},
-    hefer:{ru:"Долина Хефер",en:"Emek Hefer",aliases:["Хефер","Долина Хефер","Emek Hefer","עמק חפר"]},
-    hadera:{ru:"Хадера",en:"Hadera",aliases:["Хадера","Hadera","חדרה"]},
-    caesarea:{ru:"Кесария",en:"Caesarea",aliases:byId.get(hub).aliases}
+    beersheba:{ru:"Беэр-Шева",en:"Beersheba",collection:IL_BEERSHEBA,he:"באר שבע",aliases:["Беэр-Шева","Беер-Шева","Беэршева","Беершева","Бээр Шева","Беэр Шеву","Беер Шеву","Beersheba","Beer Sheba","Beer Sheva","Beersheva","Be’er Sheva","Be'er Sheva","Be’er Sheva‘","Be'er Sheva'","באר שבע","بئر السبع"]},
+    akko:{collection:IL_AKKO,ru:"Акко",en:"Akko",he:"עכו",aliases:["Акко","Ако","Акка","Акра","Akko","Acco","Acre","Akka","عكا","עכו"]},
+    sharon:{ru:"Шарон · побережье и равнина",en:"Sharon · coast and plain",he:"השרון · החוף והמישור",aliases:["Шарон","Sharon","שרון","השרון"]},
+    apollonia:{ru:"Аполлония — Арсуф",en:"Apollonia–Arsuf",he:"אפולוניה–ארסוף",aliases:byId.get("apollonia-arsuf").aliases},
+    poleg:{ru:"Шфаим, Полег и Эвен-Йехуда",en:"Shefayim, Poleg and Even Yehuda",he:"שפיים, פולג ואבן יהודה",aliases:["Полег","Poleg","פולג"]},
+    netanya:{ru:"Нетания",en:"Netanya",he:"נתניה",aliases:["Нетания","Нетанья","Натания","Натанья","Нетании","Netanya","Natanya","נתניה"]},
+    east:{ru:"Восточный Шарон",en:"Eastern Sharon",he:"מזרח השרון",aliases:["Восточный Шарон","Eastern Sharon","מזרח השרון"]},
+    "kfar-saba":{ru:"Кфар-Сава",en:"Kfar Saba",he:"כפר סבא",aliases:["Кфар-Сава","Кфар-Саба","Кфар-Саве","Кфар-Сабе","Kfar Saba","Kfar Sava","Kefar Saba","Kefar Sava","Kafr Saba","כפר סבא"]},
+    ibreika:{ru:"Ибрейка",en:"Ibreika",he:"אבריכה",aliases:["Ибрейка","Ибрика","Хирбат Ибрейка","Хирбет Ибрейка","Ibreika","Khirbat Ibreika","Kh. Ibreika","אבריכה","אבריקה"]},
+    waterworks:{ru:"Вода Кесарии",en:"Water for Caesarea",he:"מים לקיסריה",aliases:["Вода Кесарии","Водоснабжение Кесарии","Water for Caesarea","Caesarea waterworks","מפעלי המים של קיסריה"]},
+    hefer:{ru:"Долина Хефер",en:"Emek Hefer",he:"עמק חפר",aliases:["Хефер","Долина Хефер","Emek Hefer","עמק חפר"]},
+    hadera:{ru:"Хадера",en:"Hadera",he:"חדרה",aliases:["Хадера","Hadera","חדרה"]},
+    caesarea:{ru:"Кесария",en:"Caesarea",he:"קיסריה",aliases:byId.get(hub).aliases}
   };
   const collectionKey=key=>zones[key]?.collection?key:"";
   const section = p=>p?.section || (p?"caesarea":null);
@@ -66,10 +66,12 @@ const IL = (() => {
   // Bind each permit to its own card. Do not index every permit mentioned
   // in a shared bibliography entry (e.g. three different permits in kseast).
   const normalize = s => s.toLowerCase().replace(/ё/g,"е")
+    .replace(/[\u0591-\u05bd\u05bf\u05c1-\u05c2\u05c4-\u05c5\u05c7]/g,"")
+    .replace(/([א-ת])[׳’']/g,"$1").replace(/־/g," ")
     .replace(/\b([abgs])[\s‐‑–—-]*(\d{2,5})\b/g,"$1$2")
     .replace(/[·–—-]/g," ").replace(/\s+/g," ").trim();
   const zoneForQuery = new Map(Object.entries(zones).flatMap(([key,z]) =>
-    z.aliases.map(alias=>[normalize(alias),key])));
+    [z.he,...z.aliases].map(alias=>[normalize(alias),key])));
   // Transcribed stamps need token boundaries. HERACL is not a search for Heracles.
   const stamps=new Set(["heracl"]);
   const index = new WeakMap();
@@ -82,6 +84,7 @@ const IL = (() => {
       const p = byId.get(site.id);
       const body=[site.name,site.desc,site.highlight,site.periodText,site.period,site.viewNote]
         .flatMap(obj=>Object.values(obj||{}));
+      if(typeof ILHebrew!=="undefined")body.push(ILHebrew.summary(site),ILHebrew.date(site));
       if(p){
         if(inZone(site,"sharon"))body.push(...zones.sharon.aliases);
         body.push(...zones[section(p)].aliases,...p.aliases,p.locator?.number,

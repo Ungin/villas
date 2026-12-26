@@ -29,3 +29,52 @@
   .site-nav .nav-tabs a[data-nav=villas] {display:none}
 }
 .about-modal .about-emoji {display:none}
+
+/* Hebrew reading order. Map coordinates, diagrams and source identifiers
+   keep their physical axes. Mirror the decorative coast only. */
+html[dir=rtl] .nav-menu {left:auto;right:6px}
+html[dir=rtl] .site-nav .lang-switch {margin-left:0;margin-right:auto;direction:ltr}
+html[dir=rtl] .site-nav .nav-tabs {min-width:0}
+html[dir=rtl] :is(.nm-item,.nm-lang,.ak-record,.ak-paper,.tl-card) {text-align:start}
+html[dir=rtl] :is(.kicker,.front h1,.section-title h2,.chapter strong,.tl-name,.ak-title,.ak-where,#sidebar h1) {
+  letter-spacing:normal;line-height:1.2
+}
+html[dir=rtl] .chapter strong {margin:0;margin-inline-end:10px}
+html[dir=rtl] :is(.city-entries a>span:last-child,#atlas-options small,#guide-filters small) {
+  margin-left:0;margin-inline-start:6px
+}
+html[dir=rtl] .city-entries a>span:last-child {margin-inline-start:auto}
+html[dir=rtl] :is(.city-entries a>span:last-child,.il-story svg,.atlas-feature b svg,#sidebar-close [aria-hidden]) {transform:scaleX(-1)}
+html[dir=rtl] .seascape {transform:scaleX(-1);right:auto;left:0}
+@media(min-width:761px) {
+  html[dir=rtl] .front {padding-inline:var(--gutter) 0}
+}
+@media(max-width:760px) {
+  html[dir=rtl] .seascape {left:0}
+  html[dir=rtl] .start {flex-wrap:wrap;gap:6px 15px}
+}
+html[dir=rtl] :is(#map,.ak-diagram svg,.ak-citation,.ak-byline,.ak-doi,.card-stars) {direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] #map :is(.map-label,.popup-body,.il-close,.basemap-btn) {direction:rtl;text-align:start}
+html[dir=rtl] #map .il-card .popup-title {padding-inline:16px 48px}
+html[dir=rtl] #map .il-card .leaflet-popup-close-button {left:1px;right:auto}
+html[dir=rtl] #sidebar .site-card {text-align:start}
+html[dir=rtl] .atlas-search svg {left:auto;right:11px}
+html[dir=rtl] #sidebar #search {padding:0 38px 0 8px}
+html[dir=rtl] .il-dismiss {right:auto;left:0}
+html[dir=rtl] #map-feature .atlas-feature {padding-inline:12px 36px}
+html[dir=rtl] #map .il-link {overflow-wrap:anywhere;text-align:start}
+.he-full {display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #d8cdb9}
+.he-full button {cursor:pointer;background:#fffdf8;border:1px solid #9eafa6;color:#145b54;padding:6px 9px;border-radius:6px;min-height:40px;font:600 14px system-ui,sans-serif}
+.he-full button:is(:focus-visible,:hover) {background:#145b54;color:white}
+@media(max-width:880px) {
+  html[dir=rtl] #sidebar {left:auto;right:0}
+  html[dir=rtl] #sidebar:not(.open) {transform:translateX(105%)}
+  html[dir=rtl] #sidebar-close {left:auto;right:min(calc(100vw - 105px),321px)}
+  html[dir=rtl] #sidebar .sb-header {padding-inline:16px 108px}
+  html[dir=rtl] #sidebar:has(#refine[aria-expanded=true]) .atlas-summary {padding-inline:13px 107px}
+}
+@media(min-width:651px) {
+  html[dir=rtl] .tl-stream {padding-inline:32px 0}
+  html[dir=rtl] .tl-stream::before {left:auto;right:9px}
+  html[dir=rtl] .tl-period::before {left:auto;right:-32px}
+}

@@ -56,6 +56,7 @@ const ILMap = (() => {
   function labelText(site,lang,zoom){
     const full=site.name[lang];
     if(zoom>=14 && !IL.inZone(site,"netanya"))return full;
+    if(lang==="he")return full.split(" · ")[0];
     return overviewNames[site.id]?.[lang==="ru"?0:1] || full.split(" · ")[0];
   }
   function placeLabel(x,y,w,h,leftFirst,bounds,blocks){
@@ -169,7 +170,7 @@ const ILMap = (() => {
       for(const {x,y,sites} of groups){
         if(sites.length===1){singles.push(sites[0]);continue}
         const n=sites.length;
-        const title=(state.lang==="ru"?"Приблизить · мест в группе ":"Zoom to sites · ")+n;
+        const title=(state.lang==="ru"?"Приблизить · мест в группе ":state.lang==="he"?"הגדלה · מספר אתרים בקבוצה ":"Zoom to sites · ")+n;
         const icon=L.divIcon({className:"il-bundle",html:"<span>"+n+"</span>",iconSize:[36,36],iconAnchor:[18,18]});
         const pin=L.marker(map.unproject([x,y],z),{icon,title,keyboard:true});
         pin.on("click",()=>{
@@ -247,7 +248,7 @@ const ILMap = (() => {
       box.innerHTML=content(byId.get(id));
       const back=document.createElement("button");
       back.type="button";back.className="il-close";
-      back.textContent=state.lang==="ru"?"← К списку":"← Results";
+      back.textContent=state.lang==="ru"?"← К списку":state.lang==="he"?"לתוצאות →":"← Results";
       back.onclick=close;
       box.prepend(back);viewport.replaceChildren(box);
     }
@@ -290,6 +291,9 @@ const ILMap = (() => {
     function attach(id){
       const el=map?markers[id]?.getPopup().getElement():viewport.querySelector(".il-card");
       if(!el)return;
+      for(const b of el.querySelectorAll("button[data-full]")){
+        b.onclick=e=>{e.stopPropagation();VRNav.setLang(b.dataset.full)};
+      }
       const full=el.querySelector("[data-expand-card]");
       if(full){
         full.setAttribute("aria-pressed",String(viewport.classList.contains("il-expanded")));

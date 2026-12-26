@@ -2,11 +2,11 @@
 // not the precision of the pin, public access, UNESCO status or evidential strength.
 const ILRecords=(()=>{
   const scopes={
-    site:["Памятник или комплекс","Site or complex"],
-    structure:["Сооружение","Structure"],
-    sector:["Участок раскопок","Excavation area"],
-    find:["Находки","Finds"],
-    display:["Место показа","Display location"]
+    site:["Памятник или комплекс","Site or complex","אתר או מתחם"],
+    structure:["Сооружение","Structure","מבנה"],
+    sector:["Участок раскопок","Excavation area","שטח חפירה"],
+    find:["Находки","Finds","ממצאים"],
+    display:["Место показа","Display location","מקום התצוגה"]
   };
   // ID, editorial level, subject, topic tags. Keep rows for duplicate detection.
   const rows=[
@@ -177,18 +177,18 @@ const ILRecords=(()=>{
 
   // These labels describe a document, never a score or a vote for a claim.
   const roles={
-    report:["Археологический отчёт","Field report"],
-    study:["Научная публикация","Research publication"],
-    review:["Рецензия","Book review"],
-    archive:["Архив","Archive"],
-    panel:["Текст на стенде","Interpretive sign"],
-    guide:["Путеводитель","Visitor guide"],
-    plan:["План парка","Park plan"],
-    world:["Реестр ЮНЕСКО","UNESCO World Heritage List"],
-    register:["Предварительный список ЮНЕСКО","UNESCO Tentative List"],
-    news:["Репортаж","Press coverage"],
-    overview:["Обзор","Overview"],
-    photo:["Иллюстрации","Images"]
+    report:["Археологический отчёт","Field report","דוח חפירה"],
+    study:["Научная публикация","Research publication","פרסום מחקרי"],
+    review:["Рецензия","Book review","ביקורת ספר"],
+    archive:["Архив","Archive","ארכיון"],
+    panel:["Текст на стенде","Interpretive sign","שלט הסבר"],
+    guide:["Путеводитель","Visitor guide","מדריך למבקרים"],
+    plan:["План парка","Park plan","מפת הגן"],
+    world:["Реестр ЮНЕСКО","UNESCO World Heritage List","רשימת המורשת העולמית של אונסק״ו"],
+    register:["Предварительный список ЮНЕСКО","UNESCO Tentative List","הרשימה הטנטטיבית של אונסק״ו"],
+    news:["Репортаж","Press coverage","כתבה"],
+    overview:["Обзор","Overview","סקירה"],
+    photo:["Иллюстрации","Images","איורים"]
   };
   const sources={
     report:`bsCopper bsYasmin bsMarket bsHouse bsBus bsLevin bsHankin bsBurials bsOger akDig akPits akPiers akJars akQuay akLion akZemer akFloor east water rish1 lnet2 lnet lupp nhef ifsharPlan ngad lzera n1 n2 a2 a1 h1 hef caqua

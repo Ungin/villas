@@ -192,11 +192,11 @@ const ILBrowse=(()=>{
     box.className="list-empty";
     const ru=state.lang==="ru";
     const area=state.area && IL.zones[state.area][state.lang];
-    box.textContent=area?area+(ru?" · Нет совпадений":" · No results"):message;
+    box.textContent=area?area+(ru?" · Нет совпадений":state.lang==="he"?" · אין תוצאות":" · No results"):message;
     if(area&&outside){
       const b=document.createElement("button");
       b.type="button";b.className="il-other";
-      b.textContent=(ru?"Искать по Израилю":"Search all Israel")+" · "+outside;
+      b.textContent=(ru?"Искать по Израилю":state.lang==="he"?"חיפוש בכל הארץ":"Search all Israel")+" · "+outside;
       b.onclick=leave;box.append(b);
     }
     host.replaceChildren(box);
@@ -204,7 +204,7 @@ const ILBrowse=(()=>{
 
   function summary({state,route,atlas,arch,apply}){
     const get=id=>document.getElementById(id);
-    const ru=state.lang==="ru", tr=(a,b)=>ru?a:b, chips=get("active-filters");
+    const ru=state.lang==="ru", tr=(a,b,c)=>ru?a:state.lang==="he"?c:b, chips=get("active-filters");
     const area=get("area-tools");
     area.hidden=!state.area;
     if(state.area){
@@ -215,7 +215,7 @@ const ILBrowse=(()=>{
     function add(label,clear){
       const b=document.createElement("button");
       b.type="button";b.textContent=label+" ×";
-      b.setAttribute("aria-label",tr("Убрать фильтр ","Remove filter ")+label);
+      b.setAttribute("aria-label",tr("Убрать фильтр ","Remove filter ","הסרת המסנן ")+label);
       b.onclick=()=>{
         atlas.close();clear();apply();
         (chips.querySelector("button")||get("refine")).focus({preventScroll:true});
@@ -228,16 +228,16 @@ const ILBrowse=(()=>{
       }
       if(state.eras.size!==PERIODS.length){
         const label=state.eras.size===1?PERIOD_BY_ID[[...state.eras][0]].name[state.lang]:
-          tr("Эпохи","Eras")+" · "+state.eras.size;
+          tr("Эпохи","Eras","תקופות")+" · "+state.eras.size;
         add(label,()=>{state.eras=new Set(PERIODS.map(p=>p.id))});
       }
     }else{
       if(state.minView)add("≥ "+state.minView+" / 5",()=>{state.minView=0});
-      if(shapes.some(k=>!state.shapes[k]))add(tr("Тип","Type")+" · "+shapes.filter(k=>state.shapes[k]).length,
+      if(shapes.some(k=>!state.shapes[k]))add(tr("Тип","Type","סוג")+" · "+shapes.filter(k=>state.shapes[k]).length,
         ()=>{for(const k of shapes)state.shapes[k]=true});
     }
-    if(state.unescoOnly)add(tr("ЮНЕСКО","UNESCO"),()=>{state.unescoOnly=false});
-    if(!state.westBank)add(tr("Без Западного берега","Excl. West Bank"),()=>{state.westBank=true});
+    if(state.unescoOnly)add(tr("ЮНЕСКО","UNESCO","אונסק״ו"),()=>{state.unescoOnly=false});
+    if(!state.westBank)add(tr("Без Западного берега","Excl. West Bank","ללא הגדה המערבית"),()=>{state.westBank=true});
     chips.hidden=!controls.length;
     chips.replaceChildren(...controls);
     const status=get("copy-status");
@@ -246,12 +246,12 @@ const ILBrowse=(()=>{
       const url=route.resultsUrl();
       try{
         await navigator.clipboard.writeText(url);
-        status.textContent=tr("Ссылка скопирована","Link copied");
+        status.textContent=tr("Ссылка скопирована","Link copied","הקישור הועתק");
         setTimeout(()=>{status.textContent=""},2400);
       }catch{
         const field=document.createElement("input");
         field.readOnly=true;field.value=url;
-        field.setAttribute("aria-label",tr("Ссылка на подборку","Results link"));
+        field.setAttribute("aria-label",tr("Ссылка на подборку","Results link","קישור לתוצאות"));
         status.replaceChildren(field);field.focus();field.select();
       }
     };

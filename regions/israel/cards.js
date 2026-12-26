@@ -9,6 +9,11 @@ const ILCards = (() => {
   function heritageLabel(site,lang,compact=false){
     const wh=IL.heritage(site);
     if(!wh)return "";
+    if(lang==="he"){
+      const status=wh.list==="unknown"?"המעמד לא צוין":wh.list==="list"?"מורשת עולמית":"הרשימה הטנטטיבית";
+      const group=wh.id===1491?" · מכלול ארסוף":site.id==="caesarea-promontory-palace"?" · העיר קיסריה":"";
+      return "אונסק״ו · "+status+(compact?"":group);
+    }
     const tr=(ru,en)=>lang==="ru"?ru:en;
     const prefix=tr("ЮНЕСКО · ","UNESCO · ");
     if(wh.list==="unknown")return prefix+tr("статус не уточнён","status unspecified");
@@ -30,6 +35,18 @@ const ILCards = (() => {
   }
   function reference([key,locator,page],lang,mention=false){
     const ru=lang==="ru", {record:src,resource}=index.publication(key);
+    if(lang==="he"){
+      const role=ILRecords.roles[ILRecords.sourceRole.get(key)][2];
+      const hint=role+(mention?" · אזכור בגוף הטקסט":"");
+      const label=src.title.he||src.title.en;
+      const text=label+(locator?" · "+locator:"");
+      if(resource.linkType==="pdf" && resource.access!=="restricted"){
+        const size=pub.formatSize(resource,lang)??"גודל לא ידוע";
+        return link(pub.citationUrl(src,page),text,"il-pdf",hint+" · PDF · "+size);
+      }
+      return resource.access==="restricted"?link(src.href,text,"il-locked",hint+" · הגישה לטקסט המלא מוגבלת"):
+        link(src.href,text,"il-source",hint);
+    }
     const role=ILRecords.roles[ILRecords.sourceRole.get(key)][ru?0:1];
     const hint=role+(mention?(ru?" · упоминание в тексте":" · contextual mention"):"");
     const figure=["birds","ngad","lupp","rish1"].includes(key) && !mention;
@@ -141,6 +158,13 @@ const ILCards = (() => {
       accessCode:arch?ILGuide.entry(site).access:null});
   }
   function card(site,lang,arch,t,meta,research=false){
+    if(lang==="he"){
+      const p=IL.byId.get(site.id);
+      const brief=ILHebrew.entry(site,arch);
+      const item=model(brief,lang,arch);
+      const refs=(p?.references||[]).map(r=>reference(r,lang,p.mentions?.includes(r[0]))).join("");
+      return ILHebrew.card(site,arch,t,research,item,refs+bibliography(item,p,"ביבליוגרפיה"));
+    }
     const item=model(site,lang,arch);
     const ru=lang==="ru", p=IL.byId.get(site.id), wh=IL.heritage(site), wb=site.region==="west_bank";
     const tr=(a,b)=>ru?a:b;

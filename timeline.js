@@ -2,6 +2,14 @@
 "use strict";
 
 const TL_I18N = {
+  he: {
+    title:"הארכאולוגיה של ישראל לפי תקופות",
+    intro:"מהתקופה הפלאוליתית ועד שנת 1000 לספירה, כולל. לכל תקופה בחרנו כמה דוגמאות. במפה מופיעים כל האתרים שבהם נמצאו עדויות מאותה תקופה.",
+    note:"באתר אחד עשויות להיות שכבות מכמה תקופות. אורך המקטעים בציר הזמן אינו משקף את משך התקופות.",
+    sites:"בחירת העורכים", choose:"בחירת תקופה", jump:"מעבר", back:"לראש העמוד", onMap:"הצגה במפה",
+    sharon:"מישור השרון", explore:"כל הרשומות בשרון",
+    unavailable:"טעינת ציר הזמן נכשלה. אפשר לנסות שוב או לפתוח את המפה.", retry:"ניסיון חוזר", map:"מפת ישראל"
+  },
   ru: {
     title: "Археология Израиля по эпохам",
     intro: "От палеолита по 1000 год н. э. включительно. Для каждой эпохи выбраны примеры, а карта показывает все карточки со следами этого времени.",
@@ -88,7 +96,7 @@ function renderTimeline() {
     art.innerHTML=`
       <div class="tl-card">
         <div class="tl-dates">${esc(p.dateText[lg])}</div>
-        <h2 class="tl-name">${esc(p.name[lg])}${p.name.he?'<span class="tl-he" lang="he" dir="rtl">'+esc(p.name.he)+'</span>':""}</h2>
+        <h2 class="tl-name">${esc(p.name[lg])}${lg!=="he" && p.name.he?'<span class="tl-he" lang="he" dir="rtl">'+esc(p.name.he)+'</span>':""}</h2>
         <div class="tl-cultures">${chips}</div>
         <p class="tl-blurb">${esc(p.blurb[lg])}</p>
         <div class="tl-sites"><span class="tl-sites-label">${L.sites}</span>${links}</div>
