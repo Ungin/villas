@@ -8,7 +8,7 @@
     "lastYearCE": 1000,
     "activeLocales": ["ru", "en"],
     "site": {
-      "version": 68,
+      "version": 69,
       "pages": [
         "index.html",
         "sites.html",
@@ -55,7 +55,7 @@
     },
     "activeLocales": ["ru", "en"],
     "site": {
-      "version": 68,
+      "version": 69,
       "pages": [
         "bodrum.html",
         "bodrum-timeline.html"
@@ -63,6 +63,7 @@
       "assets": [
         "archaeology.css",
         "archaeology.js",
+        "plans.js",
         "cards.css",
         "east.js",
         "groups.js",
@@ -85,7 +86,7 @@
     },
     "activeLocales": ["ru", "en"],
     "site": {
-      "version": 68,
+      "version": 69,
       "pages": [
         "pontus.html",
         "pontus-timeline.html"
