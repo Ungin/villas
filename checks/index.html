@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Strata · Villae Romanae</title>
+  <link rel="stylesheet" href="screen.css?v=1">
+  <script defer src="labels.js?v=1"></script>
+  <script defer src="routes.js?v=1"></script>
+  <script defer src="screen.js?v=1"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <div class="brand" dir="ltr"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 10 16 3l14 7-14 7zM2 16l14 7 14-7M2 22l14 7 14-7"/></svg> STRATA <span> / </span> VILLAE ROMANAE</div>
+      <h1 data-label="title"></h1>
+      <p data-label="intro"></p>
+    </div>
+    <div class="toolbar">
+      <select id="region"><option value="israel" data-label="israel"></option><option value="all" data-label="all"></option><option value="bodrum" data-label="bodrum"></option><option value="pontus" data-label="pontus"></option></select>
+      <button id="play" data-label="start"></button>
+      <button id="next" data-label="next" disabled></button>
+      <button id="stop" data-label="stop" disabled></button>
+    </div>
+  </header>
+  <div class="summary">
+    <strong id="state" role="status" data-label="ready"></strong>
+    <span id="action"></span>
+    <bdi id="version"></bdi><bdi id="count" dir="ltr"></bdi>
+  </div>
+  <progress value="0" max="1"></progress>
+  <div class="workspace">
+    <div id="stage"><p data-label="empty"></p></div>
+    <aside>
+      <div class="head"><h2 data-label="route"></h2><a id="report" data-label="report" hidden></a></div>
+      <ol id="list"></ol>
+    </aside>
+  </div>
+  <p class="note" data-label="note"></p>
+</main>
+</body>
+</html>

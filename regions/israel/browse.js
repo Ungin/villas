@@ -4,10 +4,10 @@ const ILBrowse=(()=>{
   const orders=["editor","alpha","era","visit"];
   const knownZone=k=>Object.hasOwn(IL.zones,k)?k:"";
   function read(url,arch,data){
-    const p=url.searchParams, bits=url.hash.slice(1).split("&");
-    const h=IL.hash("#"+bits[0]), frag=new URLSearchParams(bits.join("&"));
-    const candidate=arch?h.replace(/^site=/,""):h;
-    const id=data.some(s=>s.id===candidate)?candidate:null;
+    const p=url.searchParams;
+    const {token:h,site:idHint,period,params}=StrataMap.fragment(url.hash,{acceptSitePrefix:arch,parameters:true});
+    const frag=new URLSearchParams(params);
+    const id=data.some(s=>s.id===idHint)?idHint:null;
     const focus=knownZone(h)||knownZone(p.get("focus"));
     const common={q:frag.get("q")||"",westBank:p.get("wb")!=="0",unescoOnly:p.get("unesco")==="1",
       areaHash:focus?"#"+focus:"",selectedId:null};
@@ -22,7 +22,7 @@ const ILBrowse=(()=>{
     const {guide}=ILGuide.read(p);
     if(h==="visit")guide.access="visit";
     if(orders.includes(p.get("order")))guide.order=p.get("order");
-    const raw=h.startsWith("period=")?h.slice(7):p.get("era");
+    const raw=period??p.get("era");
     const eras=PERIODS.map(e=>e.id), wanted=raw?.split(",").filter(k=>eras.includes(k));
     return {id,values:{...common,area,areaHash:common.areaHash||(area?"#"+area:""),guide,
       eras:new Set(raw==="none"?[]:wanted?.length?wanted:eras)}};
